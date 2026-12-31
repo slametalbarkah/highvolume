@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to build your own DBaaS</title>
+    <meta name="description" content="Posted on December 24, 2026 by Diogo Recharte, Founding Engineer, Solanica and Marcin Gwozdz Head of GTM, Solanica. CNCF projects highlighted in this post.">
+    <meta name="keywords" content="build, dbaas">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/how-to-build-your-own-dbaas-3613.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="How to build your own DBaaS">
+    <meta property="og:description" content="Posted on December 24, 2026 by Diogo Recharte, Founding Engineer, Solanica and Marcin Gwozdz Head of GTM, Solanica. CNCF projects highlighted in this post.">
+    <meta property="og:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-17.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/how-to-build-your-own-dbaas-3613.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:21:29+07:00">
+    <meta name="pubdate" content="2026-12-25T03:24:41+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to build your own DBaaS", "image": ["https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-17.jpg"], "datePublished": "2026-12-25T03:24:41+07:00", "dateModified": "2026-12-31T18:21:29+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/how-to-build-your-own-dbaas-3613.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How to build your own DBaaS", "item": "https://slametalbarkah.github.io/highvolume/artikel/how-to-build-your-own-dbaas-3613.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to build your own DBaaS?", "acceptedAnswer": {"@type": "Answer", "text": "Posted on December 24, 2026\n\t\tby Diogo Recharte, Founding Engineer, Solanica and Marcin Gwozdz Head of GTM, Solanica."}}, {"@type": "Question", "name": "What are the key details about How to build your own DBaaS?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that first of all, we need to understand why users decide to use fully managed databases delivered by hyperscalers or managed service providers. There are a lot of perks, including reduced operational overhead, automated backups, built-in high availability, simplified scalabilit"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-25T03:24:41+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:21:29+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to build your own DBaaS">
+    <meta name="twitter:description" content="Posted on December 24, 2026 by Diogo Recharte, Founding Engineer, Solanica and Marcin Gwozdz Head of GTM, Solanica. CNCF projects highlighted in this post.">
+    <meta name="twitter:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-17.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to build your own DBaaS</h1>
+        <div class="meta-line">🌐 Source: <strong>Cncf</strong> &bull; 📅 <time datetime="2026-12-25T03:24:41+07:00">25 Dec 2026, 03:24 (6 days ago)</time> &bull; ⏱️ 8 min read (1552 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to build your own DBaaS%20https://slametalbarkah.github.io/highvolume/artikel/how-to-build-your-own-dbaas-3613.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to build your own DBaaS&url=https://slametalbarkah.github.io/highvolume/artikel/how-to-build-your-own-dbaas-3613.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Posted on December 24, 2026
+		by Diogo Recharte, Founding Engineer, Solanica and Marcin Gwozdz Head of GTM, Solanica.</li><li style='margin-bottom:6px;'>It has been revealed that first of all, we need to understand why users decide to use fully managed databases delivered by hyperscalers or managed service providers.</li><li style='margin-bottom:6px;'>It has been revealed that considering the above, building your own solution is tempting.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3613"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3613"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3613"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to build your own DBaaS" loading="lazy" src="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-17.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3613">Posted on December 24, 2026
+		by Diogo Recharte, Founding Engineer, Solanica and Marcin Gwozdz Head of GTM, Solanica.</p>
+<p>CNCF projects highlighted in this post.</p>
+<p>It has been revealed that first of all, we need to understand why users decide to use fully managed databases delivered by hyperscalers or managed service providers. There are a lot of perks, including reduced operational overhead, automated backups, built-in high availability, simplified scalability, optimized performance, enhanced security, and, most importantly, the fact that you can focus on adding business value instead of managing every DB instance on your own. But at the same time, you need to consider the disadvantages inherent in choosing a predefined offering: higher costs, loss of control, vendor lock-in, inconvenient maintenance windows, or noisy neighbors on shared cloud infrastructure.</p>
+<p>It has been revealed that considering the above, building your own solution is tempting. However, if you’d like to build everything from scratch, it’s a super complex task — and even when it’s done, you need to spend hours maintaining it and managing all the moving parts.</p>
+<p>It has been revealed that the easiest way is to use some battle-tested components. Kubernetes, with its automation capabilities and reliability, sounds good, but how do you run stateful workloads in an environment traditionally associated with stateless applications? Fortunately, there are database operators available that can leverage these capabilities and help you orchestrate containers by automating deployment, scaling, and other operations, as well as reconciling the cluster to its desired state. All you need to do is define it in a Custom Resource (CR). However, even if database operators share common features, they still differ in their custom configurations. Scaling, configuring database engine parameters (e.g., postgresql.conf, mysqld), external access configuration (e.g., pooling, load balancers), backups, restores, and monitoring can differ in each case. This is a huge problem, especially when we want to use more than one database engine.</p>
+<p>So what can be done? Recently, the OpenEverest project was donated to CNCF and achieved Sandbox status. It’s fully open source software designed for database management and provisioning on any Kubernetes cluster. It abstracts the complexity of database operators, unifies configurations of common features, and introduces common OpenEverest CRs instead of operator-specific ones. All under the Apache License 2.0.</p>
+<p>Challenges we faced during OpenEverest development: some history.</p>
+<p>OpenEverest started as Percona Everest, a DBaaS layer on top of the Percona operators for MySQL, PostgreSQL, and MongoDB. To give customers a consistent experience across all three, we introduced a single common custom resource in v1, DatabaseCluster, which the OpenEverest operator translated into each engine’s own CR.</p>
+<p>The unified experience was the right goal, and so was a shared CR. But DatabaseCluster was simple and opinionated by design, which made it easy to use but hard to extend. We designed it around what the engines had in common, so we could only accommodate engine-specific features by hacking engine-specific sections into the shared CRD. Even a single upcoming feature meant changing the CRD, the operator, the API, and the UI, and adding a whole new technology took weeks or even months. And because all engine-specific logic lived in the core, shipping any of it — even a security fix for a single engine — meant a new OpenEverest release.</p>
+<p>It has been revealed that upgrades made this coupling especially painful. Each OpenEverest release supported a fixed set of operator versions, so a new operator version only reached owners with the next OpenEverest release. Before upgrading OpenEverest, one minor version at a time, users had to upgrade the operators in every namespace to the versions required by the new release, and then migrate each database cluster to the new operator’s CR version, which restarted the databases. Upgrading for a MongoDB fix could therefore mean restarting your PostgreSQL clusters too.</p>
+<p>We learned four lessons from v1:.</p>
+<p>In v2, we kept the unified experience but changed how it is built. A common Instance describes every database using the same building blocks, such as topology, components, storage, and resources, while everything engine-specific moves out of the core into a provider — one per technology — which ships on its own schedule. Operators are battle-tested and already automate failover, upgrades, and backups, so providers build on them instead of replacing them. Each provider also describes its create and edit forms in a UI schema — a YAML file that the OpenEverest UI renders — so adding an engine requires no frontend code at all.</p>
+<p>In a recent development, each provider decides which topologies and components it offers and defines custom parameters for each of them. Sharding in MongoDB is a good example. Besides the shards themselves, a sharded cluster needs config servers, which store the cluster’s metadata, and mongos routers, which route queries to the appropriate shards. The other v1 engines had no such components, which is why sharding was one of those MongoDB-only sections in DatabaseCluster. In v2, the MongoDB provider simply offers a sharded topology built from generic components: shard members, config servers, and routers are all described using the same fields, such as replicas, storage, and resources.</p>
+<p>Here is a sharded MongoDB Instance:.</p>
+<p>We built the Provider SDK to do the heavy lifting, so writing a provider is mostly mapping an Instance to the operator’s own CR. v1 supported three databases, while the [Extension Hub](https://openeverest.io/extensions/) already lists 16 providers, some of them built with community contributors, such as CloudNativePG and KServe. Next to them, generic plugins add fresh features to the UI and API, such as an audit log.</p>
+<p>According to recent reports, openEverest v2 has two kinds of building blocks. The core installs the common CRDs, such as Instance, and runs the UI and the API server; it has no engine-specific logic. Each provider adds one technology and bundles:.</p>
+<p>– The upstream operator, for example the Percona Operator for MongoDB, which runs the database.</p>
+<p>– A translation layer that turns an Instance into the operator’s own CR.</p>
+<p>– The schema of its engine-specific parameters.</p>
+<p id="sec-mid-3613">– A UI schema describing the create and edit forms for each of its topologies, from sections and fields to defaults and validation, which the OpenEverest UI renders.</p>
+<p>Customers install each provider with its own Helm chart, next to the core.</p>
+<p>Creating a database then works like this:.</p>
+<p>According to recent reports, 1. An Instance is created through the OpenEverest UI or API, or applied directly, for example with Argo CD, Flux or kubectl. Either way, the result is the same Kubernetes object.</p>
+<p>2. The provider watches for Instance changes and reconciles them: it validates the spec, turns it into its operator’s CR and reports the status back on the Instance. An invalid spec is rejected as soon as it is submitted, from the UI or from Git.</p>
+<p>Recent findings suggest that 3. The operator runs the database.</p>
+<p>Industry observers note that backups, restores and monitoring follow the same approach, even though they differ a lot between operators. Each provider ships the backup tool for its engine. Backup storages, such as S3, and monitoring backends, such as Prometheus, are described by classes, so latest ones can be added without a core release. On the Instance, you then set up backups and monitoring the same way for every engine: pick a backup storage and its schedules, and choose where to send monitoring data.</p>
+<p>So the modular design goes beyond engines: backup tools, backup storages and monitoring backends plug in the same way, while the core only defines what they have in common.</p>
+<p>Plugins – extend your possibilities:.</p>
+<p>It has been revealed that openEverest architecture allows you to tailor the solution to your needs. Extensibility allows you to choose from available plugins published on Extension Hub, or build your own desired feature. For example, if you’re using a monitoring tool that is not supported yet, you can easily add it through a plugin.</p>
+<p>You can create three different type of extensions:.</p>
+<p>For instructions on publishing an extension to the Extension Hub, see the Publishing Guide.</p>
+<p>There are several possible options:.</p>
+<p>So you can give developers a portal, plug provisioning into the tools you already have, or manage everything as code. Depending on your needs, you can mix them, as software is working on the same instances.</p>
+<p>Creating a PostgreSQL database in the web UI:.</p>
+<p>The same resource kind for every technology, ready for Git.</p>
+<p>Quickstart guide for OpenEverest.</p>
+<p>Recent findings suggest that we want OpenEverest to run more than databases. The provider model fits any data technology that has an operator, and the Extension Hub already lists object storage with SeaweedFS and serving models, including large language models, with KServe. Message queues such as Kafka are a natural next step. Plugins will keep adding features on top, such as data explorers, migration tools or an AI copilot for your data. And we want this ecosystem to be built by the community, not only by the core team. The full roadmap can be found here.</p>
+<p>Do you want to spin up your own DBaaS? All you need is Kubernetes cluster up and running, then install OpenEverest on top. That’s all. One command and your DBaaS is up and running in the environment of your choice. No vendor lock-in, full control, growing community and capabilities. Give it a try!</p>
+<p id="sec-end-3613">Do you want to learn more about the project?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="your-ai-agent-needs-a-computer-should-you-have-to-own-it-1044.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Your AI Agent Needs a Computer. Should You Have to Own It?</a></li><li><a href="ford-wont-abandon-its-own-platforms-despite-renault-and-geely-par-1200.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Ford Won&#x27;t Abandon Its Own Platforms Despite Renault And Geely Partnerships</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="nasa-outlines-moon-base-to-mars-plans-in-documentation-identifies-3693.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3693. NASA outlines Moon Base to Mars plans in documentation;</a></div>
+        <div><a href="latest-update-attackers-sacrificing-stealth-for-speed-by-using-no-2070.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2070. Latest Update: Attackers ‘sacrificing stealth for speed &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ecb-updates-macroprudential-policy-strategy-for-banking-sector-fo-4014.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4014. ECB updates macroprudential policy strategy for banking sector focusing on build-up of releasable capital buffers
+        </a>
+        
+        <a href="investigating-pangrams-false-positives-and-building-my-own-ai-det-3991.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3991. Investigating Pangram's false positives and building my own AI detector
+        </a>
+        
+        <a href="patching-the-linux-kernel-for-99-faster-build-cache-initializatio-3952.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3952. Patching the Linux kernel for 99% faster build cache initialization
+        </a>
+        
+        <a href="it-took-me-13-years-to-build-a-successor-to-excel-vba-3916.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3916. It took me 13 years to build a successor to Excel VBA
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

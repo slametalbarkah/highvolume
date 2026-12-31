@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>glibc local privilege escalation bug</title>
+    <meta name="description" content="We reproduced the bug on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch and helped glibc fix it. Most systems are still vulnerable. Yigit Colakoglu, T">
+    <meta name="keywords" content="glibc, local, privilege, escalation">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/glibc-local-privilege-escalation-bug-3890.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="glibc local privilege escalation bug">
+    <meta property="og:description" content="We reproduced the bug on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch and helped glibc fix it. Most systems are still vulnerable. Yigit Colakoglu, T">
+    <meta property="og:image" content="https://wakefield.co/og/research-glibc-lpe.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/glibc-local-privilege-escalation-bug-3890.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:41:58+07:00">
+    <meta name="pubdate" content="2026-12-29T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "glibc local privilege escalation bug", "image": ["https://wakefield.co/og/research-glibc-lpe.png"], "datePublished": "2026-12-29T07:00:00+07:00", "dateModified": "2026-12-31T18:41:58+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/glibc-local-privilege-escalation-bug-3890.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "glibc local privilege escalation bug", "item": "https://slametalbarkah.github.io/highvolume/artikel/glibc-local-privilege-escalation-bug-3890.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding glibc local privilege escalation bug?", "acceptedAnswer": {"@type": "Answer", "text": "We reproduced the bug on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch and helped glibc fix it. Most systems are still vulnerable."}}, {"@type": "Question", "name": "What are the key details about glibc local privilege escalation bug?", "acceptedAnswer": {"@type": "Answer", "text": "Yigit Colakoglu, Toon Kling, Ozgun Kultekin, and Taha Biyikli at Wakefield."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-29T07:00:00+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:41:58+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="glibc local privilege escalation bug">
+    <meta name="twitter:description" content="We reproduced the bug on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch and helped glibc fix it. Most systems are still vulnerable. Yigit Colakoglu, T">
+    <meta name="twitter:image" content="https://wakefield.co/og/research-glibc-lpe.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>glibc local privilege escalation bug</h1>
+        <div class="meta-line">🌐 Source: <strong>Wakefield</strong> &bull; 📅 <time datetime="2026-12-29T07:00:00+07:00">29 Dec 2026, 07:00 (2 days ago)</time> &bull; ⏱️ 8 min read (1680 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=glibc local privilege escalation bug%20https://slametalbarkah.github.io/highvolume/artikel/glibc-local-privilege-escalation-bug-3890.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=glibc local privilege escalation bug&url=https://slametalbarkah.github.io/highvolume/artikel/glibc-local-privilege-escalation-bug-3890.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>We reproduced the bug on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch and helped glibc fix it.</li><li style='margin-bottom:6px;'>Yigit Colakoglu, Toon Kling, Ozgun Kultekin, and Taha Biyikli at Wakefield.</li><li style='margin-bottom:6px;'>According to recent reports, in Linux, the LANGUAGE env variable controls the language programs respond with while OUTPUT_CHARSET selects the encoding used when printing.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3890"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3890"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3890"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="glibc local privilege escalation bug" loading="lazy" src="https://wakefield.co/og/research-glibc-lpe.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3890">We reproduced the bug on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch and helped glibc fix it. Most systems are still vulnerable.</p>
+<p>Yigit Colakoglu, Toon Kling, Ozgun Kultekin, and Taha Biyikli at Wakefield.</p>
+<p>According to recent reports, in Linux, the LANGUAGE env variable controls the language programs respond with while OUTPUT_CHARSET selects the encoding used when printing. When testing glibc recently, Wakefield agents set LANGUAGE=de and OUTPUT_CHARSET=UTF-7 on Debian 12, and ran su with invalid arguments.</p>
+<p>According to recent reports, the pattern in line 2 came from the marker in OUTPUT_CHARSET. It should not have appeared in the error message.</p>
+<p>Digging into the code, we noticed that an encoding concern inside glibc led to attacker-controlled input being used as the second parameter in fprintf. There was a format string vulnerability in glibc itself!</p>
+<p>With this, it took our agents a couple of cents to write an exploit that dropped a root shell on Debian, Ubuntu, RHEL, Fedora, Amazon Linux and Arch.</p>
+<p>OUTPUT_CHARSET arrived in glibc in August 1999.</p>
+<p>Ulrich Drepper was switching gettext, the part of glibc that looks up translations, over to glibcâs own character converter, gconv. Halfway through intl/loadmsgcat.c thereâs a comment explaining what to do if the machineâs locale is set up wrong.</p>
+<p>Commit   Â·   Full diff   Â·   Raw patch.</p>
+<p>It has been revealed that glibc's gettext looks up the message, then converts the translation to the character set your terminal uses. OUTPUT_CHARSET overrides that last step.</p>
+<p>Industry observers note that drepper had added a check for LANGUAGE a year earlier, but thereâs no equivalent here. Even in a setuid program, glibc just called getenv(). This is the commit the glibc team points to in the advisory.</p>
+<p>That omission let us choose the encoding of a root processâs error messages.</p>
+<p>There was a second chance to catch it. On September 26, 2000, glibc got a list of environment variables to remove before starting a setuid program.</p>
+<p>Commit   Â·   Full diff   Â·   Raw patch.</p>
+<p>OUTPUT_CHARSET wasnât on the list either. It had been around for over a year when glibc 2.2 shipped on November 9, 2000, with the fresh UTF-7 converter.</p>
+<p>In glibc 2.44, the same list has 34 names, each now ending in \0 instead of being separated by commas.</p>
+<p>According to recent reports, UTF-7 was a workaround for mail systems that could only handle 7-bit ASCII. Bruno Haible added it to glibc in September 2000. Hereâs his list of characters that get through unchanged.</p>
+<p>Commit   Â·   Full diff   Â·   Raw patch.</p>
+<p>Most other characters are written in Base64. Hereâs the same su error in English and German on Debian 12. For comparison, we also converted âUngÃ¼ltige Optionâ to UTF-7 with iconv.</p>
+<p>01 Start with an invalid option.</p>
+<p>03 Convert just the phrase to UTF-7.</p>
+<p>What su printed in our UTF-7 test.</p>
+<p>The +APw- is just how UTF-7 writes Ã¼.</p>
+<p>It has been revealed that now look at the second line. The message should have ended before it. Instead thereâs a +AA, followed by a run of numbers. Thatâs the marker from OUTPUT_CHARSET, and su is printing it back to us.</p>
+<p>The +AA is whatâs left of the null terminator. gettext converts it along with the rest of the message. glibcâs UTF-7 converter doesnât pass a null byte through, so it writes it in Base64, just as it did with Ã¼. Base64 turns every six bits into one letter, and six zero bits make an A. The null character is 16 zero bits: two As, with four bits left over.</p>
+<p>That leaves three printable characters where the message should end. printf doesnât stop at them. It prints +AA, then keeps going into the next bytes in memory, which hold the marker.</p>
+<p>On its own, this is an out-of-bounds read: su prints whatever happens to follow the message in memory.</p>
+<p>Sources indicate that that left the question of why the marker was sitting right after the message. And if all the code so far had shipped by 2000, why did the same test fail on CentOS 7 and Amazon Linux 2, which are far newer than that?</p>
+<p>the parser copies the character set name.</p>
+<p>the translation lands in the same memory.</p>
+<p>The answer to both turned out to be in two commits from 2020. The first, from July, fixed an old iconv bug. In it, Arjun Shankar rewrote the parser for character set names. The new parser made a temporary copy of the name on the heap.</p>
+<p>Two months later, a separate fix taught gettext to use that parser for OUTPUT_CHARSET. People wanted options like UTF-8//TRANSLIT to work.</p>
+<p>Recent findings suggest that neither bug report was about translations running past the end of a buffer. But in our tests the translated message sometimes ended up in memory the parser had just used. Thatâs why the marker, which was part of the character set name, turned up in an error about an invalid option.</p>
+<p>Recent findings suggest that the marker showed that the error message extended past the end of the translation into bytes we controlled. That mattered because getopt passed the translated string as the second argument to fprintf: the format string.</p>
+<p>IvÃ¡n Arce described a related bug on Bugtraq in September 2000. In his report, consumers could supply the translation catalog themselves. By the time the report appeared, glibc had already tightened catalog loading through catopen.</p>
+<p>translation filefrom the attacker.</p>
+<p id="sec-mid-3890">translation filestraight from Debian.</p>
+<p>It has been revealed that our translation came straight from Debianâs package. The conversion left it unterminated, and fprintf read past its end. About two hours into the investigation, we had a root shell on Debian 12, before su ever asked for a password.</p>
+<p>According to recent reports, that left us with a broader question: how much of this depended on Debian? Our agents tested the same bug across several distributions.</p>
+<p>We sent our report to the glibc security team on November 11, along with a patch for every supported glibc branch.</p>
+<p>Sources indicate that there were several places the bug could have been fixed. We chose the earliest one: a setuid program should never have accepted OUTPUT_CHARSET from the user in the first place. That also meant leaving the UTF-7 converter alone.</p>
+<p>The patch makes two changes. First, it adds OUTPUT_CHARSET to the list of variables the loader removes before a setuid program starts. This is the list from September 2000.</p>
+<p>01 At startup sysdeps/generic/unsecvars.h.</p>
+<p>Added to the list The program starts without the override.</p>
+<p>That only covers the environment at startup. A program can set the variable again while it runs, so the second change makes gettext ignore OUTPUT_CHARSET whenever the program is in secure mode.</p>
+<p>Ordinary execution Value if set Secure execution NULL.</p>
+<p>Our German error message still reads âUngÃ¼ltige Optionâ.</p>
+<p>After reviewing the patch, the glibc team worked with the distributions to release it on December 8.</p>
+<p>According to recent reports, you can read the full patch on GitHub. The original commit is below.</p>
+<p>On May 19, 1998, Drepper checked in a patch that changed how gettext handled LANGUAGE.</p>
+<p>glibc Â· ChangeLog Â· May 19, 1998.</p>
+<p>It has been revealed that you could give gettext a list of languages in order of preference. If a setuid program came across a language name with a slash in it, it would now skip that entry and try the next one.</p>
+<p>intl/dcgettext.c Â· 3081378bb2 Â· May 19, 1998   Â·   Commit   Â·   Full diff Â· 28 files   Â·   Raw patch.</p>
+<p>Industry observers note that we also checked older glibc patches and security reports to see if anyone else had noticed the problem. In 2022, glibc added the IMAP variant of UTF-7. It had the same problem with the end of the message.</p>
+<p>In 2023, Qualys published Looney Tunables, another way to get root through an environment variable that reached setuid programs.</p>
+<p>Then in 2024 Charles Fol found an overflow in glibcâs ISO-2022-CN-EXT converter. His write-up caught our eye because it mentioned pkexec, a setuid program weâd been looking at too.</p>
+<p>Someone on Hacker News asked about setuid programs. A glibc maintainer pointed out that no locale used that encoding.</p>
+<p>But the point of OUTPUT_CHARSET is to let you override the localeâs choice.</p>
+<p>The closest match we found was in a February 2026 discussion on oss-security about the environment telnetd passed to login. Justin Swartz had already spotted the connection between LANGUAGE, OUTPUT_CHARSET and iconv.</p>
+<p>LANGUAGEGCONV_PATHOUTPUT_CHARSET.</p>
+<p>LANGUAGEGCONV_PATHOUTPUT_CHARSET.</p>
+<p>The bit that mattered for his example was âbecause AT_SECURE is 0.â In our tests it was 1. glibc had already removed GCONV_PATH, but we could still see OUTPUT_CHARSET in the environment.</p>
+<p>Sources indicate that in October 2026, just a month before we reported our bug, glibc published an advisory about paths in LANGUAGE. It explained why this particular bug didnât affect setuid programs.</p>
+<p>The check it described was the one Drepper added in 1998.</p>
+<p>In a recent development, when we wrote about *sshole, we started with an asterisk Bill Joy put in a password file in 1980. Our favourite part of the job is digging through old commits to see what people were trying to fix. In this case, the 1999 commit that read OUTPUT_CHARSET unchecked and the 2020 parser rewrite were 21 years apart. Each made sense on its own.</p>
+<p>Switch to UTF-8 and see where printf stops.</p>
+<p>We left out about 16 KB of padding.</p>
+<p>The attack works when all of these are true:.</p>
+<p>We got root on the systems below. Unless otherwise noted, we used official images with their default settings.</p>
+<p>A failed try just crashes the program, and the attacker runs it again. On Ubuntu each try takes tens of milliseconds, so even 1 in 250 means root within seconds. The slowest case, RHEL 9 on a real VM, takes about half an hour on average.</p>
+<p>Sources indicate that on RHEL and its rebuilds, glibc's own translations aren't needed. su and umount ship their own, inside the signed util-linux package, and that's enough.</p>
+<p>Patch glibc using your distributionâs package manager. The fix was released on December 8, 2026.</p>
+<p id="sec-end-3890">For questions about the research, message us on Signal.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="samsung-is-fixing-a-bug-that-breaks-hrv-tracking-on-your-galaxy-w-1000.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Samsung is fixing a bug that breaks HRV tracking on your Galaxy Watch</a></li><li><a href="bizarre-airpods-pro-3-bug-may-be-stealing-your-iphone-storage-948.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Bizarre AirPods Pro 3 bug may be stealing your iPhone storage</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://wakefield.co/research/glibc-local-privilege-escalation" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="troomi-wireless-military-grade-security-for-kids-zero-grade-secur-3893.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3893. Troomi Wireless: &quot;Military-Grade Security&quot; for Kids, Ze</a></div>
+        <div><a href="industry-news-pgdbmsjob-v22-released-3548.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3548. Industry News: pg_dbms_job v2.2 released &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="glibc-cbrt-is-not-monotonic-3910.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3910. Glibc cbrt is not monotonic
+        </a>
+        
+        <a href="agento11y-open-source-safety-and-observability-for-local-coding-a-3638.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3638. agento11y: open source safety and observability for local coding agents, by Grafana Labs
+        </a>
+        
+        <a href="tech-report-run-your-first-local-ai-model-on-fedora-with-ollama-3561.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3561. Tech Report: Run your first local AI model on Fedora with Ollama
+        </a>
+        
+        <a href="0din-a-genai-bug-bounty-program-securing-tomorrows-ai-together-3509.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3509. 0Din: A GenAI Bug Bounty Program – Securing Tomorrow’s AI Together
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta</title>
+    <meta name="description" content="According to recent reports, at the scale of Meta’s ads recommendation system, provisioning even slightly more capacity than needed can significantly incre">
+    <meta name="keywords" content="domain, expertise, agents, scaling, inference, fleet">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-op-3386.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta">
+    <meta property="og:description" content="According to recent reports, at the scale of Meta’s ads recommendation system, provisioning even slightly more capacity than needed can significantly incre">
+    <meta property="og:image" content="https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-op-3386.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:19:43+07:00">
+    <meta name="pubdate" content="2026-12-08T00:00:57+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta", "image": ["https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents.png"], "datePublished": "2026-12-08T00:00:57+07:00", "dateModified": "2026-12-31T18:19:43+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-op-3386.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/highvolume/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta", "item": "https://slametalbarkah.github.io/highvolume/artikel/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-op-3386.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at ?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, at the scale of Meta’s ads recommendation system, provisioning even slightly more capacity than needed can significantly increase resource use and power consumption. Closing that gap for one deployment is a familiar engineering task: run load tests, identify the limiting"}}, {"@type": "Question", "name": "What are the key details about From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at ?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, to scale this work, we built the Ads Serving Efficiency Agent (ASEA), a top-level orchestration agent that coordinates specialized subagents for inference fleet optimization. These subagents use a shared data layer and domain skills that encode engineers’ decision rules,"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-08T00:00:57+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:19:43+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta">
+    <meta name="twitter:description" content="According to recent reports, at the scale of Meta’s ads recommendation system, provisioning even slightly more capacity than needed can significantly incre">
+    <meta name="twitter:image" content="https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta</h1>
+        <div class="meta-line">🌐 Source: <strong>Fb</strong> &bull; 📅 <time datetime="2026-12-08T00:00:57+07:00">08 Dec 2026, 00:00 (23 days ago)</time> &bull; ⏱️ 12 min read (2319 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta%20https://slametalbarkah.github.io/highvolume/artikel/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-op-3386.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta&url=https://slametalbarkah.github.io/highvolume/artikel/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-op-3386.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, at the scale of Meta’s ads recommendation system, provisioning even slightly more capacity than needed can significantly increase resource use and power consumption.</li><li style='margin-bottom:6px;'>According to recent reports, to scale this work, we built the Ads Serving Efficiency Agent (ASEA), a top-level orchestration agent that coordinates specialized subagents for inference fleet optimization.</li><li style='margin-bottom:6px;'>In its first four months, ASEA contributed to about two-thirds of the capacity efficiency target for our ads inference service.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3386"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3386"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3386"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="From Domain Expertise to AI Agents: Scaling Ads Inference Fleet Optimization at Meta" loading="lazy" src="https://engineering.fb.com/wp-content/uploads/2026/12/From-Domain-Expertise-to-AI-Agents.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3386">According to recent reports, at the scale of Meta’s ads recommendation system, provisioning even slightly more capacity than needed can significantly increase resource use and power consumption. Closing that gap for one deployment is a familiar engineering task: run load tests, identify the limiting resource, tune the serving configuration, validate the result, and deploy it safely. The challenge is repeating this work continuously and safely across a large, heterogeneous fleet. The right configuration differs by model and hardware, and it changes as traffic, workloads, and systems evolve. Conservative defaults keep models reliable but quietly strand capacity across the fleet.</p>
+<p>According to recent reports, to scale this work, we built the Ads Serving Efficiency Agent (ASEA), a top-level orchestration agent that coordinates specialized subagents for inference fleet optimization. These subagents use a shared data layer and domain skills that encode engineers’ decision rules, exclusions, and safety guardrails. Together, they identify opportunities and propose control-plane optimizations across autoscaling, load balancing, unused-deployment retirement, traffic routing, container sizing, capacity estimation, and deployment topology.</p>
+<p>The impact came quickly. In its first four months, ASEA contributed to about two-thirds of the capacity efficiency target for our ads inference service. Agents surface opportunities continuously, assemble the evidence, and draft changes; engineers review every proposal and monitor every rollout.</p>
+<p>The following sections explain why inference efficiency needs continuous attention, how ASEA scales optimization across the fleet, and how engineers validate the resulting changes.</p>
+<p>According to recent reports, inference fleets need spare capacity to absorb traffic spikes and protect latency and reliability. The goal isn’t to eliminate all unused capacity, but to distinguish necessary headroom from capacity that is no longer needed.</p>
+<p>That boundary changes as models, hardware, and traffic evolve. Model iterations can change the limiting resource. For example, changes in model architecture can turn an accelerator-bound deployment into a CPU-bound one. If its scaling policy still tracks accelerator utilization, the policy may fail to detect when the deployment approaches its real limit, so the policy must be recalibrated. Similar drift occurs when long scale-down windows preserve capacity after a traffic peak, uneven routing leaves some servers overloaded while others remain underused, or inactive deployments continue reserving resources without serving traffic.</p>
+<p>These inefficiencies accumulate gradually, making inference fleet efficiency a continuous optimization problem rather than a one-time configuration setting.</p>
+<p>In a recent development, keeping an inference fleet efficient requires more than tuning a deployment once. Engineers must repeatedly identify which deployments need attention, determine their current bottleneck, and validate configuration changes as models, hardware, and traffic evolve. The investigation follows a repeatable process, but the evidence and the right next step differ by deployment. This makes the work a strong fit for AI-assisted optimization: Agents coordinate existing checks, interpret their results using encoded engineering expertise, and propose targeted changes for human review.</p>
+<p>Default configurations are a major cause of persistent inefficiency. Settings designed for models that need the most headroom can leave excess capacity allocated to other models. Manual tuning cannot keep pace either because optimal values go stale soon after they are set.</p>
+<p>Three characteristics make this problem well suited to agentic automation:.</p>
+<p>Verifiability matters most: If a result can’t be checked, the task can’t be safely delegated.</p>
+<p>It has been revealed that ASEA works alongside existing automation. Scripts and tools run telemetry queries, load tests, and health checks. Agents bring those results together and use domain skills to interpret what they mean for each deployment before recommending a change. For example, low compute utilization might suggest that a deployment has more capacity than it needs. But if memory bandwidth is limiting throughput, reducing capacity may be the wrong choice. Domain skills capture these distinctions and help agents assess each model and hardware combination. ASEA makes this investigation easier to repeat across the fleet. Existing checks still validate the recommendations, and engineers decide whether a change should reach production.</p>
+<p>In a recent development, ASEA turns a manual engineering investigation into a repeatable and scalable workflow. A shared data layer provides consistent evidence, domain skills encode how engineers interpret that evidence, and specialized agents apply those skills across the fleet. Agents may recommend a change or conclude that no action is warranted; engineers retain authority over production changes.</p>
+<p>According to recent reports, the shared data layer gives ASEA’s subagents a consistent view of capacity allocations, latency, routing, load-test results, autoscaling behavior, resource utilization, and serving-system configurations. Before ASEA, engineers assembled this evidence from multiple monitoring systems. The shared data layer makes the same data available to every investigation.</p>
+<p>Data alone doesn’t determine whether a change is safe or useful. Each domain skill specifies which signals to query, how to evaluate them, what output to produce, and when not to recommend a change. For example, low compute utilization alone doesn’t justify reducing capacity when memory bandwidth limits throughput. Recording these exclusions prevents agents from repeatedly pursuing plausible but invalid optimizations.</p>
+<p>Industry observers note that as the top-level orchestrator, ASEA prioritizes deployments by potential impact and invokes specialized subagents for autoscaling, load balancing, deployment retirement, and regression detection. These subagents gather evidence and draft configuration proposals, but none can change production on its own. An engineer must approve each proposed change before it can reach production. Approved changes roll out through production canaries that engineers monitor and can roll back.</p>
+<p>In a recent development, combined, these layers form ASEA’s agentic harness by structuring its data retrieval, operational guidelines, and execution mechanics. Decoupling data access, specialized domain logic, and agent execution allows each component to be updated independently.</p>
+<p>The following four workflows illustrate how ASEA improves inference fleet efficiency.</p>
+<p>Sources indicate that an autoscaling policy determines when capacity is added and when it is released. ASEA uses production load tests and historical traffic patterns to tune three aspects of the policy: the load metric that drives scaling, the scale-up and scale-down utilization thresholds, and the scale-down window that controls how long recent demand keeps capacity in place.</p>
+<p>In a recent development, the appropriate load metric depends on the model and hardware. Throughput may be limited by CPU compute, memory bandwidth, accelerator compute, power, network bandwidth, or a latency target. A policy tied to the wrong metric may fail to detect the actual bottleneck or retain more capacity than necessary.</p>
+<p>Automated load tests saturate hosts, identify the limiting resource, and provide evidence for setting thresholds with sufficient reliability headroom. Historical traffic patterns help size the scale-down window: long enough to ignore short-lived fluctuations, but short enough that capacity doesn’t stay elevated after a traffic peak.</p>
+<p>According to recent reports, ASEA first traces a deployment through its scaling policy and container-sizing settings to find the configuration that actually controls its capacity. Those settings can span several configuration layers and shared variables, so the investigation starts with more than reading a single threshold.</p>
+<p>ASEA then compares peak resource utilization measured during load tests with the configured scaling threshold. Domain skills guide whether to propose a change or leave the configuration alone. If the evidence supports raising the threshold and the safety checks pass, ASEA drafts a proposal. If the model risks saturation or its bottleneck cannot be addressed by changing the threshold, ASEA declines to recommend that change.</p>
+<p>In a recent development, an engineer reviews the proposal and supporting measurements. Approved changes proceed through monitored production canaries, with rollback available if deployment health deteriorates.</p>
+<p id="sec-mid-3386">It has been revealed that A model deployment must reserve enough capacity for its most heavily loaded replicas. When routing concentrates work on a subset of replicas, the entire deployment requires additional capacity even if its average utilization appears safe.</p>
+<p>The best signal for balancing requests also depends on the workload. For example, average CPU utilization can hide short-lived pressure and doesn’t capture requests waiting on I/O, as discussed in our earlier work on tail utilization in ads inference. For some workloads, outstanding work normalized by each machine’s capacity provides a more accurate measure of instantaneous load.</p>
+<p>ASEA evaluates load counters, health signals, and routing behavior to determine the appropriate balancing signal for each model deployment. This analysis must be repeated across many deployments and revisited as models, hardware, and traffic patterns change. ASEA turns this one-off investigation into a fleet-wide routine.</p>
+<p>Model deployments often outlive the experiments or model architectures they were created for. An idle deployment may remain unnoticed while its capacity stays allocated. While identifying inactive deployments is relatively straightforward, establishing that a deployment is safe to retire requires corroborating evidence and rigorous verification.</p>
+<p>ASEA treats missing production traffic as a signal, not proof, because traffic logging may be sampled or may not cover every request path. The retirement workflow therefore requires traffic and utilization telemetry to agree; neither alone is enough.</p>
+<p>In a recent development, to qualify for retirement, a deployment must meet three conditions: its utilization must stay near zero across nearly all metric samples over a multi-week observation window, two independent telemetry streams must show zero traffic, and it must still hold allocated replicas. Recently created deployments are excluded because a latest deployment may show no traffic simply because traffic has not yet been routed to it.</p>
+<p>ASEA assembles this evidence for the deployment owner, who must approve the removal. This workflow has helped reclaim otherwise stranded accelerator and CPU capacity while keeping production safety and authority with the responsible engineers.</p>
+<p>Efficiency improvements can erode after deployment. Configuration changes, such as lowering a scale-up threshold during an incident or trying a fresh load-balancing counter, accumulate over time. Each change may be reasonable on its own, but together they quietly drain fleet efficiency.</p>
+<p>ASEA automatically reviews inference fleet configuration changes once they reach production. It maps each change to the affected model deployment, compares production demand before and after the change, and accounts for ordinary traffic variation. When the evidence indicates a likely efficiency regression, it provides a summary to the responsible engineers for investigation. This turns regression detection from a manual audit into a scalable process across the inference fleet.</p>
+<p>A modeling team developed a higher-quality ranking model that required approximately twice the compute per request. A naive deployment would have needed roughly twice as many serving replicas, more than the capacity budget allowed.</p>
+<p>According to recent reports, optimizing such a deployment traditionally required infrastructure expertise to analyze latency headroom, load-test results, traffic patterns, and autoscaling behavior. With ASEA, the modeling engineers ran the same investigation themselves, using encoded domain skills and a unified view of the relevant telemetry.</p>
+<p>ASEA’s analysis showed that inference used less than 25% of its latency budget. The team used two coordinated optimizations to reduce the required serving capacity:.</p>
+<p>Coalescing requests into larger batches: Features from concurrent requests were combined into larger contiguous batches. This improved vectorization and cache efficiency at the cost of a small latency increase that stayed well within budget.</p>
+<p>Industry observers note that applying a model-specific autoscaling policy: Load tests identified the resource limiting the model’s throughput and provided evidence for selecting its load metric and thresholds. Historical traffic data also revealed that the existing six-hour scale-down window kept capacity elevated after the daily peak. Shortening it to one hour allowed capacity to follow declining demand more closely.</p>
+<p>Combined, these optimizations reduced the latest model’s required serving capacity by approximately 50% relative to an unoptimized, naive deployment. The result: a model with twice the compute per request rolled out on roughly its predecessor’s footprint, with no additional inference capacity.</p>
+<p>ASEA now surfaces opportunities faster than we can safely validate them. Our next phase aims to close that gap so we can expand coverage and responsibly increase automation.</p>
+<p>It has been revealed that today, much of the testing required for proposed changes is still performed manually. Engineers are responsible for identifying which deployments to canary changes to, triggering those canaries, monitoring them, and rolling back if necessary. Multiple engineers could run conflicting tests against the same model deployment without realizing it. The need to manually test proposed changes has become the biggest bottleneck to system optimization.</p>
+<p>Recent findings suggest that many control-plane changes reveal their full effects only under live traffic, true concurrency, and ongoing model refresh cycles. Reproducing those conditions offline would require an environment approaching production scale.</p>
+<p>It has been revealed that we’re therefore building a deterministic, staged validation system that automates controlled production validation before broader rollout. An agent or engineer submits a narrowly scoped configuration patch and its expected outcome. Independent systems validate the patch, estimate its potential exposure, and construct a sequence of configurations for staged production tests. Each stage begins with limited production exposure and expands only after predefined health and performance criteria pass. A failure at any stage stops the experiment and triggers rollback.</p>
+<p>According to recent reports, the validation system, not the proposing agent, acts as a sentinel: it controls exposure limits, scheduling, health checks, and rollback. It prevents conflicting tests, limits aggregate fleet exposure, and gives operators a global stop. Engineers retain final approval and monitor the rollout. This separation is intended to increase the rate of controlled validation without allowing agents to define their own safeguards or determine whether their recommendations succeeded.</p>
+<p>Industry observers note that today, engineers encode selected findings in ASEA’s domain skills, including cases where testing indicates that no change should be made. Next, we initiative to feed production-validation and post-deployment outcomes back into the domain skills, so successful and unsuccessful changes can improve future recommendations.</p>
+<p>Industry observers note that we initiative to apply ASEA across more model deployments, hardware types, and serving configurations. As the validation and feedback systems mature, we expect to safely automate a larger share of changes.</p>
+<p>We thank Mohamed Abdallah, Atul Goyal, Joe Knoebel, Nikhil Komirisetti, William Hanwei Liang, Toan Mai, Lakshmanan Ramu Meenal, Rohith Menon, Tommy Tran, and Shen Yu for their contributions to this work.</p>
+<p id="sec-end-3386">We also thank Neeraj Agrawal, Sean Cannella, Prabhakar Goyal, Jeremy Hintz, Shri Karandikar, Mark Konetchy, Uladzimir Pashkevich, Matt Steiner, and Dimitar Tcholakov for their leadership support.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="happy-public-domain-day-starting-in-2027-you-will-be-free-to-summ-3714.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Happy Public Domain Day! Starting in 2027, You Will Be Free to Summon Boris Karloff&#x27;s &#x27;Frankenstein&#x27; and Béla Lugosi&#x27;s &#x27;Dracula&#x27; From the Grave</a></li><li><a href="building-robust-and-domain-adapted-tabular-foundation-models-2168.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Building Robust and Domain-Adapted Tabular Foundation Models</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://engineering.fb.com/2026/12/07/ml-applications/from-domain-expertise-to-ai-agents-scaling-ads-inference-fleet-optimization-at-meta/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="meta-is-contributing-velox-to-the-linux-foundation-3380.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3380. Meta Is Contributing Velox to the Linux Foundation</a></div>
+        <div><a href="now-you-can-change-gnome-default-terminal-3930.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3930. Now you can change GNOME default terminal &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="google-ads-guide-how-to-set-up-run-and-optimize-campaigns-via-sej-3863.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3863. Google Ads Guide: How To Set Up, Run, And Optimize Campaigns via @sejournal, @brookeosmundson
+        </a>
+        
+        <a href="responsive-search-ads-5-best-practices-for-google-ads-ppc-search--3862.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3862. Responsive Search Ads: 5 Best Practices for Google Ads PPC Search Campaigns
+        </a>
+        
+        <a href="4-weekly-google-ads-checks-catch-automation-drift-before-it-waste-3824.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3824. 4 Weekly Google Ads Checks – Catch Automation Drift Before It Wastes Budget
+        </a>
+        
+        <a href="google-ads-expands-account-pauses-for-missing-certification-via-s-3820.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3820. Google Ads Expands Account Pauses For Missing Certification via @sejournal, @brookeosmundson
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

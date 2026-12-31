@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes v1.38: Per-Pod PID Limits in Alpha</title>
+    <meta name="description" content="Kubernetes v1.38 introduces an Alpha feature that lets individual Pods set their own process ID (PID) limits. This builds on the node-level PID limiting th">
+    <meta name="keywords" content="kubernetes, limits, alpha">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/kubernetes-v138-per-pod-pid-limits-in-alpha-3458.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Kubernetes v1.38: Per-Pod PID Limits in Alpha">
+    <meta property="og:description" content="Kubernetes v1.38 introduces an Alpha feature that lets individual Pods set their own process ID (PID) limits. This builds on the node-level PID limiting th">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/kubernetes-v138-per-pod-pid-limits-in-alpha-3458.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:19:53+07:00">
+    <meta name="pubdate" content="2026-12-24T01:30:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Kubernetes v1.38: Per-Pod PID Limits in Alpha", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-24T01:30:00+07:00", "dateModified": "2026-12-31T18:19:53+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/kubernetes-v138-per-pod-pid-limits-in-alpha-3458.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Kubernetes v1.38: Per-Pod PID Limits in Alpha", "item": "https://slametalbarkah.github.io/highvolume/artikel/kubernetes-v138-per-pod-pid-limits-in-alpha-3458.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Kubernetes v1.38: Per-Pod PID Limits in Alpha?", "acceptedAnswer": {"@type": "Answer", "text": "Kubernetes v1.38 introduces an Alpha feature that lets individual Pods set their\nown process ID (PID) limits. This builds on the node-level PID limiting that\nhas been available since Kubernetes 1.14, filling a gap that cluster operators\nand application developers have felt as workloads have grown mo"}}, {"@type": "Question", "name": "What are the key details about Kubernetes v1.38: Per-Pod PID Limits in Alpha?", "acceptedAnswer": {"@type": "Answer", "text": "Kubernetes nodes have a finite number of process IDs to share among all Pods\nand system daemons. Since Kubernetes 1.14, cluster administrators can set a\nper-pod PID budget through the kubelet's podPidsLimit configuration, capping\nhow many PIDs any single Pod can consume on a node. This protects the "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-24T01:30:00+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:19:53+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kubernetes v1.38: Per-Pod PID Limits in Alpha">
+    <meta name="twitter:description" content="Kubernetes v1.38 introduces an Alpha feature that lets individual Pods set their own process ID (PID) limits. This builds on the node-level PID limiting th">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Kubernetes v1.38: Per-Pod PID Limits in Alpha</h1>
+        <div class="meta-line">🌐 Source: <strong>Kubernetes</strong> &bull; 📅 <time datetime="2026-12-24T01:30:00+07:00">24 Dec 2026, 01:30 (7 days ago)</time> &bull; ⏱️ 4 min read (853 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Kubernetes v1.38: Per-Pod PID Limits in Alpha%20https://slametalbarkah.github.io/highvolume/artikel/kubernetes-v138-per-pod-pid-limits-in-alpha-3458.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Kubernetes v1.38: Per-Pod PID Limits in Alpha&url=https://slametalbarkah.github.io/highvolume/artikel/kubernetes-v138-per-pod-pid-limits-in-alpha-3458.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Kubernetes v1.38 introduces an Alpha feature that lets individual Pods set their
+own process ID (PID) limits.</li><li style='margin-bottom:6px;'>Kubernetes nodes have a finite number of process IDs to share among all Pods
+and system daemons.</li><li style='margin-bottom:6px;'>In a recent development, the node-level cap works well as a safety ceiling, but it has a limitation: it
+applies equally to every Pod on the node.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3458"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3458"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3458"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Kubernetes v1.38: Per-Pod PID Limits in Alpha" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3458">Kubernetes v1.38 introduces an Alpha feature that lets individual Pods set their
+own process ID (PID) limits. This builds on the node-level PID limiting that
+has been available since Kubernetes 1.14, filling a gap that cluster operators
+and application developers have felt as workloads have grown more diverse.</p>
+<p>Kubernetes nodes have a finite number of process IDs to share among all Pods
+and system daemons. Since Kubernetes 1.14, cluster administrators can set a
+per-pod PID budget through the kubelet's podPidsLimit configuration, capping
+how many PIDs any single Pod can consume on a node. This protects the node from
+runaway processes and fork bombs.</p>
+<p>In a recent development, the node-level cap works well as a safety ceiling, but it has a limitation: it
+applies equally to every Pod on the node. Modern clusters often host a mix of
+workloads with very different PID requirements:.</p>
+<p>Raising the node's podPidsLimit to accommodate infrastructure Pods also
+relaxes the limit for untrusted workloads. Lowering it to contain untrusted
+Pods may starve legitimate infrastructure Pods. Without per-pod granularity,
+the administrator must choose between safety and functionality.</p>
+<p>Kubernetes v1.38, with the PerPodPIDLimit feature gate enabled, lets you set
+a PID limit directly on a Pod using spec.resources.limits.pids. Note that
+pids is a limit-only resource — spec.resources.requests.pids is not
+supported and is rejected by the API server.</p>
+<p>The kubelet enforces the lower of the two limits: the Pod's requested limit
+and the node's podPidsLimit. A Pod can only restrict its PID budget further,
+never exceed the node administrator's ceiling.</p>
+<p>In a recent development, for example, if podPidsLimit is 4096 and limits.pids is 512, the Pod's
+cgroup gets pids.max = 512. If limits.pids is 8192 (higher than the node
+limit), the kubelet caps the effective limit at 4096 and emits a
+PIDLimitCapped warning event on the Pod:.</p>
+<p>If the node's podPidsLimit is -1 (no node-level cap), the Pod's limit is
+applied directly.</p>
+<p>If a Pod does not set limits.pids, the existing node-level behavior is
+unchanged.</p>
+<p>Application developers and security engineers working together can use this feature to address critical isolation scenarios:.</p>
+<p>In a recent development, containing untrusted workloads: An AI agent sandbox or a CI runner that executes user-submitted code is capped at a low PID budget (for example, 256). Even if the agent is compromised and spawns runaway processes, the fork bomb is contained to that Pod's cgroup and cannot exhaust PIDs on the node or affect neighboring Pods.</p>
+<p>Protecting infrastructure Pods: A Fluent Bit log collector or a service mesh proxy runs alongside the sandbox on the same node with no limits.pids set. It continues to use the full node budget. Without per-pod limits, the only way to protect the infrastructure Pod was to raise the node limit for everyone — including the untrusted workload.</p>
+<p>Multi-tenant clusters: A platform team hosting multiple tenant workloads on shared nodes can assign per-team PID budgets. High-trust tenants get generous limits; low-trust tenants get tight limits. The node-level ceiling still protects the node overall.</p>
+<p>Industry observers note that the feature also integrates with the
+Node Declared Features
+framework. When the feature gate is enabled, the kubelet declares
+PerPodPIDLimit in node.status.declaredFeatures, and the scheduler places
+Pods that set limits.pids only on nodes that support it. This avoids
+scheduling a Pod to a node where the kubelet would reject it.</p>
+<p>Sources indicate that pids is a limit-only resource, similar to swap introduced in
+KEP-5359. A few notable properties:.</p>
+<p id="sec-mid-3458">Here is a fuller example showing a trusted infrastructure Pod alongside a
+restricted agent Pod on the same node (node podPidsLimit: 4096).</p>
+<p>Trusted infrastructure Pod — no limits.pids set, inherits the node's 4096:.</p>
+<p>Untrusted agent Pod — capped at 512 PIDs regardless of the node budget:.</p>
+<p>The log collector runs with the full node budget of 4096. The agent sandbox is
+capped at 512 regardless of how many processes it tries to spawn.</p>
+<p>It has been revealed that the pids value must be an integer between 128 and 16384. The minimum
+of 128 is based on measured PID usage of multi-container Pods with exec probes
+and PreStop hooks. The maximum of 16384 reflects the upper bound observed in
+managed environments. If a workload requires more than 16384 PIDs, per-pod
+limits cannot be used — rely on the node-level podPidsLimit instead.</p>
+<p>In a recent development, after the Pod is running, you can verify the cgroup limit directly on the node. Get the Pod's UID:.</p>
+<p>Then, on that node, read pids.max from the Pod's cgroup:.</p>
+<p>Expected output for the agent-sandbox Pod with limits.pids: 512:.</p>
+<p>Industry observers note that the kernel enforces this limit. Any attempt by the Pod to exceed 512 concurrent
+PIDs results in fork: retry: Resource temporarily unavailable.</p>
+<p>To check whether the kubelet capped a higher requested limit, look for the
+PIDLimitCapped event:.</p>
+<p>Expected output when limits.pids exceeds the node's podPidsLimit:.</p>
+<p>As an Alpha feature, there are a few known limitations planned for Beta:.</p>
+<p>For Beta (targeting v1.39), the plan includes:.</p>
+<p>This feature is driven by SIG Node. You can find more details in KEP-6063.</p>
+<p id="sec-end-3458">In a recent development, your feedback on this Alpha feature is invaluable. Try it out and share your
+experience:.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-kubernetes-v138-seccomp-profiles-from-oci-registries-alp-3465.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)</a></li><li><a href="latest-update-parcel-3-alpha-full-rust-rewrite-native-plugins-and-1087.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Parcel 3 Alpha: Full Rust Rewrite, Native Plugins, and 100x Cold Build Speedup</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://kubernetes.io/blog/2026/12/23/kubernetes-v1-38-per-pod-pid-limits/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-ex-syrian-military-police-chief-sentenced-to-death-over--127.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #127. Breaking: Ex-Syrian military police chief sentenced to </a></div>
+        <div><a href="hundreds-of-papers-include-randomly-generated-data-3221.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3221. Hundreds of papers include randomly generated data &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-kubernetes-v138-seccomp-profiles-from-oci-registries-alp-3465.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3465. Breaking: Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)
+        </a>
+        
+        <a href="optimizing-top-k-per-group-queries-in-apache-datafusion-3926.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3926. Optimizing Top-K Per Group Queries in Apache DataFusion
+        </a>
+        
+        <a href="why-does-the-boeing-787-10-beat-both-the-airbus-a330-900neo-the-7-3758.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3758. Why Does The Boeing 787-10 Beat Both The Airbus A330-900neo & The 787-9 At $19.54 Per Seat-Hour?
+        </a>
+        
+        <a href="op-ed-reko-diq-exposes-the-limits-of-mineral-wealth-3715.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3715. Op-Ed: Reko Diq exposes the limits of mineral wealth
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

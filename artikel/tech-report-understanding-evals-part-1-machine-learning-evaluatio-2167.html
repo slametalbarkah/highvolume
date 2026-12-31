@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Understanding evals, Part 1: Machine learning evaluation</title>
+    <meta name="description" content="Recent findings suggest that this is the first article in a series on Evals, starting with traditional ML Evals and moving on to LLM Evals and agentic Eval">
+    <meta name="keywords" content="tech, understanding, evals, part, machine, learning">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/tech-report-understanding-evals-part-1-machine-learning-evaluatio-2167.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Tech Report: Understanding evals, Part 1: Machine learning evaluation">
+    <meta property="og:description" content="Recent findings suggest that this is the first article in a series on Evals, starting with traditional ML Evals and moving on to LLM Evals and agentic Eval">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/tech-report-understanding-evals-part-1-machine-learning-evaluatio-2167.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:09:09+07:00">
+    <meta name="pubdate" content="2026-12-18T22:02:28+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Understanding evals, Part 1: Machine learning evaluation", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-18T22:02:28+07:00", "dateModified": "2026-12-31T18:09:09+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-understanding-evals-part-1-machine-learning-evaluatio-2167.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Understanding evals, Part 1: Machine learning evaluation", "item": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-understanding-evals-part-1-machine-learning-evaluatio-2167.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Understanding evals, Part 1: Machine learning evaluation?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that this is the first article in a series on Evals, starting with traditional ML Evals and moving on to LLM Evals and agentic Evals. The metrics here are the ones we all learnt when getting into this field, but calculating them was never the hard part. The hard part is notic"}}, {"@type": "Question", "name": "What are the key details about Tech Report: Understanding evals, Part 1: Machine learning evaluation?", "acceptedAnswer": {"@type": "Answer", "text": "A loss function provides the optimization objective during training, and we train the model by minimizing it. An evaluation metric measures how the model performs against the outcome we actually want. The loss can also be an evaluation metric, but the metric we care about isn't always something we c"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T22:02:28+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:09:09+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Understanding evals, Part 1: Machine learning evaluation">
+    <meta name="twitter:description" content="Recent findings suggest that this is the first article in a series on Evals, starting with traditional ML Evals and moving on to LLM Evals and agentic Eval">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Understanding evals, Part 1: Machine learning evaluation</h1>
+        <div class="meta-line">🌐 Source: <strong>Stackoverflow</strong> &bull; 📅 <time datetime="2026-12-18T22:02:28+07:00">18 Dec 2026, 22:02 (12 days ago)</time> &bull; ⏱️ 17 min read (3343 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Understanding evals, Part 1: Machine learning evaluation%20https://slametalbarkah.github.io/highvolume/artikel/tech-report-understanding-evals-part-1-machine-learning-evaluatio-2167.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Understanding evals, Part 1: Machine learning evaluation&url=https://slametalbarkah.github.io/highvolume/artikel/tech-report-understanding-evals-part-1-machine-learning-evaluatio-2167.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that this is the first article in a series on Evals, starting with traditional ML Evals and moving on to LLM Evals and agentic Evals.</li><li style='margin-bottom:6px;'>A loss function provides the optimization objective during training, and we train the model by minimizing it.</li><li style='margin-bottom:6px;'>Cross-entropy works for training because it is differentiable with respect to the model's logits and provides a useful gradient that guides parameter updates.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-2167"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-2167"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-2167"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Understanding evals, Part 1: Machine learning evaluation" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-2167">Recent findings suggest that this is the first article in a series on Evals, starting with traditional ML Evals and moving on to LLM Evals and agentic Evals. The metrics here are the ones we all learnt when getting into this field, but calculating them was never the hard part. The hard part is noticing when a number is misleading you: a validation score that's too optimistic, a 99% accuracy that catches nothing, a great ROC-AUC with terrible precision. That's what I'm gonna focus on.</p>
+<p>A loss function provides the optimization objective during training, and we train the model by minimizing it. An evaluation metric measures how the model performs against the outcome we actually want. The loss can also be an evaluation metric, but the metric we care about isn't always something we can directly optimize during training. We might care about F1 score and still use cross-entropy as our loss function.</p>
+<p>Cross-entropy works for training because it is differentiable with respect to the model's logits and provides a useful gradient that guides parameter updates. When the model predicts something wrong, we want to adjust the parameters based on the predicted outcome and the actual outcome, so we calculate the cross-entropy loss, calculate its gradients with respect to the model parameters and use these gradients to revision the parameters.</p>
+<p>Throughout this article I'm considering three sets of data:.</p>
+<p>The validation set is where selection bias creeps in. Repeated model selection can lead to overfitting the validation set: if we keep training or fine-tuning the model over and over again and keep selecting it based on validation performance, the validation score can become overly optimistic. We aren't training on the validation set directly, but we are indirectly making decisions based on it.</p>
+<p>That's why we need an independent test set. A model might look very good on the validation set and not perform that well on the test set. And if we keep making decisions based on the test set as well, we have essentially turned our test set into another validation set.</p>
+<p>Sources indicate that instead of relying on a single train-validation split, K-fold cross-validation divides the dataset into K subsets and evaluates the model across multiple splits. With K = 5, we train the model on four subsets and validate it on the remaining one, repeat this five times with a different subset held out each time, and then average the performance across the five folds.</p>
+<p>On a single split, a model that looks better might just be lucky. Cross-validation reduces our dependence on a single arbitrary split and makes more efficient use of the available data. The obvious limitation is computational cost, since we have to train the model multiple times.</p>
+<p>How we divide the data matters too. If the samples are related and we randomly distribute them across folds, the results can be misleading.</p>
+<p>Sources indicate that in a dataset where 95% of the samples belong to one class and 5% belong to another, a random split might leave some folds with very few samples from the minority class. Stratified K-fold tries to preserve the class proportions across the folds.</p>
+<p>Say we have medical data from 100 patients, and each patient has multiple records. We don't want the records of the same patient in both training and validation, because the model might learn patient-specific patterns rather than something that generalizes to new patients. So we group the records by patient and keep all the records belonging to one patient in the same fold. This is the idea of Group K-fold cross-validation.</p>
+<p>Take a dataset that runs from 2005 to 2010. We might train on 2005 to 2008, validate on 2009 and test on 2010. A random split doesn't work here because the order of the data matters, and we don't want the model to learn from future data and then predict something in the past.</p>
+<p>We could also do something like this:.</p>
+<p>This is an example of expanding-window validation.</p>
+<p>If we use cross-validation itself to select the best hyperparameters, and then use the same cross-validation scores to report performance, we introduce selection bias again. Nested cross-validation has two loops:.</p>
+<p>It is computationally expensive, but it gives us a better estimate of the performance of our model selection process.</p>
+<p>Classification evaluation starts with the confusion matrix, right?</p>
+<p>Based on this matrix, we can calculate a few things:.</p>
+<p>Here are the formulas in one place:.</p>
+<p>F1 gives equal importance to precision and recall, whereas F2 gives more importance to recall.</p>
+<p>In a recent development, with more than two classes, there are a few ways to calculate these metrics across classes. One term first: support means the number of actual samples belonging to a particular class.</p>
+<p>Sources indicate that calculate each class's metric independently, then take their arithmetic mean. Every class receives equal importance, regardless of frequency.</p>
+<p>Calculate each class's metric independently, then weight it by class support, so frequent classes contribute more.</p>
+<p>It has been revealed that aggregate TP, FP and FN across classes first, then calculate the metric (F1, for example) from these aggregated values. One interesting detail here: in single-label multiclass classification, micro-F1 is equal to accuracy when all classes are included.</p>
+<p>This could be a little confusing, so here's when to use each:.</p>
+<p>For critical classes, like security failures, I would say you've got to monitor their individual metrics as well. Even if the overall F1 score is very good, we don't want to miss all the security failures.</p>
+<p>Take 1,000 samples, where 990 are negative and 10 are positive, and a model that predicts everything as negative. Its accuracy is 99%, and it hasn't identified a single positive sample. So is this actually a good model?</p>
+<p>Balanced accuracy catches this, because it gives equal importance to positive and negative class recall. In this case:.</p>
+<p>Recent findings suggest that in multiclass classification, balanced accuracy is the average recall across all classes. Prevalence, the proportion of actual positives in a population, is 10/1,000 = 1% in this example.</p>
+<p>There are a few things we can do when dealing with class imbalance:.</p>
+<p>Oversampling and undersampling should generally be done on the training data, not before splitting the dataset. Otherwise, we might end up with duplicated or related samples in both training and validation. And an imbalanced dataset doesn't automatically need to be balanced. It depends on the problem we are trying to solve.</p>
+<p>Sources indicate that A lot of models output a probability instead of directly predicting whether something is positive or negative. We might classify everything above 0.5 as positive. But why 0.5? Why not 0.3 or 0.7? Depending on the threshold we choose, our precision, recall and false positive rate will change, and that's where ranking and threshold-based evaluation come in.</p>
+<p>The ROC curve plots the true positive rate against the false positive rate across different classification thresholds.</p>
+<p>It has been revealed that ROC-AUC is the area under the ROC curve, and it measures the model's ability to rank positives above negatives. An ROC-AUC of 0.9 means that if we randomly select a positive sample and a negative sample, the model has a 90% probability of ranking the positive sample higher than the negative one, counting ties as half. ROC-AUC is prevalence invariant as long as the score distributions within the positive and negative classes remain unchanged.</p>
+<p>Recent findings suggest that here's the catch: a model can have an excellent ROC-AUC and still have very poor precision in production. Say a fraud detection model scores 100,000 transactions:.</p>
+<p>According to recent reports, the model correctly flags 90 fraudulent transactions. But it also flags 1,998 legitimate ones.</p>
+<p>Precision = 90 / (90 + 1,998) = 4.31%.</p>
+<p>Sources indicate that our TPR is high and our FPR seems low, yet precision is just around 4%, because the negatives heavily outnumber the positives. ROC-AUC measures ranking ability across thresholds, while precision measures performance at a specific threshold, and when negatives vastly outnumber positives, even a small FPR generates a lot of false positives.</p>
+<p>According to recent reports, the precision-recall curve plots precision against recall across classification thresholds (the ROC curve plots TPR against FPR). PR-AUC is the area under the precision-recall curve. Another commonly used metric is average precision (AP), which summarizes the precision-recall curve by weighting precision by changes in recall. They are related, but average precision and trapezoidal PR-AUC are not exactly the same calculation.</p>
+<p>Precision is tied to TPR, FPR and prevalence:.</p>
+<p>Precision = (TPR × Prevalence) / (TPR × Prevalence + FPR × (1 − Prevalence)).</p>
+<p>Even if TPR and FPR stay the same, precision changes with prevalence. That's exactly what happened with the fraud model: at a prevalence of 0.1%, a 90% TPR and a 2% FPR still only got us to around 4% precision. It's also why the precision-recall curve is sensitive to class imbalance.</p>
+<p>According to recent reports, the expected precision of a random classifier is equal to the prevalence. If only 1% of our samples are positive, the random-ranking precision baseline is 0.01.</p>
+<p>PR-AUC is particularly useful in problems like fraud detection or rare disease diagnosis, where the positive class is rare and we care about how well the model retrieves positive samples. That doesn't make ROC-AUC useless for imbalanced datasets. They tell us different things.</p>
+<p>The threshold should depend on what each kind of error costs. In disease detection, missing a patient who actually has the disease might be much more expensive than incorrectly flagging a healthy patient for further testing, so we might want to prioritize recall. But if every false positive triggers an expensive manual investigation (think of those 1,998 flagged transactions), precision might be more important.</p>
+<p>So the threshold we choose should reflect the cost of false positives and false negatives, and it doesn't have to be 0.5. We should select it using validation data and evaluate the selected threshold on independent test data.</p>
+<p>A model is calibrated if its predicted probabilities match the observed frequencies of the outcomes. If the fraud model gives 100 different transactions each an 80% probability of being fraudulent, and around 80 of them actually are fraudulent, the model is well calibrated for predictions around 80%.</p>
+<p id="sec-mid-2167">A model can have a very good ROC-AUC and still be poorly calibrated. It might be very good at ranking fraudulent transactions above legitimate ones while the probabilities it assigns to them are completely unreliable. Ranking metrics like ROC-AUC and PR-AUC evaluate ordering across thresholds, not the quality of individual probability values. It works the other way too: reliable probabilities don't guarantee that the model is good at distinguishing positives from negatives.</p>
+<p>In a recent development, A calibration curve, also called a reliability diagram, compares predicted probabilities with observed positive frequencies. We divide predictions into probability bins, calculate the average predicted probability and the actual positive frequency within each bin, and plot them against each other. A perfectly calibrated model would lie on the diagonal.</p>
+<p>There are a few metrics we can use here:.</p>
+<p>Brier score and log loss evaluate probability predictions more generally, not just calibration. ECE also depends on how we choose the bins.</p>
+<p>Methods like Platt scaling, isotonic regression and temperature scaling can be used to improve calibration. These should be fitted using held-out data, not the final test set.</p>
+<p>It has been revealed that in regression, we are predicting a numerical value rather than a class: the price of a house, the temperature tomorrow or the time it will take to complete a task. The common regression metrics are:.</p>
+<p>According to recent reports, average absolute difference between predictions and actual values. It tells us how far off our predictions are on average, in the original unit of the target.</p>
+<p>According to recent reports, average squared prediction error. Since we are squaring the errors, larger errors get penalized more.</p>
+<p>Square root of MSE. It also penalizes larger errors more, but unlike MSE, it is expressed in the original unit of the target.</p>
+<p>In a recent development, measures performance relative to predicting the mean of the actual target values. An R² of 1 means perfect predictions, and an R² of 0 means the squared error is equal to that of predicting the mean. R² can also be negative, which means the model performs worse than the mean-prediction baseline on the evaluated data.</p>
+<p>It has been revealed that measures average absolute relative prediction error as a percentage. The problem with MAPE is that when the actual values are very close to zero, even small errors can contribute a lot to the metric. It is also undefined when the actual value is zero.</p>
+<p>Here are two models with the following absolute prediction errors:.</p>
+<p>Both models have an MAE of 5. But Model A has an RMSE of 5, whereas Model B has an RMSE of 10. Their average absolute errors are the same, but Model B makes a much larger error in one of the cases. If large errors are particularly expensive in our problem, RMSE might be more useful than MAE. Again, it depends on what we actually care about.</p>
+<p>A metric on its own leaves two questions open: how do we know if the score is actually good, and how much can we trust it?</p>
+<p>Recent findings suggest that an accuracy of 90% sounds good until you find out that 95% of the samples belong to a single class. A model that predicts everything as that class would have an accuracy of 95%. Without a baseline, the number doesn't tell us much. A few common baselines are:.</p>
+<p>Before building something complex, we should probably see how well something simple performs.</p>
+<p>Recent findings suggest that if Model A has an accuracy of 85% and Model B has an accuracy of 87%, that doesn't necessarily mean Model B is better. The difference could be coming from the particular evaluation samples we used, and if we evaluate on another dataset from the same population, the results might be different.</p>
+<p>Recent findings suggest that A confidence interval helps us quantify the uncertainty in our estimated performance, and one way to estimate it is bootstrapping. The idea is pretty simple:.</p>
+<p>It has been revealed that if we are comparing two models on the same evaluation dataset, we can use paired bootstrapping. We resample the same evaluation examples for both models and calculate the difference in their performance for each bootstrap sample, which gives us a confidence interval for the difference itself.</p>
+<p>In a recent development, we also need to check whether the evaluation samples are independent. If we have multiple records from the same patient, for example, we might need to resample patients rather than individual records. And if the model training itself is stochastic, we might also want to train the model multiple times with different random seeds. These are two different sources of uncertainty: uncertainty coming from the evaluation dataset and variability coming from the training process.</p>
+<p>I'll be talking more about statistical reliability when we get into agentic Evals, because there it becomes even more key.</p>
+<p>Offline evaluation is when we evaluate the model using an existing dataset. Online evaluation is when we evaluate the model in a live environment using real-world traffic, outcomes or user interactions. Inference itself is not online evaluation. Inference is just generating predictions, and we still need some way to measure how well those predictions are performing.</p>
+<p>Sometimes models perform very well offline and not that well online, for a few reasons.</p>
+<p>According to recent reports, the data we trained and evaluated on offline might have a different distribution from the online data. It could be a change in the feature distributions, class proportions or even the relationship between the inputs and the outputs. Section 10 breaks these down.</p>
+<p>Offline, we might be measuring the relevance of a recommended product. But online, we are probably measuring whether the user actually purchases the product, right? These are two different objectives, and a relevant product doesn't necessarily mean the user will purchase it.</p>
+<p>Things like network latency, timeouts, missing features, infrastructure failures, etc. The model itself might be performing well, but the system around it might not be.</p>
+<p>If we evaluate our model based on user feedback, not every user is going to provide it. Maybe the customers who had a really bad experience are more likely to report it, so the feedback we receive might not be representative of the entire user population.</p>
+<p>A recommendation system built on historical user interactions has a blind spot: users could only interact with the products that the previous recommendation system demonstrated them. We don't know whether they would have liked the products that were never shown, so our historical observations are influenced by the previous recommendation policy.</p>
+<p>The way we process features during training might be different from how we process them during inference. Even if the underlying data is similar, this difference can affect the performance of the model.</p>
+<p>There are a few ways to do this:.</p>
+<p>Recent findings suggest that one problem with online evaluation is that we might not immediately have the ground truth. If we are predicting whether someone will default on a loan, we might have to wait months before we know whether the prediction was correct. In the meantime, we can monitor things like feature distributions and prediction distributions, but these alone cannot tell us whether the model's actual performance has degraded.</p>
+<p>Overfitting and underfitting are what can go wrong while training a model. But a lot can also go wrong with the evaluation itself, and then the model might not actually be as good, or as bad, as our evaluation states it is.</p>
+<p>A few common types of leakage are:.</p>
+<p>Sources indicate that say we are building a model to predict whether a borrower will default on a loan, and one of our features is whether a collections call was made. A collections call would only be made after the borrower has already missed payments. Our model might perform extremely well during evaluation, but this information won't be available when we actually have to predict whether someone will default. This is target leakage.</p>
+<p>There are three commonly discussed types of distribution shift. Here, X represents our inputs and Y represents our outputs.</p>
+<p>The distribution of the inputs changes, but the relationship between the inputs and outputs remains the same.</p>
+<p>P(X) changes, while P(Y|X) remains unchanged.</p>
+<p>The class proportions change, while the class-conditional feature distributions remain unchanged.</p>
+<p>P(Y) changes, while P(X|Y) remains unchanged.</p>
+<p>Industry observers note that for the fraud model, this would be the fraud rate itself changing. From the precision formula in section 5, precision moves with it even if TPR and FPR don't.</p>
+<p>The relationship between the inputs and outputs changes.</p>
+<p>These are simplified distinctions. In production, multiple kinds of shifts can happen at the same time, which is why the monitoring in section 9 matters.</p>
+<p>A model with an overall accuracy of 95% might be at 98% for one group and 60% for another, and the overall number can hide this if the second group represents a very small portion of our dataset. This is why we should also evaluate the model across different subgroups or slices of the data, based on things like geography, device type, input complexity, language or any other relevant characteristic. The slices we choose should depend on the problem we are solving.</p>
+<p>These are the common ML evaluation failure modes that I would keep in mind.</p>
+<p>If I were evaluating an ML model, these are the questions I'd go through:.</p>
+<p>Calculating these metrics is probably the easiest part of evaluation. The difficult part is deciding what to measure, how to measure it and whether we can actually trust what we are measuring. And this isn't specific to traditional ML. When we get into LLM Evals and agentic Evals, a lot of these same problems will still be there, with a few more things to worry about. That's where the next articles in this series pick up.</p>
+<p>These articles are licensed under a Creative Commons Attribution-ShareAlike 4.0 International license.</p>
+<p id="sec-end-2167">creativecommons.org/licenses/by-sa/4.0/deed.en.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-the-growing-anti-ai-movement-for-a-right-to-analog-le-1779.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: The Growing Anti-AI Movement for a Right to “Analog Learning”</a></li><li><a href="industry-news-snapchat-will-add-a-90-minute-time-limit-for-teens--825.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Snapchat will add a 90-minute time limit for teens as part of child safety settlement</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://stackoverflow.blog/2026/12/18/understanding-evals-part-1-machine-learning-evaluation/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="the-fed-is-rethinking-how-it-signals-interest-rates-what-could-re-405.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #405. The Fed is rethinking how it signals interest rates. Wh</a></div>
+        <div><a href="breaking-new-machine-resistant-font-confounds-ai-crawlers-to-help-2281.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2281. Breaking: New Machine-Resistant Font Confounds AI Crawl &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-the-growing-anti-ai-movement-for-a-right-to-analog-le-1779.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1779. Tech Report: The Growing Anti-AI Movement for a Right to “Analog Learning”
+        </a>
+        
+        <a href="tech-report-14-years-on-lao-activists-disappearance-remains-unres-4066.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4066. Tech Report: 14 years on, Lao activist’s disappearance remains unresolved
+        </a>
+        
+        <a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4027. Tech Report: Opening remarks - Economics Winter Workshop
+        </a>
+        
+        <a href="michael-kennedys-thoughts-on-technology-michaels-python-and-tech--4004.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4004. "Michael Kennedy's Thoughts on Technology": Michael's Python and Tech Predictions for 2027
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

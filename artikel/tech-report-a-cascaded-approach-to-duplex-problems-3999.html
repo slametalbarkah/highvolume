@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: A Cascaded Approach to Duplex Problems</title>
+    <meta name="description" content="Industry observers note that at Avartha, weâve been working on making LLM inference real-time. One application weâve been particularly interested in is">
+    <meta name="keywords" content="tech, cascaded, approach, duplex, problems">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/tech-report-a-cascaded-approach-to-duplex-problems-3999.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Tech Report: A Cascaded Approach to Duplex Problems">
+    <meta property="og:description" content="Industry observers note that at Avartha, weâve been working on making LLM inference real-time. One application weâve been particularly interested in is">
+    <meta property="og:image" content="https://avartha.ai/assets/shared/social/post-cascaded-approach-to-duplex-6f2ec8f7.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/tech-report-a-cascaded-approach-to-duplex-problems-3999.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:51:44+07:00">
+    <meta name="pubdate" content="2026-12-18T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: A Cascaded Approach to Duplex Problems", "image": ["https://avartha.ai/assets/shared/social/post-cascaded-approach-to-duplex-6f2ec8f7.jpg"], "datePublished": "2026-12-18T07:00:00+07:00", "dateModified": "2026-12-31T18:51:44+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-a-cascaded-approach-to-duplex-problems-3999.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: A Cascaded Approach to Duplex Problems", "item": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-a-cascaded-approach-to-duplex-problems-3999.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: A Cascaded Approach to Duplex Problems?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that at Avartha, weâve been working on making LLM inference real-time. One application weâve been particularly interested in is conversational voice AI, where the latency of each underlying model has considerable bearing on the design of the system as a whole. The immedia"}}, {"@type": "Question", "name": "What are the key details about Tech Report: A Cascaded Approach to Duplex Problems?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that human conversation is inherently full duplex. We continue to listen as we speak, acknowledge whatâs being said to us while our interlocutor is still speaking, and frequently revise what weâre about to say in light of what weâve just heard. A voice agent has the add"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T07:00:00+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:51:44+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: A Cascaded Approach to Duplex Problems">
+    <meta name="twitter:description" content="Industry observers note that at Avartha, weâve been working on making LLM inference real-time. One application weâve been particularly interested in is">
+    <meta name="twitter:image" content="https://avartha.ai/assets/shared/social/post-cascaded-approach-to-duplex-6f2ec8f7.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: A Cascaded Approach to Duplex Problems</h1>
+        <div class="meta-line">🌐 Source: <strong>Avartha</strong> &bull; 📅 <time datetime="2026-12-18T07:00:00+07:00">18 Dec 2026, 07:00 (13 days ago)</time> &bull; ⏱️ 22 min read (4302 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: A Cascaded Approach to Duplex Problems%20https://slametalbarkah.github.io/highvolume/artikel/tech-report-a-cascaded-approach-to-duplex-problems-3999.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: A Cascaded Approach to Duplex Problems&url=https://slametalbarkah.github.io/highvolume/artikel/tech-report-a-cascaded-approach-to-duplex-problems-3999.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that at Avartha, weâve been working on making LLM inference real-time.</li><li style='margin-bottom:6px;'>Recent findings suggest that human conversation is inherently full duplex.</li><li style='margin-bottom:6px;'>Much of the excitement surrounding recent full-duplex speech-to-speech models stems from the strides theyâve made along both axes.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3999"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3999"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3999"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: A Cascaded Approach to Duplex Problems" loading="lazy" src="https://avartha.ai/assets/shared/social/post-cascaded-approach-to-duplex-6f2ec8f7.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3999">Industry observers note that at Avartha, weâve been working on making LLM inference real-time. One application weâve been particularly interested in is conversational voice AI, where the latency of each underlying model has considerable bearing on the design of the system as a whole. The immediate benefit of faster inference is, of course, that the agent can respond faster. Of greater interest to us, however, is the extent to which we can improve its conversational abilities by rethinking the architectural choices made today under tighter inference constraints.</p>
+<p>Recent findings suggest that human conversation is inherently full duplex. We continue to listen as we speak, acknowledge whatâs being said to us while our interlocutor is still speaking, and frequently revise what weâre about to say in light of what weâve just heard. A voice agent has the additional responsibility of accomplishing the task at hand, often involving a fair bit of reasoning and interaction with external systems, all while keeping up with the conversation.</p>
+<p>Much of the excitement surrounding recent full-duplex speech-to-speech models stems from the strides theyâve made along both axes. Models like GPT-Live sound more natural: they are adept at turn-taking and backchanneling, and handle interruptions gracefully. Their gains in task completion come largely from delegation to a backend agent, an approach independent of the speech-to-speech architecture.</p>
+<p>Sources indicate that yet most voice agents in production today are still traditional cascades, and for good reason. Speech recognition, language modeling and speech synthesis each lend themselves to specialization (domain vocabulary, low-resource languages, custom voices and pronunciations). Each component can also be independently inspected, improved, constrained and substituted. When an agent mishears an account number, for instance, a developer can read the transcript, trace the error to speech recognition, and swap in a model better suited to digits without touching the rest of the system. This gives developers fine-grained control over the behavior of the resulting agent.</p>
+<p>This raises the question of whether we can have the conversational dynamics of speech-to-speech systems while retaining the control and observability of a cascade. We believe we can. Full duplex is a capability, not an architecture, and with sufficiently fast inference, much of the gap between the two approaches can be bridged by reconsidering how we decompose the voice agent: where we draw the boxes, what work gets assigned to each component, and the information that flows between them.</p>
+<p>In this post, we walk through the design of Ava, a cascaded full-duplex voice agent built with open-weight models, made possible with Avarthaâs real-time inference. Ava sits on the Pareto frontier of Sierraâs Ï-voice v2 benchmark achieving competitive task completion and superior conversational dynamics.</p>
+<p>To build up towards our solution, we must first understand how a traditional cascaded voice agent operates and the core problems it runs into.</p>
+<p>A traditional cascade involves three components: speech-to-text (STT), which converts speech to text, a large language model (LLM) in the middle, which reasons over text and decides what to do, and text-to-speech (TTS), which converts text back to speech.</p>
+<p>It has been revealed that modularity. Each of these components can, to a large extent, be trained, evaluated, optimized and substituted independently of the others. An improvement in speech recognition can be incorporated into an existing voice agent without having to retrain the rest of it.</p>
+<p>Sources indicate that customizability. This is the big one. Beyond prompting, there is a whole host of techniques at our disposal to control the behavior of the individual components: structured decoding to constrain what the LLM can say, configuring the STT with appropriate grounding and keywords, specialized STT models for low-resource languages, pronunciation control and customizing the TTS via the LLM itself, and firewalls that gate speech before itâs played out to the caller.</p>
+<p>Recent findings suggest that observability. Barring the audio going in and out of the system, the information flowing between the models is text. This affords us a great deal of observability into the workings of the voice agent. We know precisely what transcription the LLM was presented with and what text it subsequently produced for synthesis. We can evaluate the LLM in isolation by replaying the former, or intercept and modify the latter before any of it is spoken.</p>
+<p>Weâve mentioned very little so far about when each of these components is invoked.</p>
+<p>A lot of machinery goes into the generation of these events. The audio input processing pipeline typically comprises a noise isolation component that isolates the voice of the main speaker (a rather myopic view of the world in that it overfits to the single-caller use case), a Voice Activity Detection (VAD) component which answers the question âis there speech from any speaker?â, and an end-of-turn detection component which determines whether the caller has yielded the floor back to the agent.</p>
+<p>Industry observers note that there is also the notion of floor negotiation, wherein the participants negotiate the conversational floor by yielding or taking control. This is where barge-in fits in: the caller tries to take the floor away from the agent, and the agent is expected to promptly oblige. There does exist an asymmetry here in that the agent is typically not given the autonomy to take the floor away from the caller! But I digress.</p>
+<p>Much of the difficulty in building a traditional cascaded voice agent can be traced back to two things: detecting events of interest and the latency of the components involved.</p>
+<p>Industry observers note that event detection. Some events are far easier to detect than others. Knowing that the caller has started speaking takes a few tens of milliseconds of audio and no context at all. Knowing that they have finished their turn can take far more. How hard an event is to detect depends on how quickly we need to detect it and how much context it takes.</p>
+<p>Take turn detection. Acoustic silence is a poor indicator of turn completion in isolation. Consider a caller reading out a credit card number in groups of four digits: the pauses between groups are perfectly natural places to take a breath, and incorrect places for the agent to take the floor. Even a syntactically and semantically complete utterance neednât constitute the end of a turn: âIâd like to change my flightâ may well be followed by âto Thursday, if thereâs a seat.â An overly eager end-of-turn detector cuts off the caller mid-sentence, while a conservative one introduces additional latency.</p>
+<p>These systems run into a similar predicament with barge-ins. Detecting the onset of speech from the caller and promptly suspending audio playback is relatively straightforward. Determining whether the caller intended to take the floor in the first place is considerably harder. An âmhmâ from the caller could just as well be a backchannel as an affirmative response to a question the agent has asked.</p>
+<p>Industry observers note that there is, therefore, a fair bit of semantics involved in what might at first blush appear to be an acoustic problem. To this end, these systems augment acoustic VAD with semantic VAD and turn-taking models that draw on varying amounts of acoustic, linguistic and conversational context to make these determinations. How much of this context we can afford to process, and how frequently, brings us to our second difficulty.</p>
+<p>Latency. The pipeline is largely serial, and in our experience chatting with voice agent developers, the LLM is the most expensive piece (P50 TTFT of 1 to 2 s from external providers is not uncommon, when the whole pipeline should ideally run in under 1.2 s). This has implications for both the intelligence of the agent and its conversational dynamics.</p>
+<p>In a recent development, for one, there is only so much reasoning we can afford to do on the critical path of a conversation. Every additional token spent reasoning eats into our latency budget, as does every tool call we wait on before resuming the conversation. Traditional cascades end up running LLMs with little to no reasoning, resulting in lower intelligence.</p>
+<p>The latency requirements for managing conversational dynamics are arguably even more unforgiving. A caller is willing to wait a second or two for an agent to respond to a query but will be much less accommodating if it takes too long to realize itâs talking over us.</p>
+<p>Both problems, event detection and latency, are closely intertwined. Because latency is at such a premium, traditional cascades use smaller models to extract conversational events, despite the fairly sophisticated understanding of the conversational state needed to accurately produce them.</p>
+<p>We believe it is this intermingling of problems that is at the core of why traditional cascaded voice agents have underperformed in terms of task completion and conversational dynamics.</p>
+<p>The speech community has been working on addressing many of the shortcomings of traditional cascaded voice agents with a upcoming breed of speech-to-speech models. Pioneered by Moshi and popularized by Thinking Machines as interaction models, they are now marketed widely as full-duplex speech-to-speech models (GPT-Live, Fish Live 3, Higgs Realtime Duplex, Dessa, to name a few).</p>
+<p>According to recent reports, one approach, introduced by Moshi, is to consume input and produce output concurrently at a fixed cadence (in Moshiâs case, every 80 ms). In keeping with the epoll analogy, this is a little like polling.</p>
+<p>Recent findings suggest that this takes care of most of the event detection problem. The model processes every chunk of incoming audio, irrespective of whether anything of interest has transpired since the last one, and decides what to produce in response (which could very well be silence). Turn-taking, floor negotiation and backchanneling can all be learned implicitly from conversational data, without the need for explicit VAD and turn-detection models.</p>
+<p>Then there is the matter of intelligence. Having to produce a frame of audio every 80 ms leaves very little room for reasoning. Systems like GPT-Live address this through delegation. An interaction model (the frontend) holds the conversation, delegating more involved reasoning and tool use to a separate agent (the backend). The backend can take its time reasoning while the frontend continues to interact with the caller.</p>
+<p>According to recent reports, much of what makes this approach attractive also makes it difficult to customize. The decisions concerning when to speak, when to yield, when to acknowledge a remark and what to say are now largely internal to the model. A developer has far fewer opportunities to intervene and reliably control these behaviors. Consider a pharmacy agent that mispronounces a medication, or a lenderâs agent that must read a disclosure word for word. In a cascade, the first is fixed with an entry in the TTS pronunciation dictionary, and the second by sending the disclosureâs exact text to the TTS. With a speech-to-speech model, both can only be requested in the prompt, and the model may or may not comply. In a demo, that is a quirk. For an agent dispensing medication or lending money, a rule that can only be requested is a liability.</p>
+<p>According to recent reports, there is also the question of observability. With a model like GPT-Live, much of what transpires between the audio going in and the audio coming out is a black box. While a transcription of the conversation is available to the developer, there is no visibility into the intermediate representations that went into producing the response. Suppose the agent reads back a booking reference with one digit wrong. In a cascade, the sentence exists as text before it is spoken, and can be checked against the reference the tool returned before the caller hears it. In a speech-to-speech model, the text streams out alongside the audio, so the mistake highlights up in the transcript only after the caller has heard it.</p>
+<p>Reliability in production rests on two things: rules that can be enforced, and mistakes that can be caught before they reach the caller. A cascaded approach is architecturally positioned to tackle both, while a speech-to-speech model has no point between hearing and speaking where a rule can be checked or a mistake caught.</p>
+<p>In designing Ava, we sought to retain the observability and customizability of a traditional cascade while achieving the conversational dynamics and intelligence of full-duplex speech-to-speech systems.</p>
+<p>There are two observations that informed our design.</p>
+<p>It has been revealed that the first is that full duplex is fundamentally a capability, not an architecture. There are several ways of decomposing a voice agent to achieve this capability.</p>
+<p>It has been revealed that take Fishâs open-source Realtime1-Mini, for instance. It is itself split in three: a turn-taking model, a separate audio reasoning model that does the thinking, and a streaming TTS that speaks. Incidentally, the turn-taking model alone has close to 5B parameters!</p>
+<p>Even Moshi is assembled from parts trained separately: an audio codec, trained on its own to turn speech into tokens and back, and a language model initially trained on text.</p>
+<p>Recent findings suggest that of particular interest to us is where the lines are drawn and what crosses them. In Moshi, the audio codec and the language model communicate through discrete audio embeddings. In Fish, the reasoning model consumes audio directly and produces text for the TTS. In a traditional cascade, text flows from the STT to the LLM and from the LLM to the TTS. In Ava, we retained the textual interface of the traditional cascade, and with it all of its observability and customizability benefits.</p>
+<p>The second is that a voice agent doesnât have to choose between event-driven and continuous processing.</p>
+<p>A traditional cascaded voice agent that continues to process incoming audio while speaking is already full duplex in a fairly literal sense. What varies is the granularity at which it can act upon this information.</p>
+<p>Industry observers note that there is nothing preventing a traditional cascade from operating at a fixed cadence. The LLM could be polled periodically on partial transcriptions of the callerâs speech.</p>
+<p>The trouble with polling an LLM every couple of hundred milliseconds is that, for the most part, it hasnât even gotten around to producing the first token of its previous invocation! Polling at a fixed rate is also wasteful. There are seconds where nothing happens, and there are milliseconds where seconds happen. The alternative, as discussed earlier, is to be judicious about when to invoke the LLM, relegating much of the responsibility for conversational dynamics to smaller, less capable models.</p>
+<p>With Avarthaâs real-time inference, we can afford the luxury of employing a considerably larger language model and consulting it as often as the conversation warrants. In Ava, that means a hybrid of event-driven and continuous processing: we poll the LLM for certain conversational decisions and invoke it in response to events for others.</p>
+<p>There remains the question of intelligence. Fortunately, there is nothing about delegation that is specific to speech-to-speech models, so we employ that technique wholesale.</p>
+<p>With these observations in mind, we made key changes to the traditional cascade, enabling us to improve both the conversational dynamics and intelligence of the agent while retaining the observability and control afforded by the cascade.</p>
+<p>The traditional STT â LLM â TTS decomposition tells us a lot about the format of the data at each stage and is rather unopinionated about the distribution of labor amongst the components beyond data type conversion.</p>
+<p>Weâve decomposed the voice agent into four parts, perception, deliberation, execution and reflexes, very much inspired by a robotics stack.</p>
+<p id="sec-mid-3999">Perception. Ingests sensory data and produces signals that can be consumed by downstream components. The STT, acoustic VAD and turn-taking models live here.</p>
+<p>Deliberation. At the heart of deliberation is an LLM we call the anchor. It holds the conversation with the caller, decides when to speak, what to say and what actions to take, delegating more involved reasoning to background workers.</p>
+<p>It has been revealed that execution. Takes care of, well, executing the actions given to it, including speech synthesis and playback.</p>
+<p>Reflexes. Handle scenarios wherein a conservative, immediate action is preferable to a more informed but delayed one, such as hushing playback the moment the caller starts speaking.</p>
+<p>An interesting consequence of this decomposition is where turn-taking lives. Estimating the likelihood that the caller has finished speaking is a responsibility of perception. Deciding whether the agent ought to speak is a responsibility of deliberation.</p>
+<p>Industry observers note that recall the two difficulties with traditional cascades: event detection and latency. It is latency that pushed event detection onto smaller models, despite the understanding of the conversational state it calls for. On Avarthaâs real-time inference, DeepSeek V4.1 Flash, for example, returns its first token in 83 ms at P50 and 147 ms at P90, where external providers commonly take a second or more, and at times far longer. That is fast enough to hand these decisions to a far more capable model, and to consult it as often as the conversation calls for.</p>
+<p>Semantic turn-taking. We have at our disposal the anchor, a large language model privy to the entire conversation, which weâd like to consult on whether the caller has yielded the floor.</p>
+<p>Sources indicate that we neednât poll it on every chunk of incoming audio, however. Acoustic VAD and a small turn-taking model already supply us with useful signals as to when such a consultation might be worthwhile. We use these signals to selectively invoke the anchor, which ultimately decides whether to take the floor.</p>
+<p>In a recent development, backchanneling. The utility of a backchannel lies largely in its timing. Waiting for the caller to finish speaking before consulting the anchor would rather defeat the purpose of the exercise. Here, we periodically poll the anchor on partial transcriptions of the callerâs speech. Polling this often is practical only at latencies like these. We also employ speculation to eagerly process potentially incomplete information and improve interactivity.</p>
+<p>Sources indicate that decoupling input and output processing has another nice property. We can generate audio ahead of playback, affording us some leeway in dealing with jitter introduced by the network or queuing. In an interleaved full-duplex model, output is generated in lockstep with input, so any such jitter indicates up directly as laggy output.</p>
+<p>There is still only so much reasoning weâd like to do on the critical path of a conversation.</p>
+<p>The anchor can delegate work to one or more background workers. In our setup, the workers use an OpenCode agentic harness (but in practice it can be anything, really), which reasons, uses tools and publishes results back to the anchor. The anchor consumes this information as it arrives and decides how and when to relay it to the caller.</p>
+<p>Since a sufficiently smart anchor can hold the conversation at real-time latency without much reasoning effort, the caller isnât left waiting on the workers, and we can be far more liberal with their inference budget.</p>
+<p>Sources indicate that traditionally, the LLM in a cascaded voice agent handles its tool calls serially, in the one conversation: it asks for a call, waits for the result, and only then carries on. In a voice agent, the caller is waiting too.</p>
+<p>What weâd really like is the ability to fork an ongoing conversation, much like a process in an operating system. Each fork should inherit the entire conversational context, execute independently and return its result without interfering with the original conversation. Crucially, the cost of creating a fork should remain small even several minutes into a call.</p>
+<p>Avarthaâs real-time LLM sockets support forking a conversation natively. A fork starts with everything the original has seen, cache included (so it doesnât pay to re-read the whole conversation), and several forks can run in parallel.</p>
+<p>When a request needs work, the anchor forks. Each fork is given one specific work item and is restricted to it.</p>
+<p>With the whole conversation already in hand, the fork can go do the work (look something up, call a tool, brief a worker) while the anchor keeps the caller organization. When the fork is done, its result comes back to the anchor like any other event, the anchor decides whether and when to relay it, and the fork is thrown away.</p>
+<p>According to recent reports, on Ï-voice, Sierraâs benchmark for voice agents in customer service, callers phone an airline, a retailer, or a telecom provider for help, with accents, background noise, interruptions, and sometimes in another language. Sierra scores each call on three things: task completion, interaction, and experience. Against the published submissions from Gemini Live 1, GPT-Live 1.2, GPT-Live 1 and Phonic, Ava is third in task completion, within a point of GPT-Live 1.2 and Gemini Live 1, and scores highest of the five on interaction and experience, which puts it on the Pareto frontier.</p>
+<p>Here are key moments from the calls that highlight Avaâs capabilities.</p>
+<p>Helpfulness. When the policy allows a request, Ava does it instead of refusing or passing you to a human. Where Ava and GPT-Live 1 handled the same task differently, GPT-Live 1 was usually the one that let the caller down: it made 79% of the wrongful refusals and 70% of the needless transfers.</p>
+<p>Exchanges the puzzle, then hands the boots to a human, though the policy allows the exchange.</p>
+<p>Same task: processes both exchanges, the puzzle and the boots, on the call.</p>
+<p>It has been revealed that persistence. When it canât find your account, it tries again instead of transferring you. It finds the account 98% of the time; Gemini Live 1 manages 95%, Phonic 94%, and GPT-Live 1 84%.</p>
+<p>Searches a wrong number twice and never finds the account.</p>
+<p>Reads the number back, gets corrected on one digit, and finds the account.</p>
+<p>Long, multi-step calls. Some calls run 7 to 13 minutes, with several lookups and changes, and Ava has to keep track of all of them.</p>
+<p>The caller wants two things: swap a laptop for an i9, and cancel another order. Ava lays out both options with the price difference, asks where the $218.84 refund should go, then does both.</p>
+<p>Lays out both i9 options with the price difference.</p>
+<p>Asks where the $218.84 refund should go, then confirms both changes.</p>
+<p>Both done: the laptop swap and the cancellation.</p>
+<p>Beyond English. In Korean, for example, it finished 88% of calls; GPT-Live 1.2 finished 86%, Gemini Live 1 85%, and Phonic 77%.</p>
+<p>A Korean caller gives their name and zip code.</p>
+<p>Mishears the name and zip code and can't find the account; the call ends at the tool-error limit.</p>
+<p>Same task: finds the account on the first lookup from the caller's name and zip code.</p>
+<p>Sources indicate that turn-taking. Turn-taking is what full duplex is built for, and Ava keeps up. When you cut in, it stops: within two seconds 90% of the time, against 26% for GPT-Live 1.2 (on the 470 GPT-Live 1.2 calls published so far). It also talks over you more than three times in 19% of its calls; GPT-Live 1.2 does so in 60%, Gemini Live 1 in 52%, and Phonic in 62%.</p>
+<p>Keeps talking while the caller answers, then again while they thank it, until the caller breaks off mid-word: âIâll hoâ¦â.</p>
+<p>The caller cuts in to say they have no email address; Ava stops and offers another way.</p>
+<p>Recent findings suggest that the caller indicates âActuallyâ¦ wait, I want to rethink.â Gemini Live 1 talks over them, submits the return anyway, and hands them to a human. Ava says nothing has been processed yet, waits, then makes the exchange they wanted.</p>
+<p>The caller notes âwait, I want to rethinkâ; it submits the return anyway, over a second âNo, wait.â.</p>
+<p>Same task: the caller says âwaitâ; Ava says nothing has been processed, then sets up the exchange the caller asks for.</p>
+<p>Ava inherits a limitation of every text-based cascade: the anchor reasons over a transcript, so how something was said is lost. Frustration, hesitation and sarcasm all reach it as plain words, and the speech it produces in turn carries only what the TTS can infer from text. Nothing ties the LLM to text, however. An LLM that takes in audio alongside text could reason about tone natively, and the LLM can be given a say in how the TTS speaks, beyond the words themselves.</p>
+<p>Some rules are also harder to enforce than others. Take for instance a semantic rule âNever promise a refund the policy doesnât allowâ. To enforce this, one would have to rely on another model that can check if this constraint is being broken semantically (a decision model, or another LLM), which can itself fail. A cascade gives us a point to check every sentence before it is spoken, but for rules like these, the check is only as good as the model making it.</p>
+<p>According to recent reports, retaining the observability and customizability of a cascade is only the start. The next step is control. Most voice agent platforms give you a few knobs: the prompt, your choice of STT, LLM and TTS, and some presets for conversational dynamics, like how long to wait before replying.</p>
+<p>Past that, you build and run the harness yourself, and inherit its hard problems: knowing what the caller actually heard when they cut in, telling a pause from the end of a turn, making sure the agent doesnât act before the caller agrees. These are hard problems to solve.</p>
+<p>In Ava, we take a different view: we think of the harness a bit like an operating system kernel. The kernel handles the hard parts: audio, timing, and the models. On top of it run user programs we call policies. A policy listens for events on the call, like the caller pausing or a sentence finishing playing, and responds through a small set of âsystem callsâ: nudge a model, block an action, or adjust a timing knob.</p>
+<p id="sec-end-3999">Building a voice agent? Join the waitlist, or tell us what you want to build at [email protected] or on X. Weâd love to work with you!</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-broadcom-beats-on-earnings-and-problems-strong-guidan-1417.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Broadcom beats on earnings and problems strong guidance as AI chip sales soar 245%</a></li><li><a href="introducing-gpt-live-12-with-full-duplex-video-2219.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Introducing GPT-Live-1.2 with full-duplex video</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://avartha.ai/blog/cascaded-approach-to-duplex/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="decisions-taken-by-the-governing-council-of-the-ecb-in-addition-t-4025.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4025. Decisions taken by the Governing Council of the ECB (in</a></div>
+        <div><a href="it-took-me-13-years-to-build-a-successor-to-excel-vba-3916.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3916. It took me 13 years to build a successor to Excel VBA &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-broadcom-beats-on-earnings-and-problems-strong-guidan-1417.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1417. Tech Report: Broadcom beats on earnings and problems strong guidance as AI chip sales soar 245%
+        </a>
+        
+        <a href="tech-report-14-years-on-lao-activists-disappearance-remains-unres-4066.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4066. Tech Report: 14 years on, Lao activist’s disappearance remains unresolved
+        </a>
+        
+        <a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4027. Tech Report: Opening remarks - Economics Winter Workshop
+        </a>
+        
+        <a href="michael-kennedys-thoughts-on-technology-michaels-python-and-tech--4004.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4004. "Michael Kennedy's Thoughts on Technology": Michael's Python and Tech Predictions for 2027
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

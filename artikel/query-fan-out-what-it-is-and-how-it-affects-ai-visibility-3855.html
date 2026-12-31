@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query Fan-Out: What It Is and How It Affects AI Visibility</title>
+    <meta name="description" content="Your content can rank on the first page of Google and still never be cited or mentioned by LLMs. This makes sense once you understand query fan-out, a back">
+    <meta name="keywords" content="query, affects, visibility">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/query-fan-out-what-it-is-and-how-it-affects-ai-visibility-3855.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Query Fan-Out: What It Is and How It Affects AI Visibility">
+    <meta property="og:description" content="Your content can rank on the first page of Google and still never be cited or mentioned by LLMs. This makes sense once you understand query fan-out, a back">
+    <meta property="og:image" content="https://api.backlinko.com/app/uploads/2026/05/query-fan-out-featured-image.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/query-fan-out-what-it-is-and-how-it-affects-ai-visibility-3855.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:22:03+07:00">
+    <meta name="pubdate" content="2026-06-11T04:06:44+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Query Fan-Out: What It Is and How It Affects AI Visibility", "image": ["https://api.backlinko.com/app/uploads/2026/05/query-fan-out-featured-image.png"], "datePublished": "2026-06-11T04:06:44+07:00", "dateModified": "2026-12-31T18:22:03+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/query-fan-out-what-it-is-and-how-it-affects-ai-visibility-3855.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/highvolume/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Query Fan-Out: What It Is and How It Affects AI Visibility", "item": "https://slametalbarkah.github.io/highvolume/artikel/query-fan-out-what-it-is-and-how-it-affects-ai-visibility-3855.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Query Fan-Out: What It Is and How It Affects AI Visibility?", "acceptedAnswer": {"@type": "Answer", "text": "Your content can rank on the first page of Google and still never be cited or mentioned by LLMs."}}, {"@type": "Question", "name": "What are the key details about Query Fan-Out: What It Is and How It Affects AI Visibility?", "acceptedAnswer": {"@type": "Answer", "text": "This makes sense once you understand query fan-out, a background process AI systems use to build answers."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-06-11T04:06:44+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:22:03+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Query Fan-Out: What It Is and How It Affects AI Visibility">
+    <meta name="twitter:description" content="Your content can rank on the first page of Google and still never be cited or mentioned by LLMs. This makes sense once you understand query fan-out, a back">
+    <meta name="twitter:image" content="https://api.backlinko.com/app/uploads/2026/05/query-fan-out-featured-image.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Query Fan-Out: What It Is and How It Affects AI Visibility</h1>
+        <div class="meta-line">🌐 Source: <strong>Backlinko</strong> &bull; 📅 <time datetime="2026-06-11T04:06:44+07:00">11 Jun 2026, 04:06 (203 days ago)</time> &bull; ⏱️ 15 min read (2996 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Query Fan-Out: What It Is and How It Affects AI Visibility%20https://slametalbarkah.github.io/highvolume/artikel/query-fan-out-what-it-is-and-how-it-affects-ai-visibility-3855.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Query Fan-Out: What It Is and How It Affects AI Visibility&url=https://slametalbarkah.github.io/highvolume/artikel/query-fan-out-what-it-is-and-how-it-affects-ai-visibility-3855.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Your content can rank on the first page of Google and still never be cited or mentioned by LLMs.</li><li style='margin-bottom:6px;'>This makes sense once you understand query fan-out, a background process AI systems use to build answers.</li><li style='margin-bottom:6px;'>When someone asks ChatGPT or Perplexity a question, it doesn’t default to the best-ranking page.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3855"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3855"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3855"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Query Fan-Out: What It Is and How It Affects AI Visibility" loading="lazy" src="https://api.backlinko.com/app/uploads/2026/05/query-fan-out-featured-image.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3855">Your content can rank on the first page of Google and still never be cited or mentioned by LLMs.</p>
+<p>This makes sense once you understand query fan-out, a background process AI systems use to build answers.</p>
+<p>When someone asks ChatGPT or Perplexity a question, it doesn’t default to the best-ranking page.</p>
+<p>Instead, it runs related searches behind the scenes, pulling from the most relevant and reliable sources, regardless of position.</p>
+<p>If your brand doesn’t show up in those searches (whether through your own content or third parties), you’re unlikely to make it into the answer.</p>
+<p>High rankings don’t hurt, of course.</p>
+<p>But in AI search, coverage and retrievability are king.</p>
+<p>In this guide, I’ll teach you how to optimize your content strategy for query fan-out to help increase your AI visibility.</p>
+<p>Free template: Our Query Fan-Out Audit Template includes ready-to-use spreadsheets for logging money prompts, sub-queries, and content gaps — plus a checklist to keep you on track. Download it now to follow along.</p>
+<p>First, I’ll dive deeper into how query fan-out works.</p>
+<p>Query fan-out is a process AI search systems use to break a single user query into multiple sub-queries to create the most helpful response.</p>
+<p>In other words, the AI “fans” the query out into a series of related sub-questions to build a more complete picture of the topic.</p>
+<p>It then pulls information from multiple sources — editorial sites, Reddit threads, comparison and product pages — and synthesizes it into a single comprehensive answer.</p>
+<p>AI systems use query fan-out for a few reasons:.</p>
+<p>For example, a search for “best toothbrush” might trigger sub-queries like “best electric toothbrushes [year]” and “best toothbrushes for sensitive gums.”.</p>
+<p>This helps the AI build a more complete and useful answer:.</p>
+<p>The AI then synthesizes those findings into a single answer that covers everything the user might want to know: top picks, price ranges, use-case breakdowns, and comparisons.</p>
+<p>In this way, it anticipates the user’s needs, even though the original prompt (best toothbrush) was just two words.</p>
+<p>Now that we’ve covered what query fan-out is, let’s clear up a few common misconceptions.</p>
+<p>Further reading: AI SEO Myths, Debunked: A No-BS Guide for Marketers.</p>
+<p>Understanding what query fan-out is only gets you so far. The real question is: What does it mean for your content strategy?</p>
+<p>Here are four shifts that should make you rethink how you approach content.</p>
+<p>Top rankings don’t automatically translate to AI citations.</p>
+<p>When AI breaks a query into sub-queries, it pulls the most relevant and complete source for each one, regardless of where it ranks.</p>
+<p>ChatGPT cites pages in position 21+ almost 90% of the time, according to a Semrush study.</p>
+<p>Perplexity and Google show the same pattern.</p>
+<p>Rather than directing users to a page, AI systems scan your content and synthesize the exact passage that resolves a query.</p>
+<p>This means that the earlier you answer a question, the better your chances of being extracted.</p>
+<p>44.2% of citations in ChatGPT responses come from the first 30% of a page, while 31.1% come from the middle, and 24.7% from the final third, according to growth advisor Kevin Indig’s analysis of 1.2 million ChatGPT responses.</p>
+<p>SEO often revolves around individual keywords. Query fan-out revolves around comprehensive coverage.</p>
+<p>That’s why broad, well-connected coverage across a topic (think pillar pages and topic clusters) can help you earn more AI visibility.</p>
+<p>Pro tip: Pages that rank for fan-out queries (not just the main query) are 161% more likely to get cited, according to a SurferSEO AI Overviews study.</p>
+<p>We were taught that buyers move linearly — awareness, consideration, decision — and have long optimized content for each stage.</p>
+<p>With AI, those stages collapse into one.</p>
+<p>A single high-intent question triggers the system to fan out.</p>
+<p>It pulls awareness-level context, consideration-level comparisons, and decision-level specifics into one answer.</p>
+<p>The entire buying journey can now happen in a single interaction. So your content needs to work across the full funnel, not just the stage you’re targeting.</p>
+<p>Industry observers note that pro tip: Want to work through these steps as you read? Our free Query Fan-Out Audit Template has spreadsheets for tracking your money prompts, sub-queries, intent buckets, and content gaps — plus a checklist to keep the full workflow on track.</p>
+<p>This six-step workflow highlights you how to earn more AI citations by identifying and targeting high-impact sub-queries.</p>
+<p>It’s repeatable, so you can follow these steps for every topic that matters to your business.</p>
+<p>Note: Each AI platform handles fan-out differently, from the number of sub-queries it runs to how it cites sources. We cover the platform differences in depth after the workflow.</p>
+<p>Money prompts are the conversational phrases or questions your ideal customer would ask an AI tool when trying to solve the problem your product or service addresses.</p>
+<p>Think of money prompts as the AI SEO equivalent of money keywords: high-commercial-intent keywords designed to drive sales.</p>
+<p>For example, “noise-canceling headphones ” is a keyword.</p>
+<p>“What noise-canceling headphones are best for working from home with kids around, and cost under $300?” is a money prompt.</p>
+<p>Look for money prompts where your audience asks questions:.</p>
+<p>For example, when I searched for noise-canceling headphones on Reddit, I found multiple money prompts in real users’ posts.</p>
+<p>Like this one that asks for the best noise-canceling headphones for telehealth:.</p>
+<p>And this one asking for durable headphones that will last longer than 2 years:.</p>
+<p>Recent findings suggest that forums and transcripts are a good starting point. But you’ll need a dedicated tool to find money prompts using real AI search data.</p>
+<p>Semrush’s AI Visibility Toolkit tells you exactly what customers type into AI tools, along with the AI’s response.</p>
+<p>To show you how it works, I’ll use Bose, a well-known headphone brand, as an example.</p>
+<p>First, I searched Bose’s domain in the Visibility Overview tool.</p>
+<p>The “Topics &amp; Sources” report revealed over 123.7K prompts where the brand already appears in AI answers.</p>
+<p>Filtering by “noise canceling” let me dig deeper into topic-specific money prompts like “noise-canceling headphones for sensory issues.”.</p>
+<p>Clicking the prompt provides a full breakdown: the AI’s response, every brand mentioned alongside yours, and the exact sources it cited.</p>
+<p>Follow the same process for your own domain.</p>
+<p>These prompts are your highest-priority money prompts — your audience is already searching them, and AI is already answering them.</p>
+<p>Don’t have AI visibility yet? Use the Prompt Research tool.</p>
+<p>Enter a broad topic to see the prompts that generate the most AI results in your industry.</p>
+<p>As you find relevant prompts, add them to your spreadsheet.</p>
+<p>Even a few money prompts give you enough to work with for the next step.</p>
+<p>There are two ways to generate fan-out sets: manually or with a dedicated fan-out tool.</p>
+<p>The manual approach is free and helps you understand how fan-out behaves, while tools are faster and better suited to working at scale.</p>
+<p>I’ll start with the manual method.</p>
+<p>Paste this prompt template into any AI platform to get a fan-out set:.</p>
+<p>Expand this question into the sub-queries an AI system might search to answer it: [your money prompt].</p>
+<p>When I ran my Reddit money prompt through ChatGPT, it returned sub-queries grouped into categories:.</p>
+<p>Each category is a potential content gap you’ll address in Step 4.</p>
+<p>Run your money prompt through multiple AI tools to get a more complete picture, since each platform tends to expand prompts differently.</p>
+<p>In a recent development, pro tip: Manual research is a solid starting point, but outputs can contain inaccuracies or hallucinations. A dedicated fan-out tool simulates how different AI platforms expand your query and returns an organized list of sub-queries you can act on immediately.</p>
+<p>For a faster option, Backlinko’s free ChatGPT Query Fan-Out Tool is worth trying.</p>
+<p>Install the Chrome extension, open ChatGPT, and ask your money prompt. The extension captures the response in real time and breaks down every sub-query ChatGPT ran behind the scenes.</p>
+<p>When I ran a prompt through it, the panel revealed:.</p>
+<p>As you gather sub-queries, assign a query type to each — this tells you what kind of content you’ll need to create in the next step.</p>
+<p>Use these definitions to categorize them.</p>
+<p>Bucketing by intent tells you what types of content to create and the ideal format for each.</p>
+<p>To categorize a sub-query, answer this question: What does the person actually want to do after getting an answer?</p>
+<p>Consider an example from the noise-canceling headphones query fan-out set: “Sony vs Bose Noise Canceling Headphones.”.</p>
+<p>Someone asking this is weighing two specific products against each other, so it’s a “comparison” query.</p>
+<p>The right format for this query is a head-to-head comparison page or table, not a general buying guide or listicle.</p>
+<p>The intent isn’t always this obvious, and some sub-queries may fit more than one bucket.</p>
+<p>When that happens, place it where the strongest intent lies.</p>
+<p>Here’s a general guide to the main intent buckets and what each one calls for:.</p>
+<p>Once you’ve bucketed your sub-queries by intent and format, check which ones your site already covers and which ones it doesn’t (aka content gaps).</p>
+<p>Start by searching your own site.</p>
+<p>Type “site:yourdomain.com [sub-query topic]” into Google.</p>
+<p>For example, running “site:bose.com noise canceling headphones” surfaces all their pages on that topic.</p>
+<p id="sec-mid-3855">From here, evaluate each page against the sub-query it should cover:.</p>
+<p>Categorize each page by its coverage level:.</p>
+<p>For each sub-query, you’ll also want to know which competitors are showing up for your money prompts.</p>
+<p>Industry observers note that run your money prompts through AI platforms to gather this information manually. Or refer back to your research from the AI Visibility Toolkit in Step 1.</p>
+<p>Click any prompt to see which brands were mentioned and the exact sources the AI cited.</p>
+<p>It has been revealed that already showing up alongside competitors? That’s a prompt worth protecting — focus on strengthening your coverage so you stay in the answer.</p>
+<p>If competitors are showing up and you’re not, that’s a gap worth closing before they own it.</p>
+<p>In a recent development, creating the right content is only half the job. The other half is making it easy for AI to find, parse, and use.</p>
+<p>Start by filling the gaps you identified in Step 4.</p>
+<p>For sub-queries with no coverage, create dedicated pages or sections that target them directly.</p>
+<p>For partial coverage, add self-contained answers to existing pages that resolve the sub-query without needing surrounding context.</p>
+<p>Then, structure everything so AI can extract it cleanly:.</p>
+<p>Here’s what this looks like in action.</p>
+<p>Bose has over 63.9K mentions across AI platforms in the U.S. alone:.</p>
+<p>It helps that they’re a household name. But their content is also built to be extracted.</p>
+<p>Their product pages front-load specific claims as scannable elements — “24 hours of battery life” and “legendary noise cancelation” — rather than burying them in copy.</p>
+<p>Key specs are organized into structured comparison tables:.</p>
+<p>And they build dedicated landing pages for use cases like flying, using descriptive, scenario-specific language.</p>
+<p>This matters because AI fans out into use-case-specific sub-queries.</p>
+<p>When I searched “best noise-canceling headphones for flight anxiety,” AI Mode recommended Bose, using nearly identical language from Bose’s flight landing page.</p>
+<p>When a user’s prompt matches the scenario your page was built for, AI systems may be more likely to pull from it.</p>
+<p>This is a clear example of that in action.</p>
+<p>You don’t need a complete site overhaul to make this work.</p>
+<p>Even restructuring a few high-priority pages to address your fan-out gaps can improve your chances of being extracted and cited.</p>
+<p>Once your content is structured and live, track your performance in LLMs.</p>
+<p>Start with the money prompts you identified in Step 1.</p>
+<p>For each one, you want to know:.</p>
+<p>If you’re tracking manually, run them through multiple LLMs (in a private or incognito window) and record what you find.</p>
+<p>But once you’re tracking dozens of sub-queries across platforms, manually tracking gets messy (and time-consuming).</p>
+<p>I use Semrush’s Prompt Tracker to automate the process.</p>
+<p>It alerts you to changes in mentions for your money prompts, so you don’t have to keep re-running them yourself.</p>
+<p>Another helpful tool is the Visibility Overview.</p>
+<p>It provides an AI visibility score that tracks how often you’re showing up in AI answers compared to competitors.</p>
+<p>The Perception tool tracks sentiment so you know how LLMs describe your brand — and if they mention competitors more favorably.</p>
+<p>It also breaks down the factors driving that sentiment.</p>
+<p>For Bose, “industry-leading noise cancellation” highlights up as a strength, while “over-the-ear models not sweatproof” flags a use-case they could address with targeted content.</p>
+<p>Tracking should be an ongoing process.</p>
+<p>Revisit your money prompts regularly and patch your content as latest sub-queries emerge or competitors gain ground.</p>
+<p>How content surfaces in an AI answer depends on several factors:.</p>
+<p>Understanding those patterns helps you make smarter decisions about content structure, format, and where to focus your optimization effort.</p>
+<p>Plus, if a competitor outperforms you in a specific LLM, understanding how that platform handles fan-out can help you figure out why.</p>
+<p>Note: Some of the behavior described below is based on how each system describes its own reasoning when prompted. LLMs aren’t always reliable narrators of their own processes, so treat these observations as directional rather than definitive.</p>
+<p>For simple, informational queries, ChatGPT usually responds from its training data without running a live search.</p>
+<p>But that changes when the question requires fresh information, comparisons, or real-world data.</p>
+<p>In a recent development, when I asked which car I should buy (Toyota vs. Honda) in Thinking mode, ChatGPT spent about 22 seconds reasoning through the question.</p>
+<p>Then, it produced an answer drawn from 41 cited sources.</p>
+<p>That’s query fan-out in action: one prompt, varied sources, and multiple sub-queries running behind the scenes.</p>
+<p>Recent findings suggest that by default, you can’t see the sub-queries ChatGPT runs. But I’ll show you how to find them (don’t worry — it’s easier than it looks).</p>
+<p>Sources indicate that note: This DevTools method only works in the web version of ChatGPT. You can’t access sub-query data on mobile or in the desktop app.</p>
+<p>First, search a money prompt in ChatGPT.</p>
+<p>Then, look at your browser’s address bar and copy the slug that appears after chatgpt.com/c/ — that’s the unique ID for your conversation.</p>
+<p>Next, right-click anywhere on the page and select “Inspect.”.</p>
+<p>A developer panel will open on the side of your screen:.</p>
+<p>Click on the fetch version of the slug (here, it’s the second option under the Name column).</p>
+<p>Once it loads, press Ctrl+F (or Cmd+F on Mac) and search for the word “queries.”.</p>
+<p>What appears is the exact set of internal searches ChatGPT ran before producing its answer.</p>
+<p>For the Toyota vs Honda prompt, ChatGPT generated queries around:.</p>
+<p>Once you have the sub-queries, cross-reference them against your content.</p>
+<p>According to recent reports, are you targeting each one? Do your pages use the same language ChatGPT is searching for — “long-term ownership costs” rather than just “value”?</p>
+<p>ChatGPT often pulls from third-party sources like Reddit threads, review sites, and comparison pages.</p>
+<p>So topical authority matters here — not just what’s on your site, but whether your brand demonstrates up across the sources ChatGPT is likely to retrieve.</p>
+<p>Perplexity runs two types of fan-out simultaneously:.</p>
+<p>The final answer draws on both layers, which means your content needs to work for a range of user situations, not just one.</p>
+<p>For the Toyota vs. Honda question, Perplexity’s first batch of sub-queries had nothing to do with the cars.</p>
+<p>Instead, it checked whether I’d previously mentioned anything that could shape its recommendation.</p>
+<p>Like budget constraints, driving habits, or past questions about either brand.</p>
+<p>Only after that internal scan did it launch external searches about reliability, ownership cost, and safety ratings.</p>
+<p>What this means for your content: Perplexity may pair your page with context you can’t predict: a user’s past questions, constraints, or preferences.</p>
+<p>Your content needs to be specific and self-contained enough to remain accurate and useful no matter the surrounding context.</p>
+<p>Claude takes a different approach.</p>
+<p>Industry observers note that rather than immediately running sub-queries, it asks clarifying questions first. Then, it generates a response tailored to your answers.</p>
+<p>When I asked the Toyota vs. Honda question, Claude presented a preference widget before producing an answer.</p>
+<p>Once I responded, it generated a recommendation tailored to my priorities.</p>
+<p>Because it clarifies intent before searching, Claude tends to generate fewer, more targeted fan-out sub-queries than other platforms.</p>
+<p>The implication for your content: Answer specific, well-defined use cases directly rather than trying to cover every angle on a single page.</p>
+<p>AI Overviews appear as concise, AI-generated summaries with sources listed in a clickable sidebar.</p>
+<p>They work by synthesizing Google’s existing web index into a tighter, more contained summary.</p>
+<p>AI Mode, by contrast, is a dedicated conversational search tab designed for complex, multi‑part questions.</p>
+<p>Like AI Overviews, it draws on Google’s index to generate answers, but it offers more interaction and depth.</p>
+<p>Neither platform exposes the sub-queries it runs.</p>
+<p>Industry observers note that but SEOs have found a way to extract Google’s fan-outs using Screaming Frog configured with a Gemini API. Watch Dan Hinckley’s tutorial for a full walkthrough.</p>
+<p>For both, the optimization focus is the same: Front-load your answers, use descriptive subheadings, and structure content so individual passages stand on their own.</p>
+<p>High rankings alone won’t earn AI mentions.</p>
+<p>The brands showing up are the ones covering the questions their audience is actually asking and making that content easy for AI to extract and cite.</p>
+<p>You’ve got the query fan-out framework. Now it’s about execution.</p>
+<p>Start with one money prompt, map the sub-queries, and audit where your content stands.</p>
+<p>Then work through the gaps, one topic at a time.</p>
+<p>Next, dive deeper into how to get your brand seen and trusted across AI platforms with our AI search strategy guide.</p>
+<p id="sec-end-3855">Industry observers note that backlinko is owned by Semrush. We’re still obsessed with bringing you world-class SEO insights, backed by hands-on experience. Unless otherwise noted, this content was written by either an employee or paid contractor of Semrush Inc.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="openai-and-googles-ai-visibility-tools-cloud-geo-cottage-industry-3817.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">OpenAI and Google’s AI visibility tools cloud GEO cottage industry’s future</a></li><li><a href="who-decides-which-african-stories-gain-global-visibility-180.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Who decides which African stories gain global visibility?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://backlinko.com/query-fan-out" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-from-m-21-31-to-m-26-14-what-us-government-agencies-3648.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3648. Industry News: From M-21-31 to M-26-14: What US governm</a></div>
+        <div><a href="steven-spielberg-on-his-faith-in-alien-life-the-future-of-the-mov-781.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #781. Steven Spielberg on his faith in alien life, the future &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ai-visibility-is-the-new-vanity-metric-how-to-prove-revenue-inste-3848.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3848. AI Visibility Is The New Vanity Metric – How To Prove Revenue Instead via @sejournal, @theshelleywalsh
+        </a>
+        
+        <a href="latest-update-6-digital-pr-strategies-to-boost-ai-visibility-3847.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3847. Latest Update: 6 Digital PR Strategies to Boost AI Visibility
+        </a>
+        
+        <a href="prompt-tracking-how-to-find-and-fix-your-ai-visibility-gaps-3840.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3840. Prompt Tracking: How to Find (and Fix) Your AI Visibility Gaps
+        </a>
+        
+        <a href="openai-and-googles-ai-visibility-tools-cloud-geo-cottage-industry-3817.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3817. OpenAI and Google’s AI visibility tools cloud GEO cottage industry’s future
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

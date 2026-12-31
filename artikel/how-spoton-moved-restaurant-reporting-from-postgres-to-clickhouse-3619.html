@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times</title>
+    <meta name="description" content="It's the end of a busy dinner shift, and a server is wiping down their last table. Before they head home, they want to know exactly what they made that nig">
+    <meta name="keywords" content="spoton, moved, restaurant, reporting, postgres, clickhouse">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/how-spoton-moved-restaurant-reporting-from-postgres-to-clickhouse-3619.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times">
+    <meta property="og:description" content="It's the end of a busy dinner shift, and a server is wiping down their last table. Before they head home, they want to know exactly what they made that nig">
+    <meta property="og:image" content="https://clickhouse.com/_next/image?url=%2Fuploads%2FSpot_On_Customer_Story_blog_cover_yellow_5967801e80.png&w=1200&h=630&q=75">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/how-spoton-moved-restaurant-reporting-from-postgres-to-clickhouse-3619.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:21:29+07:00">
+    <meta name="pubdate" content="2026-12-17T08:10:06+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times", "image": ["https://clickhouse.com/_next/image?url=%2Fuploads%2FSpot_On_Customer_Story_blog_cover_yellow_5967801e80.png&w=1200&h=630&q=75"], "datePublished": "2026-12-17T08:10:06+07:00", "dateModified": "2026-12-31T18:21:29+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/how-spoton-moved-restaurant-reporting-from-postgres-to-clickhouse-3619.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/highvolume/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times", "item": "https://slametalbarkah.github.io/highvolume/artikel/how-spoton-moved-restaurant-reporting-from-postgres-to-clickhouse-3619.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-?", "acceptedAnswer": {"@type": "Answer", "text": "It's the end of a busy dinner shift, and a server is wiping down their last table. Before they head home, they want to know exactly what they made that night. As Aaron Rank puts it, \"I need to know how much credit card tips I get, how much cash tips I get, and I need to know that right now because I"}}, {"@type": "Question", "name": "What are the key details about How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that aaron is a staff engineer at SpotOn, a restaurant technology and financial services company that helps operators of all sizes, from small mom-and-pop shops to large multi-location groups, run more profitable businesses. Its cloud-based platform covers point of sale (POS), onlin"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-17T08:10:06+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:21:29+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times">
+    <meta name="twitter:description" content="It's the end of a busy dinner shift, and a server is wiping down their last table. Before they head home, they want to know exactly what they made that nig">
+    <meta name="twitter:image" content="https://clickhouse.com/_next/image?url=%2Fuploads%2FSpot_On_Customer_Story_blog_cover_yellow_5967801e80.png&w=1200&h=630&q=75">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times</h1>
+        <div class="meta-line">🌐 Source: <strong>Clickhouse</strong> &bull; 📅 <time datetime="2026-12-17T08:10:06+07:00">17 Dec 2026, 08:10 (14 days ago)</time> &bull; ⏱️ 10 min read (2051 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times%20https://slametalbarkah.github.io/highvolume/artikel/how-spoton-moved-restaurant-reporting-from-postgres-to-clickhouse-3619.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times&url=https://slametalbarkah.github.io/highvolume/artikel/how-spoton-moved-restaurant-reporting-from-postgres-to-clickhouse-3619.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It's the end of a busy dinner shift, and a server is wiping down their last table.</li><li style='margin-bottom:6px;'>Sources indicate that aaron is a staff engineer at SpotOn, a restaurant technology and financial services company that helps operators of all sizes, from small mom-and-pop shops to large multi-location groups, run more profitable businesses.</li><li style='margin-bottom:6px;'>Recent findings suggest that reporting is core to SpotOn's offering, and one of the main reasons restaurants choose it.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3619"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3619"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3619"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times" loading="lazy" src="https://clickhouse.com/_next/image?url=%2Fuploads%2FSpot_On_Customer_Story_blog_cover_yellow_5967801e80.png&amp;w=1200&amp;h=630&amp;q=75" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3619">It's the end of a busy dinner shift, and a server is wiping down their last table. Before they head home, they want to know exactly what they made that night. As Aaron Rank puts it, "I need to know how much credit card tips I get, how much cash tips I get, and I need to know that right now because I want to get out of here.".</p>
+<p>Sources indicate that aaron is a staff engineer at SpotOn, a restaurant technology and financial services company that helps operators of all sizes, from small mom-and-pop shops to large multi-location groups, run more profitable businesses. Its cloud-based platform covers point of sale (POS), online ordering and reservations, labor management, AI-powered P&amp;L analysis, and more.</p>
+<p>Recent findings suggest that reporting is core to SpotOn's offering, and one of the main reasons restaurants choose it. In addition to tracking tips, teams use it to run payroll and accounting, monitor sales and menu performance, and understand what landed in their bank account and why. All of it runs in real time. "It's not like a PM going, 'Hey, can you make it fast?'" Aaron claims. "We actually have customers who are like, 'I need to do this so I can get on with my day.'".</p>
+<p>We caught up with Aaron and senior engineering manager Kris Schultz to hear how SpotOn moved its reporting off an overloaded Postgres database and onto ClickHouse Cloud, how the move brought report load times under a second, and what the team has built since.</p>
+<p>SpotOn's reporting originally ran on Postgres on Amazon RDS. The database held up well, to a point. Postgres eventually ballooned to 27 TB, though Aaron notes the problems started well before it reached that size. SpotOn's SLA called for 95% of reports to load in under five seconds. Across 150 or so reports, most loaded within that window, but a long tail didn't. "Some reports were very difficult to manage," Aaron says. "We had them, but they would take too long to load".</p>
+<p>Merchants noticed and began voicing their concerns to support. "You would hear it from customers and that's something we knew we needed to fix immediately," Aaron says.</p>
+<p>There was also a heavy operational burden. "The amount of knowledge we had to have about Postgres to keep it running, the auto vacuuming and all this stuff," Aaron adds. "We needed to solve this and give our customers a better experience.".</p>
+<p>Recent findings suggest that aaron had a little experience with ClickHouse. After some research, he concluded it could replace their previous solution with something close to a lift and shift. He put together a POC in about a week and presented it to leadership. SpotOn's CTO, Mark Walz, told him, "Okay, let's go.".</p>
+<p>In a recent development, from the beginning, SpotOn opted for ClickHouse Cloud over self-hosting. As Kris notes, the reporting team was made up of traditional back-end and full-stack engineers, and there was "no one with data engineering or data operations experience to run a system like that.".</p>
+<p>It has been revealed that "Even managing that RDS instance was too much," Aaron adds. "Now put in ClickHouse, and you've got ZooKeeper at the time and all of these things... absolutely not.".</p>
+<p>Sources indicate that the team knew ClickHouse could do the job, but they still had to find a way to get 27 TB out of Postgres and into it. As Aaron puts it, "That was step one of, can we even do this?".</p>
+<p>As luck would have it, ClickHouse had just acquired PeerDB, which became foundational for ClickPipes. They began chatting with Sai Srirampur (former co-founder of PeerDB and who now leads ClickHouse Managed Postgres). "He was super helpful from the get-go, and very excited because of the size of the data," Aaron says. To make it work, Sai and the ClickHouse team had to innovate. "It took a couple weeks, but we got there together," he adds.</p>
+<p>In a recent development, for Aaron, who had spent his first year at SpotOn fighting Postgres, getting the data across was a major moment. "It was like, there's a light at the end of the tunnel," he says. "ClickPipes and ClickHouse will always have a special place for me, because they really stepped in and helped us when we needed it.".</p>
+<p>In a recent development, meanwhile, the team had a second challenge to solve. SpotOn runs two point-of-sale (POS) products. Restaurant POS is the longer-lived product, built to handle "anything from a quick-serve bakery to a very complicated Michelin star restaurant," Aaron claims, and it can even be adapted for retail. Express is newer and more streamlined. Having two products meant two database schemas, two sources of data, and one team responsible for reporting on both.</p>
+<p>"The idea was to unify these two so we can have one set of reports," he says. "It doesn't matter which POS system you use, you'll get your reports, because the POS systems report from the same ClickHouse platform, regardless of where it comes from.".</p>
+<p>Industry observers note that the team built a new unified schema around a one-massive-table approach. "We have an order and just take anything that's aligned with that and put it in a table," Aaron explains, noting that they use ClickHouse arrays and tuples to model the data.</p>
+<p>For Restaurant POS, the legacy product, point-of-sale data originates in MongoDB, flows through a message bus, and is transformed and written into Postgres. From there, ClickPipes syncs it into ClickHouse, which handles all the reads. As a result, Postgres shrank from 27 TB to a few terabytes and no longer needs a read replica. "It's a queue now," Aaron notes. "Data gets in and then out. It's just really simplified operationally.".</p>
+<p>Before the move, SpotOn's target was a P95 report load time of under five seconds. With ClickHouse, P95 is 739 milliseconds, and P50 is 169 milliseconds. "I'm a substantial fan of ClickHouse because of the performance," Aaron says. "I don't like slow things.".</p>
+<p>According to recent reports, he's still pushing for faster. "I'm constantly optimizing," he states. "It's also awesome because the faster you make your queries, the cheaper it gets. You use fewer resources. It's just better.".</p>
+<p id="sec-mid-3619">Express saw a similar boost after moving reporting off Snowflake. There, it was very expensive to run for around 100 customers, with queries taking tens of seconds, if they finished at all. On ClickHouse, report times dropped to a second. "It was one of those things where I was like, I can't believe it was costing this much less and getting these results," Aaron says.</p>
+<p>It has been revealed that today, ClickHouse holds far more data than Postgres ever did. Years of data exist in both the old fact and dimension tables replicated from Postgres and the new unified model, and there are around 10 more data sources alongside them. Still, Aaron estimates that the total compressed footprint in ClickHouse is smaller than the 27 TB Postgres held for a single source.</p>
+<p>Industry observers note that merchant sentiment has also changed for the better. "We no longer receive any complaints about performance. Customers have called out the improved stability, responsiveness, and the ability to query over wider ranges of data," Kris says. Most CSAT feedback, he notes, is about fresh reports customers would like to see. "We've certainly seen a shift away from 'reporting is not working' to request-enhancement type of feedback. We get to focus on adding value for the customer.".</p>
+<p>ClickHouse also made it possible to check that the data is accurate, which Aaron calls "really important" since merchants rely on it to pay staff and reconcile deposits.</p>
+<p>SpotOn runs continuous data observability queries through Metaplane, checking that the math holds from gross sales through each calculation step down to the payment amount. "We have an order that has items, it has payments, and each of these has an amount on them," Aaron says. "They all need to match.".</p>
+<p>Industry observers note that on Postgres, that check would have meant a giant join across 70 fact and dimension tables. "It would never work," he says. "It wasn't even something we could think about doing.".</p>
+<p>Against the unified model in ClickHouse, the checks take around seven seconds. They run constantly, including on every release to SpotOn's ETL pipelines. Because both products feed into it, the team gets accuracy measurements for each one separately.</p>
+<p>According to recent reports, kris says the checks give the team "much better and clearer direction to where bugs are at," so they get resolved faster. When SpotOn rolled out refund handling for Restaurant POS, the checks surfaced edge-case inconsistencies in a small fraction of orders, which the team fixed by revising the transformer and reprocessing the data.</p>
+<p>In another recent case, a POS release stopped populating a field the reporting pipeline depends on. "Our data observability identified, hey, this summation isn't working properly," Kris says. "We looked at it, we see, okay, we're not getting this data anymore." They immediately escalated the issue to the upstream team that owned the field.</p>
+<p>Sources indicate that "We're monitoring things and spotting problems as soon as they happen, and that is only because ClickHouse can support that." - Kris Schultz, Sr. Engineering Manager, SpotOn.</p>
+<p>With reporting stable, the team has shifted from fighting Postgres to expanding the platform's capabilities. One of the first things they built was a set of APIs that give merchants direct access to their data. "Everybody wants their own data," Aaron says.</p>
+<p>Industry observers note that building the APIs, he notes, was never the hard part. The challenge was having a backend that could handle merchants pulling all their order data every day while reports ran against it. "With ClickHouse, that's okay," he claims. "With Postgres, we just didn't have the capacity.".</p>
+<p>Recent findings suggest that the team is also building out ClickHouse for agentic search in the merchant dashboard. Scrapers gather and index help content and generate embeddings, which ClickHouse stores and ranks by similarity. If a merchant asks how to change a menu, for example, the dashboard returns the top articles that explain it. This will replace what Aaron calls "kind of a fuzzy match" across text.</p>
+<p>They're also currently building SpotOn Assistant Manager, a conversational agent that lets merchants ask questions about their data (e.g. labor, best-selling items) without navigating to the right report and filtering it, using Cube as a semantic layer on top of ClickHouse. "It's definitely an improvement for them to be able to just get the answer and then move on," Kris states.</p>
+<p>According to recent reports, internally, nearly all of SpotOn's engineers and most of its product team connect their AI tools to ClickHouse through the ClickHouse MCP server. "That was a very major unlock," Aaron says. "It used to be kind of copy-paste, but now it's, 'Hey, just go check this table.' Our development velocity really, really increased with use of the MCP.".</p>
+<p>For example, when Kris was triaging orders that came out wrong, he used the accuracy metrics to pull a list of orders with similar problems. Then he asked a coding agent to compare the raw data, the transformation, and the unified model table, and tell him what was wrong and how to fix it.</p>
+<p>Industry observers note that "We can use a coding agent plus ClickHouse MCP to investigate the underlying data, help to pinpoint issues, and get them resolved. We're developing so much faster than before." - Kris Schultz, Sr. Engineering Manager, SpotOn.</p>
+<p>Looking ahead, the team is excited about retiring the legacy Postgres setup and its 150 reports, now that they've built equivalents on their ClickHouse platform. "We will very much be happy when we can finally tear that thing down," Aaron says.</p>
+<p>For all the performance and scalability ClickHouse has delivered, what Aaron appreciates is how little attention it demands. "I really like ClickHouse," he says, "but for the team, for the most part, it just gets out of the way and lets us build products. Whatever we need to do, it can do it, and we can just get on with our day.".</p>
+<p id="sec-end-3619">It has been revealed that interested in seeing how ClickHouse works on your data? Get started with ClickHouse Cloud in minutes and receive $300 in free credits.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-sterling-labs-gives-anyone-a-hedge-funds-toolkit-wi-3610.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Sterling Labs gives anyone a hedge fund’s toolkit with ClickHouse Cloud and Managed Postgres</a></li><li><a href="how-postgres-jit-spent-13-seconds-compiling-a-15-ms-query-after-w-1063.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">How Postgres JIT Spent 1.3 Seconds Compiling a 15 ms Query After We Moved to Daily Partitions</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://clickhouse.com/blog/spoton-restaurant-reporting-postgres-to-clickhouse-cloud" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="designing-enterprise-applications-for-human-ai-collaboration-2047.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2047. Designing enterprise applications for human-AI collabor</a></div>
+        <div><a href="industry-news-a-framework-for-anonymizing-unstructured-data-3360.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3360. Industry News: A Framework for Anonymizing Unstructured &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-sterling-labs-gives-anyone-a-hedge-funds-toolkit-wi-3610.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3610. Latest Update: Sterling Labs gives anyone a hedge fund’s toolkit with ClickHouse Cloud and Managed Postgres
+        </a>
+        
+        <a href="how-postgres-jit-spent-13-seconds-compiling-a-15-ms-query-after-w-1063.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1063. How Postgres JIT Spent 1.3 Seconds Compiling a 15 ms Query After We Moved to Daily Partitions
+        </a>
+        
+        <a href="whats-the-rush-postgres-190-at-planetscale-3938.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3938. What's the rush? Postgres 19.0 at PlanetScale
+        </a>
+        
+        <a href="openai-and-googles-ai-visibility-tools-cloud-geo-cottage-industry-3817.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3817. OpenAI and Google’s AI visibility tools cloud GEO cottage industry’s future
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

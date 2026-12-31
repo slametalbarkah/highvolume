@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)</title>
+    <meta name="description" content="Industry observers note that two years ago I wrote a long post summarizing Igalia’s work on WebKit, based on my presentation at the WebKit Contributors Mee">
+    <meta name="keywords" content="mario, sanchez, prada, igalia, webkit, status">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/mario-sanchez-prada-igalia-and-webkit-status-update-and-plans-202-3968.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)">
+    <meta property="og:description" content="Industry observers note that two years ago I wrote a long post summarizing Igalia’s work on WebKit, based on my presentation at the WebKit Contributors Mee">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/mario-sanchez-prada-igalia-and-webkit-status-update-and-plans-202-3968.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:51:39+07:00">
+    <meta name="pubdate" content="2026-11-25T17:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-11-25T17:00:00+07:00", "dateModified": "2026-12-31T18:51:39+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/mario-sanchez-prada-igalia-and-webkit-status-update-and-plans-202-3968.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)", "item": "https://slametalbarkah.github.io/highvolume/artikel/mario-sanchez-prada-igalia-and-webkit-status-update-and-plans-202-3968.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that two years ago I wrote a long post summarizing Igalia’s work on WebKit, based on my presentation at the WebKit Contributors Meeting, and I closed the post saying that I might be writing another post in 12 months. Well, that didn’t happen, but here I am again :-)."}}, {"@type": "Question", "name": "What are the key details about Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that fast-forward to today: a bit over a month ago, I attended the WebKit Contributors Meeting 2026 in Cupertino, where once again I presented an overview of what we at Igalia did in WebKit over the past 12 months, and what we are planning to do next. The session was not reco"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-25T17:00:00+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:51:39+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)">
+    <meta name="twitter:description" content="Industry observers note that two years ago I wrote a long post summarizing Igalia’s work on WebKit, based on my presentation at the WebKit Contributors Mee">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)</h1>
+        <div class="meta-line">🌐 Source: <strong>Mariospr</strong> &bull; 📅 <time datetime="2026-11-25T17:00:00+07:00">25 Nov 2026, 17:00 (36 days ago)</time> &bull; ⏱️ 8 min read (1638 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)%20https://slametalbarkah.github.io/highvolume/artikel/mario-sanchez-prada-igalia-and-webkit-status-update-and-plans-202-3968.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)&url=https://slametalbarkah.github.io/highvolume/artikel/mario-sanchez-prada-igalia-and-webkit-status-update-and-plans-202-3968.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that two years ago I wrote a long post summarizing Igalia’s work on WebKit, based on my presentation at the WebKit Contributors Meeting, and I closed the post saying that I might be writing another post in 12 months.</li><li style='margin-bottom:6px;'>Recent findings suggest that fast-forward to today: a bit over a month ago, I attended the WebKit Contributors Meeting 2026 in Cupertino, where once again I presented an overview of what we at Igalia did in WebKit over the past 12 months, and what we are planning to do next.</li><li style='margin-bottom:6px;'>In case you’re new to this: we at Igalia are the maintainers of the two Linux-based WebKit ports: WebKitGTK, aimed at the Linux desktop and GTK applications (e.g.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3968"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3968"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3968"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Mario Sanchez Prada: Igalia and WebKit: status update and plans (2026)" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3968">Industry observers note that two years ago I wrote a long post summarizing Igalia’s work on WebKit, based on my presentation at the WebKit Contributors Meeting, and I closed the post saying that I might be writing another post in 12 months. Well, that didn’t happen, but here I am again :-).</p>
+<p>Recent findings suggest that fast-forward to today: a bit over a month ago, I attended the WebKit Contributors Meeting 2026 in Cupertino, where once again I presented an overview of what we at Igalia did in WebKit over the past 12 months, and what we are planning to do next. The session was not recorded, so this post is a more accessible version of that presentation.</p>
+<p>In case you’re new to this: we at Igalia are the maintainers of the two Linux-based WebKit ports: WebKitGTK, aimed at the Linux desktop and GTK applications (e.g. GNOME Web), and WPE, mainly focused on embedded devices. On top of that, we also contribute to the port-agnostic parts of WebKit, such as Web standards and JavaScriptCore, and this work is spread across several teams at Igalia (WebKit, Web Platform, Compilers, Multimedia…).</p>
+<p>As for the embedded side of things, WPE runs on a surprising variety of devices nowadays: set-top boxes and TVs, smart home appliances, digital signage, car infotainment systems, audio systems… and sometimes even devices without a screen at all!</p>
+<p>This variety of devices and people (port users, platform providers, Web developers and end users) is what drives our strategic goals, which haven’t changed much since last time:.</p>
+<p>The usual disclaimer first: the number of commits is not a great metric, so please bear that in mind. Still, I think it gives a reasonable idea of the general trends, so here’s what we got for the period between October 1st 2025 and October 1st 2026:.</p>
+<p>Another interesting change this year is that Bun (Oven) is now the 3rd biggest committer, mostly with work on JSC, while Sony and Red Hat are now part of the “Other” category.</p>
+<p>As in previous years, there was a lot going on, so I’ve grouped our work into these areas:.</p>
+<p>For each of them, I’ll go through the highlights of the past 12 months, followed by what we’re planning to do next.</p>
+<p>We worked on a wide range of Web Platform features in this cycle, such as:.</p>
+<p>On the MathML side, we want to enable the fresh mathvariant behavior and the MathML Core features by default. We also initiative to finish moveBefore(), scroll-state() queries and scroll-axis-lock so that they can be enabled, and to complete line-clamp so that it passes all the WPT tests. Compression Dictionary Transport should be enabled by default as well, once Apple ports are supported.</p>
+<p>As for WebXR, the strategy is to implement the Plane Detection and Anchors modules.</p>
+<p>This was a major year on the graphics front, starting with the fact that Cairo is gone: Skia is now the only 2D rendering backend for the Linux ports, with 2.54 being the first release without Cairo.</p>
+<p>Industry observers note that all this work is reflected in the performance numbers. For instance, these are the MotionMark results on a 64-bit Raspberry Pi 4, compared to July 2024, when we started tracking them in our performance dashboard:.</p>
+<p>The overall score grew ~29% in the last year (from 639.41 to 824.51), and it’s now ~3.2Ã higher than in July 2024. The biggest gains in the past year came from the Skia painting work mentioned above, with Canvas lines (+91%), Design (+74%), Leaves (+40%) and Canvas arcs (+32%) leading the way.</p>
+<p>We want to bring the composition-related WPT failures down to zero and remove TextureMapper completely. Beyond that, we’re planning to switch to Skia Graphite, to isolate the composition state from rendering to allow for more parallelism, and to support zero-copy offscreen canvas in workers.</p>
+<p>We’ll also keep moving parts of the graphics pipeline to the GPUProcess, try Skia’s GPU backend with Vulkan, and close the remaining gap between LBSE and the current engine.</p>
+<p>On the WebRTC side, we’ll work on AV1 encoding, mDNS support and fixes for MediaStream track cloning, and LibWebRTC will be enabled by default in 2.56.</p>
+<p>Like with the graphics pipeline, we also want to run media playback in the GPUProcess (as Apple ports do), and to make quality changes smoother in MSE video playback by switching quality without flushing the pipeline (so, no more stuttering).</p>
+<p id="sec-mid-3968">We’ll keep working on memory and performance improvements for embedded (feedback from WPE customers is critical here), as well as on better tooling to find memory leaks between JavaScript and native code in long-running apps.</p>
+<p>In a recent development, the new WPEPlatform API, which I already talked about two years ago as “the new WPE API”, is now stable, and has been enabled by default since WPE 2.54. This means that the legacy API (i.e. libwpe) will be deprecated soon, so embedders should start migrating now.</p>
+<p>It has been revealed that before declaring it stable, we added the last bits of API that were still missing (e.g. toplevels, clipboard, accessibility settings, gamepad rumble…) and validated its design with several out-of-tree platforms, such as WPE Android, wpe-platform-gtk and the Wig browser. We also fixed many challenges with touch, gestures, scrolling and memory safety, and completed the documentation, including guides on writing a launcher or a platform implementation, and on migrating from libwpe. You can find it all at wpewebkit.org/reference.</p>
+<p>Sources indicate that the strategy is to deprecate the legacy API, since 2.56 will always enable WPEPlatform, and to close the remaining gaps (e.g. a replacement for the video plane extension, input methods and cursors). We also want to add more API tests, finish the documentation and help embedders migrate from the old API.</p>
+<p>WebKit on Android made a lot of progress this year as well:.</p>
+<p>It has been revealed that interestingly enough, testing on Android devices also exposed problems in the Skia compositor and in scrolling, whose fixes benefit all the Linux ports. Still, keep in mind that this is an ongoing effort, and the support is still experimental.</p>
+<p>Recent findings suggest that we want to close the remaining platform gaps, such as input methods, permission dialogs, scrolling and AHardwareBuffer readback for snapshots, and to add more APIs (e.g. permissions, screenshots, SSL errors, media and capture callbacks…).</p>
+<p>We’ll also keep improving testing and get WebKit on Android into WebKit’s own CI.</p>
+<p>Recent findings suggest that as Apple is adopting Swift (with C++ interoperability) in WebKit, the Linux ports need to be able to build it too. On this front, we enabled Clang by default in the CI (with one GCC builder remaining), enabled building with Swift in the CI, added the Swift toolchain to the WebKit Container SDK (switching to our own build of it to fit our needs, e.g. a working lldb), fixed several build issues, and ran some early experiments to cross-build it with Yocto.</p>
+<p>The goal is to enable Swift by default in the next stable release of the Linux ports (2.56, expected in March 2027), and to support the Swift toolchain in the meta-webkit Yocto layer as well.</p>
+<p>Sources indicate that the main highlight here is that the bots are green again ð¢, after a lot of gardening work on x86_64 and ARM64, and a cleanup of stale expectations for flaky tests. This was a lot of work as well, and it’s probably better explained with a picture: the number of unexpected regressions per run went from over 100 at the end of 2025 to single digits:.</p>
+<p>Note that this didn’t happen at the expense of test coverage, as the number of passing tests kept growing at the same time, both in Release and Debug builds of the Linux ports:.</p>
+<p>On top of that, API test results are now uploaded to results.webkit.org (with the right version and architecture fields), we improved the CI infrastructure (hybrid cloud and bare metal, centralized monitoring, 3 latest ARM64 WPE testers, and the WPE performance dashboard), and we improved the management of stable branches, with a better backporting workflow, EWS testing and ARM64 post-commit bots.</p>
+<p>Besides keeping the bots green, we strategy to detect flaky tests in EWS in a smarter way (using the history from results.webkit.org), to add Safer C++ post-commit bots and a WebDriver EWS for the Linux ports, and to set up PGO-enabled performance bots.</p>
+<p>On top of that, we’ll work on adapting the bots to the changes coming in 2.56, and add hardware-accelerated post-commit bots to test GPU-dependent code paths.</p>
+<p>Sources indicate that we want to make the WebProcess sandboxing stricter by moving more parts of the graphics and multimedia pipelines to the GPUProcess, and to replace libgcrypt with OpenSSL (bug 216201). And, of course, we’ll keep doing all of the above: sticking to the release cadence, publishing timely advisories, reducing unsafe buffer usage….</p>
+<p>Besides development itself, we also paid special attention to the developer experience, with improvements in several areas:.</p>
+<p>In a recent development, once again, this turned out to be a long post, which I guess is a good sign: in summary, this has been quite a busy year for WebKit here at Igalia, with some long-running efforts reaching notable milestones (e.g. Skia-only rendering, the new compositor, a stable WPEPlatform API, green bots…), and quite a lot of exciting work ahead. But if you prefer a more concise version, you can always check the slides of the presentation.</p>
+<p id="sec-end-3968">Recent findings suggest that before finishing, though, I’d like to acknowledge once again that none of this would be possible without the work of the many Igalians involved across different teams, nor without the support of our customers who fund this work. And of course special thanks to the rest of the WebKit community, who also collaborated and made this possible through reviews, feedback, discussions and fixes across ports.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="webkit-features-for-safari-273-3494.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">WebKit Features for Safari 27.3</a></li><li><a href="dropped-spinner-lyon-in-australia-plans-for-india-1346.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Dropped spinner Lyon in Australia plans for India</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://mariospr.org/2026/11/25/igalia-and-webkit-status-update-and-plans-2026/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-how-data-centers-are-driving-a-us-natural-gas-boom-3158.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3158. Tech Report: How data centers are driving a US natural-</a></div>
+        <div><a href="breaking-ai-sentiment-analysis-for-brands-how-to-track-and-improv-3851.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3851. Breaking: AI Sentiment Analysis for Brands: How to Trac &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="china-to-downgrade-uyghur-languages-legal-status-in-uyghur-region-4059.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4059. China to downgrade Uyghur language’s legal status in Uyghur region in 2027
+        </a>
+        
+        <a href="nasa-outlines-moon-base-to-mars-plans-in-documentation-identifies-3693.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3693. NASA outlines Moon Base to Mars plans in documentation; identifies technology gaps for lunar exploration
+        </a>
+        
+        <a href="webkit-features-for-safari-273-3494.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3494. WebKit Features for Safari 27.3
+        </a>
+        
+        <a href="rocket-report-europe-reuse-plans-keep-flailing-can-we-fix-the-lau-3326.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3326. Rocket Report: Europe reuse plans keep flailing, Can we fix the launch crisis?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

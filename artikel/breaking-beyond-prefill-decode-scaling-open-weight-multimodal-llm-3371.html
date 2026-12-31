@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation</title>
+    <meta name="description" content="Cloudflare Workers AI hosts serverless endpoints for frontier open-weight large language models (LLMs), including GLM 5.3, Inkling 2 Small, Gemma 4 26B, an">
+    <meta name="keywords" content="beyond, prefill, decode, scaling, open, weight">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/breaking-beyond-prefill-decode-scaling-open-weight-multimodal-llm-3371.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation">
+    <meta property="og:description" content="Cloudflare Workers AI hosts serverless endpoints for frontier open-weight large language models (LLMs), including GLM 5.3, Inkling 2 Small, Gemma 4 26B, an">
+    <meta property="og:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01MAJ6HV0WYQWZKG79CXS8XZ7X.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/breaking-beyond-prefill-decode-scaling-open-weight-multimodal-llm-3371.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:19:42+07:00">
+    <meta name="pubdate" content="2026-12-24T03:11:04+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation", "image": ["https://blog.cloudflare.com/_emdash/api/media/file/01MAJ6HV0WYQWZKG79CXS8XZ7X.png"], "datePublished": "2026-12-24T03:11:04+07:00", "dateModified": "2026-12-31T18:19:42+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/breaking-beyond-prefill-decode-scaling-open-weight-multimodal-llm-3371.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation", "item": "https://slametalbarkah.github.io/highvolume/artikel/breaking-beyond-prefill-decode-scaling-open-weight-multimodal-llm-3371.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD d?", "acceptedAnswer": {"@type": "Answer", "text": "Cloudflare Workers AI hosts serverless endpoints for frontier open-weight large language models (LLMs), including GLM 5.3, Inkling 2 Small, Gemma 4 26B, and DeepSeek-V4.1-Flash-1214, among others. We previously discussed how we efficiently serve frontier LLMsÂ using prefill-decode (PD) disaggregatio"}}, {"@type": "Question", "name": "What are the key details about Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD d?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that the full inference pipeline, however, has additional stages beyond prefill and decode: before prefill can begin, the input must be converted into tokens. This typically happens on the CPU and can contribute significantly to time to first token (TTFT), particularly when larg"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-24T03:11:04+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:19:42+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation">
+    <meta name="twitter:description" content="Cloudflare Workers AI hosts serverless endpoints for frontier open-weight large language models (LLMs), including GLM 5.3, Inkling 2 Small, Gemma 4 26B, an">
+    <meta name="twitter:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01MAJ6HV0WYQWZKG79CXS8XZ7X.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation</h1>
+        <div class="meta-line">🌐 Source: <strong>Cloudflare</strong> &bull; 📅 <time datetime="2026-12-24T03:11:04+07:00">24 Dec 2026, 03:11 (7 days ago)</time> &bull; ⏱️ 14 min read (2737 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation%20https://slametalbarkah.github.io/highvolume/artikel/breaking-beyond-prefill-decode-scaling-open-weight-multimodal-llm-3371.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation&url=https://slametalbarkah.github.io/highvolume/artikel/breaking-beyond-prefill-decode-scaling-open-weight-multimodal-llm-3371.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Cloudflare Workers AI hosts serverless endpoints for frontier open-weight large language models (LLMs), including GLM 5.3, Inkling 2 Small, Gemma 4 26B, and DeepSeek-V4.1-Flash-1214, among others.</li><li style='margin-bottom:6px;'>It has been revealed that the full inference pipeline, however, has additional stages beyond prefill and decode: before prefill can begin, the input must be converted into tokens.</li><li style='margin-bottom:6px;'>In a recent development, to address these challenges, we separated tokenization and vision encoding into independently scalable services, a serving architecture we call tokenize-encode-prefill-decode (TEPD) disaggregation.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3371"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3371"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3371"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation" loading="lazy" src="https://blog.cloudflare.com/_emdash/api/media/file/01MAJ6HV0WYQWZKG79CXS8XZ7X.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3371">Cloudflare Workers AI hosts serverless endpoints for frontier open-weight large language models (LLMs), including GLM 5.3, Inkling 2 Small, Gemma 4 26B, and DeepSeek-V4.1-Flash-1214, among others. We previously discussed how we efficiently serve frontier LLMsÂ using prefill-decode (PD) disaggregation, which allows us to independently scale compute-bound prefill and memory-bound decode based on real-time traffic patterns.</p>
+<p>It has been revealed that the full inference pipeline, however, has additional stages beyond prefill and decode: before prefill can begin, the input must be converted into tokens. This typically happens on the CPU and can contribute significantly to time to first token (TTFT), particularly when large requests compete for tokenization resources. Furthermore, as frontier models increasingly support multimodal inputs natively, such as Inkling 2 Small, Gemma 4, DeepSeek-V4.1-Flash-1214, and GLM 5.4, serving them at scale introduces additional challenges. Multimodal input preprocessing and vision encoders compete with the language model for GPU resources, reducing the memory available for KV cache and potentially causing out-of-memory errors when processing large inputs.</p>
+<p>In a recent development, to address these challenges, we separated tokenization and vision encoding into independently scalable services, a serving architecture we call tokenize-encode-prefill-decode (TEPD) disaggregation. We will apply this architecture to all models on our service, and initially implemented and benchmarked it on our DeepSeek-V4.1-Flash-1214 deployment. We describe our findings for that model in more detail below. Our tokenizer service runs entirely on CPUs, while just four single-GPU encoder replicas support our entire production deployment.</p>
+<p>It has been revealed that by decoupling these stages across different pods, weâre able to efficiently process requests in parallel and scale each pool independently to match traffic. This architecture also enables precise KV cache-aware routing without session affinity hints and allows us to skip redundant image preprocessing and vision encoding on cached requests.</p>
+<p>In a recent development, TEPD disaggregation resulted in significant performance gains: in production, we reduced p95 TTFT by 51.9%Â while serving 24.2% more prompt tokens per second. In this post, we'll explain how we built this architecture and share our benchmarks and production results.</p>
+<p>When you send an API request containing text and images, the model canât process those inputs directly: they first need to be converted into numerical representations that the model can understand, referred to as embeddings.</p>
+<p>We start by formatting the messages, tool definitions, and other request parameters into a single text prompt using the modelâs chat template. A tokenizer then breaks the text into smaller units called tokens, which can represent words, parts of words, or individual characters, with each token assigned a corresponding numerical ID; each image is represented by a special placeholder that identifies its position in the prompt.</p>
+<p>According to recent reports, images require additional processing to produce embeddings. An image processor resizes and normalizes each image into a consistent tensor format, and determines how many token positions in the modelâs context to reserve for it based on its resolution. A vision encoder running on a GPU then converts the processed image into a sequence of embeddings.Â.</p>
+<p>It has been revealed that for each text token, the language model looks up a corresponding embedding learned during training. Meanwhile, the vision encoder processes the raw image directly to generate embeddings. Both produce vectors of the same dimensionality, allowing us to insert the vision embeddings into their reserved positions and form a single sequence representing the entire request.</p>
+<p>During prefill, the model uses a mechanism called attention to determine how different parts of the input relate to one another. Along the way, it computes and stores intermediate representations called keys and values in the key-value (KV) cache. During decode, the model reuses these representations to compute attention for each newly introduced token without reprocessing the entire prompt.</p>
+<p>Industry observers note that imagine uploading a chart and asking a series of questions about it. Each subsequent request includes the original chart and the growing conversation history. Ideally, we would only need to process the upcoming messages.</p>
+<p>There are three opportunities to reuse previous work:.</p>
+<p>At Cloudflare, we use Mooncake to share KV cache across prefill pods. However, the image processor and vision encoder caches are local to individual pods. Before our changes, a request routed to a different pod could incur the cost of preprocessing and encoding an image again, even when the corresponding conversation history was available in the distributed KV cache. For requests containing many large images, this redundant work could significantly increase the TTFT.</p>
+<p>Caching helps us avoid repeating work, but running tokenization, encoding, and prefill on the same pod introduces several other challenges:.</p>
+<p>To address these challenges, we separated tokenization and vision encoding from prefill, giving us the ability to scale, optimize, and isolate each stage independently.</p>
+<p>In our upcoming architecture, our custom load balancer, written in Rust, is responsible for orchestrating tokenization, encoding, prefill, and decode.</p>
+<p>According to recent reports, our tokenizer service runs vLLMâs launch renderÂ entrypoint, which performs chat templating and tokenization without loading model weights or starting an inference engine. Using vLLMâs own preprocessing pipeline ensures consistent tokenization across services and eliminates the need to maintain a separate implementation as vLLM evolves. The service returns the complete sequence of token IDs, along with the positions and lengths of the image placeholders.</p>
+<p>To determine how many token positions to reserve for each image, the tokenizer needs the dimensions of its visual feature grid. For example, vLLM supports metadata-only image requestsÂ for DeepSeek-V4.1-Flash-1214, allowing us to replace each image with its grid dimensions and a hash of its contents. We extended this functionality to vLLMâs standalone renderer for use in our tokenizer service.</p>
+<p>It has been revealed that we could send the image to the tokenizer for preprocessing to determine grid dimensions, but this would introduce duplicate image preprocessing work and require transferring potentially large image payloads to the tokenizer service. Alternatively, we could obtain the image grid from the encoder, but this would require encoding the image before we could determine whether a KV cache hit would allow us to skip encoding entirely.</p>
+<p>Fortunately, DeepSeek determines the size of its visual feature grid based on an imageâs dimensions, rather than its contents. For example, a 1024 Ã 768 image produces a grid of 19 Ã 25 visual features, occupying 496 token positions once row separators and image delimiters are included. By reproducing the modelâs image sizing algorithm in our load balancer, we can calculate this information directly from the image header without decoding the image pixels. This allows us to tokenize the entire request and determine the KV cache hit before invoking the encoder service.</p>
+<p>In a recent development, with the complete token sequence in hand, we can estimate how much of the prompt each prefill GPU can reuse before we route the request. Previously, our load balancer relied on an approximate token count and the accountâs historical average cache-hit rate to estimate prefill time. A major source of error with this approximation was clients moving long conversations to Workers AI when another provider ran out of capacity. Without determining the exact tokens in the request and checking the contents of our cache, the exact cache hit is very hard to predict.</p>
+<p>vLLM organizes the KV cache into fixed-size pages. The load balancer reproduces vLLMâs hashing algorithm, combining each pageâs token IDs, any image identifiers, and the preceding pageâs hash.</p>
+<p>We look for the longest cached prefix, or sequence of matching pages from the beginning of the prompt, in two places:.</p>
+<p>An L1 hit can save considerably more time than the network transfer alone. In an early staging test, the median Mooncake read took just 8 ms. Yet requests that needed a read took a median of 486 ms from arrival to scheduling, compared with 11 ms for local hits, due to having to wait for four to five prefill scheduler steps instead of one.</p>
+<p id="sec-mid-3371">In that version of vLLM, the scheduler sent the read request to the worker with the next batch of work and learned of its completion in the results of a later batch. Weâve since patched the Mooncake connector to start the read as soon as vLLM allocates the destination pages, without waiting for the next batch. The worker reports completion directly to the scheduler, so short reads can finish within the same step.</p>
+<p>According to recent reports, rather than query every prefill pod and the Mooncake metadata service to determine KV cache residency for each request, we built KV Lookup. This Rust service maintains an eventually consistent index of cached pages by subscribing to ZeroMQ events that vLLM and Mooncake publish as they add and remove pages. Given the page hashes for a request, KV Lookup returns the length of the cached prefix on each GPU and in Mooncake. During our rollout, each KV Lookup replica tracked approximately 745 million Mooncake cache keys in about 10 GiB of RAM using compact 64-bit hashes with a p95 lookup latency of 5 ms.</p>
+<p>Recent findings suggest that knowing how many pages we need to fetch from Mooncake helps us estimate the time it will take to load them. To estimate prefill time on each pod, we use the exact prompt length and the predicted cache hits for each GPU. Inspired by DeepInfer, we account for:.</p>
+<p>In a recent development, comparing these costs helps us minimize per-request TTFT, distribute work evenly, and avoid building up queues inside individual prefill pods. Clients also no longer need to supply session affinity headers for efficient routing, where an inaccurate or reused session ID could send unrelated requests to the same pod and overload it.</p>
+<p>It has been revealed that A crucial optimization we've made to disaggregated encoding is to skip re-encoding images that are fully covered by a reusable KV cache prefix. The load balancer dispatches the remaining images in parallel to our encoder service, which runs vLLM in --mm-encoder-onlyÂ mode: DeepSeekâs vision transformerÂ is a self-contained component of the model, allowing us to serve it independently on dedicated GPUs without having to also load the language model.</p>
+<p>Industry observers note that rather than returning the resulting vision embeddings to the load balancer, the encoder transfers them directly to the selected prefill podâs GPU memory using vLLMâs Encoder Cache (EC) Connector and Mooncakeâs remote direct memory access transport. The load balancer supplies a unique transfer ID for each image so that the prefill pod can associate incoming embeddings with their corresponding requests.</p>
+<p>In parallel, the load balancer forwards a metadata-only request containing the token IDs, image positions, and image transfer information to the prefill and decode pods. This enables us to avoid repeated tokenization and image preprocessing on either pod. It also allows prefill to begin loading cached KV pages and processing the prompt without waiting for every image to finish encoding.</p>
+<p>Since KV Lookupâs view of our cache is eventually consistent, it is possible to incorrectly predict a cache hit. For example, a cached prefix may be evicted after we've decided to skip encoding an image. If this happens, the prefill pod detects the missing embedding and fails fast, allowing the load balancer to retry the request with a more up-to-date view of the cache.</p>
+<p>In a recent development, each prefill GPU reserves a 4 GiB buffer for vision embeddings, which can arrive before vLLM schedules a request. During testing, we found a leak in vLLMâs Mooncake EC Connector: if a request timed out waiting for its last image, the embeddings that had already arrived could remain in the buffer indefinitely. Over time, the buffer could fill up and prevent the GPU from accepting newly introduced image requests. We submitted an upstream fixÂ that releases these embeddings when a request ends, unless another active request still needs them.</p>
+<p>We measured the tokenizer service separately from GPU inference. Each CPU replica ran one vLLM renderer worker with three vCPUs; we also used fastokens 0.3.5 (a Rust-backed byte-pair encoding (BPE) tokenizer) to minimize tokenization overhead. We curated 64K-token prompts from 16 public-domain books and distributed requests evenly across replicas.</p>
+<p>Industry observers note that we increased the request rate until the queue began to grow, then ran three 60-second trials at a lower rate. Throughput scaled nearly linearly, from 5.25 million input tokens per second with one replica to 29.13 million with six.</p>
+<p>We then tested the full API with four H200s for prefill and eight for decode. We disabled cache-aware routing and primed the GPU caches so that only about 64 tokens per prompt needed prefill. Each request generated eight tokens. With 64K prompts, two renderers matched local tokenization at 104 requests per second. The p95 wait for a renderer worker was under 1 ms. We saw no further throughput gain from adding replicas.</p>
+<p>According to recent reports, for million-token prompts at 4.5 requests per second, p50 time to first token rose from 1.01 seconds with local tokenization to 1.43 seconds with two renderers. In a separate test, a single renderer spent an average of 10 ms tokenizing a million-token prompt and 73 ms converting the token IDs to JSON.</p>
+<p>In production, having the token IDs before we choose a prefill GPU lets us route each request to a GPU that already holds its cached prefix.</p>
+<p>Sources indicate that to evaluate the impact of encoder disaggregation, we deployed our baseline DeepSeek-V4.1-Flash-1214 PD deployment alongside our new TEPD architecture, both using a single 4xH200 prefill and a single 8xH200 decode pod. The TEPD configuration used fourÂ 1xH200 encoder replicasÂ and four CPU-only tokenizer replicas. We replayed 512 MP-DocVQA questions, each with four to six document pages. We ran three trials at each concurrency level (4, 16, and 32), with eight output tokens per request.</p>
+<p>Recent findings suggest that at four concurrent requests, TEPD delivered 2.3x the request throughput of PD. At 32, that grew to 4.2x, or 3.1x per active GPU. The p90 time to first token fell by 84%, from 3.16 seconds to 0.49 seconds. Both configurations reused 99.36% of prompt tokens. At 32 concurrent requests, TEPD encoded 278 images instead of 1,485, an 81% reduction.</p>
+<p>We evaluated our newly introduced KV cache-aware router against our previous router using the QuALITY benchmark, which contains 2,086 questions across 115 articles, with multiple questions per document. Since the article precedes the question, every request about the same article has the exact same prefix, allowing us to effectively measure cache hit improvements.</p>
+<p>Recent findings suggest that we ran the full validation set five times at 48 concurrent requests. KV cache-aware routing raised the GPU cache hit rate from 58.2% to 87.3%. Because more prompt tokens were already in GPU memory (L1), we fetched only 5.0% of them from Mooncake (L3), down from 33.2%. Engine queue time fell by 84%.</p>
+<p>After we shifted DeepSeek-V4.1-Flash-1214âs production traffic to TEPD, p50 time to first token dropped below one second and p95 TTFT dropped 51.9% from 10.31 seconds to 4.96 seconds.Â We processed 24.2% more prompt tokens per second while p99 wait time in the prefill queue fell by half, from 4.43 to 2.20 seconds.</p>
+<p>With KV cache-aware routing, we found 51% of prompt tokens in the prefill GPUâs local cache (L1), up from 34%. For tokens that missed L1, we could reuse 86% from Mooncake (L3), up from 76%. Furthermore, we were able to circumvent redundant encoder calls for multimodal requests whose prefixes were already cached, skipping 92.36% of encodings.</p>
+<p>Sources indicate that tokenize-encode-prefill-decode (TEPD) disaggregation extends traditional PD disaggregation to significantly improve throughput and tail latency for multimodal models. We will be working to disaggregate tokenization and encoding (where applicable) for the rest of our catalog over the coming weeks. We are also working on upstream patches to vLLM to address the issues mentioned above related to scheduling and Mooncake L3 cache loading. We are also working with the SGLang team to upstream the changes necessary to enable TEPD disaggregation in that OSS inference engine as well. Finally, we have a number of other more substantial changes to our load balancing, inspired by DeepInfer, that we hope to write about in the near future.</p>
+<p>According to recent reports, you can try it outÂ on vLLM with TEPD disaggregation on Workers AI today. If youâre interested in helping push the frontier of model serving and working on some of the most exciting and impactful challenges in infrastructure and AI today, come work with us!</p>
+<p>Weâll never share your email address.</p>
+<p id="sec-end-3371">Recent findings suggest that thanks for subscribing! You're all set to receive our newest blog posts.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-open-weight-models-replace-cloud-llms-1964.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Open-weight models replace cloud LLMs</a></li><li><a href="proposed-us-bill-would-require-id-checks-to-download-open-weight--1938.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Proposed US bill would require ID checks to download open-weight AI models on Hugging Face and GitHub</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.cloudflare.com/tepd-disaggregation/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="20-ways-pcs-got-ridiculously-cooler-in-just-five-years-1962.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1962. 20 ways PCs got ridiculously cooler in just five years</a></div>
+        <div><a href="a-magical-night-mit-music-ensembles-perform-for-the-latest-englan-2131.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2131. A magical night: MIT music ensembles perform for the La &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-open-weight-models-replace-cloud-llms-1964.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1964. Industry News: Open-weight models replace cloud LLMs
+        </a>
+        
+        <a href="otto-keklinen-three-levels-of-ai-independence-from-open-weight-mo-3984.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3984. Otto Kekäläinen: Three levels of AI independence: from open-weight models to open source software and hardware
+        </a>
+        
+        <a href="introducing-grafana-o11y-1-flash-an-open-weight-model-for-oss-obs-3592.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3592. Introducing Grafana O11y-1 Flash: an open weight model for OSS observability
+        </a>
+        
+        <a href="proposed-us-bill-would-require-id-checks-to-download-open-weight--1938.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1938. Proposed US bill would require ID checks to download open-weight AI models on Hugging Face and GitHub
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

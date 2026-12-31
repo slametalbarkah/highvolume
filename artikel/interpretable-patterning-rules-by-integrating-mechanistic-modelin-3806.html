@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interpretable patterning rules by integrating mechanistic modeling and deep learning</title>
+    <meta name="description" content="Programming self-organized patterns using living cells is challenging due to the difficulty of navigating a high-dimensional design space. Pattern emergenc">
+    <meta name="keywords" content="interpretable, patterning, rules, integrating, mechanistic, modeling">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/interpretable-patterning-rules-by-integrating-mechanistic-modelin-3806.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Interpretable patterning rules by integrating mechanistic modeling and deep learning">
+    <meta property="og:description" content="Programming self-organized patterns using living cells is challenging due to the difficulty of navigating a high-dimensional design space. Pattern emergenc">
+    <meta property="og:image" content="https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs44286-026-00470-4/MediaObjects/44286_2026_470_Figa_HTML.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/interpretable-patterning-rules-by-integrating-mechanistic-modelin-3806.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:21:52+07:00">
+    <meta name="pubdate" content="2026-12-23T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Interpretable patterning rules by integrating mechanistic modeling and deep learning", "image": ["https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs44286-026-00470-4/MediaObjects/44286_2026_470_Figa_HTML.png"], "datePublished": "2026-12-23T07:00:00+07:00", "dateModified": "2026-12-31T18:21:52+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/interpretable-patterning-rules-by-integrating-mechanistic-modelin-3806.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Interpretable patterning rules by integrating mechanistic modeling and deep learning", "item": "https://slametalbarkah.github.io/highvolume/artikel/interpretable-patterning-rules-by-integrating-mechanistic-modelin-3806.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Interpretable patterning rules by integrating mechanistic modeling and deep lear?", "acceptedAnswer": {"@type": "Answer", "text": "Programming self-organized patterns using living cells is challenging due to the difficulty of navigating a high-dimensional design space. Pattern emergence and characteristics are highly sensitive to both system and environmental parameters. Moreover, the optimal conditions typically occupy only a "}}, {"@type": "Question", "name": "What are the key details about Interpretable patterning rules by integrating mechanistic modeling and deep lear?", "acceptedAnswer": {"@type": "Answer", "text": "This is a preview of subscription content, access via your institution."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-23T07:00:00+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:21:52+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Interpretable patterning rules by integrating mechanistic modeling and deep learning">
+    <meta name="twitter:description" content="Programming self-organized patterns using living cells is challenging due to the difficulty of navigating a high-dimensional design space. Pattern emergenc">
+    <meta name="twitter:image" content="https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs44286-026-00470-4/MediaObjects/44286_2026_470_Figa_HTML.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Interpretable patterning rules by integrating mechanistic modeling and deep learning</h1>
+        <div class="meta-line">🌐 Source: <strong>Nature</strong> &bull; 📅 <time datetime="2026-12-23T07:00:00+07:00">23 Dec 2026, 07:00 (8 days ago)</time> &bull; ⏱️ 13 min read (2619 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Interpretable patterning rules by integrating mechanistic modeling and deep learning%20https://slametalbarkah.github.io/highvolume/artikel/interpretable-patterning-rules-by-integrating-mechanistic-modelin-3806.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Interpretable patterning rules by integrating mechanistic modeling and deep learning&url=https://slametalbarkah.github.io/highvolume/artikel/interpretable-patterning-rules-by-integrating-mechanistic-modelin-3806.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Programming self-organized patterns using living cells is challenging due to the difficulty of navigating a high-dimensional design space.</li><li style='margin-bottom:6px;'>This is a preview of subscription content, access via your institution.</li><li style='margin-bottom:6px;'>The raw data used to generate the figures are available via Zenodo at https://doi.org/10.5281/zenodo.20751459 (ref.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3806"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3806"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3806"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Interpretable patterning rules by integrating mechanistic modeling and deep learning" loading="lazy" src="https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs44286-026-00470-4/MediaObjects/44286_2026_470_Figa_HTML.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3806">Programming self-organized patterns using living cells is challenging due to the difficulty of navigating a high-dimensional design space. Pattern emergence and characteristics are highly sensitive to both system and environmental parameters. Moreover, the optimal conditions typically occupy only a small fraction of the overall design space. It is thus not feasible to optimize patterns solely based on labor-intensive, low-throughput experimental trial and error. To this end, simulations based on a well-formulated mechanistic model are a standard engineering approach, but they can be computationally prohibitive due to the ‘curse of dimensionality’. Here we demonstrate how integrating mechanistic modeling with machine learning can accelerate the exploration of design space and facilitate the derivation of human-interpretable design rules. We programmed self-organized patterns in Pseudomonas aeruginosa using a synthetic gene circuit, trained a neural network to achieve a 10 million-fold acceleration in predicting patterning outcome and experimentally validated the derived design rules. This work highlights the effectiveness of this hybrid approach for the rational engineering of complex dynamics in living cells.</p>
+<p>This is a preview of subscription content, access via your institution.</p>
+<p>The raw data used to generate the figures are available via Zenodo at https://doi.org/10.5281/zenodo.20751459 (ref. 66).</p>
+<p>The MATLAB and Python codes used for PDE simulation, machine learning and data analysis are available via GitHub at https://github.com/youlab/PatternFormationRules_JiaLu.</p>
+<p>According to recent reports, lutkenhaus, J. &amp; Addinall, S. Bacterial cell division and the Z ring. Annu. Rev. Biochem. 66, 93–116 (1997).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that st Johnston, D. &amp; Nüsslein-Volhard, C. The origin of pattern and polarity in the Drosophila embryo. Cell 68, 201–219 (1992).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Shapiro, J. A. The significances of bacterial colony patterns. BioEssays 17, 597–607 (1995).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that rietkerk, M. &amp; Van de Koppel, J. Regular pattern formation in real ecosystems. Trends Ecol. Evol. 23, 169–175 (2008).</p>
+<p>Article 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>In a recent development, liu, C. et al. Sequential establishment of stripe patterns in an expanding cell population. Science 334, 238–241 (2011).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Potvin-Trottier, L., Lord, N. D., Vinnicombe, G. &amp; Paulsson, J. Synchronous long-term oscillations in a synthetic gene circuit. Nature 538, 514–517 (2016).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Curatolo, A. et al. Cooperative pattern formation in multi-component bacterial systems through reciprocal motility regulation. Nat. Phys. 16, 1152–1157 (2020).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>According to recent reports, basu, S., Gerchman, Y., Collins, C. H., Arnold, F. H. &amp; Weiss, R. A synthetic multicellular system for programmed pattern formation. Nature 434, 1130–1134 (2005).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Toda, S. et al. Engineering synthetic morphogen systems that can program multicellular patterning. Science 370, 327–331 (2020).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that toda, S., Blauch, L. R., Tang, S. K., Morsut, L. &amp; Lim, W. A. Programming self-organizing multicellular structures with synthetic cell-cell signaling. Science 361, 156–162 (2018).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Lu, J., Şimşek, E., Silver, A. &amp; You, L. Advances and challenges in programming pattern formation using living cells. Curr. Opin. Chem. Biol. 68, 102147 (2022).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that sekine, R., Shibata, T. &amp; Ebisuya, M. Synthetic mammalian pattern formation driven by differential diffusivity of Nodal and Lefty. Nat. Commun. 9, 5456 (2018).</p>
+<p>Article 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Karig, D. et al. Stochastic Turing patterns in a synthetic bacterial population. Proc. Natl Acad. Sci. USA 115, 6572–6577 (2018).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Duran-Nebreda, S. et al. Synthetic lateral inhibition in periodic pattern forming microbial colonies. ACS Synth. Biol. 10, 277–285 (2021).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Payne, S. et al. Temporal control of self-organized pattern formation without morphogen gradients in bacteria. Mol. Syst. Biol. 9, 697 (2013).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Schaerli, Y. et al. A unified design space of synthetic stripe-forming networks. Nat. Commun. 5, 4905 (2014).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Tica, J. et al. A three-node Turing gene circuit forms periodic spatial patterns in bacteria. Cell Syst. 15, 1123–1132.e3 (2024).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that luo, N., Wang, S. &amp; You, L. Synthetic pattern formation. Biochemistry 58, 1478–1483 (2019).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Park, J. H., Holló, G. &amp; Schaerli, Y. From resonance to chaos by modulating spatiotemporal patterns through a synthetic optogenetic oscillator. Nat. Commun. 15, 7284 (2024).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that diego, X., Marcon, L., Müller, P. &amp; Sharpe, J. Key features of Turing systems are determined purely by network topology. Phys. Rev. X 8, 021071 (2018).</p>
+<p>CAS 
+    
+                    Google Scholar.</p>
+<p>Butler, T. C. et al. Evolutionary constraints on visual cortex architecture from the dynamics of hallucinations. Proc. Natl Acad. Sci. USA 109, 606–609 (2012).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Cao, Y. et al. Collective space-sensing coordinates pattern scaling in engineered bacteria. Cell 165, 620–630 (2016).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that wang, S. et al. Massive computational acceleration by using neural networks to emulate mechanism-based biological models. Nat. Commun. 10, 4354 (2019).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that boyle, K. E., Monaco, H., van Ditmarsch, D., Deforet, M. &amp; Xavier, J. B. Integration of metabolic and quorum sensing signals governing the decision to cooperate in a bacterial social trait. PLoS Comput. Biol. 11, e1004279 (2015).</p>
+<p>Article 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Xavier, J. B., Kim, W. &amp; Foster, K. R. A molecular mechanism that stabilizes cooperative secretions in Pseudomonas aeruginosa. Mol. Microbiol. 79, 166–179 (2011).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>According to recent reports, jeruzalmi, D. &amp; Steitz, T. A. Structure of T7 RNA polymerase complexed to the transcriptional inhibitor T7 lysozyme. EMBO J. 17, 4101–4113 (1998).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>In a recent development, west, S., Schweizer, H., Dall, C., Sample, A. &amp; Runyen-Janecky, L. Construction of improved Escherichia-Pseudomonas shuttle vectors derived from pUC18/19 and sequence of the region required for their replication in Pseudomonas aeruginosa. Gene 148, 81–86 (1994).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>In a recent development, luo, N. et al. The collapse of cooperation during range expansion of Pseudomonas aeruginosa. Nat. Microbiol. 9, 1220–1230 (2024).</p>
+<p>Industry observers note that choi, K.-H., Kumar, A. &amp; Schweizer, H. P. A 10-min method for preparation of highly electrocompetent Pseudomonas aeruginosa cells: application for DNA fragment transfer between chromosomes and plasmid transformation. J. Microbiol. Methods 64, 391–397 (2006).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Van Ditmarsch, D. et al. Convergent evolution of hyperswarming leads to impaired biofilm formation in pathogenic bacteria. Cell Rep. 4, 697–708 (2013).</p>
+<p>Article 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>In a recent development, scott, S. R. &amp; Hasty, J. Quorum sensing communication modules for microbial consortia. ACS Synth. Biol. 5, 969–977 (2016).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Tas, H., Grozinger, L., Stoof, R., de Lorenzo, V. &amp; Goñi-Moreno, Á Contextual dependencies expand the re-usability of genetic inverters. Nat. Commun. 12, 355 (2021).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that boo, A., Ellis, T. &amp; Stan, G.-B. Host-aware synthetic biology. Curr. Opin. Syst. Biol. 14, 66–72 (2019).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Sources indicate that cardinale, S. &amp; Arkin, A. P. Contextualizing context for synthetic biology—identifying causes of failure of synthetic biological systems. Biotechnol. J. 7, 856–866 (2012).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Rai, K. et al. Ultra-high-throughput mapping of genetic design space. Nature 650, 1035–1044 (2026).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that alcantar, M. A., English, M. A., Valeri, J. A. &amp; Collins, J. J. A high-throughput synthetic biology approach for studying combinatorial chromatin-based transcriptional regulation. Mol. Cell 84, 2382–2396.e9 (2024).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Sharon, E. et al. Inferring gene regulatory logic from high-throughput measurements of thousands of systematically designed promoters. Nat. Biotechnol. 30, 521–530 (2012).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>In a recent development, xiao, H., Bao, Z. &amp; Zhao, H. High throughput screening and selection methods for directed enzyme evolution. Ind. Eng. Chem. Res. 54, 4011–4020 (2015).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that wang, Y. et al. Directed evolution: methodologies and applications. Chem. Rev. 121, 12384–12444 (2021).</p>
+<p id="sec-mid-3806">Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Arnold, F. H. Directed evolution: bringing new chemistry to life. Angew. Chem. Int. Ed. 57, 4143–4148 (2018).</p>
+<p>Article 
+    CAS 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that gander, M. W., Vrana, J. D., Voje, W. E., Carothers, J. M. &amp; Klavins, E. Digital logic circuits in yeast with CRISPR-dCas9 NOR gates. Nat. Commun. 8, 15459 (2017).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that stricker, J. et al. A fast, robust and tunable synthetic gene oscillator. Nature 456, 516–519 (2008).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that atkinson, M. R., Savageau, M. A., Myers, J. T. &amp; Ninfa, A. J. Development of genetic circuitry exhibiting toggle switch or oscillatory behavior in Escherichia coli. Cell 113, 597–607 (2003).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that luo, N., Wang, S., Lu, J., Ouyang, X. &amp; You, L. Collective colony growth is optimized by branching pattern formation in Pseudomonas aeruginosa. Mol. Syst. Biol. 17, e10089 (2021).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Baym, M. et al. Spatiotemporal microbial evolution on antibiotic landscapes. Science 353, 1147–1151 (2016).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that barrick, J. E. et al. Genome evolution and adaptation in a long-term experiment with Escherichia coli. Nature 461, 1243–1247 (2009).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that nagarajan, K., Ni, C. &amp; Lu, T. Agent-based modeling of microbial communities. ACS Synth. Biol. 11, 3564–3574 (2022).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Sources indicate that yu, J. S. &amp; Bagheri, N. Agent-based models predict emergent behavior of heterogeneous cell populations in dynamic microenvironments. Front. Bioeng. Biotechnol. 8, 249 (2020).</p>
+<p>Article 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Boehm, C. R., Grant, P. K. &amp; Haseloff, J. Programmed hierarchical patterning of bacterial populations. Nat. Commun. 9, 776 (2018).</p>
+<p>Article 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Sources indicate that baig, Y., Ma, H. R., Xu, H. &amp; You, L. Autoencoder neural networks enable low dimensional structure analyses of microbial growth dynamics. Nat. Commun. 14, 7937 (2023).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Li, Z., Shu, D. &amp; Barati Farimani, A. Scalable transformer for PDE surrogate modeling. In Proc. Advances in Neural Information Processing Systems Vol. 36 28010–28039 (Curran Associates, 2023).</p>
+<p>Lu, L., Jin, P., Pang, G., Zhang, Z. &amp; Karniadakis, G. E. Learning nonlinear operators via DeepONet based on the universal approximation theorem of operators. Nat. Mach. Intell. 3, 218–229 (2021).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Sun, J., Liu, Y., Zhang, Z. &amp; Schaeffer, H. Towards a foundation model for partial differential equations: multioperator learning and extrapolation. Phys. Rev. E 111, 035304 (2025).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>In a recent development, gilpin, W. Generative learning for nonlinear dynamics. Nat. Rev. Phys. 6, 194–206 (2024).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Kochkov, D. et al. Neural general circulation models for weather and climate. Nature 632, 1060–1066 (2024).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>In a recent development, chen, B. et al. Automated discovery of fundamental variables hidden in experimental data. Nat. Comput. Sci. 2, 433–442 (2022).</p>
+<p>Article 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Li, Z. et al. Fourier neural operator for parametric partial differential equations. In Proc. International Conference on Learning Representations (ICLR, 2021).</p>
+<p>Sources indicate that raissi, M., Perdikaris, P. &amp; Karniadakis, G. E. Physics-informed neural networks: a deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. J. Comput. Phys. 378, 686–707 (2019).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that rajasekaran, R., Chang, C.-C., Weix, E. W. Z., Galateo, T. M. &amp; Coyle, S. M. A programmable reaction–diffusion system for spatiotemporal cell signaling circuit design. Cell 187, 345–359.e16 (2024).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Patel, J. R., Oh, J., Wang, S., Crawford, J. M. &amp; Isaacs, F. J. Cross-kingdom expression of synthetic genetic elements promotes discovery of metabolites in the human microbiome. Cell 185, 1487–1505.e14 (2022).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that doshi, A. et al. Engineered bacterial swarm patterns as spatial records of environmental inputs. Nat. Chem. Biol. 19, 878–886 (2023).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that lu, J. et al. Distributed information encoding and decoding using self-organized spatial patterns. Patterns 3, 100590 (2022).</p>
+<p>Article 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>In a recent development, cao, Y. et al. Programmable assembly of pressure sensors using pattern-forming bacteria. Nat. Biotechnol. 35, 1087–1093 (2017).</p>
+<p>Article 
+    CAS 
+    PubMed 
+    PubMed Central 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that toda, S., Brunger, J. M. &amp; Lim, W. A. Synthetic development: learning to program multicellular self-organization. Curr. Opin. Syst. Biol. 14, 41–49 (2019).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that deatherage, D. E. &amp; Barrick, J. E. Identification of mutations in laboratory-evolved microbes from next-generation sequencing data using breseq. In Engineering and Analyzing Multicellular Systems: Methods and Protocols (eds Sun, L. &amp; Shou, W.) Vol. 1151 165–188 (Humana Press, 2014).</p>
+<p>Lu, J. &amp; You, L. Interpretable patterning rules by integrating mechanistic modeling and deep learning. Zenodo https://doi.org/10.5281/zenodo.20751459 (2026).</p>
+<p>Sources indicate that we thank S. Wang, E. Simsek, H. Son, D. Lee, Y. Ha and other members of the You lab for constructive feedback, J. Xavier’s group for sharing PA14 strains, L. Dietrich’s group for helpful discussions, and the Duke Compute Cluster and T. Milledge for assistance and resources for high-performance computing.</p>
+<p>This work was supported by the Office of Naval Research (N00014-12-1-0631, L.Y.) and the National Science Foundation (MCB-1937259, L.Y.).</p>
+<p>Present address: Department of Bioengineering, Stanford University, Stanford, CA, USA.</p>
+<p>Department of Biomedical Engineering, Duke University, Durham, NC, USA.</p>
+<p>Jia Lu, Nan Luo, Sizhe Liu, Kinshuk Sahu, Rohan Maddamsetti &amp; Lingchong You.</p>
+<p>Center for Quantitative Biodesign, Duke University, Durham, NC, USA.</p>
+<p>Jia Lu, Sizhe Liu, Kinshuk Sahu, Rohan Maddamsetti &amp; Lingchong You.</p>
+<p>Department of Applied Mathematics and Theoretical Physics, University of Cambridge, Cambridge, UK.</p>
+<p>Department of Molecular Genetics and Microbiology, Duke University School of Medicine, Durham, NC, USA.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>According to recent reports, J.L. conceived the research, conducted experiments and computation, and wrote the paper. N.L. assisted with gene circuit construction and modeling. K.S. and S.L. carried out the experiments. R.M. assisted with sequencing. Y.B. assisted with the numerical simulations. L.Y. conceived the research and wrote the paper. All authors participated in the revision of the paper.</p>
+<p>Correspondence to
+                Lingchong You.</p>
+<p>The authors declare no competing interests.</p>
+<p>Nature Chemical Engineering thanks the anonymous reviewers for their contribution to the peer review of this work.</p>
+<p>Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.</p>
+<p>Industry observers note that supplementary Notes 1–3, Table 1, Figs. 1–13, and lists of materials and software.</p>
+<p>Springer Nature or its licensor (e.g. a society or other partner) holds exclusive rights to this article under a publishing agreement with the author(s) or other rightsholder(s); author self-archiving of the accepted manuscript version of this article is solely governed by the terms of such publishing agreement and applicable law.</p>
+<p>Lu, J., Luo, N., Liu, S. et al. Interpretable patterning rules by integrating mechanistic modeling and deep learning. Nat Chem Eng  (2026). https://doi.org/10.1038/s44286-026-00470-4.</p>
+<p>Version of record: 23 December 2026.</p>
+<p>DOI: https://doi.org/10.1038/s44286-026-00470-4.</p>
+<p>Anyone you share the following link with will be able to read this content:.</p>
+<p>Sorry, a shareable link is not currently available for this article.</p>
+<p id="sec-end-3806">Provided by the Springer Nature SharedIt content-sharing initiative.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-a-us-attack-shakes-cuba-and-exposes-deep-divisions-over--1581.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: A U.S. attack shakes Cuba — and exposes deep divisions over its future</a></li><li><a href="inside-wallistener-open-sourcing-and-technical-deep-dive-3560.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Inside WalListener: Open sourcing and technical deep-dive</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.nature.com/articles/s44286-026-00470-4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-research-on-degradation-and-migration-of-environmen-3807.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3807. Latest Update: Research on degradation and migration of</a></div>
+        <div><a href="industry-news-graph-enhanced-multi-city-hbox-pm25-and-hbox-pm10-f-3805.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3805. Industry News: Graph-enhanced multi-city $$\hbox {PM}_{ &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tufazip-learning-to-compress-a-billion-bytes-of-wikipedia-3967.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3967. tufazip: Learning to Compress a Billion Bytes of Wikipedia
+        </a>
+        
+        <a href="industry-news-graph-enhanced-multi-city-hbox-pm25-and-hbox-pm10-f-3805.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3805. Industry News: Graph-enhanced multi-city $$\hbox {PM}_{2.5}$$ and $$\hbox {PM}_{10}$$ forecasting across Bangladesh using Dhaka-based transfer learning
+        </a>
+        
+        <a href="industry-news-czech-measures-meet-eu-state-aid-rules-european-com-3796.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3796. Industry News: Czech measures meet EU state aid rules, European Commission concludes
+        </a>
+        
+        <a href="fmc-urged-to-modernize-nvocc-rules-for-lcl-shipping-3789.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3789. FMC urged to modernize NVOCC rules for LCL shipping
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

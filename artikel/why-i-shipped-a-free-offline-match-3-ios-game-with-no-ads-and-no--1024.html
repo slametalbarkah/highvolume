@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why I shipped a free offline match-3 iOS game with no ads and no energy bar</title>
+    <meta name="description" content="Most mobile match-3 games feel like a slot machine wrapped around a countdown timer. You play for five minutes, run out of lives, watch a 30-second ad for ">
+    <meta name="keywords" content="shipped, free, offline, match, game, energy">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/why-i-shipped-a-free-offline-match-3-ios-game-with-no-ads-and-no--1024.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Why I shipped a free offline match-3 iOS game with no ads and no energy bar">
+    <meta property="og:description" content="Most mobile match-3 games feel like a slot machine wrapped around a countdown timer. You play for five minutes, run out of lives, watch a 30-second ad for ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fr3zg6pad1hodpsuc981i.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/why-i-shipped-a-free-offline-match-3-ios-game-with-no-ads-and-no--1024.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T17:59:36+07:00">
+    <meta name="pubdate" content="2026-12-31T17:55:33+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Why I shipped a free offline match-3 iOS game with no ads and no energy bar", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fr3zg6pad1hodpsuc981i.jpg"], "datePublished": "2026-12-31T17:55:33+07:00", "dateModified": "2026-12-31T17:59:36+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/why-i-shipped-a-free-offline-match-3-ios-game-with-no-ads-and-no--1024.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Why I shipped a free offline match-3 iOS game with no ads and no energy bar", "item": "https://slametalbarkah.github.io/highvolume/artikel/why-i-shipped-a-free-offline-match-3-ios-game-with-no-ads-and-no--1024.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Why I shipped a free offline match-3 iOS game with no ads and no energy bar?", "acceptedAnswer": {"@type": "Answer", "text": "Most mobile match-3 games feel like a slot machine wrapped around a countdown timer. You play for five minutes, run out of lives, watch a 30-second ad for a fake game, and close the app annoyed."}}, {"@type": "Question", "name": "What are the key details about Why I shipped a free offline match-3 iOS game with no ads and no energy bar?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that I wanted something I would actually open on a flight or before bed. So on December 24, I shipped Atelier Match: Wardrobe, a free offline iOS match-3 game built in SwiftUI. No ads, no in-app purchases, no energy bar, and no network calls at all."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-31T17:55:33+07:00">
+    <meta property="article:modified_time" content="2026-12-31T17:59:36+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Why I shipped a free offline match-3 iOS game with no ads and no energy bar">
+    <meta name="twitter:description" content="Most mobile match-3 games feel like a slot machine wrapped around a countdown timer. You play for five minutes, run out of lives, watch a 30-second ad for ">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fr3zg6pad1hodpsuc981i.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Why I shipped a free offline match-3 iOS game with no ads and no energy bar</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 <time datetime="2026-12-31T17:55:33+07:00">31 Dec 2026, 17:55 (1 hour ago)</time> &bull; ⏱️ 3 min read (699 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Why I shipped a free offline match-3 iOS game with no ads and no energy bar%20https://slametalbarkah.github.io/highvolume/artikel/why-i-shipped-a-free-offline-match-3-ios-game-with-no-ads-and-no--1024.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Why I shipped a free offline match-3 iOS game with no ads and no energy bar&url=https://slametalbarkah.github.io/highvolume/artikel/why-i-shipped-a-free-offline-match-3-ios-game-with-no-ads-and-no--1024.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Most mobile match-3 games feel like a slot machine wrapped around a countdown timer.</li><li style='margin-bottom:6px;'>Industry observers note that I wanted something I would actually open on a flight or before bed.</li><li style='margin-bottom:6px;'>Here is what went into building it as a solo developer, what worked, and a few tradeoffs I had to live with.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1024"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1024"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1024"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Why I shipped a free offline match-3 iOS game with no ads and no energy bar" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fr3zg6pad1hodpsuc981i.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1024">Most mobile match-3 games feel like a slot machine wrapped around a countdown timer. You play for five minutes, run out of lives, watch a 30-second ad for a fake game, and close the app annoyed.</p>
+<p>Industry observers note that I wanted something I would actually open on a flight or before bed. So on December 24, I shipped Atelier Match: Wardrobe, a free offline iOS match-3 game built in SwiftUI. No ads, no in-app purchases, no energy bar, and no network calls at all.</p>
+<p>Here is what went into building it as a solo developer, what worked, and a few tradeoffs I had to live with.</p>
+<p>Cutting out ads and IAP also simplified the codebase more than I expected.</p>
+<p>There are no ad SDKs, no analytics wrappers, no receipt validation, and no remote config flags to keep in sync. Everything lives on the device. The game targets iOS 17.0+, runs cleanly in airplane mode, and opens straight into the board without a loading spinner waiting on a server.</p>
+<p>According to recent reports, the downside is obvious: there is no live-ops dial to tweak difficulty after launch without shipping an app update. That forced me to playtest all 81 levels across 9 chapters carefully before submitting version 1.0 to the App Store, instead of telling myself I would rebalance level 47 later from a dashboard.</p>
+<p>Recent findings suggest that if I were making an action game with physics and heavy particle systems, I wouldn't touch SwiftUI for the main loop. For a turn-based watercolor puzzle game with a wardrobe flat-lay board, SwiftUI was a surprisingly good fit.</p>
+<p>According to recent reports, most of the app is really layout, state transitions, and crisp 2D artwork. Building the board, chapter progression, daily challenge (which unlocks after level 9), and the styling board in one SwiftUI codebase meant I didn't have to bridge a game engine with native iOS UI.</p>
+<p id="sec-mid-1024">Sources indicate that where I had to be careful was feel. Match-3 games live or die on pacing: how fast tiles snap, how clearly a match reads, and whether the audio matches the visual rhythm. Pairing subtle tile motion with original piano music did a lot more for the mood than flashy effects would have.</p>
+<p>Standard match-3 games push you forward with higher scores or louder explosions. I wanted the reward to feel calmer.</p>
+<p>In a recent development, as you clear the 81 levels, you unlock 54 watercolor wardrobe pieces: scarves, handbags, perfume bottles, dresses, and accessories. You can arrange them on a flat-lay styling board and save up to three outfits.</p>
+<p>I'm a solo developer, not a trained illustrator, so I used AI tools to assist with both coding and generating the initial watercolor art assets. That part wasn't magic. Raw generated assets drift in palette, lighting, and line weight almost immediately. Getting 54 items to look like they belong on the same linen table took a lot of manual curation, rejection, and cleanup. I'm glad I kept the scope to 54 pieces instead of trying to ship 200.</p>
+<p>It has been revealed that one small thing I learned while getting the game out: an App Store link alone is rough to share in communities or with reviewers. People want to see 30 seconds of real gameplay with sound before they install anything.</p>
+<p>I recorded a short gameplay clip on my iPhone, compressed it down to about 5 MB for the web, and put up a simple page at jumpfde.dev/fashion-match-3 alongside the App Store page. Having a fast page with the video right at the top made every directory submission and press pitch much easier.</p>
+<p>Right now I'm watching how players actually move through the first few chapters and gathering feedback from early iOS players. Since it's a side project with zero monetization pressure, I'm in no rush to bolt on timers or popups.</p>
+<p id="sec-end-1024">If you want to try a quiet offline puzzle game on your next flight, you can check out the gameplay clip on the Atelier Match: Wardrobe page or grab it directly on the App Store. Happy to answer questions about building a small puzzle game in SwiftUI or handling the art pipeline solo.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-show-hn-tinytalk-free-offline-dictation-for-mac-1050.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Show HN: TinyTalk – free, offline dictation for Mac</a></li><li><a href="playstation-plus-subscribers-can-officially-get-a-bonus-free-game-2472.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">PlayStation Plus Subscribers Can Officially Get A Bonus Free Game In January</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/jumpfde/why-i-shipped-a-free-offline-match-3-ios-game-with-no-ads-and-no-energy-bar-7k3" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="sanjay-raut-calls-for-review-of-books-on-chhatrapati-sambhaji-mah-2738.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2738. Sanjay Raut calls for review of books on Chhatrapati Sa</a></div>
+        <div><a href="tech-report-java-fundamentals-static-non-static-constructors-and--1028.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1028. Tech Report: Java Fundamentals: Static, Non-Static, Con &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="xbox-gamers-have-until-january-7-to-play-huge-2026-open-world-rpg-2488.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2488. Xbox Gamers Have Until January 7 To Play Huge 2026 Open-World RPG Free Without Game Pass
+        </a>
+        
+        <a href="playstation-plus-subscribers-can-officially-get-a-bonus-free-game-2472.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2472. PlayStation Plus Subscribers Can Officially Get A Bonus Free Game In January
+        </a>
+        
+        <a href="breaking-show-hn-tinytalk-free-offline-dictation-for-mac-1050.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1050. Breaking: Show HN: TinyTalk – free, offline dictation for Mac
+        </a>
+        
+        <a href="breaking-free-tool-gives-nvidia-rtx-20-series-and-16-series-cards-958.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #958. Breaking: Free tool gives Nvidia RTX 20-series and 16-series cards the Resizable BAR support Nvidia never did — RTX 2070 owner reports 17% higher FPS in Dead Space remake after driver tweaks
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

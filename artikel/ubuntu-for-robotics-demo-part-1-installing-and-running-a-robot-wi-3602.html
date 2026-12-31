@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubuntu for robotics demo part 1: installing and running a robot with ROS &#038; snaps</title>
+    <meta name="description" content="According to recent reports, ubuntu has long been the base operating system for robotics. It is the primary target platform for ROS, a widely used robotics">
+    <meta name="keywords" content="ubuntu, robotics, demo, part, installing, running">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-wi-3602.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Ubuntu for robotics demo part 1: installing and running a robot with ROS &#038; snaps">
+    <meta property="og:description" content="According to recent reports, ubuntu has long been the base operating system for robotics. It is the primary target platform for ROS, a widely used robotics">
+    <meta property="og:image" content="https://ubuntu.com/wp-content/uploads/863a/Installing_and_running_a_robot_with_ROS_and_snaps.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-wi-3602.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:21:28+07:00">
+    <meta name="pubdate" content="2026-12-07T16:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ubuntu for robotics demo part 1: installing and running a robot with ROS &#038; snaps", "image": ["https://ubuntu.com/wp-content/uploads/863a/Installing_and_running_a_robot_with_ROS_and_snaps.png"], "datePublished": "2026-12-07T16:00:00+07:00", "dateModified": "2026-12-31T18:21:28+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-wi-3602.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/highvolume/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Ubuntu for robotics demo part 1: installing and running a robot with ROS &#038; snaps", "item": "https://slametalbarkah.github.io/highvolume/artikel/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-wi-3602.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Ubuntu for robotics demo part 1: installing and running a robot with ROS &#038; ?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, ubuntu has long been the base operating system for robotics. It is the primary target platform for ROS, a widely used robotics framework with more than 1.3 million unique users, that synchronizes its own releases directly with Ubuntu LTS. Ubuntu is often the number one c"}}, {"@type": "Question", "name": "What are the key details about Ubuntu for robotics demo part 1: installing and running a robot with ROS &#038; ?", "acceptedAnswer": {"@type": "Answer", "text": "In order to demonstrate how you can move from prototype to production, we’ve created a walkthrough using a leader follower setup with two affordable SO-101 robotics arms. This kind of setup is often used to gather real-world data on a specific task. With a skilled operator, we can collect valuable d"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-07T16:00:00+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:21:28+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ubuntu for robotics demo part 1: installing and running a robot with ROS &#038; snaps">
+    <meta name="twitter:description" content="According to recent reports, ubuntu has long been the base operating system for robotics. It is the primary target platform for ROS, a widely used robotics">
+    <meta name="twitter:image" content="https://ubuntu.com/wp-content/uploads/863a/Installing_and_running_a_robot_with_ROS_and_snaps.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Ubuntu for robotics demo part 1: installing and running a robot with ROS &#038; snaps</h1>
+        <div class="meta-line">🌐 Source: <strong>Ubuntu</strong> &bull; 📅 <time datetime="2026-12-07T16:00:00+07:00">07 Dec 2026, 16:00 (24 days ago)</time> &bull; ⏱️ 7 min read (1470 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Ubuntu for robotics demo part 1: installing and running a robot with ROS &#038; snaps%20https://slametalbarkah.github.io/highvolume/artikel/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-wi-3602.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Ubuntu for robotics demo part 1: installing and running a robot with ROS &#038; snaps&url=https://slametalbarkah.github.io/highvolume/artikel/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-wi-3602.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, ubuntu has long been the base operating system for robotics.</li><li style='margin-bottom:6px;'>In order to demonstrate how you can move from prototype to production, we’ve created a walkthrough using a leader follower setup with two affordable SO-101 robotics arms.</li><li style='margin-bottom:6px;'>In this first part, we install the necessary drivers and software to run the two arms.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3602"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3602"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3602"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Ubuntu for robotics demo part 1: installing and running a robot with ROS &amp;#038; snaps" loading="lazy" src="https://ubuntu.com/wp-content/uploads/863a/Installing_and_running_a_robot_with_ROS_and_snaps.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3602">According to recent reports, ubuntu has long been the base operating system for robotics. It is the primary target platform for ROS, a widely used robotics framework with more than 1.3 million unique users, that synchronizes its own releases directly with Ubuntu LTS. Ubuntu is often the number one choice as a prototyping and development platform for robots, but its capabilities goes beyond this initial stage. Indeed, Ubuntu can support scaling to production and commercializing robotics products. Long-term support, CRA compliance and remote operations can be handled by combining Ubuntu Pro (Canonical’s comprehensive subscription for open source security and support) with the snap ecosystem.</p>
+<p>In order to demonstrate how you can move from prototype to production, we’ve created a walkthrough using a leader follower setup with two affordable SO-101 robotics arms. This kind of setup is often used to gather real-world data on a specific task. With a skilled operator, we can collect valuable data to have the robot arm learn how to perform a task on its own after a few demonstrations.</p>
+<p>In this first part, we install the necessary drivers and software to run the two arms. Using the power of our ROS snaps, we demonstrate how to set up a full working system using Ubuntu and ROS. This can be installed on a laptop or one of our partners’ certified hardware boards.</p>
+<p>Want to see this setup in action?</p>
+<p>Check out our full video demonstration on YouTube.</p>
+<p>It has been revealed that building a robot prototype in the lab is exciting. Shipping that same software stack to hundreds of machines in the field is where most robotics teams hit a wall. Keeping them reliable, secure, and up to date over a multi-year lifecycle presents an even bigger challenge.</p>
+<p>It has been revealed that in a typical robotics workflow, the gap between a working prototype and a commercial product is filled with custom golden images, hand-built colcon workspaces, conflicting system dependencies, and fragile bash scripts. When a field engineer needs to set up a new unit or patch a single controller node, they often end up rebuilding half the workspace or pulling down multi-gigabyte container images over an unstable factory Wi-Fi connection.</p>
+<p>Industry observers note that instead of treating the robot as a single monolithic workspace, we can break the architecture down into modular, self-contained snaps. Snaps are containerized, self-contained software packages for Linux that bundle an application and all its dependencies into a strictly confined, transactionally updatable unit. In the Robotics context, each snap packages a specific function alongside its exact ROS 2 dependencies. This means you need zero source compilation and zero rosdep wrangling on the target machine.</p>
+<p>For our teleoperation setup, the core stack is divided into independent components:.</p>
+<p>To reproduce the setup, make sure your two SO-101 arms are assembled and calibrated before diving into the software installation (you can follow the standard LeRobot SO-101 guide for physical assembly and motor calibration). Once plugged into your laptop or compute board via USB, you only need a clean Ubuntu installation. No pre-installed ROS environment is required.</p>
+<p>For an OEM scaling up manufacturing or setting up a data-collection farm with dozens of teleoperation stations, provisioning time matters. You don’t want technicians spending hours compiling drivers on every single station.</p>
+<p>Because snaps package all required libraries and runtime dependencies, bringing up the hardware driver layer on a fresh Ubuntu machine takes a single command:.</p>
+<p>Behind the scenes, this installs the hardware controller and registers it as a background service managed by systemd. If the robot reboots or a power cycle occurs on the factory floor, the driver stack comes up automatically in a known, reproducible state.</p>
+<p>Sources indicate that in many early-stage robotics projects, applications are given blanket root privileges or run inside privileged containers (–privileged) just to talk to a serial bus or a USB sensor. For a commercial robot operating around humans, that is a significant security and compliance risk: a compromised node shouldn’t have unrestricted access to the host OS or other hardware peripherals.</p>
+<p>Snaps run under strict confinement by default. Each application is isolated in its own sandbox and can only access hardware or system resources that you explicitly grant through snap interfaces. To allow our driver snap to talk to the serial bus servos of the SO-101 arms, we explicitly connect its serial-port plugs:.</p>
+<p id="sec-mid-3602">(Note: Depending on your udev setup, you can also bind specific serial port slots so that only the designated driver can touch the motor bus.).</p>
+<p>Industry observers note that every physical robot has slight hardware variations, from calibration offsets to how USB devices enumerate (/dev/ttyACM0 vs /dev/ttyACM1). In traditional ROS deployments, technicians often SSH into the robot to edit .yaml or .launch.py files directly inside the workspace. The problem hits as soon as you try to ship a software enhancement: local edits either trigger merge conflicts or get wiped out by the latest image.</p>
+<p>Snaps solve this by strictly separating immutable application code from mutable configuration data. Because the snap itself is read-only, updating the software never conflicts with local settings, and per-robot configurations persist cleanly across Over-The-Air (OTA) updates and rollbacks.</p>
+<p>Recent findings suggest that depending on the complexity of your robot, you can handle configuration in a few ways (such as making specific ROS config files overwritable in user data, bundling them in a separate configuration content snap, or pulling them from a central server). For key runtime parameters like our serial ports, snaps also expose a built-in key-value API (snap set and snap get) that can be called from the CLI or an automated fleet management tool like Landscape.</p>
+<p>Note that Linux dynamically assigns /dev/ttyACM* ports at boot, which can swap your leader and follower arms across reboots. To guarantee consistent device mapping, we recommend binding each arm’s USB-to-serial adapter to a persistent symlink using udev rules before configuring the snap (/dev/ttyACM_leader and /dev/ttyACM_follower for example).</p>
+<p>If you do so, point the snap to your persistent ports and restart (if not use /dev/ttyACM0 and /dev/ttyACM1 instead):.</p>
+<p>As a robotics organization evolves its product, different customers and various stages of the workflow require different capabilities. During data collection, you need human-in-the-loop teleoperation. Later in deployment, you might swap teleoperation for an autonomous policy while keeping the exact same hardware bringup layer underneath.</p>
+<p>Industry observers note that because our architecture is modular, adding teleoperation doesn’t require touching or recompiling the hardware driver. We install the teleoperation node as its own independent snap:.</p>
+<p>Once installed, so101-teleop starts listening to the leader arm’s joint states published by so101-bringup and streams position commands back to the follower arm. Grab the leader arm and move it by hand, and you will see the follower arm mirror your motions immediately.</p>
+<p>Recent findings suggest that if you ever need to push a bug fix to the teleoperation logic or roll back a bad enhancement, snap refresh and snap revert handle it transactionally for so101-teleop alone. The underlying hardware drivers in so101-bringup remain untouched.</p>
+<p>A common headache during bringup and field maintenance is inspecting what the robot is doing under the hood. In production, robots typically run a minimal, headless Ubuntu Server image to keep the system lean and deterministic—meaning GUI tools like RViz or PlotJuggler aren’t installed on the robot. Meanwhile, when a field technician plugs in a laptop to diagnose an glitch, you don’t want them spending half an hour setting up APT repositories, installing a full ros-desktop distribution, or compiling visualization plugins just to check a joint curve.</p>
+<p>Because Canonical packages standard ROS 2 developer tools as standalone snaps, any Ubuntu laptop can be turned into a diagnostic station in seconds, without installing ROS 2 on the host OS, by pulling the channel that matches your robot’s ROS distribution:.</p>
+<p>If you need to run these tools temporarily you can just use snap remove to cleanly strip them back out with all their dependencies, leaving your base OS completely untouched.</p>
+<p>Recent findings suggest that in just a few commands, we went from a clean Ubuntu installation to a working, modular leader-follower robotic system without cloning a single repository or compiling a workspace. More importantly, we built it using an architecture that scales: confined hardware access, clean configuration management, and independent, transactional software modules.</p>
+<p>Getting a teleoperated setup running on a single workbench is only the first step, though. How do you safely test latest capabilities, like a protective stop, and roll out updates across a fleet of robots without manual intervention?</p>
+<p id="sec-end-3602">In Part 2, we will expand this modular architecture without modifying a single line of our existing bringup or teleop snaps. We will introduce a dedicated protective-stop safety layer (so101-safety) from the edge channel, validate it on our robot, and show how to scale software deployments and monitor fleet health across a QA fleet using Canonical Landscape.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="ubuntu-for-robotics-demo-part-2-how-to-manage-robot-fleets-and-up-3566.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Ubuntu for robotics demo part 2: how to manage robot fleets and updates on Ubuntu</a></li><li><a href="disaggregated-routing-with-sonic-and-vpp-lab-demo-and-performance-3587.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Disaggregated Routing with SONiC and VPP: Lab Demo and Performance Insights – Part Two</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://ubuntu.com//blog/ubuntu-for-robotics-demo-part-1-installing-and-running-a-robot-with-ros-snaps" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="kyrgios-denies-cash-claims-of-misogynistic-abuse-1403.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1403. Kyrgios denies Cash claims of misogynistic abuse</a></div>
+        <div><a href="avent-of-tinygo-goinline-3937.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3937. Avent of TinyGo: //go:inline &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ubuntu-for-robotics-demo-part-2-how-to-manage-robot-fleets-and-up-3566.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3566. Ubuntu for robotics demo part 2: how to manage robot fleets and updates on Ubuntu
+        </a>
+        
+        <a href="snap-your-robots-ros-2-lyrical-apps-on-core26-3615.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3615. Snap your robot’s ROS 2 Lyrical apps on core26
+        </a>
+        
+        <a href="disaggregated-routing-with-sonic-and-vpp-lab-demo-and-performance-3587.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3587. Disaggregated Routing with SONiC and VPP: Lab Demo and Performance Insights – Part Two
+        </a>
+        
+        <a href="tech-report-maxim-burgerhout-running-rhel-10-on-raspberry-pi-4b-m-3983.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3983. Tech Report: Maxim Burgerhout: Running RHEL 10 on Raspberry Pi 4b machines: why?
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

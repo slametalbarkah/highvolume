@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convex order for sums of consecutive antichain sizes under rowmotion</title>
+    <meta name="description" content="Let $2\leq a\leq b$, $n=a+b$, and consider the posets $$ R=[a]\times[b],\qquad T=\{(i,j)\in\mathbb Z^2:1\leq i\leq a,\ i\leq j\leq n-i\}, $$ ordered compon">
+    <meta name="keywords" content="convex, order, sums, consecutive, antichain, sizes">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/convex-order-for-sums-of-consecutive-antichain-sizes-under-rowmot-3874.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Convex order for sums of consecutive antichain sizes under rowmotion">
+    <meta property="og:description" content="Let $2\leq a\leq b$, $n=a+b$, and consider the posets $$ R=[a]\times[b],\qquad T=\{(i,j)\in\mathbb Z^2:1\leq i\leq a,\ i\leq j\leq n-i\}, $$ ordered compon">
+    <meta property="og:image" content="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/convex-order-for-sums-of-consecutive-antichain-sizes-under-rowmot-3874.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:35:31+07:00">
+    <meta name="pubdate" content="2026-12-31T00:33:51+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Convex order for sums of consecutive antichain sizes under rowmotion", "image": ["https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff"], "datePublished": "2026-12-31T00:33:51+07:00", "dateModified": "2026-12-31T18:35:31+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/convex-order-for-sums-of-consecutive-antichain-sizes-under-rowmot-3874.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Convex order for sums of consecutive antichain sizes under rowmotion", "item": "https://slametalbarkah.github.io/highvolume/artikel/convex-order-for-sums-of-consecutive-antichain-sizes-under-rowmot-3874.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Convex order for sums of consecutive antichain sizes under rowmotion?", "acceptedAnswer": {"@type": "Answer", "text": "Let $2\\leq a\\leq b$, $n=a+b$, and consider the posets\n$$\nR=[a]\\times[b],\\qquad\nT=\\{(i,j)\\in\\mathbb Z^2:1\\leq i\\leq a,\\ i\\leq j\\leq n-i\\},\n$$\nordered componentwise."}}, {"@type": "Question", "name": "What are the key details about Convex order for sums of consecutive antichain sizes under rowmotion?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that write $\\mathcal A(P)$ for the set of antichains of $P$ and\n$\\rho(A)=\\min(P\\setminus\\downarrow A)$. Put\n$$\nS_{P,k}(A)=\\sum_{t=0}^{k-1}|\\rho^t A|,\n\\qquad\nF_{P,k}(q)=\\sum_{A\\in\\mathcal A(P)}q^{S_{P,k}(A)}. $$."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-31T00:33:51+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:35:31+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Convex order for sums of consecutive antichain sizes under rowmotion">
+    <meta name="twitter:description" content="Let $2\leq a\leq b$, $n=a+b$, and consider the posets $$ R=[a]\times[b],\qquad T=\{(i,j)\in\mathbb Z^2:1\leq i\leq a,\ i\leq j\leq n-i\}, $$ ordered compon">
+    <meta name="twitter:image" content="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Convex order for sums of consecutive antichain sizes under rowmotion</h1>
+        <div class="meta-line">🌐 Source: <strong>Mathoverflow</strong> &bull; 📅 <time datetime="2026-12-31T00:33:51+07:00">31 Dec 2026, 00:33 (19 hours ago)</time> &bull; ⏱️ 2 min read (444 words, 📖 Standard, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Convex order for sums of consecutive antichain sizes under rowmotion%20https://slametalbarkah.github.io/highvolume/artikel/convex-order-for-sums-of-consecutive-antichain-sizes-under-rowmot-3874.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Convex order for sums of consecutive antichain sizes under rowmotion&url=https://slametalbarkah.github.io/highvolume/artikel/convex-order-for-sums-of-consecutive-antichain-sizes-under-rowmot-3874.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Let $2\leq a\leq b$, $n=a+b$, and consider the posets
+$$
+R=[a]\times[b],\qquad
+T=\{(i,j)\in\mathbb Z^2:1\leq i\leq a,\ i\leq j\leq n-i\},
+$$
+ordered componentwise.</li><li style='margin-bottom:6px;'>Recent findings suggest that write $\mathcal A(P)$ for the set of antichains of $P$ and
+$\rho(A)=\min(P\setminus\downarrow A)$.</li><li style='margin-bottom:6px;'>The two posets have the same antichain enumerator
+$$
+F_{R,1}(q)=F_{T,1}(q)
+=\sum_{r=0}^a\binom ar\binom br q^r.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3874"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3874"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3874"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Convex order for sums of consecutive antichain sizes under rowmotion" loading="lazy" src="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3874">Let $2\leq a\leq b$, $n=a+b$, and consider the posets
+$$
+R=[a]\times[b],\qquad
+T=\{(i,j)\in\mathbb Z^2:1\leq i\leq a,\ i\leq j\leq n-i\},
+$$
+ordered componentwise.</p>
+<p>Recent findings suggest that write $\mathcal A(P)$ for the set of antichains of $P$ and
+$\rho(A)=\min(P\setminus\downarrow A)$. Put
+$$
+S_{P,k}(A)=\sum_{t=0}^{k-1}|\rho^t A|,
+\qquad
+F_{P,k}(q)=\sum_{A\in\mathcal A(P)}q^{S_{P,k}(A)}. $$.</p>
+<p>The two posets have the same antichain enumerator
+$$
+F_{R,1}(q)=F_{T,1}(q)
+=\sum_{r=0}^a\binom ar\binom br q^r. $$
+Moreover, $\rho^n=\mathrm{id}$ and $S_{P,n}\equiv ab$ for both
+posets, by Propp–Roby,
+Dao et al. and
+He, the latter
+settling the rectangle–trapezoid orbit-sum assertion of
+Hopkins's Conjecture 4.9.</p>
+<p>In a recent development, question. For $1\leq k\leq n$, is
+$$
+H_k(q):=\frac{F_{R,k}(q)-F_{T,k}(q)}{(1-q)^2}
+\in\mathbb Z_{\geq0}[q]
+$$
+with $H_k=0$ precisely for $k\in\{1,n-1,n\}$?</p>
+<p>In other words, under the respective uniform measures, is
+$$
+\mathbb E[\varphi(S_{T,k})]
+\leq\mathbb E[\varphi(S_{R,k})]
+$$
+for every convex $\varphi:\mathbb R\to\mathbb R$,
+with equality for all such $\varphi$ precisely when
+$k\in\{1,n-1,n\}$?</p>
+<p>It fails orbitwise. For $a=b=4$, the unique orbits of length
+four have respective cardinality sequences
+$(2,2,2,2)$ and $(1,2,2,3)$. Their contribution to $H_2$
+is $-q^3$, whereas
+$$
+H_2=q+3q^2+7q^3+3q^4+q^5. $$.</p>
+<p id="sec-mid-3874">It has been revealed that remark. I include a short telescoping derivation of the
+orbit sum from He's middle-column theorem, as it may be useful
+for the question above.</p>
+<p>Put $d=b-a$ and $p(j)=n-j-d\mathbf1_{\{j\leq a\}}$. For $A\in\mathcal A(T)$ let $m$ be its largest row index
+(zero if empty), and let $\delta(A),c(A)$ indicate occupation
+of the diagonal and column $a$, respectively. Set
+$$
+V(A)=\sum_{(i,j)\in A}(p(j)+1-i)-(a-m)\delta(A). $$.</p>
+<p>Writing $A=\{(i_\ell,j_\ell)\}_{\ell=1}^r$ with
+$0=i_0
+In particular, when $a=b$,
+$$
+2S_{T,k}(A)-ka=V(A)-V(\rho^k A). $$
+Added. My question is basically asking whether large and small antichains tend to cluster more under rowmotion on the rectangle than on the trapezoid, resulting in a larger variance of the sum of consecutive antichain sizes, even though both posets have exactly the same number of antichains of each size. $\begingroup$
+I am not aware of the He reference and the link you supply indicates it was removed from Zenodo. $\endgroup$
+
+Sam Hopkins
+– 
+                        Sam Hopkins
+♦ 
+2026-12-30 17:38:37 +00:00
+
+Commented
+17 hours ago
+$\begingroup$
+@SamHopkins: Fixed the link. $\endgroup$
+
+Tony Lee
+– 
+                        Tony Lee
+
+2026-12-30 17:46:15 +00:00
+
+Commented
+17 hours ago
+Find the answer to your question by asking. See similar questions with these tags. Developer Story update: more sources and more control.</p>
+<p>Sources indicate that in particular, when $a=b$,
+$$
+2S_{T,k}(A)-ka=V(A)-V(\rho^k A). $$.</p>
+<p>Added. My question is basically asking whether large and small antichains tend to cluster more under rowmotion on the rectangle than on the trapezoid, resulting in a larger variance of the sum of consecutive antichain sizes, even though both posets have exactly the same number of antichains of each size.</p>
+<p>Find the answer to your question by asking.</p>
+<p id="sec-end-3874">See similar questions with these tags.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="cork-limerick-tipperary-and-waterford-under-yellow-snow-and-ice-w-2589.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Cork, Limerick, Tipperary and Waterford under yellow snow and ice warning</a></li><li><a href="3-stocks-under-10-with-10x-potential-by-2035-3094.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">3 Stocks Under $10 With 10X Potential by 2035</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://mathoverflow.net/questions/521121/convex-order-for-sums-of-consecutive-antichain-sizes-under-rowmotion" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-cisa-urges-immediate-patching-of-seven-exploited-vulnera-2062.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2062. Breaking: CISA Urges Immediate Patching of Seven Exploi</a></div>
+        <div><a href="breaking-us-senate-pro-israel-hawk-john-fetterman-lands-critical--2826.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #2826. Breaking: US Senate: Pro-Israel hawk John Fetterman lan &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="whats-under-vlcs-santa-hat-3884.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3884. What's under VLC's Santa Hat?
+        </a>
+        
+        <a href="how-to-audit-any-page-in-under-3-minutes-with-seoquake-3818.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3818. How to Audit Any Page in Under 3 Minutes with SEOquake
+        </a>
+        
+        <a href="breaking-construction-of-innovative-chinese-nuclear-project-fully-3804.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3804. Breaking: Construction of innovative Chinese nuclear project fully under way
+        </a>
+        
+        <a href="fuel-loading-under-way-for-sanmen-3-3776.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3776. Fuel loading under way for Sanmen 3
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

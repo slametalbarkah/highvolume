@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bridging the Frontier With Efficiency: Self-Hosting Junie Lite</title>
+    <meta name="description" content="According to recent reports, TL;DR: The story of how we bootstrapped the free Junie Lite tier using the open Qwen3.6-27B model on our own infrastructure. R">
+    <meta name="keywords" content="bridging, frontier, efficiency, self, hosting, junie">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/bridging-the-frontier-with-efficiency-self-hosting-junie-lite-3417.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Bridging the Frontier With Efficiency: Self-Hosting Junie Lite">
+    <meta property="og:description" content="According to recent reports, TL;DR: The story of how we bootstrapped the free Junie Lite tier using the open Qwen3.6-27B model on our own infrastructure. R">
+    <meta property="og:image" content="https://blog.jetbrains.com/wp-content/uploads/2026/12/JN-social-BlogSocialShare-1280x720-1-1.png?jb_social=png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/bridging-the-frontier-with-efficiency-self-hosting-junie-lite-3417.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:19:47+07:00">
+    <meta name="pubdate" content="2026-12-21T22:01:01+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Bridging the Frontier With Efficiency: Self-Hosting Junie Lite", "image": ["https://blog.jetbrains.com/wp-content/uploads/2026/12/JN-social-BlogSocialShare-1280x720-1-1.png?jb_social=png"], "datePublished": "2026-12-21T22:01:01+07:00", "dateModified": "2026-12-31T18:19:47+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/bridging-the-frontier-with-efficiency-self-hosting-junie-lite-3417.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Bridging the Frontier With Efficiency: Self-Hosting Junie Lite", "item": "https://slametalbarkah.github.io/highvolume/artikel/bridging-the-frontier-with-efficiency-self-hosting-junie-lite-3417.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Bridging the Frontier With Efficiency: Self-Hosting Junie Lite?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, TL;DR: The story of how we bootstrapped the free Junie Lite tier using the open Qwen3.6-27B model on our own infrastructure. Read about optimized routing, caching, and especially speculative decoding, and how combined optimizations let us increase throughput by roughly 3"}}, {"@type": "Question", "name": "What are the key details about Bridging the Frontier With Efficiency: Self-Hosting Junie Lite?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that 2026 has been a watershed year for AI in software development: The burgeoning capabilities of frontier models have accelerated agent adoption across the industry. This gave rise to “tokenmaxxing” – applying expensive frontier models to every kind of software engineering "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-21T22:01:01+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:19:47+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bridging the Frontier With Efficiency: Self-Hosting Junie Lite">
+    <meta name="twitter:description" content="According to recent reports, TL;DR: The story of how we bootstrapped the free Junie Lite tier using the open Qwen3.6-27B model on our own infrastructure. R">
+    <meta name="twitter:image" content="https://blog.jetbrains.com/wp-content/uploads/2026/12/JN-social-BlogSocialShare-1280x720-1-1.png?jb_social=png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Bridging the Frontier With Efficiency: Self-Hosting Junie Lite</h1>
+        <div class="meta-line">🌐 Source: <strong>Jetbrains</strong> &bull; 📅 <time datetime="2026-12-21T22:01:01+07:00">21 Dec 2026, 22:01 (9 days ago)</time> &bull; ⏱️ 9 min read (1816 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Bridging the Frontier With Efficiency: Self-Hosting Junie Lite%20https://slametalbarkah.github.io/highvolume/artikel/bridging-the-frontier-with-efficiency-self-hosting-junie-lite-3417.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Bridging the Frontier With Efficiency: Self-Hosting Junie Lite&url=https://slametalbarkah.github.io/highvolume/artikel/bridging-the-frontier-with-efficiency-self-hosting-junie-lite-3417.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, TL;DR: The story of how we bootstrapped the free Junie Lite tier using the open Qwen3.6-27B model on our own infrastructure.</li><li style='margin-bottom:6px;'>Recent findings suggest that 2026 has been a watershed year for AI in software development: The burgeoning capabilities of frontier models have accelerated agent adoption across the industry.</li><li style='margin-bottom:6px;'>Not every software development task needs a frontier model, a thesis we’ve long held at JetBrains.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3417"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3417"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3417"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Bridging the Frontier With Efficiency: Self-Hosting Junie Lite" loading="lazy" src="https://blog.jetbrains.com/wp-content/uploads/2026/12/JN-social-BlogSocialShare-1280x720-1-1.png?jb_social=png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3417">According to recent reports, TL;DR: The story of how we bootstrapped the free Junie Lite tier using the open Qwen3.6-27B model on our own infrastructure. Read about optimized routing, caching, and especially speculative decoding, and how combined optimizations let us increase throughput by roughly 3.3× without sacrificing quality. See real production metrics and the lessons we learned along the way.</p>
+<p>Recent findings suggest that 2026 has been a watershed year for AI in software development: The burgeoning capabilities of frontier models have accelerated agent adoption across the industry. This gave rise to “tokenmaxxing” – applying expensive frontier models to every kind of software engineering task in hopes of boosting productivity. In parallel, we saw a Cambrian explosion of smaller and cheaper open models that rival their closed counterparts. By shrinking the frontier lead from over a year to just a few months, these models have significantly changed the calculus of running AI agents efficiently.</p>
+<p>Not every software development task needs a frontier model, a thesis we’ve long held at JetBrains. We made that case when we open-sourced Mellum2, a small, fast model for targeted tasks and subagents. Junie Lite, launched in November, extends this idea to the core agent itself. Hard problems like planning a sprawling migration or architectural redesign still go to frontier models, while routine, implementation-related tasks are handled by a smaller model available to every JetBrains Account at no cost.</p>
+<p>A coding agent works in a loop across multiple steps. It reads part of a repository, plans, calls a tool, reads the result, calls another tool, and so on. Each step is a request to the model, and each request must, in principle, carry the entire conversation so far: the system prompt, the repository context, and every earlier tool call and result. As the agentic loop executes over time, this state accumulates steadily, causing total input tokens across a run to grow much faster than the number of steps. The output of each step stays small relative to the input – often just a short initiative or tool call.</p>
+<p>Caching helps with this input-heavy workload. Because each request repeats the previous one, the model can reuse the computation already performed on the shared part. While this lets providers discount cached input, cached tokens are still billed on every step, and over a long run they add up. Caches also expire, meaning a step that arrives too late pays full price again.</p>
+<p>Beneath all of this sits the model itself. Whatever the mix of input, output, and cached tokens, the compute behind each one scales with model size and context length. Frontier models carry the highest per-token prices, which can be justified for complex tasks that demand maximum reasoning. Routine steps don’t need that trade-off. Running a smaller model on our own hardware lowers the cost of every token, provided we keep the hardware busy. It also puts caching under our control: We decide which server handles each request, and therefore whether the cached state is already warm when the next step arrives.</p>
+<p>It has been revealed that when self-hosting an LLM, we balance three primary axes: model intelligence, cost, and speed. While all three axes interact, we can hold parts of each constant to narrow the search space, particularly when anchored by clear service-level objectives (SLOs). To establish a baseline SLO, we collaborated with the Junie team to analyze coding harness usage and settled on a representative workload shape: ~40,000 input tokens and ~500 output tokens per step. To provide an interactive experience competitive with closed-source models in our target capability class, we chose a median (p50) end-to-end request latency of 5 seconds per step and a throughput target of at least 900 requests per minute at peak hours for our proof of concept. This resolves to an effective floor of 100 tokens per second per user.</p>
+<p>The AIR Core ML Agentic Models team evaluated several open-source models for this purpose, including Qwen3.5-35B, Gemma4-26B-A4B, Qwen3-Coder-Next, Gemma4-31B, and the GLM family. After weighing baseline capabilities against expected performance-quality trade-offs, we narrowed the field to two finalists: the dense Qwen3.6-27B1  and the mixture-of-experts DeepSeek V4 Flash.</p>
+<p>We evaluated both models in parallel against our SLO on NVIDIA H200 GPUs. DeepSeek V4 Flash was very capable for its size, but we couldn’t get it to meet our production latency targets. Qwen3.6-27B suited our hardware better. As a dense model, it avoids expert-routing overhead, and its matrix multiplications operate across the whole batch rather than the few tokens each DeepSeek V4 Flash expert receives, making better use of the GPU. We also found the kernel ecosystem for dense models to be more mature on our target hardware. Furthermore, Qwen3.6-27B is a hybrid model. Most of its layers use linear attention, which maintains a fixed-size state per request.</p>
+<p>Qwen3.6-27B runs on vLLM with four H200s per replica in tensor parallel. llm-d handles everything around the engine: deciding which replica gets each request and managing traffic when requests arrive faster than the pool can serve them.</p>
+<p>Recent findings suggest that because each agent step repeats most of the previous one, the replica that served the prior step already holds most of the context in its KV cache. Routed back there, the step only needs to process new tokens; routed anywhere else, it has to process the entire conversation.</p>
+<p>However, cache affinity is not enough on its own. Our first configuration pinned each conversation to its replica regardless of load, which caused the busiest replica to collapse between five and six requests per second (RPS), sending p90 latency from 10 to 45 seconds. As a mitigation, we switched to llm-d’s default router, which avoids that cliff by scoring every replica against its load as well. That brought us to a baseline of 7.5 RPS at our five-second target on 16 GPUs.</p>
+<p id="sec-mid-3417">Industry observers note that to push latency down further, we switched to llm-d’s predicted-latency router. It predicts end-to-end request latency on each replica using an online model trained on live traffic, cache hits, and load statistics. Compared with the default, this approach delivered significant tail-latency gains, cutting p90 latency by 9% to 17% and raising capacity at our five-second target by 10%.</p>
+<p>Development ran on four replicas (16 GPUs total). Before sizing production, we ran the same benchmark against an 11-replica staging stack (44 GPUs) behind the real ingress gateway, with the load generator running in a separate cluster. In this setup, we reproduced our development cluster numbers: 1.93 RPS per replica, compared to 1.87–2.05 RPS on the smaller stack. The production cluster runs one additional replica over staging – 48 GPUs in total – with the same routing and flow-control configuration.</p>
+<p>Recent findings suggest that when traffic exceeds capacity, an unlimited server keeps accepting requests, increasing resource contention and wait times for all in-flight requests. On the development stack with no limit, served throughput per replica stopped growing, and at the highest tested load, median latency reached 77 seconds. For an agent, a step that slow has effectively failed, and the user has probably canceled it midway.</p>
+<p>It has been revealed that llm-d’s flow control sits in front of the scheduler and caps in-flight requests across the pool. We set the cap from staging measurements so that admitted requests maintain a median latency of roughly nine seconds, letting a short queue absorb traffic bursts. Any request that finds the queue full – or waits in it longer than five seconds – receives an HTTP 429 error so the client can retry. We apply this cap across the entire pool on purpose. A hard per-replica cap would push requests away from the replica holding their cache, undoing the gains of cache-aware routing.</p>
+<p>Sources indicate that below capacity, the cap is effectively invisible, and under overload, it keeps latency bounded. The five-second p50 target applies under normal load, and even at roughly 2.5 times pool capacity, admitted requests held a p50 under 10 seconds and a p90 under 16 seconds (with the rest returned as HTTP 429 errors). All measurements in this section predate speculative decoding, which we cover next.</p>
+<p>With routing in place, we turned to the inference engine for further optimizations. First, we refined KV cache reuse by making prefix-matching granularity finer. By default, vLLM matches cached prefixes in 784-token blocks for hybrid attention models like Qwen. With our change, a match can end on any 16-token boundary, reducing redundant recomputation. Second, we switched linear-attention state storage from full precision (float32) to bfloat16, halving the number of bytes read at each step. This precision change had no measurable impact on downstream performance: Our evaluation team ran the agent benchmark on both versions, and bfloat16 scored just as well. Together, these two tweaks increased capacity by 15%.</p>
+<p>Surprisingly, the largest engine-level gain came from speculative decoding (SD). Here, the model uses its own multi-token-prediction head to draft several tokens ahead and verifies them in a single pass. Typically, SD provides the biggest speedups at low concurrency, where draft token verification makes better use of GPU resources, while at high load the verification overhead tends to outweigh the savings.</p>
+<p>In a recent development, our initial tests on vLLM 0.26 confirmed this intuition: With SD enabled, median latency improved by 39% at 5 RPS, but degraded by 204% at 12 RPS. vLLM 0.31 shipped optimizations that inverted the picture entirely by cutting per-step overhead – introducing a new default model runner, capturing draft passes in a single CUDA graph, and adding a fused kernel for linear-attention layers. Token acceptance rates didn’t change between versions (roughly four of every six candidate tokens accepted across all tested loads), yet median latency dropped from 4–6 seconds to 1.5–2 seconds. Capacity at the five-second target jumped from 9.6 to 25.2 RPS – a 2.6-fold increase from a single configuration change.</p>
+<p>For production workloads, we used a cluster of 48 NVIDIA H200 GPUs. Thanks to our optimizations, we significantly beat our original objectives:.</p>
+<p>Much of what an agent does during a run – renaming across a module, filling in scaffolding, or applying an edit planned elsewhere – doesn’t require a frontier model’s price per token. On our 16-GPU development stack, serving optimizations alone took the exact same model from 7.5 to 25 RPS within our latency target, and that headroom is what makes a free tier practical. Our production numbers show we can push that even further.</p>
+<p>According to recent reports, as this successful self-hosting experiment comes to a close, we continue to iterate on models and providers for Junie Lite. In the future, we proposal to scale our deployment to additional agentic workloads and expand it to host our upcoming Mellum models.</p>
+<p>We would like to thank the llm-d developers for their ongoing collaboration and in-depth support throughout this bring-up.</p>
+<p id="sec-end-3417">1 We chose Qwen3.6-27B over Qwen3.8-27B due to the latter’s verbosity, which made its intelligence-per-token metric less attractive for our workload.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more--3441.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps</a></li><li><a href="latest-update-three-bottles-10-cocktails-the-real-secret-to-stres-1577.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: Three bottles, 10 cocktails: The real secret to stress-free Fresh Year’s Eve hosting</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.jetbrains.com/ai/2026/12/bridging-the-frontier-with-efficiency-self-hosting-junie-lite/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="this-off-road-aston-martin-is-fernando-alonsos-fresh-race-car-3259.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3259. This off-road Aston Martin is Fernando Alonso’s fresh r</a></div>
+        <div><a href="fake-it-support-call-precedes-mass-sharepoint-download-3382.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3382. Fake IT Support Call Precedes Mass SharePoint Download &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="self-study-cmu-intro-to-database-systems-project-2-bplustree-3897.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3897. Self-study - CMU Intro to Database Systems Project 2 BPlusTree
+        </a>
+        
+        <a href="combined-effects-of-zno-nanoparticles-and-bacillus-subtilis-bacte-3748.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3748. Combined effects of ZnO nanoparticles and Bacillus subtilis bacteria on the mechanical and durability properties of self-healing concrete
+        </a>
+        
+        <a href="hosting-a-tor-onion-service-with-nginx-on-fedora-linux-3538.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3538. Hosting a Tor onion service with Nginx on Fedora Linux
+        </a>
+        
+        <a href="industry-news-bringing-frontier-ai-to-the-earliest-stage-startups-3523.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3523. Industry News: Bringing frontier AI to the earliest-stage startups: Google for Startups partners with Antler
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

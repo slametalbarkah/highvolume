@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automating encryption at rest with Canonical’s Charmed MongoDB</title>
+    <meta name="description" content="When stakes are high, and your data is worth gold, you want to keep it secure from your client to your storage. This usually means setting up in-transit se">
+    <meta name="keywords" content="automating, encryption, rest, canonical, charmed, mongodb">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/automating-encryption-at-rest-with-canonicals-charmed-mongodb-3628.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Automating encryption at rest with Canonical’s Charmed MongoDB">
+    <meta property="og:description" content="When stakes are high, and your data is worth gold, you want to keep it secure from your client to your storage. This usually means setting up in-transit se">
+    <meta property="og:image" content="https://ubuntu.com/wp-content/uploads/c60e/Blog-1-1.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/automating-encryption-at-rest-with-canonicals-charmed-mongodb-3628.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:21:30+07:00">
+    <meta name="pubdate" content="2026-11-23T17:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Automating encryption at rest with Canonical’s Charmed MongoDB", "image": ["https://ubuntu.com/wp-content/uploads/c60e/Blog-1-1.png"], "datePublished": "2026-11-23T17:00:00+07:00", "dateModified": "2026-12-31T18:21:30+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/automating-encryption-at-rest-with-canonicals-charmed-mongodb-3628.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Automating encryption at rest with Canonical’s Charmed MongoDB", "item": "https://slametalbarkah.github.io/highvolume/artikel/automating-encryption-at-rest-with-canonicals-charmed-mongodb-3628.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Automating encryption at rest with Canonical’s Charmed MongoDB?", "acceptedAnswer": {"@type": "Answer", "text": "When stakes are high, and your data is worth gold, you want to keep it secure from your client to your storage. This usually means setting up in-transit security with transport layer security (TLS), proper user and group policies with an identity platform. Finally, you’ll want data encryption at res"}}, {"@type": "Question", "name": "What are the key details about Automating encryption at rest with Canonical’s Charmed MongoDB?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that without data encryption at rest, anyone with sufficient permissions can read the data from the files on the disk. If the disks are stolen, your data is not secured. With data encryption at rest properly implemented, no one will be able to recover the data without the enc"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-23T17:00:00+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:21:30+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Automating encryption at rest with Canonical’s Charmed MongoDB">
+    <meta name="twitter:description" content="When stakes are high, and your data is worth gold, you want to keep it secure from your client to your storage. This usually means setting up in-transit se">
+    <meta name="twitter:image" content="https://ubuntu.com/wp-content/uploads/c60e/Blog-1-1.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Automating encryption at rest with Canonical’s Charmed MongoDB</h1>
+        <div class="meta-line">🌐 Source: <strong>Ubuntu</strong> &bull; 📅 <time datetime="2026-11-23T17:00:00+07:00">23 Nov 2026, 17:00 (38 days ago)</time> &bull; ⏱️ 9 min read (1874 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Automating encryption at rest with Canonical’s Charmed MongoDB%20https://slametalbarkah.github.io/highvolume/artikel/automating-encryption-at-rest-with-canonicals-charmed-mongodb-3628.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Automating encryption at rest with Canonical’s Charmed MongoDB&url=https://slametalbarkah.github.io/highvolume/artikel/automating-encryption-at-rest-with-canonicals-charmed-mongodb-3628.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>When stakes are high, and your data is worth gold, you want to keep it secure from your client to your storage.</li><li style='margin-bottom:6px;'>Recent findings suggest that without data encryption at rest, anyone with sufficient permissions can read the data from the files on the disk.</li><li style='margin-bottom:6px;'>Industry observers note that before diving into the details of data encryption at rest in MongoDB, a word of warning: losing the encryption keys means losing access to your data.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3628"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3628"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3628"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Automating encryption at rest with Canonical’s Charmed MongoDB" loading="lazy" src="https://ubuntu.com/wp-content/uploads/c60e/Blog-1-1.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3628">When stakes are high, and your data is worth gold, you want to keep it secure from your client to your storage. This usually means setting up in-transit security with transport layer security (TLS), proper user and group policies with an identity platform. Finally, you’ll want data encryption at rest, which ensures that it encrypts database storage on disk, and the encryption keys are themselves stored securely.</p>
+<p>Recent findings suggest that without data encryption at rest, anyone with sufficient permissions can read the data from the files on the disk. If the disks are stolen, your data is not secured. With data encryption at rest properly implemented, no one will be able to recover the data without the encryption keys. Data encryption at rest can also be a matter of regulations and compliance on sensitive data.</p>
+<p>Industry observers note that before diving into the details of data encryption at rest in MongoDB, a word of warning: losing the encryption keys means losing access to your data. Without the key, no one can recover the data on the disk, not even you. This article will provide ways to store the encryption keys securely so you don’t lose them.</p>
+<p>The first thing to note is that whether or not you will implement encryption at rest is a major decision. In Charmed MongoDB, encryption at rest must be configured during the initial deployment, before the database starts for the first time. It cannot be enabled or disabled on an existing deployment by changing the configuration. It is an immutable state of the database. Enabling it at runtime will leave the server unable to restart until the configuration is updated to disable it. Similarly, you can’t disable encryption at rest at runtime, since the database won’t be able to restart until the configuration is restored.</p>
+<p>For these reasons, you should always think carefully before enabling encryption at rest – even if the answer to the question “does my organization need encryption at rest?” is almost always a resounding yes.</p>
+<p>Recent findings suggest that that’s enough with the warnings; let’s dig into how encryption at rest works in MongoDB. Canonical’s Charmed MongoDB Operator supports data encryption at rest of the data using a two-level key hierarchy, and is local to each instance.</p>
+<p>First, for each instance of MongoDB, a master key is created. This master key is used to encrypt a special database, the key database that contains one encryption key per database. So two different kind of keys are to be differentiated, as they represent different steps:.</p>
+<p>This two-level encryption ensures that one key only is used per database, not a single key for all the data. Moreover, it also provides an easy way to rotate encryption keys without having to re-encrypt each entry in the database: rotating the master key is enough. Only the key database will be re-encrypted with the new master key, while the individual database keys remain unchanged. There is no need to re-encrypt all the data.</p>
+<p>Figure 1 The two-level encryption mechanism used by MongoDB.</p>
+<p>It has been revealed that time for another warning: none of those keys should ever be lost, so no matter how the master key is stored, it should be backed up as well. If you’re taking file-based backups of your system, ensure that the key database is backed up. Losing the key database means losing access to your data.</p>
+<p>As we’ve seen, the master key is critical data as it allows us to encrypt and decrypt the data. Owning the key gives access to the data, so a secure management and storage of the key is absolutely essential. A few different methods are available to store the key: local file, KMIP or HashiCorp Vault KV engine.</p>
+<p>While you can use a local file to store the master key, we don’t recommend it for production. The local file lives on the server, so if the machine is compromised, it is easy to get the master key and decrypt all the data. What’s more, it does not support rotating the key, which would fail any well-designed compliance test, and you wouldn’t be able to recover from a master key being leaked.</p>
+<p>Percona Server for MongoDB (which we package in Charmed MongoDB) supports multiple backends for storing the master key securely: HashiCorp Vault, OpenBao, or any Key Management Interoperability Protocol (KMIP) server.</p>
+<p>In a recent development, while KMIP is the new state-of-the-art protocol for a secure transfer of keys, few implementations exist and even fewer are production ready and open source. The enterprise version of HashiCorp Vault provides it, but not the Community Edition, for example. As we aim at providing an end-to-end, production-stable open source experience, we decided not to continue with this solution.</p>
+<p>HashiCorp Vault (and its fork OpenBao) support the KV Engine, which stores key-value secrets securely, with restricted scope access. Crucially, it supports secret versioning and rotation. Secret versioning enables customers to keep track of the older revisions of the secret inside Vault. Meanwhile, secret rotation does what the name suggests: it enables MongoDB to request a secret rotation. This covers both scenarios, either the master key is leaked and the secret needs rotation immediately, or a compliance regulation requires rotating the key every year. You should make sure that your Vault/OpenBao instance is backed up regularly, and that the data can be restored.</p>
+<p>A few cases are not entirely covered by the data encryption at rest implementation:.</p>
+<p>Rotating the master key is a three step process: stop MongoDB, restart it with a specific argument, and restart it for good. When restarted with the argument to rotate the master key, MongoDB will restart, rotate the master key and exit again. Finally, remove the extra option from the CLI or the file, and restart. MongoDB will now use the fresh key to decrypt the key database. The rotation is now complete.</p>
+<p id="sec-mid-3628">This process rotates the master key, and re-encrypts the key database only – the entire dataset is not changed. This is a tradeoff as re-encrypting the entire dataset could take a very long time in large deployments. Below, we’ll show that this can be achieved in one command when using the Charmed MongoDB Operator.</p>
+<p>Recent findings suggest that as you can see, the master key rotation for a node can only be done offline, and not online. This means that it must be done one member at a time within each relevant replica set (on a replica set deployment, or in a sharded deployment) to ensure high availability. This process can be cumbersome on large deployments, but provides an opportunity for well-engineered automation.</p>
+<p>It has been revealed that canonical’s NoSQL team has worked hard to provide seamless support of data encryption at rest for our Charmed MongoDB Operator and Charmed MongoDB K8s Operator. It features automated data encryption at rest, key loss prevention, master key rotation, and alert rules in case anything goes wrong. It also prevents any restart that would leave the deployment broken.</p>
+<p>Industry observers note that to simplify deployments, we prepared a Terraform module which can deploy the whole stack in a few simple commands, which you can find in this repository. This implementation uses Vault Operator (or Vault K8S Operator) as a backend to store the master key, and a Vault Agent to ensure that MongoDB always has access to a valid token. It ensures that the system stays highly available during all the necessary operations.</p>
+<p>A production ready feature would not be fully ready without dedicated observability. Charmed MongoDB has exporters running, so you can integrate it with your observability stack or use the Canonical Observability Stack (COS). It also aims at providing observability and alerting on all the services it runs, including the side services such as Vault Agent. This gives the system administrator visibility over the full ecosystem, enabling them to understand the health of the entire system more easily.</p>
+<p>It has been revealed that finally, to ensure that you don’t lose your master key, you can back up Vault Operator with the S3 Integrator. We strongly recommend that you backup your Vault deployment to ensure that the data is safe. Don’t store Vault backups in the same bucket with your data backups; make sure that Vault backups are stored in their own secure place with very limited access. Ensure that you have regular backup and restore testing as part of your disaster-recovery initiative to ensure that you can recover your keys from the backups.</p>
+<p>With a working Vault Operator deployment (see the documentation), the deployment is transparent:.</p>
+<p>It has been revealed that A key challenge we had to address when designing Charmed MongoDB was high availability. Vault Operator provides an AppRole that can matter short-lived tokens (1h), which is usually not an issue as most services support AppRoles directly and can request the secrets through that AppRole. Percona MongoDB however suffers from a limitation, it does not support AppRoles, only token files.</p>
+<p>In a recent development, this would lead to issues in the event of unexpected restarts. If the server restarts for whatever reason – RAM concern, a server fault, the process being killed accidentally – it would not find the token file and would refuse to start, leaving the database server unable to start and leaving the HA at risk.</p>
+<p>We solved this using a specific feature of Hashicorp Vault, the Vault Agent. It authenticates using AppRole and maintains the token file by renewing the token or obtaining a replacement when needed. In this case, it is configured so that it will write the token in a file with very limited permissions, maintaining it always up to date. This ensures that MongoDB finds a valid token when it needs starting.</p>
+<p>Figure 2 General deployment of Charmed MongoDB for data at rest encryption using Canonical Vault Operator.</p>
+<p>According to recent reports, encryption at rest complements in-transit security (TLS, network segregation), access controls, secure policies, and secure key management. It should be the last step to secure your data end-to-end. It’s pointless to have data encryption at rest if anybody can take a sneak peek at your data or intercept it before it even reaches the database.</p>
+<p>It has been revealed that however, when used as part of a robust security strategy, it ensures that sensitive data is protected up to the storage. This however does not provide run-time security, which can be obtained with confidential computing.</p>
+<p>Canonical’s Charmed MongoDB simplifies a lot of these security operations, including encryption at rest. It provides an easy way to set up and configure it, and provides clear metrics and actions for master key rotation. However, you remain responsible for protecting recovery material and testing backups. There is only so much we can automate!</p>
+<p>If there are just two takeaways from this article that you should remember about data at rest encryption, it is first that data at rest encryption is only valuable with proper in-transit encryption and access policies, and second that your master key should be stored securely, and you must never lose it.</p>
+<p>To learn more about deploying Canonical’s Charmed MongoDB on-premises in your own infrastructure, read the documentation.</p>
+<p id="sec-end-3628">To discuss Canonical’s Data solutions for your own use case, get in touch with our Data team.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="encryption-in-2027-how-safe-is-your-data-3321.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Encryption in 2027: How safe is your data?</a></li><li><a href="tech-report-us-urges-faster-shift-to-quantum-safe-encryption-afte-2690.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: US urges faster shift to quantum-safe encryption after AI advances raise security concerns</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://ubuntu.com//blog/encryption-at-rest-with-charmed-mongodb" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-kubernetes-v138-sneak-peek-3513.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3513. Latest Update: Kubernetes v1.38 Sneak Peek</a></div>
+        <div><a href="industry-news-custom-software-specialized-workflows-and-other-fre-3449.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3449. Industry News: Custom software, specialized workflows,  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="kovaicos-document360-cuts-database-write-latency-by-54-with-mongo-3702.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3702. Kovai.co’s Document360 Cuts Database Write Latency by 54% with MongoDB 9.0
+        </a>
+        
+        <a href="industry-news-mongodb-90-on-gen2-better-price-performance-and-up--3690.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3690. Industry News: MongoDB 9.0 on Gen2: Better Price-Performance and Up to 3.34x More Throughput
+        </a>
+        
+        <a href="tech-report-auditing-ai-assisted-ev-lease-decisions-with-mongodb-3680.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3680. Tech Report: Auditing AI-Assisted EV Lease Decisions with MongoDB
+        </a>
+        
+        <a href="industry-news-automating-bare-metal-infrastructure-in-fips-regula-3655.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3655. Industry News: Automating bare metal infrastructure in FIPS-regulated environments with MAAS
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

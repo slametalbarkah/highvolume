@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Building headless AI SRE agents with ClickStack MCP API keys</title>
+    <meta name="description" content="Sources indicate that AI agents can help engineers investigate alerts, gather evidence from logs, metrics, and traces, and identify potential causes. They ">
+    <meta name="keywords" content="building, headless, agents, clickstack, keys">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/building-headless-ai-sre-agents-with-clickstack-mcp-api-keys-3588.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Building headless AI SRE agents with ClickStack MCP API keys">
+    <meta property="og:description" content="Sources indicate that AI agents can help engineers investigate alerts, gather evidence from logs, metrics, and traces, and identify potential causes. They ">
+    <meta property="og:image" content="https://clickhouse.com/_next/image?url=%2Fuploads%2Fimage_a7f728fb5d.png&w=1200&h=630&q=75">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/building-headless-ai-sre-agents-with-clickstack-mcp-api-keys-3588.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:21:26+07:00">
+    <meta name="pubdate" content="2026-12-18T22:41:48+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Building headless AI SRE agents with ClickStack MCP API keys", "image": ["https://clickhouse.com/_next/image?url=%2Fuploads%2Fimage_a7f728fb5d.png&w=1200&h=630&q=75"], "datePublished": "2026-12-18T22:41:48+07:00", "dateModified": "2026-12-31T18:21:26+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/building-headless-ai-sre-agents-with-clickstack-mcp-api-keys-3588.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/highvolume/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Building headless AI SRE agents with ClickStack MCP API keys", "item": "https://slametalbarkah.github.io/highvolume/artikel/building-headless-ai-sre-agents-with-clickstack-mcp-api-keys-3588.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Building headless AI SRE agents with ClickStack MCP API keys?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that AI agents can help engineers investigate alerts, gather evidence from logs, metrics, and traces, and identify potential causes. They can also start an investigation as soon as an alert fires, giving the on-call team a head start."}}, {"@type": "Question", "name": "What are the key details about Building headless AI SRE agents with ClickStack MCP API keys?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that the ClickStack MCP server gives agents tools for these investigations, as well as access to SQL for more detailed analysis. Until now, connecting to it required OAuth authentication. That works well when an engineer is working with an agent interactively, but an unattended agen"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-18T22:41:48+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:21:26+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Building headless AI SRE agents with ClickStack MCP API keys">
+    <meta name="twitter:description" content="Sources indicate that AI agents can help engineers investigate alerts, gather evidence from logs, metrics, and traces, and identify potential causes. They ">
+    <meta name="twitter:image" content="https://clickhouse.com/_next/image?url=%2Fuploads%2Fimage_a7f728fb5d.png&w=1200&h=630&q=75">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Building headless AI SRE agents with ClickStack MCP API keys</h1>
+        <div class="meta-line">🌐 Source: <strong>Clickhouse</strong> &bull; 📅 <time datetime="2026-12-18T22:41:48+07:00">18 Dec 2026, 22:41 (12 days ago)</time> &bull; ⏱️ 13 min read (2550 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Building headless AI SRE agents with ClickStack MCP API keys%20https://slametalbarkah.github.io/highvolume/artikel/building-headless-ai-sre-agents-with-clickstack-mcp-api-keys-3588.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Building headless AI SRE agents with ClickStack MCP API keys&url=https://slametalbarkah.github.io/highvolume/artikel/building-headless-ai-sre-agents-with-clickstack-mcp-api-keys-3588.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that AI agents can help engineers investigate alerts, gather evidence from logs, metrics, and traces, and identify potential causes.</li><li style='margin-bottom:6px;'>Sources indicate that the ClickStack MCP server gives agents tools for these investigations, as well as access to SQL for more detailed analysis.</li><li style='margin-bottom:6px;'>To address this, we’re announcing API key authentication for the ClickStack MCP server in ClickHouse Observability.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3588"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3588"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3588"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Building headless AI SRE agents with ClickStack MCP API keys" loading="lazy" src="https://clickhouse.com/_next/image?url=%2Fuploads%2Fimage_a7f728fb5d.png&amp;w=1200&amp;h=630&amp;q=75" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3588">Sources indicate that AI agents can help engineers investigate alerts, gather evidence from logs, metrics, and traces, and identify potential causes. They can also start an investigation as soon as an alert fires, giving the on-call team a head start.</p>
+<p>Sources indicate that the ClickStack MCP server gives agents tools for these investigations, as well as access to SQL for more detailed analysis. Until now, connecting to it required OAuth authentication. That works well when an engineer is working with an agent interactively, but an unattended agent would depend on an individual’s account and permissions.</p>
+<p>To address this, we’re announcing API key authentication for the ClickStack MCP server in ClickHouse Observability. Agents can use their own service credentials, with access controlled through a role and keys that can be revoked independently of a user account.</p>
+<p>Open Source ClickStack has organizational API keys that you should be able to use to reproduce the example in this post.</p>
+<p>Recent findings suggest that in this post, we’ll connect an AI SRE agent to ClickHouse Observability using an API key and configure it to investigate alerts in Slack. We’ll then look at how it investigates a payment service failure, queries telemetry through the ClickStack MCP server, and builds a custom app with ClickHouse Observability Apps.</p>
+<p>Recent findings suggest that in our recent announcement of ClickHouse Observability Apps entering beta, we discussed the potential to create an experience for each investigation. Here, the agent builds an app tailored to the incident, giving the team a persistent, interactive record of its findings and the evidence behind them. Engineers can explore the underlying data, continue the investigation, and return to it later.</p>
+<p>Sources indicate that the ClickStack MCP server has supported OAuth authentication since launch, allowing an agent to connect on behalf of a user. This is a natural fit for interactive workflows, where an engineer signs in and works with an agent using their own permissions.</p>
+<p>According to recent reports, for an unattended agent, this approach requires someone to authenticate on its behalf. The agent then depends on that person’s account and access, which can change if they move teams or leave the tech giant. Any dashboards, alerts, or apps the agent creates are also attributed to that user.</p>
+<p>Recent findings suggest that API keys give agents their own credentials. You can create a key in the ClickHouse Cloud console, assign it a role with the appropriate permissions, and rotate or revoke it independently of a user’s account. Objects created through the MCP server are attributed to the key’s name, making it easier to distinguish an agent’s work.</p>
+<p>We’ll build a simple AI SRE agent in Slack and give it an API key for the ClickStack MCP server. This is an example to build on, and we’ll discuss considerations for production later in the post.</p>
+<p>Recent findings suggest that we’ll use an anomaly detection alert to monitor the payment service in the OpenTelemetry demo. When the rate of failed charges rises above its expected range, the alert posts to a Slack channel and mentions the agent.</p>
+<p>The agent follows a runbook to investigate, using its API key to query the relevant telemetry. It then creates an Observability app and replies in the Slack thread with a likely cause, the evidence, and a link to the app.</p>
+<p>In a recent development, we use Claude Tag, Anthropic’s Claude for Slack channels, as the agent in this example. The same approach can be used with other agents that support MCP over Streamable HTTP and can send a custom authentication header, whether that’s a scheduled Claude Code job or an agent you’ve built yourself.</p>
+<p>Why the ClickStack MCP server? For observability investigations, we recommend using the ClickStack MCP server over the general-purpose ClickHouse SQL MCP server. It provides purpose-built tools for tasks such as exploring service health, identifying event patterns, and investigating traces, while retaining access to SQL for more detailed analysis. In our evaluations, these tools improved the accuracy and consistency of investigations and helped agents reach answers more efficiently.</p>
+<p>First, we’ll create a role and an API key for the agent in the ClickHouse Cloud console. The steps below are for fully managed ClickHouse Observability. If you’re using self-managed ClickHouse Observability, one step differs, as described below.</p>
+<p>In the ClickHouse Cloud console, open People and roles and select the Roles tab. Create a role, select your service, and grant it View and Manage ClickStack API. We’ve named our role AI SRE.</p>
+<p>Sources indicate that next, open API Keys and create a key with the new role. Give the key a name that identifies the agent, as this name will appear on objects it creates. We’ve named ours AI-SRE.</p>
+<p>Industry observers note that copy the key ID and secret. You’ll need both to authenticate, and the secret is only shown once.</p>
+<p>Industry observers note that finally, in ClickHouse Observability, open Team Settings &gt; AI agents and find Connect with an API key. Enable Query API endpoint, select your newly introduced key, and save. Only keys with the ClickStack permission appear in the list. The query endpoint is read-only.</p>
+<p>Using self-managed ClickHouse Observability? Enable the generic Query API endpoint from Settings &gt; Query API Endpoints in the ClickHouse Cloud console instead. The remaining steps are the same. See the documentation for details.</p>
+<p>The MCP server expects HTTP Basic authentication. To construct the header value, combine the key ID and secret and encode them with Base64:.</p>
+<p>We’ll use the resulting CH_AUTH value to connect the agent in the next step.</p>
+<p>To connect an agent to the ClickStack MCP server with an API key, you need the server URL, your ClickHouse service ID, and the Authorization header:.</p>
+<p>The service ID tells the MCP server which ClickHouse service to use. It’s required when authenticating with an API key, as there’s no user session from which to select a default service. If your client doesn’t support a query string in the URL, you can pass the ID in an x-service-id header instead.</p>
+<p>For a client configured through a JSON file, such as Claude Code, the configuration looks like this:.</p>
+<p>Recent findings suggest that for our example, a Slack workspace admin adds the ClickStack MCP server as a custom connector for Claude and assigns it to the alerts channel. We couldn’t pass the service ID as a URL parameter in this configuration, so we use two headers:.</p>
+<p>For instructions on adding the connector, see Anthropic’s documentation on connecting a custom service. We assigned it only to our alerts channel, so Claude conversations elsewhere in the workspace can’t use the connector to access our telemetry.</p>
+<p>To check that the connection is available, type @Claude !configure in the channel. The ClickStack MCP server should appear under connected services.</p>
+<p>Recent findings suggest that follow the channel configuration link in the response to open the configuration page. Here, you can add instructions for Claude to follow in this channel. We’ll use these to provide the investigation runbook in the next step.</p>
+<p>Now that the agent is connected to ClickHouse Observability, we need to tell it how to investigate an alert. We’ll use a runbook to define where it should start, how it should investigate, and what it should include in its response.</p>
+<p id="sec-mid-3588">Recent findings suggest that add the runbook to the channel instructions opened in the previous step. The instructions apply to latest threads in the alerts channel.</p>
+<p>In a recent development, we’ve kept the runbook generic. It doesn’t mention the payment service or assume a particular failure. The agent starts with the alert’s query and time window, then follows the evidence across logs, metrics, and traces.</p>
+<p>It has been revealed that the runbook also sets boundaries. The agent should only read telemetry, except when creating the investigation app, and every claim in its response should be supported by a query.</p>
+<p>Industry observers note that this is a starting point. In a production environment, you might give the agent access to additional context, such as code via github, service ownership, deployment history, or service-specific runbooks. For example, if your team stores runbooks in Notion, you could add a Notion connector and ask the agent to find the relevant runbook before beginning its investigation.</p>
+<p>With the agent connected and its runbook in place, we can configure an alert to start an investigation.</p>
+<p>We use the payment service in the OpenTelemetry demo, where fewer than 0.25% of charges typically fail in a five-minute period. Our alert monitors the proportion of failed PaymentService/Charge spans and fires when that rate rises above its expected range.</p>
+<p>We’ve chosen an anomaly detection alert, which learns the expected range from the signal’s recent history. The alert is checked every five minutes and compares the current failure rate with the previous 12 hours.</p>
+<p>The alert's message is what hands the work to the agent:.</p>
+<p>In a recent development, the mention at the start of the template uses Slack's &lt;@MEMBER_ID&gt; format, where MEMBER_ID is Claude's member ID in your Slack workspace. You type it into the template as is, and Slack displays it as @Claude when the message arrives. A plain @Claude won't work because ClickStack treats @name in an alert message as one of its own notification targets.</p>
+<p>The template also includes {{alert.id}}, which ClickStack replaces with the alert's ID when it sends the notification. With that ID, the agent can look up the alert's query and history instead of guessing what it measures.</p>
+<p>Industry observers note that we created the alert through the MCP server too, using the same API key, and checked how it would behave before saving it. The fault in our demo recurs every night, so we used clickstack_backtest_anomaly_alert to replay the alert's settings against the previous night's failure. The alert would have fired once, when the failure began, and not again during the four hours it lasted.</p>
+<p>In this example, every time the alert fires, it mentions the agent and starts an investigation. This is a useful starting point for an alert that fires infrequently and always deserves attention.</p>
+<p>Sources indicate that for teams managing more alerts, it may make sense to be selective. You can include the mention only in alerts that should always trigger an investigation, while leaving engineers to triage the rest. Anyone in the channel can also start an investigation by replying @Claude investigate this alert in the alert’s thread.</p>
+<p>Recent findings suggest that at around midnight, the payment service began rejecting charges. The anomaly alert fired shortly afterward and posted to Slack, where it triggered the agent’s investigation.</p>
+<p>Industry observers note that following the runbook, the agent retrieved the alert’s query and examined the affected service’s logs, metrics, and traces. It replied in the thread with its findings and a link to an Observability app.</p>
+<p>Industry observers note that the agent identified a likely cause with medium confidence: the payment service’s in-process Visa cache had reached capacity. Charges that reached it failed with the message Visa cache full: cannot add new item. The agent traced the errors through checkout, the frontend, and the frontend proxy, and suggested checking the cache’s size and eviction policy.</p>
+<p>Industry observers note that we checked the agent’s response against our own queries. Its figures for the initial failure and the alert window held up, and it found details that weren’t apparent from the alert alone.</p>
+<p>For example, the payment service’s failed spans do not have an error status set. The alert instead identifies failed charges using the gRPC error message. Starting from the alert’s query helped the agent investigate the signal that had fired, rather than relying on span status alone.</p>
+<p>The agent also recognized that the alert had resolved while charges were still failing. Because the anomaly alert compared the failure rate with its recent history, its baseline had begun to adapt to the sustained failure. The agent suggested adding a fixed-threshold alert to catch a prolonged high failure rate.</p>
+<p>The investigation also had gaps. Access to the code or additional skills would likely have helped the agent identify them. The service exports a visa_validation_cache.size gauge, which rose to 100,000 when failures began and stayed there until the pod was replaced. The agent checked CPU and memory, found no evidence of pressure, and reported that the trigger wasn’t visible in the telemetry. Finding the cache metric might have given it greater confidence in its assessment.</p>
+<p>The agent also reported an incorrect start time for the failing pod, so its findings still needed to be checked against the underlying evidence.</p>
+<p>It has been revealed that alongside its Slack response, the agent shared an Observability app for the incident. It brings together the alert signal, charge outcomes, payment pod memory, service error rates, and failing traces in custom visualizations.</p>
+<p>As shown in the video, engineers can inspect the charts and tables, open individual traces using ClickStack’s existing components, and continue their investigation elsewhere in the ClickStack UI. They can also edit the app as they learn more and keep it as a record once the incident has been resolved.</p>
+<p>This example is intended as a starting point. Before using an agent more widely, consider what it can access and how you’ll review its findings.</p>
+<p>Recent findings suggest that the API key in our example has the View and Manage ClickStack API permission. This allows the agent to create and modify objects such as dashboards, alerts, and saved searches. Our runbook instructs it not to change those objects, but the key itself does not enforce that restriction. The Query API endpoint, by contrast, is read-only, so the agent cannot modify the underlying telemetry through it.</p>
+<p>It has been revealed that telemetry should be treated as untrusted input. Log lines and span attributes can contain instructions directed at an agent, so our runbook tells it to treat that content as data and report any instructions it encounters. As with the restrictions on modifying objects, this is an instruction to the agent, not an enforced boundary.</p>
+<p>It’s also worth considering when an investigation should start. Anomaly alerts can send a notification when a signal returns to its expected range, using the same alert message and agent mention. You may want the agent to handle resolved notifications differently, or have an engineer decide when to start an investigation. Test that behaviour with your own alerts and runbook.</p>
+<p>Recent findings suggest that finally, treat the agent’s response as a first pass. Its findings and the accompanying app give engineers a place to start, but the evidence should still be reviewed. In our earlier investigation, the agent identified the likely cause but missed a metric that would have strengthened its conclusion.</p>
+<p>In a recent development, API keys make it possible to connect unattended agents to ClickHouse Observability with their own credentials. The example in this post provides a starting point: an alert triggers an investigation in Slack, and the agent shares its findings in a custom Observability app that engineers can explore and refine.</p>
+<p>To build your own version, start with the ClickStack MCP server documentation, including the steps for API key authentication. You can also use our sample runbook as a starting point and adapt it to your services, alerts, and workflows.</p>
+<p id="sec-end-3588">Interested in seeing how ClickHouse works on your data? Get started with ClickHouse Cloud in minutes and receive $300 in free credits.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-prompts-arent-guardrails-securing-ai-agents-at-the-api-l-2162.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Prompts aren&#x27;t guardrails: securing AI agents at the API layer</a></li><li><a href="tech-report-lightpanda-10-zig-based-headless-browser-targets-ai-a-1103.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://clickhouse.com/blog/building-headless-ai-sre-agents-with-clickstack-mcp-api-keys" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="smartphones-have-been-two-handed-devices-for-yearswide-foldables--3273.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3273. Smartphones have been two-handed devices for years—wide</a></div>
+        <div><a href="the-fed-is-rethinking-how-it-signals-interest-rates-what-could-re-405.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #405. The Fed is rethinking how it signals interest rates. Wh &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="running-shared-mcp-memory-for-coding-agents-on-kubernetes-statele-3596.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3596. Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, lease coordination, and guardrails
+        </a>
+        
+        <a href="building-vgpu-a-webgpu-library-designed-by-and-for-agents-3443.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3443. Building vgpu, a WebGPU library designed by and for agents
+        </a>
+        
+        <a href="breaking-prompts-arent-guardrails-securing-ai-agents-at-the-api-l-2162.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2162. Breaking: Prompts aren't guardrails: securing AI agents at the API layer
+        </a>
+        
+        <a href="tech-report-lightpanda-10-zig-based-headless-browser-targets-ai-a-1103.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1103. Tech Report: Lightpanda 1.0: Zig-Based Headless Browser Targets AI Agents and Scalable Automation
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

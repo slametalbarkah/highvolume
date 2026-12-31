@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Article: Building a Self-Service Performance Testing Platform</title>
+    <meta name="description" content="InfoQ Homepage Articles Building a Self-Service Performance Testing Platform. Dec 31, 2026 16 min read. Performance testing is an key and often overlooked ">
+    <meta name="keywords" content="article, building, self, service, performance, testing">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/article-building-a-self-service-performance-testing-platform-1037.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Article: Building a Self-Service Performance Testing Platform">
+    <meta property="og:description" content="InfoQ Homepage Articles Building a Self-Service Performance Testing Platform. Dec 31, 2026 16 min read. Performance testing is an key and often overlooked ">
+    <meta property="og:image" content="https://res.infoq.com/articles/performance-testing-platform-self-service/en/headerimage/header-1798464428627.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/article-building-a-self-service-performance-testing-platform-1037.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T17:59:37+07:00">
+    <meta name="pubdate" content="2026-12-31T16:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Article: Building a Self-Service Performance Testing Platform", "image": ["https://res.infoq.com/articles/performance-testing-platform-self-service/en/headerimage/header-1798464428627.jpg"], "datePublished": "2026-12-31T16:00:00+07:00", "dateModified": "2026-12-31T17:59:37+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/article-building-a-self-service-performance-testing-platform-1037.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Article: Building a Self-Service Performance Testing Platform", "item": "https://slametalbarkah.github.io/highvolume/artikel/article-building-a-self-service-performance-testing-platform-1037.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Article: Building a Self-Service Performance Testing Platform?", "acceptedAnswer": {"@type": "Answer", "text": "InfoQ Homepage\nArticles\nBuilding a Self-Service Performance Testing Platform."}}, {"@type": "Question", "name": "What are the key details about Article: Building a Self-Service Performance Testing Platform?", "acceptedAnswer": {"@type": "Answer", "text": "Dec 31, 2026\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t\t\t16\n\t\t\t\t\t\t\t\t\tmin read."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-31T16:00:00+07:00">
+    <meta property="article:modified_time" content="2026-12-31T17:59:37+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Article: Building a Self-Service Performance Testing Platform">
+    <meta name="twitter:description" content="InfoQ Homepage Articles Building a Self-Service Performance Testing Platform. Dec 31, 2026 16 min read. Performance testing is an key and often overlooked ">
+    <meta name="twitter:image" content="https://res.infoq.com/articles/performance-testing-platform-self-service/en/headerimage/header-1798464428627.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Article: Building a Self-Service Performance Testing Platform</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoq</strong> &bull; 📅 <time datetime="2026-12-31T16:00:00+07:00">31 Dec 2026, 16:00 (3 hours ago)</time> &bull; ⏱️ 16 min read (3225 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Article: Building a Self-Service Performance Testing Platform%20https://slametalbarkah.github.io/highvolume/artikel/article-building-a-self-service-performance-testing-platform-1037.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Article: Building a Self-Service Performance Testing Platform&url=https://slametalbarkah.github.io/highvolume/artikel/article-building-a-self-service-performance-testing-platform-1037.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>InfoQ Homepage
+Articles
+Building a Self-Service Performance Testing Platform.</li><li style='margin-bottom:6px;'>Dec 31, 2026
+								
+								
+								
+									
+									16
+									min read.</li><li style='margin-bottom:6px;'>Performance testing is an key and often overlooked part of software engineering, especially for high-load systems where even small performance degradations can have a severe impact on real consumers.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-1037"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-1037"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-1037"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Article: Building a Self-Service Performance Testing Platform" loading="lazy" src="https://res.infoq.com/articles/performance-testing-platform-self-service/en/headerimage/header-1798464428627.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-1037">InfoQ Homepage
+Articles
+Building a Self-Service Performance Testing Platform.</p>
+<p>Dec 31, 2026
+								
+								
+								
+									
+									16
+									min read.</p>
+<p>Performance testing is an key and often overlooked part of software engineering, especially for high-load systems where even small performance degradations can have a severe impact on real consumers.</p>
+<p>Having a performance test scenario isn't usually enough, because a large part of performance testing involves having the right data, a realistic load profile, a stable environment, clear metrics, and, most importantly, a clear understanding of how test results, including detected degradations, relate to actual production behavior. In addition, this is only one side of the problem.</p>
+<p>Sources indicate that on the other hand, businesses want to release updates and versions more frequently, apply security patches, and upgrade third-party components. All these changes require regular performance testing in highly available systems to make sure that faster releases do not compromise reliability.</p>
+<p>Run container-based applications with lower TCO, stronger security, and assured SLAs using VMware Cloud Foundation.</p>
+<p>According to recent reports, in such a fast-paced development environment, it becomes almost impossible to provide reliable performance testing results at scale without extensive automation. Building an automated, reliable, and accessible performance testing process becomes essential for teams that want to integrate performance testing into their regular engineering work.</p>
+<p>I work in a dedicated performance engineering team within the department responsible for the backend of a messaging system with at least two million daily active users (DAU) and more than thirty thousand requests per second to the database during peak hours. I joined as one of the first members of this team, with the goal of building performance testing processes from scratch for a high-load backend product.</p>
+<p>Over the years, my team and I have gone through several transformations, evolving from a performance testing team with a single test scenario into a full performance engineering team with an automated performance testing platform. In this article, I want to share our development path, the lessons we learned along the way, and how we went from five manually executed performance test runs per quarter to more than two hundred automated runs.</p>
+<p>Let’s start at the beginning. When I joined the team, it consisted of just two people: me and my lead. We had regular product releases (that were core components with very dependent code) and releases of individual components that could be released independently at any time. We also had several Operations teams who were responsible mostly for infrastructure and software migrations, security upgrades, version upgrades, etc. Back then, all components were on virtual machines (VMs), partially on-premise and on AWS. This information will be required later.</p>
+<p>Industry observers note that figure 1. The scheme of the performance team workload. (Source: created by the author.).</p>
+<p>When I joined the project, there were already some tests, in particular for Core component releases. It was a framework built on Gatling that covered up to twenty of the most frequently used endpoints using a scenario-based approach, emulating clients' daily usage behavior.</p>
+<p>Figure 2. The scheme of the first performance tests. (Source: created by the author.).</p>
+<p>There was one pipeline that could run a test using four hard-coded load generators and create an archive with a metrics analysis report (you have to download the archive and create a wiki page by copying and pasting information from markdown files to the page).</p>
+<p>Sources indicate that figure 3. The scheme of performance runs infrastructure. (Source: created by the author.).</p>
+<p>At this point, we faced several challenges:.</p>
+<p>First, we agreed to perform at least one test run for every release. Second, we decided to eliminate time-consuming routine tasks, such as running tests manually. There was already a pipeline, but to run it, you had to set several parameters, manually start the environment, run the warm-up (from a different branch, because profiles were hard-coded), and then manually create a latest pipeline to start testing. We parameterized the process and automated the warm-up and test execution. It is still necessary to start the environment manually, but the environment is a different topic.</p>
+<p>Because the environment had a lot of problems, we collected them into a visible, manageable list and started fixing them one by one. There were a lot of misconfigurations in the environment or datasets vs. the database; some data were corrupted. Fixing these issues helped us reduce error noise and made the test results easier to interpret.</p>
+<p>The next step was to reduce the cognitive effort required to analyze reports. Reports had a huge number of metrics that didn’t help to understand anything; we removed everything, including unnecessary percentiles, redundant metrics, etc.</p>
+<p>We also worked towards our business goals, such as expanding the test profile from the top twenty endpoints to the top fifty, introducing fresh API calls into the scenario, and making the test and scenario more like production. By the way, we currently have automation that compares endpoints from a performance run and production peak time automatically.</p>
+<p>According to recent reports, one of the hardest aspects of the tests was the reports and the comparison itself. First of all, the report was an archive with original test results files, baseline results files, and compared results files (test vs. baseline). This report must be downloaded, unpacked, and copied, file by file, to the wiki page, because analyzing it without doing so was impossible. I believe you already feel the pain. There were several problems:.</p>
+<p>Industry observers note that to eliminate these problems, we introduced an internal VictoriaMetrics database for the performance team where we stored performance test runs that we could mark as baselines and relate whenever we want. Following these changes, metrics of the runs were available as before and not only on local PCs.</p>
+<p>Because our backend is a part of a larger tech giant system on which we didn’t want to rely, we have a mock service for the whole platform that is not our responsibility. We also worked on the stability of this service because it directly influenced the test results.</p>
+<p>Finally, we arrived at the point of regular release runs with around four to five runs per quarter. We realized the first profit from the work we had done when we discovered our first performance issue.</p>
+<p>Figure 4. Environment under test and infrastructure around it. (Source: created by the author.).</p>
+<p>As we continued adjusting the test profile and making it more production-like, we reached a point where we recalculated the environment's proportion relative to production and adjusted the load accordingly.</p>
+<p>As the system wasn't linear, we had to figure out how to adjust the scenario. For example, the scenario spent the first forty minutes of a four-hour run injecting people (logging them in so they had permission to perform other actions). As a result, we had significantly more logins than production during peak hours. When this was discovered, we removed this logic and kept the actual production rates for logins and reconnects. We moved all the required data collection into a separate process called initial data fetching. Before each test, or whenever datasets or the database changed, we could gather all the required data, such as tokens, groups, and IDs, from the database so that users could be treated as if they were already logged in. This made user injection faster and the load more accurate.</p>
+<p>Industry observers note that as you can imagine, report creation was still manual. With better tests and more stable results, we finally decided to automate report page generation. From that point on, we still started the environment manually, but after running the test, we received a report published on the wiki page and ready for manual analysis.</p>
+<p>In the following picture, you can see an example of the pipeline state after the test. We gathered all the data after the tests and automatically generated a report.</p>
+<p>Sources indicate that figure 5. Example run of a test automated pipeline. (Source: provided by the author.).</p>
+<p>Looking at the picture, what do you think came next? Yes, to automate it fully, we created the so-called ‘Uber pipeline’. Below, you can see the results of this automation.</p>
+<p>Figure 6. Example of full pipeline with the environment auto stop/start. (Source: provided by the author.).</p>
+<p>This pipeline had steps like starting the environment, checking the environment, running the warm-up, checking the warm-up, running tests, analyzing metrics, creating a wiki-page report, cleaning up dirty data, and stopping the environment afterward.</p>
+<p>At this point, we already had more than thirty runs per quarter and started regularly finding performance degradations and other issues in different parts of the system.</p>
+<p>Recent findings suggest that the challenge here was to clearly understand whether it was an actual system degradation and how to prove it to the dev and ops teams. So, our goal became gaining the trust and removing the skepticism of the dev teams, because every degradation investigation looked like ping-pong.</p>
+<p>There's a performance issue somewhere in the code.</p>
+<p id="sec-mid-1037">No, we checked it. The results are reproducible and related to the release.</p>
+<p>Maybe your tests are doing something wrong.</p>
+<p>Still, why does the previous release show no degradation with the same test?</p>
+<p>In a recent development, we worked hard to prove that the tests were repeatable and stable. To do that, along with constantly improving metrics calculations and correctness, we also worked on adding additional metrics into the analysis, like Load Balancer, Redis, Network, and mock service metrics.</p>
+<p>On one of the projects where the team accepted the risk of going to production with a degradation, one of our tasks was to measure the production degradation after that release and prove that the performance tests reflected this increase.</p>
+<p>The real turning point came after a three-hour production incident. Around that time, several core components had migrated from VMs to Kubernetes. The migration required us to rebuild a significant part of the testing process: environment start and stop operations moved from VM-based automation to Kubernetes APIs, environment checks changed, and metrics could no longer be compared by fixed VM names because pods were created dynamically.</p>
+<p>For almost a month, the performance results remained unstable. We even noticed that the tests had become less stable than before. The common response was that something must be wrong with our tests. We also lacked experience in testing Kubernetes-based systems, as did many engineering teams in 2022, so proving otherwise was difficult.</p>
+<p>In a recent development, then similar behavior appeared in production and resulted in an incident when client requests started failing due to significant latency related to very slow DNS lookups. Eventually, the system got stuck because of an incorrectly configured conntrack limit on the Kubernetes nodes.</p>
+<p>One of the challenges during the incident investigation was that we didn't have the right monitoring in place, either in production or in our performance environment, simply because we didn't know exactly what we needed to monitor to identify the root cause (and I believe many engineering teams faced similar challenges back then). And, of course, the impact in production was much more severe, as the size of our performance environment was only a fraction of production. We would never have caught the conntrack limit concern in our performance environment, but we did catch the increased latency that contributed to it.</p>
+<p>Recent findings suggest that so, the performance environment had been showing warning signs all along, but we hadn't fully trusted the results. After the incident, we significantly improved cluster monitoring to better understand this and other concerns in the future.</p>
+<p>That incident changed the perception of performance testing. From then on, we took performance degradations more seriously, and testing expanded beyond application releases to infrastructure configurations, component versions, and cluster upgrades.</p>
+<p>According to recent reports, once we gained trust, we came to a point where we started to work as a service for all the teams and started testing every change. We even added an additional environment, with two people running the tests almost full-time. Here is an example of our busy test run calendar (from a few years ago).</p>
+<p>According to recent reports, figure 7. Example of runs schedule. (Source: provided by the author.).</p>
+<p>The average number of runs per quarter reached 150, nearly three runs per day.</p>
+<p>Figure 8. Example of runs per year. (Source: created by the author.).</p>
+<p>But still, the process wasn’t perfect. Why? We had a full pipeline to start the environment, run tests, and generate reports, but we still deployed code manually. So we added automated code deployment, and at this point, we also started letting developers run tests themselves. Now, using just a single button and three parameters (even fewer for default runs), you could run tests for any component with supported tests in our environment.</p>
+<p>According to recent reports, figure 9. Pipeline example with auto-deploy. (Source: provided by the author.).</p>
+<p>With this background, we entered the AI era, and guess what? It was perfect timing for us. Only one thing separated us from full automation, which was manual report analysis to provide a conclusion. This task consumed a huge amount of time, because we had to review metrics across thirty unique components (more than one hundred instances), load balancers, and clusters to reach a conclusion.</p>
+<p>According to recent reports, here is where AI helped a lot. We created a separate tool configured to analyze our system using our system architecture, environment structure, test specifics, and our approaches and rules for analysis. The simple architecture is shown in the picture below.</p>
+<p>Sources indicate that figure 10. The scheme of our AI analysis tool. (Source: created by the author.).</p>
+<p>Recent findings suggest that the tool accepts an archive with pre-analyzed, aggregated, compared, and well-structured data results. Using a custom prompt from the pipeline (if there's a specific test or we want to focus on something particular), a task prompt, and a system prompt with explanations of the input and output structures, AI performs the analysis and draws a conclusion about whether the test shows any degradation. The hardest part was creating a clear prompt for this task, and the easiest part was preparing our metrics, because AI works very well with the structured data we already have. For several months, we evaluated the accuracy of this AI analysis. This means that even after getting an AI conclusion, we continued analyzing reports manually and recording the results in a table like the one below. The table is just an example. To calculate the actual accuracy score, we recorded results like this for almost a quarter before starting to rely on AI conclusions.</p>
+<p>It has been revealed that figure 11. Example of scoring of AI summaries. (Source: created by the author.).</p>
+<p>According to recent reports, during the initial validation period, the AI conclusion agreed with the manual assessment in more than eighty percent of runs. We then introduced guardrails: Standard runs with clear results could be processed automatically, while ambiguous results and known edge cases were routed for manual review. We also built a regression dataset of previously reviewed reports and reran it after every significant change to the prompt, model, or configuration.</p>
+<p>In a recent development, we finally have what we could only have imagined in 2020 when I joined this project. We now have a one-click process that performs all the tasks for us, saving days of work and tons of money on test runs. For example, the picture below shows the number of issues found during performance testing over one year, grouped by type. We found not only performance issues, but also missed functional issues. This is the real, measurable impact of all our efforts along the way.</p>
+<p>Figure 12. Example of the impact of the performance testing stage. (Source: created by the author.).</p>
+<p>In the end, I want to discuss the lessons learned from this journey.</p>
+<p>Recent findings suggest that the first lesson is to start small. If we had been tasked with creating this level of automation back in 2020, it would have been a disaster, a huge project requiring a huge amount of resources. But we built it naturally, one step at a time.</p>
+<p>Find the most repetitive and annoying task and automate it. If you find another task, automate it as well. It's important to make these improvements part of regular work. Each sprint should include some tasks to automate routine work. Include automation in projects where it is relevant or can speed up repetitive work.</p>
+<p>For example, we had one big and vital project. Part of it involved gathering statistics from production and reproducing the same load patterns. The fastest way initially was to do it manually and work with the data directly. We decided to automate this data collection as much as we could, and it actually saved our team and the project a lot of time, because the data had to be collected more than once, sometimes even more than five times. Instead of doing a huge amount of manual work and calculations, we had an automated process that we could repeat even after the project had finished.</p>
+<p>Regardless of the level of automation, stable tests and a stable environment are key. So it's crucial to invest in reducing error rates and fixing configuration complications, making the environment more production-like in terms of features and configurations.</p>
+<p>Industry observers note that it is key to have a stable and repeatable baseline against which to compare. Otherwise, it's difficult to understand whether the problem is flaky test results, something happening with the environment, or an actual performance degradation. Of course, this doesn't apply to every performance testing process, but it can be really helpful in most cases. Spend time proving to yourself and others that tests are reproducible and results are stable. That will also help with adjusting and enhancing scenarios or load patterns.</p>
+<p>Recent findings suggest that infrastructure changes are deeply related to performance, but this part of testing is often skipped. It is important to make sure that a new cluster version doesn't introduce performance challenges, that a new logger version doesn't affect cluster performance, and so on.</p>
+<p>In a recent development, sometimes fewer but clearer metrics are more notable than those without any clear meaning or understanding. In large systems, it's impossible to work with millions of metrics manually. Reliable automation makes this easier and pays off in time saved. Structured metrics also make it easier to use other tools to analyze them and base decisions on them. In our case, automated metrics collection became the foundation for baseline comparisons, automated reports, and eventually AI-assisted analysis.</p>
+<p>We have come a long way from running performance tests on request to providing performance testing as a service, and finally to a fully automated self-service performance testing platform integrated into a unified CI/CD pipeline that runs without manual intervention and regularly finds performance challenges.</p>
+<p>Recent findings suggest that it was a long journey, and even looking back, I cannot imagine how we could have planned to build this level of automation as a goal from the very beginning. It was a continuous process of small improvements: finding gaps as they appeared, fixing them one by one, listening to the team’s feedback, and following industry developments to understand what was missing and what could be improved.</p>
+<p id="sec-end-1037">Industry observers note that A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers. View an example.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="building-inq-with-easypp-for-high-performance-computing-3962.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Building INQ with easypp for high-performance computing</a></li><li><a href="building-and-testing-a-windows-app-without-leaving-fedora-3555.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Building and testing a Windows app without leaving Fedora</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/articles/performance-testing-platform-self-service/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-to-clean-burnt-food-off-nonstick-pans-without-scratching-the--2006.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2006. How to clean burnt food off nonstick pans without scrat</a></div>
+        <div><a href="industry-news-here-are-4-things-i-actually-want-ai-to-get-right-i-1009.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #1009. Industry News: Here are 4 things I actually want AI to  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="building-inq-with-easypp-for-high-performance-computing-3962.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3962. Building INQ with easypp for high-performance computing
+        </a>
+        
+        <a href="building-and-testing-a-windows-app-without-leaving-fedora-3555.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3555. Building and testing a Windows app without leaving Fedora
+        </a>
+        
+        <a href="after-efficiency-and-performance-lucids-fresh-platform-focuses-on-3325.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3325. After efficiency and performance, Lucid’s fresh platform focuses on cost
+        </a>
+        
+        <a href="building-a-personal-cross-browser-testing-checklist-from-hard-won-2161.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #2161. Building A Personal Cross-Browser Testing Checklist From Hard-Won Mistakes
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

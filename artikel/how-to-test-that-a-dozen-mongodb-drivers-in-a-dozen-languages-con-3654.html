@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to test that a dozen MongoDB drivers, in a dozen languages, conform to a dozen specs</title>
+    <meta name="description" content="At MongoDB, we develop a dozen client libraries (&quot;drivers&quot;) in a dozen programming languages. A few drivers are wrappers around shared cores written in C o">
+    <meta name="keywords" content="test, dozen, mongodb, drivers, languages, conform">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/how-to-test-that-a-dozen-mongodb-drivers-in-a-dozen-languages-con-3654.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="How to test that a dozen MongoDB drivers, in a dozen languages, conform to a dozen specs">
+    <meta property="og:description" content="At MongoDB, we develop a dozen client libraries (&quot;drivers&quot;) in a dozen programming languages. A few drivers are wrappers around shared cores written in C o">
+    <meta property="og:image" content="https://images.contentstack.io/v3/assets/blt7151619cb9560896/bltfe3bee7877352896/Meta_Generic.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/how-to-test-that-a-dozen-mongodb-drivers-in-a-dozen-languages-con-3654.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:21:34+07:00">
+    <meta name="pubdate" content="2026-09-23T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How to test that a dozen MongoDB drivers, in a dozen languages, conform to a dozen specs", "image": ["https://images.contentstack.io/v3/assets/blt7151619cb9560896/bltfe3bee7877352896/Meta_Generic.png"], "datePublished": "2026-09-23T07:00:00+07:00", "dateModified": "2026-12-31T18:21:34+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/how-to-test-that-a-dozen-mongodb-drivers-in-a-dozen-languages-con-3654.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "How to test that a dozen MongoDB drivers, in a dozen languages, conform to a dozen specs", "item": "https://slametalbarkah.github.io/highvolume/artikel/how-to-test-that-a-dozen-mongodb-drivers-in-a-dozen-languages-con-3654.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding How to test that a dozen MongoDB drivers, in a dozen languages, conform to a doz?", "acceptedAnswer": {"@type": "Answer", "text": "At MongoDB, we develop a dozen client libraries (\"drivers\") in a dozen programming languages. A few drivers are wrappers around shared cores written in C or Java, but mostly they're rewrites in their target languages: the JavaScript Driver is pure JavaScript, the Rust Driver is pure Rust, and so on."}}, {"@type": "Question", "name": "What are the key details about How to test that a dozen MongoDB drivers, in a dozen languages, conform to a doz?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that but then, how do we ensure all our drivers' behaviors and APIs are consistent? Obviously, Python methods are snake_cased and Java methods are camelCased, but MongoDB drivers should have the same basic API in all languages, spelling aside. Node concurrency is async and C con"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-09-23T07:00:00+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:21:34+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to test that a dozen MongoDB drivers, in a dozen languages, conform to a dozen specs">
+    <meta name="twitter:description" content="At MongoDB, we develop a dozen client libraries (&quot;drivers&quot;) in a dozen programming languages. A few drivers are wrappers around shared cores written in C o">
+    <meta name="twitter:image" content="https://images.contentstack.io/v3/assets/blt7151619cb9560896/bltfe3bee7877352896/Meta_Generic.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How to test that a dozen MongoDB drivers, in a dozen languages, conform to a dozen specs</h1>
+        <div class="meta-line">🌐 Source: <strong>Mongodb</strong> &bull; 📅 <time datetime="2026-09-23T07:00:00+07:00">23 Sep 2026, 07:00 (99 days ago)</time> &bull; ⏱️ 9 min read (1737 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=How to test that a dozen MongoDB drivers, in a dozen languages, conform to a dozen specs%20https://slametalbarkah.github.io/highvolume/artikel/how-to-test-that-a-dozen-mongodb-drivers-in-a-dozen-languages-con-3654.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=How to test that a dozen MongoDB drivers, in a dozen languages, conform to a dozen specs&url=https://slametalbarkah.github.io/highvolume/artikel/how-to-test-that-a-dozen-mongodb-drivers-in-a-dozen-languages-con-3654.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>At MongoDB, we develop a dozen client libraries ("drivers") in a dozen programming languages.</li><li style='margin-bottom:6px;'>It has been revealed that but then, how do we ensure all our drivers' behaviors and APIs are consistent?</li><li style='margin-bottom:6px;'>Industry observers note that at MongoDB we’ve figured out a way to test that drivers in many programming languages all conform to the same specs.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3654"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3654"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3654"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="How to test that a dozen MongoDB drivers, in a dozen languages, conform to a dozen specs" loading="lazy" src="https://images.contentstack.io/v3/assets/blt7151619cb9560896/bltfe3bee7877352896/Meta_Generic.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3654">At MongoDB, we develop a dozen client libraries ("drivers") in a dozen programming languages. A few drivers are wrappers around shared cores written in C or Java, but mostly they're rewrites in their target languages: the JavaScript Driver is pure JavaScript, the Rust Driver is pure Rust, and so on. Building the drivers this way is a substantial commitment. Lots of database companies just write their client in C and add thin wrappers in various languages. Our way is harder but, in my opinion, better. Our drivers are easier to install, their APIs are more idiomatic in each language, and they participate normally in each language's runtime: its threading model or async loop, its garbage collection, etc. This is only possible because we keep developing native drivers in each language.</p>
+<p>It has been revealed that but then, how do we ensure all our drivers' behaviors and APIs are consistent? Obviously, Python methods are snake_cased and Java methods are camelCased, but MongoDB drivers should have the same basic API in all languages, spelling aside. Node concurrency is async and C concurrency uses threads, but the meaning of causal consistency should be the same in all drivers.</p>
+<p>Industry observers note that at MongoDB we’ve figured out a way to test that drivers in many programming languages all conform to the same specs. We invented a domain-specific test language that’s based on YAML. All of our drivers have test runners that interpret this language. That means all our drivers can share one significant test suite, which forces all of them to behave the same. The International Symposium on Software Reliability Engineering (ISSRE 2026) just accepted our paper about this. Read the paper for the technical details; here, I’ll tell you the inside story.</p>
+<p>MongoDB engineers juggling many implementations of many specs.</p>
+<p>Industry observers note that I joined MongoDB as a Python driver engineer in November 2011. Looking back through my emails, I see that we were intensely debating how to standardize our drivers from the moment I arrived. Some engineers were writing Java Driver tests in Cucumber, a "behavior-driven development" syntax, like this:.</p>
+<p>My very first task at MongoDB was researching whether we could write test-runners for these Cucumber tests in Python, Ruby, and our other languages. I instantly learned that my second task was dealing with my colleagues' revulsion to Cucumber's syntax. One engineer wrote that if we replaced his handwritten tests with Cucumber, he'd “have no part in doing it or supporting the resulting disaster.” (I clarified that we weren't going to replace tests, only complement them.) Our founder Eliot Horowitz encouraged us to make a shared test suite, but he thought Cucumber specifically was “hilarious.”.</p>
+<p>Industry observers note that we gave up on Cucumber. A few years later, I was involved in a new feature, specifying how drivers measure and respond to network latency. I observed that the English spec of the feature could be misunderstood, and some drivers implemented it differently. Once again, Eliot proposed a shared test suite. This time, we avoided Cucumber. We started to develop a custom test language on top of YAML instead. For details, see my conference talk or blog post about YAML tests, with Samantha Ritter.</p>
+<p>Industry observers note that testing drivers with YAML is one of the most successful projects I've ever been part of. In the 11 years (nearly 12 now) since we started writing YAML tests, the MongoDB drivers have all converged to a shared API and shared set of behaviors. They're as similar as they should be, with consciously-chosen variations to fit each language's idioms and conventions. I left the Drivers team a while ago, but the specification and YAML testing process is going stronger than ever. They now have a Unified Test Format, built on YAML, that can test drivers' conformance to a dozen different specs. The specs cover how drivers read and write documents, how they retry failed commands, how they start and end transactions, how they encrypt private fields client-side, and lots of other intricate behaviors. Nearly 1,500 YAML files ensure that all these independent code bases implement the same protocols.</p>
+<p>Industry observers note that here's an example of a modern Unified Test Format file. It tests that a driver auto-retries the revision command after a network error:.</p>
+<p>For each of our drivers, we implement a test runner which can interpret this syntax and call APIs on the driver being tested. The test runner creates two MongoClient objects: the MongoClient under test, and an “internal” MongoClient for sending side-channel commands to the server (see the failPoint below).</p>
+<p>Recent findings suggest that schemaVersion tells the test runner which features the file uses, so an old runner can skip a file it wouldn't understand instead of failing it. We use JSON Schema to check each YAML test has the proper syntax for its version of the Unified Test Format.</p>
+<p>runOnRequirements tells the test runner to skip the file unless the MongoDB server deployment matches—here, a replica set running MongoDB 4.4 or later.</p>
+<p>createEntities builds an entity map: a client, a database, and a collection, named with YAML anchors (&amp;client) so later operations can refer to them by alias (*client). This not only avoids repetition, it means YAML test runners can store and retrieve objects in the entity map, like assigning objects to variables in a real programming language.</p>
+<p>It has been revealed that initialData puts one document in the collection before the test starts. Then the operations run in order:.</p>
+<p>It has been revealed that failPoint tells the server to close the connection the next time it receives an update. The test runner uses the internal MongoClient for this so it doesn't touch the MongoClient under test.</p>
+<p>Sources indicate that updateOne tells the test runner to call the updateOne API on the MongoClient under test. In Python this is spelled update_one, in C it's mongoc_collection_update_one, etc. Each driver's test runner knows how to translate YAML into the driver's API. The expectResult field asserts what the call returns. In this test, the driver tries to update a doc, it gets a network error from the fail point, it reconnects and retries, and succeeds, returning modifiedCount: 1.</p>
+<p>Sources indicate that waitForEvent blocks until the driver has noticed the server closed the connection. (In this test, that happens earlier during updateOne, so the test runner won't actually block on this line.) The driver handles the network error by marking the server's type as Unknown, meaning the driver has to figure out the server's status once it reconnects.</p>
+<p id="sec-mid-3654">expectEvents checks that the driver sent two update commands on the wire, meaning it retried the write exactly once, plus there was a poolClearedEvent showing the driver discarded all its connections after the network error.</p>
+<p>outcome reads the collection back to confirm x was incremented exactly once—the retry didn't apply the update again.</p>
+<p>This example reveals lots of exciting features! The Unified Test Format lets all the drivers share a test suite. We can prove they all act the same by publishing tests they must all pass. We can revision a spec, and force all the drivers to comply with the change, by publishing changes to the shared tests and watching all outdated drivers fail.</p>
+<p>In a recent development, additionally, this test is checking hidden behaviors that ordinary integration tests couldn't observe. We use failPoint to make the server close the connection, so we can exercise the driver's auto-retry logic. From the API surface, retries are invisible—that's the point. But this YAML test triggers a retry and tests three hidden behaviors: the driver retries exactly once, it marks the server type Unknown, and it clears its connection pool. We could assert the entire contents of the two upgrade commands the driver sends on the wire, if we wanted to.</p>
+<p>Recent findings suggest that the Unified Test Format has saved us tens of thousands of lines of code over the years, and it's probably saved us from scores of awful bugs. It enforces spec conformance so when you use MongoDB from several programming languages, you get a consistent API and predictable behavior.</p>
+<p>Here are some numbers, starting with code savings. When we created the unified format in 2020, we generalized the YAML test format used by lots of different specs into one format to rule them all. Seven drivers replaced their per-spec test runners with a single Unified Test Format runner, and every one of these came out smaller. We cut 22,000 lines total. The Java Driver alone deleted 6,000 lines of test-runner code.</p>
+<p>LOC deleted when switching to the unified format.</p>
+<p>Industry observers note that meanwhile, we added more and more conformance tests. The Unified Test Format corpus went from about a thousand lines in 2021 to 124,000 today. The biggest jumps are when we mechanically ported tests from per-spec YAML formats into the unified format.</p>
+<p>Figure 2. Growth of the Unified Test Format corpus.</p>
+<p>How the size of our YAML test repo grew.</p>
+<p>Sources indicate that do the tests actually prevent bugs? We identified a natural experiment: Five drivers implemented the CRUD spec years before they adopted its YAML tests, which gives us a before and after to compare. We used Claude to classify every resolved ticket in those drivers—6,836 of them—and counted the ones that were genuine violations of the CRUD Spec. Four of the five drivers had a lower bug rate after adopting YAML tests.</p>
+<p>According to recent reports, figure 3. A natural experiment.</p>
+<p>Rate of nonconformance bugs before/after adopting YAML tests.</p>
+<p>In a recent development, node.js is the embarrassing one: its bug rate went up. Years after it adopted the YAML tests we discovered that its BulkWriteResult and BulkWriteError classes were inconsistent with the specs and the other drivers. Its test runner hadn't asserted their contents rigorously enough. The Driver Team filed a bunch of bugs and changed the field names over two major releases, and now Node.js’s API conforms with the rest of our drivers.</p>
+<p>The IEEE International Symposium on Software Reliability Engineering (ISSRE) just accepted my paper about YAML testing, “The Polyglot's Dilemma: Conformance Testing a Dozen Specs in as Many Languages.” Driver engineers Jeremy Mikola and Jeff Yemin are my coauthors. The paper has more detail about the history of our YAML tests, and it has plenty of stats and lessons. Check it out, it's only 6 pages.</p>
+<p>See more of our work on the MongoDB Research Blog.</p>
+<p>https://picryl.com/media/the-history-of-herodotus-a-new-english-version-ed-with-copious-notes-and-appendices-24de4e.</p>
+<p id="sec-end-3654">https://www.rawpixel.com/image/12230556/image-art-watercolor-vintage.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="dubai-sets-new-fines-and-fees-for-drivers-and-operators-of-self-d-2843.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Dubai sets new fines and fees for drivers and operators of self-driving vehicles</a></li><li><a href="delivery-drivers-use-my-driveway-to-turn-around-is-this-trespass--624.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Delivery drivers use my driveway to turn around: Is this trespass and can I stop them? DEAN DUNHAM replies</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.mongodb.com/company/research/how-to-test-mongodb-drivers-conform-to-a-dozen-specs" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="platform-independent-simd-in-go-3511.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3511. Platform-independent SIMD in Go</a></div>
+        <div><a href="prometheus-and-opentelemetry-interoperability-in-2026-survey-resu-3584.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3584. Prometheus and OpenTelemetry interoperability in 2026 - &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="cargo-airline-in-deadly-miami-boeing-767-crash-faces-65000-fine-o-3793.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3793. Cargo Airline In Deadly Miami Boeing 767 Crash Faces $65,000 Fine Over Alleged Drug Test Lapses
+        </a>
+        
+        <a href="assessing-the-climate-drivers-of-global-electricity-demand-3757.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3757. Assessing the climate drivers of global electricity demand
+        </a>
+        
+        <a href="tech-report-starship-flight-16-duo-move-to-pad-2-as-booster-24-co-3722.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3722. Tech Report: Starship Flight 16 duo move to Pad 2 as Booster 24 completes first tanking test at 39A
+        </a>
+        
+        <a href="kovaicos-document360-cuts-database-write-latency-by-54-with-mongo-3702.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3702. Kovai.co’s Document360 Cuts Database Write Latency by 54% with MongoDB 9.0
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

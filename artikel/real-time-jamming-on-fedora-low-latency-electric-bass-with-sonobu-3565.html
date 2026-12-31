@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire</title>
+    <meta name="description" content="Photo by Balázs Horváth on Unsplash [cropped]. Thanks to Fedora Linux and its native adoption of the PipeWire architecture, real-time audio production and ">
+    <meta name="keywords" content="real, time, jamming, fedora, latency, electric">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/real-time-jamming-on-fedora-low-latency-electric-bass-with-sonobu-3565.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire">
+    <meta property="og:description" content="Photo by Balázs Horváth on Unsplash [cropped]. Thanks to Fedora Linux and its native adoption of the PipeWire architecture, real-time audio production and ">
+    <meta property="og:image" content="https://fedoramagazine.org/wp-content/uploads/2026/11/jamming_on_feodra.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/real-time-jamming-on-fedora-low-latency-electric-bass-with-sonobu-3565.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2026-12-31T18:21:24+07:00">
+    <meta name="pubdate" content="2026-11-27T15:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire", "image": ["https://fedoramagazine.org/wp-content/uploads/2026/11/jamming_on_feodra.jpg"], "datePublished": "2026-11-27T15:00:00+07:00", "dateModified": "2026-12-31T18:21:24+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/real-time-jamming-on-fedora-low-latency-electric-bass-with-sonobu-3565.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "EV & Auto", "item": "https://slametalbarkah.github.io/highvolume/category-ev-auto.html"}, {"@type": "ListItem", "position": 3, "name": "Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire", "item": "https://slametalbarkah.github.io/highvolume/artikel/real-time-jamming-on-fedora-low-latency-electric-bass-with-sonobu-3565.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire?", "acceptedAnswer": {"@type": "Answer", "text": "Thanks to Fedora Linux and its native adoption of the PipeWire architecture, real-time audio production and streaming on Linux have become extremely accessible and rock-solid. By pairing PipeWire with the open-source application SonoBus, you can transform your Fedora workstation into a virtual studi"}}, {"@type": "Question", "name": "What are the key details about Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire?", "acceptedAnswer": {"@type": "Answer", "text": "Remote music collaboration has always been a complex challenge: even a few milliseconds of delay (latency) can make it impossible for a bassist and a drummer to stay \"in the pocket.\" Traditionally, configuring low-latency audio on Linux required complex setups involving the JACK audio server, specif"}}]}</script>
+    <meta property="article:section" content="EV &amp; Auto">
+    <meta property="article:published_time" content="2026-11-27T15:00:00+07:00">
+    <meta property="article:modified_time" content="2026-12-31T18:21:24+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire">
+    <meta name="twitter:description" content="Photo by Balázs Horváth on Unsplash [cropped]. Thanks to Fedora Linux and its native adoption of the PipeWire architecture, real-time audio production and ">
+    <meta name="twitter:image" content="https://fedoramagazine.org/wp-content/uploads/2026/11/jamming_on_feodra.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ev-auto.html" class="cat-badge">EV & Auto</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire</h1>
+        <div class="meta-line">🌐 Source: <strong>Fedoramagazine</strong> &bull; 📅 <time datetime="2026-11-27T15:00:00+07:00">27 Nov 2026, 15:00 (34 days ago)</time> &bull; ⏱️ 3 min read (603 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire%20https://slametalbarkah.github.io/highvolume/artikel/real-time-jamming-on-fedora-low-latency-electric-bass-with-sonobu-3565.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire&url=https://slametalbarkah.github.io/highvolume/artikel/real-time-jamming-on-fedora-low-latency-electric-bass-with-sonobu-3565.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Thanks to Fedora Linux and its native adoption of the PipeWire architecture, real-time audio production and streaming on Linux have become extremely accessible and rock-solid.</li><li style='margin-bottom:6px;'>Remote music collaboration has always been a complex challenge: even a few milliseconds of delay (latency) can make it impossible for a bassist and a drummer to stay "in the pocket." Traditionally, configuring low-latency audio on Linux required complex setups involving the JACK audio server, specific system permissions, and custom shell scripts.</li><li style='margin-bottom:6px;'>In this step-by-step guide, we will walk through setting up your gear, optimizing Fedora's system audio parameters, and managing signal routing to play in real time with musicians anywhere in the world.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-3565"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-3565"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-3565"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Real-Time Jamming on Fedora: Low-Latency Electric Bass with SonoBus and PipeWire" loading="lazy" src="https://fedoramagazine.org/wp-content/uploads/2026/11/jamming_on_feodra.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-3565">Photo by Balázs Horváth on Unsplash [cropped].</p>
+<p>Thanks to Fedora Linux and its native adoption of the PipeWire architecture, real-time audio production and streaming on Linux have become extremely accessible and rock-solid. By pairing PipeWire with the open-source application SonoBus, you can transform your Fedora workstation into a virtual studio for ultra-low-latency remote rehearsals and jam sessions.</p>
+<p>Remote music collaboration has always been a complex challenge: even a few milliseconds of delay (latency) can make it impossible for a bassist and a drummer to stay "in the pocket." Traditionally, configuring low-latency audio on Linux required complex setups involving the JACK audio server, specific system permissions, and custom shell scripts.</p>
+<p>In this step-by-step guide, we will walk through setting up your gear, optimizing Fedora's system audio parameters, and managing signal routing to play in real time with musicians anywhere in the world.</p>
+<p>Usage Note: While this guide uses the electric bass (the author's instrument of choice) as a practical baseline, all procedures, PipeWire configuration commands, buffer optimizations, and SonoBus settings apply identically to any other musical instrument (guitar, keyboard, electronic drums, vocals, or synthesizers).</p>
+<p>Industry observers note that before tweaking software configurations, it is essential to ensure that your physical hardware chain is up to the task. Real-time audio does not forgive hardware or network bottlenecks.</p>
+<p>Fedora Linux makes installation of both SonoBus and qpwgraph possible via dnf or Flatpak/Flathub.</p>
+<p>SonoBus is an open-source peer-to-peer application for high-quality, low-latency audio streaming. The easiest and most up-to-date way to install it on Fedora is via Flathub:.</p>
+<p>dnf installation is similar to the process described in the following section.</p>
+<p>To visually manage audio connections (routing channels between your interface, instrument, and effects), the official recommended graph tool for PipeWire is qpwgraph (developed by the author of QjackCtl):.</p>
+<p>qpwgraph presents a graphical node matrix where you can connect physical and virtual audio inputs and outputs using your mouse.</p>
+<p id="sec-mid-3565">Flatpak installation is similar to that describe for sonobus, above.</p>
+<p>In a recent development, to achieve a true "real amp" feel, total round-trip latency (from picking a string to hearing it in your headphones) should ideally stay under 10–15 milliseconds. PipeWire allows you to dynamically alter the buffer size (quantum) and sample rate without restarting the audio daemon or system.</p>
+<p>You can temporarily set PipeWire's latency for your current session using the pw-metadata command:.</p>
+<p>Note: if your audio interface or CPU experiences small pops or crackles (xruns), simply raise the buffer size to 256 samples:.</p>
+<p>Alternatively, you can launch SonoBus directly with PipeWire environment variables:.</p>
+<p>With the software installed and system latency tuned, let's configure your live session in the following three steps:.</p>
+<p>To ensure smooth, uninterrupted jam sessions, keep these practical tips in mind:.</p>
+<p>Fedora Linux and PipeWire offer musicians a professional, rock-solid, and immediate audio infrastructure. By setting buffer sizes properly and leveraging SonoBus, conducting remote rehearsals with an electric bass — or any other instrument — becomes a natural, fluid, and ultra-low-latency experience.</p>
+<p>Mino is an experienced system administrator and developer whose involvement with open source began with the earliest releases of Red Hat. Over the years, he has contributed to the ecosystem through KDE localization efforts and served as a university lecturer specializing in Fedora and Linux operating systems. Today, his professional focus lies at the intersection of cybersecurity and geopolitics. Outside of his technical work, he is an avid electric bass player and enjoys spending time by the sea.</p>
+<p>Would it be possible with WirePlumber to have these settings (128/48000) automatically set when launching Sonobus?</p>
+<p id="sec-end-3565">Launching SonoBus with Forced Latency
+Alternatively, you can launch SonoBus directly with PipeWire environment variables:.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-how-our-field-engineers-fixed-production-complications-f-3432.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: How our field engineers fixed production complications faster with real-time agent evaluation</a></li><li><a href="breaking-less-power-less-complexity-less-latency-lambda-sings-pra-1038.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Less power, less complexity, less latency: Lambda sings praise for CPO switching</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://fedoramagazine.org/real-time-jamming-on-fedora-low-latency-electric-bass-with-sonobus-and-pipewire/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="south-korea-is-reviewing-apples-iphone-16-ads-investigators-say-f-2026.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #2026. South Korea is reviewing Apple’s iPhone 16 ads — invest</a></div>
+        <div><a href="breaking-andy-wingo-the-incredible-lightness-of-not-being-3977.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3977. Breaking: Andy Wingo: the incredible lightness of not b &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-how-our-field-engineers-fixed-production-complications-f-3432.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3432. Breaking: How our field engineers fixed production complications faster with real-time agent evaluation
+        </a>
+        
+        <a href="latest-update-global-partnership-to-make-available-120-million-af-4015.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4015. Latest Update: Global partnership to make available 120 million affordable, quality COVID-19 rapid tests for low- and middle-income countries
+        </a>
+        
+        <a href="industry-news-fedora-community-blog-fedoras-forgejo-mcp-server-is-3989.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3989. Industry News: Fedora Community Blog: Fedora’s Forgejo MCP server is now generally available
+        </a>
+        
+        <a href="from-sequential-to-parallel-maximum-subarray-sum-2-electric-booga-3913.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3913. From Sequential to Parallel Maximum Subarray Sum 2: Electric Boogaloo
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="tech-report-opening-remarks-economics-winter-workshop-4027.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4027. Tech Report: Opening remarks - Economics Winter Workshop</a></li><li style="margin-bottom:5px;"><a href="opening-remarks-policy-roundtable-a-discussion-with-federal-and-s-4023.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4023. Opening remarks - Policy Roundtable “A discussion with federal and state financial regulators and industry leaders”</a></li><li style="margin-bottom:5px;"><a href="cross-currents-in-the-us-economy-and-outlook-for-monetary-policy-4021.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4021. Cross currents in the US economy and outlook for monetary policy</a></li><li style="margin-bottom:5px;"><a href="the-economist-serving-the-policymaker-4018.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4018. The economist serving the policymaker</a></li><li style="margin-bottom:5px;"><a href="breaking-regulatory-perspectives-on-agentic-banking-commerce-and--4012.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4012. Breaking: Regulatory perspectives on agentic banking, commerce and the latest payments stack</a></li><li style="margin-bottom:5px;"><a href="mohamed-salah-avenue-mayor-defends-call-to-rename-street-after-fo-4049.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4049. Mohamed Salah Avenue: Mayor defends call to rename street after footballer</a></li><li style="margin-bottom:5px;"><a href="tech-report-books-read-the-newsroom-2797.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2797. Tech Report: BOOKS: Read the newsroom</a></li><li style="margin-bottom:5px;"><a href="supplies-critically-low-worse-than-crisis-point-hospitals-face-ja-2800.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2800. SUPPLIES CRITICALLY LOW: ‘Worse than crisis point’: Hospitals face January blood shortages as festive trauma surges</a></li><li style="margin-bottom:5px;"><a href="new-years-star-sirius-ring-in-2027-with-our-brightest-star-3659.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3659. New Year’s Star Sirius: Ring in 2027 with our brightest star!</a></li><li style="margin-bottom:5px;"><a href="from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba-4051.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4051. From the Castros to President Diaz-Canel: Who holds power in Cuba?</a></li><li style="margin-bottom:5px;"><a href="energy-shifts-2026-iron-air-storage-lands-a-1-gwh-european-deal-3709.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #3709. Energy Shifts 2026: Iron-air storage lands a 1 GWh European deal</a></li><li style="margin-bottom:5px;"><a href="breaking-cjp-introduces-operation-annadata-to-feed-drought-hit-ma-2707.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #2707. Breaking: CJP introduces Operation Annadata to feed drought-hit Maharashtra farmers</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
