@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anchorsort: Simple Stable In-Place O(n log n) Sorting</title>
+    <meta name="description" content="Recent findings suggest that A stable sorting algorithm is one that keeps elements that are equal in the same order as they were in the input. This is ofte">
+    <meta name="keywords" content="anchorsort, simple, stable, place, sorting">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/anchorsort-simple-stable-in-place-on-log-n-sorting-4956.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Anchorsort: Simple Stable In-Place O(n log n) Sorting">
+    <meta property="og:description" content="Recent findings suggest that A stable sorting algorithm is one that keeps elements that are equal in the same order as they were in the input. This is ofte">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/anchorsort-simple-stable-in-place-on-log-n-sorting-4956.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T02:34:10+07:00">
+    <meta name="pubdate" content="2026-12-31T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Anchorsort: Simple Stable In-Place O(n log n) Sorting", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-31T07:00:00+07:00", "dateModified": "2027-01-01T02:34:10+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/anchorsort-simple-stable-in-place-on-log-n-sorting-4956.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Anchorsort: Simple Stable In-Place O(n log n) Sorting", "item": "https://slametalbarkah.github.io/highvolume/artikel/anchorsort-simple-stable-in-place-on-log-n-sorting-4956.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Anchorsort: Simple Stable In-Place O(n log n) Sorting?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that A stable sorting algorithm\nis one that keeps elements that are equal in the same order as they were in\nthe input. This is often useful if you are sorting some sequence of objects by\nonly one attribute, for example a list of songs by author. It’s nice that then\nthe list r"}}, {"@type": "Question", "name": "What are the key details about Anchorsort: Simple Stable In-Place O(n log n) Sorting?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, it’s been known since the 70’s that implementing this in-place, that is\nwithout any extra memory, while keeping the optimal $O(n \\log n)$ runtime\ncomplexity is possible. However almost all methods have been rather complicated,\nusually operating in many stages, needing to fin"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-31T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T02:34:10+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Anchorsort: Simple Stable In-Place O(n log n) Sorting">
+    <meta name="twitter:description" content="Recent findings suggest that A stable sorting algorithm is one that keeps elements that are equal in the same order as they were in the input. This is ofte">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Anchorsort: Simple Stable In-Place O(n log n) Sorting</h1>
+        <div class="meta-line">🌐 Source: <strong>Orlp</strong> &bull; 📅 <time datetime="2026-12-31T07:00:00+07:00">31 Dec 2026, 07:00 (21 hours ago)</time> &bull; ⏱️ 11 min read (2123 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Anchorsort: Simple Stable In-Place O(n log n) Sorting%20https://slametalbarkah.github.io/highvolume/artikel/anchorsort-simple-stable-in-place-on-log-n-sorting-4956.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Anchorsort: Simple Stable In-Place O(n log n) Sorting&url=https://slametalbarkah.github.io/highvolume/artikel/anchorsort-simple-stable-in-place-on-log-n-sorting-4956.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that A stable sorting algorithm
+is one that keeps elements that are equal in the same order as they were in
+the input.</li><li style='margin-bottom:6px;'>In a recent development, it’s been known since the 70’s that implementing this in-place, that is
+without any extra memory, while keeping the optimal $O(n \log n)$ runtime
+complexity is possible.</li><li style='margin-bottom:6px;'>Recent findings suggest that in this article I will present anchorsort, a (to my knowledge) novel sorting
+algorithm that is stable, in-place and has a worst-case runtime of
+$O(n \log n).$ It does not need to find unique elements, nor does it try to hide
+bits of information in the relative order of elements, it is fairly direct and
+implementable in <100 lines of code.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4956"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4956"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4956"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Anchorsort: Simple Stable In-Place O(n log n) Sorting" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4956">Recent findings suggest that A stable sorting algorithm
+is one that keeps elements that are equal in the same order as they were in
+the input. This is often useful if you are sorting some sequence of objects by
+only one attribute, for example a list of songs by author. It’s nice that then
+the list remains sorted by its previous order, e.g. by duration. Another nice
+property is that this makes a sorting algorithm’s output fully-defined and
+deterministic.</p>
+<p>In a recent development, it’s been known since the 70’s that implementing this in-place, that is
+without any extra memory, while keeping the optimal $O(n \log n)$ runtime
+complexity is possible. However almost all methods have been rather complicated,
+usually operating in many stages, needing to find unique elements, stuffing
+extra bits of information in relative order, having fallback strategies in case
+not enough unique elements are found, etc. I love sorting and have spent many
+hours thinking about it, but even I struggled to understand some of them
+properly.</p>
+<p>Recent findings suggest that in this article I will present anchorsort, a (to my knowledge) novel sorting
+algorithm that is stable, in-place and has a worst-case runtime of
+$O(n \log n).$ It does not need to find unique elements, nor does it try to hide
+bits of information in the relative order of elements, it is fairly direct and
+implementable in &lt;100 lines of code. No attempt is made at making it run fast in
+practice, its purpose is to be understandable.</p>
+<p>The basis of our algorithm will be mergesort. I’m going to assume you’re familiar with it. Our invocation is fairly standard,
+except for reasons we’ll see later we’ll always make sure our left-hand side is
+a power of two.</p>
+<p>Recent findings suggest that this doesn’t affect the runtime, the recursive depth is still $O(\log n)$, so
+as long as we can find an in-place linear-time merge we’re golden. We are going to attack this linear merge in three steps:.</p>
+<p>Split the input into sorted blocks of $O(\log n)$ elements.</p>
+<p>Stably rearrange the blocks in linear time such that if one block is strictly
+greater than another block it comes after it.</p>
+<p>Repeatedly merge block-by-block from right-to-left into a growing output.</p>
+<p>For simplicity I will discuss the complexity of the final merges first before
+jumping into how we rearrange blocks.</p>
+<p>Suppose we have two sorted subarrays, the left of which has length at most
+$O(\log n)$ of our original array. We can then do a traditional linear merge
+in-place by keeping track of where our $O(\log n)$ left elements move after each
+swap:.</p>
+<p>Industry observers note that this needs B = $O(\log n)$ words of storage space, which easily fits on the
+stack. left_at can be accessed using out modulo B, since out..r holds
+the ≤ B left elements.</p>
+<p>How much time does this function take? We do exactly one iteration for each
+left element, plus one iteration each time we pass an element from the right. So regardless of how large our array gets, we’re bounded by the left size
+plus how many elements on the right are strictly smaller than the greatest left
+element.</p>
+<p>According to recent reports, now suppose we rearranged the blocks such that if one block is strictly greater
+than another block it comes after it. How much time would it take to repeatedly
+call merge_small with our blocks from right-to-left? Linear!</p>
+<p>To see why, after rearranging our array it will be some mix of left and right
+blocks:.</p>
+<p>Note that we never have to call merge_small on right blocks after
+rearranging, the only blocks that can come after a right block are other right
+blocks which are already fully in the correct relative order, or left blocks
+that were put there because they are strictly larger than it, so no merging
+is necessary.</p>
+<p>According to recent reports, we do have to call merge_small on our left blocks, but as we just saw each
+such call is bounded by the length of the block itself and the number of
+elements to the right strictly smaller than its largest element. Those can only
+be in the right blocks up to the next left block, plus at most one more. If
+there were more, the first of those would be strictly smaller than that next left
+block, and we would have placed it before that left block. So the total amount of
+work is linear.</p>
+<p>Industry observers note that our goal is to rearrange the blocks so that if one block is strictly greater
+than another block it comes after it. Note that this is already immediately
+the case for the left blocks and right blocks independently, as the left and
+right parts of our merge are sorted. So we really only need to check for left
+blocks that are strictly greater than right blocks. Another conclusion we can
+make that will come in handy later is that left blocks only ever have to move
+right, and right blocks only ever have to move left.</p>
+<p>A cool trick for stably comparing two sorted blocks all at once is that if the
+smallest element of the left block is greater than the biggest element of
+the right block, the left block is strictly bigger. To make this easier we’re
+going to swap the first and last element of the right blocks, if they’re
+different. This ensures for any two blocks the two elements of interest (which
+we’ll call the anchor elements) are at the front, and from this point on our
+problem is equivalent to stably sorting the blocks by the anchor elements.</p>
+<p>Assuming we’ve done that swap we can compute the target location of each block
+like such:.</p>
+<p>In case you are unfamiliar, Rust’s
+partition_point
+is a simple $O(\log n)$ binary search, over our blocks in this case.</p>
+<p>In plain English, if our current block i is a left block its desired output
+index is the number of left blocks before it (in other words, i), plus the
+number of right blocks strictly smaller than it. If our current block i is a
+right block its desired output index is the number of right blocks before it
+(i - left_blocks) plus the number of left blocks not strictly greater than
+it.</p>
+<p id="sec-mid-4956">Sources indicate that once we know how to compute our output indices, we can arrange our blocks with
+a trick. We will rearrange them, but leave the anchor of each block where it
+is, hence the name anchorsort. This means that our above sort_idx will always
+return the correct index, even during our rearranging process. This lets us
+rearrange the blocks by directly moving them to their target index in cycles.</p>
+<p>It has been revealed that once that is done we will simply grab all the anchors (which never moved,
+so they still form two sorted lists), stably merge them recursively, and put
+them back where they belong. Because we chose our left-hand side as a power of
+two and our block size is a power of two, the left-hand side will always consist
+of full blocks. The right-hand side might have some leftover elements, those
+remain in place and are handled by the first merge_small.</p>
+<p>According to recent reports, we do have to talk about one subtlety here. Applying a permutation in cycles can
+be done in-place but you need to make sure each cycle is applied exactly once. We do this by observing that if a cycle moves any blocks, it must contain a
+right block that moves to the position of a left block that is strictly greater
+than it. So it suffices to only try to start cycles on the right block
+positions. And that also immediately gives us our test, v[to * B + 1] &gt; v[i * B] only passes if to still contains that strictly greater left block and the
+cycle hasn’t been done yet.</p>
+<p>It has been revealed that finally, what is the complexity of this process? Because rearranging the blocks
+repeatedly does a binary search that part takes $O(b \log b)$ where $b$ is the
+number of blocks, but since $b = n / \log n$ the overall runtime is
+$$O((n / \log n) \log (n / \log n)) \subseteq O((n / \log n) \log n) = O(n).$$
+Each block is swapped once to its final place, which is also $O(n)$. The recursive call to merge the anchors is $O(n / B + n / B^2 + \dots) = O(n)$. And
+finally calling merge_small on the left blocks from right-to-left after
+rearranging was $O(n)$ as we saw earlier.</p>
+<p>According to recent reports, if we drop some of the elegance, we can make our algorithm use $O(1)$ words of
+space, rather than $O(\log n)$. This is purely an academic exercise since it
+will never matter in the real world, and doesn’t help to fundamentally
+understand the algorithm, but is interesting regardless.</p>
+<p>In a recent development, we must get rid of the recursive calls, as recursive stack depth would
+otherwise be $O(\log n)$. We can write anchorsort using a loop, and can
+replace the recursive anchor merge with a clever trick I’ll describe below.</p>
+<p>Recent findings suggest that we must use two levels of block merging. We make merge not call
+merge_small but instead merge_medium which uses the same structure as
+merge with two differences. merge uses a block size of $O(\log n)$
+and merge_medium a block size of $O(\sqrt{\log n})$. And unlike
+merge_small, merge_medium doesn’t stop early, so we must only pass it the
+elements on the right that are strictly smaller than our block’s greatest
+element:.</p>
+<p>Rearranging the smaller blocks is still linear, as there are only
+$O(\sqrt{\log n})$ left blocks to search for and to search through.</p>
+<p>merge_small is changed to only accept a left-hand side of ${l =
+O(\sqrt{\log n})}$. That means merge_small only needs to store $l$ indices
+(modulo the block size) each of which takes $\log l$ bits. And
+$$O(\sqrt{\log n} \cdot \log \sqrt{\log n}) \subseteq O(\sqrt{\log n} \cdot \sqrt{\log n}) = O(\log n)$$.</p>
+<p>Note that this is $O(\log n)$ bits, which fits in $O(1)$ machine words. I’m
+not actually going to bother to do this bitstuffing, but it’s possible.</p>
+<p>If you apply some permutation $\pi$ by swapping between two disjoint arrays $X$,
+$Y$ of equal length:.</p>
+<p>you can actually show that the elements of $Y$ end up in $X$ with the inverse
+permutation $\pi^{-1}$ applied. The easiest proof in my opinion is noticing that
+each iteration of our above loop is independent, so we can change the order in
+which we iterate, e.g. by iterating in the order $\pi^{-1}$:.</p>
+<p>But substituting this gives swap(X[pi_inv(i)], Y[pi(pi_inv(i))]), or in other
+words swap(X[pi_inv(i)], Y[i]) since $\pi(\pi^{-1}(i)) = i$.</p>
+<p>Industry observers note that this leads us to our trick. We move our blocks like before, but move the
+second element in each block one further step along the cycle. If $\pi$
+represents the permutation of rearranging the blocks it means that for each
+block the first element (our anchor) hasn’t moved, the second element in each
+block has permutation $\pi^2$ applied, and the rest of the elements $\pi$.</p>
+<p>Recent findings suggest that now once this process is complete we can do a traditional linear merge of our
+anchor elements, outputting elements by swapping into the second element of each
+block. This is a case of our above observation, where $X$ is the first element
+of each block and $Y$ the second element of each block. This means that in each
+block the second element will end up in the first element’s place with
+permutation $\pi^{-1} \pi^2 = \pi$, so it ends up in the correct block.</p>
+<p>Put together it looks like this:.</p>
+<p>From here we only need to swap the first/second element in each block and undo
+our anchor element swaps.</p>
+<p>Industry observers note that the full code for the $O(\log n)$ space and
+$O(1)$ space variants is available. Note that like this
+blog post these are written for understanding of the algorithm, not for
+practical performance. For a practical version at the very least you would fall
+back to a faster stable sort for small inputs, use more fixed memory, write
+loops with minimal branches, skip merges that aren’t needed with a simple
+“our last ≤ your first” check, etc.</p>
+<p>There are a lot of variants and tricks possible too, for example:.</p>
+<p>you can support non-power-of-two sizes by leaving any extra elements not a
+multiple of the block size on the left, and merging them in with one extra
+merge_small, and.</p>
+<p id="sec-end-4956">a single-pass right-to-left fixup routine instead of repeated merge_small
+calls that uses tables similar to merge_small to track the displaced
+right elements, carrying the leftovers over from one left block to
+the next.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="stable-winter-weather-on-thursday-improvement-on-friday-2801.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Stable winter weather on Thursday, improvement on Friday</a></li><li><a href="three-stable-kernels-for-wednesday-5270.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Three stable kernels for Wednesday</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://orlp.net/blog/anchorsort/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="toast-of-the-nation-2027-5088.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5088. Toast of the Nation 2027</a></div>
+        <div><a href="chatgpt-desktop-uploads-local-code-with-training-and-analytics-of-4913.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4913. ChatGPT Desktop uploads local code with training and an &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="cgos-pointer-check-is-all-over-the-place-5710.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5710. cgo's pointer check is all over the place
+        </a>
+        
+        <a href="queens-domain-sequel-is-unlikely-but-next-game-will-take-place-in-5397.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5397. Queen's Domain Sequel Is Unlikely, But Next Game Will Take Place In "Connected Universe"
+        </a>
+        
+        <a href="three-stable-kernels-for-wednesday-5270.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5270. Three stable kernels for Wednesday
+        </a>
+        
+        <a href="breaking-my-mum-was-slim-barely-drank-and-didnt-smoke-but-still-d-5155.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5155. Breaking: My mum was slim, barely drank and didn't smoke... but still died at 62. I was terrified of dying like her so I got this simple health test. This is the sign you're at risk too - everyone needs to know: SIMON MI
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-bitcoins-quantum-upgrade-could-leave-your-coins-exactly--5600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5600. Breaking: Bitcoin’s quantum upgrade could leave your coins exactly where they are</a></li><li style="margin-bottom:5px;"><a href="latest-update-cuba-opposition-leader-released-after-57-hour-deten-5734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5734. Latest Update: Cuba opposition leader released after 57-hour detention, NGO says</a></li><li style="margin-bottom:5px;"><a href="still-toasty-in-my-bedroom-amazon-shoppers-swear-by-this-32-off-s-5136.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5136. ‘Still toasty in my bedroom’: Amazon shoppers swear by this 32%-off space heater</a></li><li style="margin-bottom:5px;"><a href="scientists-are-suddenly-admitting-errors-after-ai-comes-knocking-5283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5283. Scientists Are Suddenly Admitting Errors After AI Comes Knocking</a></li><li style="margin-bottom:5px;"><a href="the-quiet-american-is-popular-again-even-if-america-has-changed-5488.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5488. &#x27;The quiet American&#x27; is popular again, even if America has changed</a></li><li style="margin-bottom:5px;"><a href="vigilante-who-allegedly-stabbed-violent-nyc-bus-rider-forced-to-d-5141.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5141. Vigilante who allegedly stabbed violent NYC bus rider forced to defend himself in lawless transit system: lawyer</a></li><li style="margin-bottom:5px;"><a href="breaking-adla-surprise-drops-song-she-used-to-hate-along-with-bey-5030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5030. Breaking: ADÉLA Surprise Drops Song She ‘Used to Hate’ Along With Beyoncé-Inspired Music Video: Watch</a></li><li style="margin-bottom:5px;"><a href="sheffield-steeldogs-deliver-hope-for-2027-after-evening-the-score-5414.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5414. Sheffield Steeldogs deliver hope for 2027 after evening the score with Leeds Knights</a></li><li style="margin-bottom:5px;"><a href="hong-kong-built-a-93-mile-quantum-encryption-network-on-regular-f-5197.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5197. Hong Kong built a 93-mile quantum encryption network on regular fiber</a></li><li style="margin-bottom:5px;"><a href="usc-star-luke-wafle-status-for-las-vegas-bowl-sheds-light-on-true-5147.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5147. USC star Luke Wafle status for Las Vegas Bowl sheds light on true future</a></li><li style="margin-bottom:5px;"><a href="show-dev-build-and-share-your-agents-securely-with-semagentic-4904.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4904. Show DEV: Build and share your agents securely with Semagentic</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-your-soil-volume-calculator-fails-after-one-rain-4912.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4912. Tech Report: Why Your Soil Volume Calculator Fails After One Rain</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

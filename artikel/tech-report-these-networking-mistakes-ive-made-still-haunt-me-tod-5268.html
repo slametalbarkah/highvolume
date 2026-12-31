@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: These networking mistakes I’ve made still haunt me today</title>
+    <meta name="description" content="Gregory Gibson is an IT specialist and technical writer who focuses on Linux and Windows Servers, Android customization, virtual private servers, web serve">
+    <meta name="keywords" content="tech, these, networking, mistakes, made, still">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/tech-report-these-networking-mistakes-ive-made-still-haunt-me-tod-5268.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Tech Report: These networking mistakes I’ve made still haunt me today">
+    <meta property="og:description" content="Gregory Gibson is an IT specialist and technical writer who focuses on Linux and Windows Servers, Android customization, virtual private servers, web serve">
+    <meta property="og:image" content="https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/12/cisco-9300-sfp-mod.jpg?w=1600&h=900&fit=crop">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/tech-report-these-networking-mistakes-ive-made-still-haunt-me-tod-5268.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T02:42:28+07:00">
+    <meta name="pubdate" content="2026-12-31T22:30:20+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: These networking mistakes I’ve made still haunt me today", "image": ["https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/12/cisco-9300-sfp-mod.jpg?w=1600&h=900&fit=crop"], "datePublished": "2026-12-31T22:30:20+07:00", "dateModified": "2027-01-01T02:42:28+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-these-networking-mistakes-ive-made-still-haunt-me-tod-5268.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: These networking mistakes I’ve made still haunt me today", "item": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-these-networking-mistakes-ive-made-still-haunt-me-tod-5268.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: These networking mistakes I’ve made still haunt me today?", "acceptedAnswer": {"@type": "Answer", "text": "Gregory Gibson is an IT specialist and technical writer who focuses on Linux and Windows Servers, Android customization, virtual private servers, web servers, and cybersecurity."}}, {"@type": "Question", "name": "What are the key details about Tech Report: These networking mistakes I’ve made still haunt me today?", "acceptedAnswer": {"@type": "Answer", "text": "Gregory has worked in enterprise IT for over 15 years and enjoys creating content to help people get the most out of their homelab and self-hosted IT projects, and to stay safe online."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-31T22:30:20+07:00">
+    <meta property="article:modified_time" content="2027-01-01T02:42:28+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: These networking mistakes I’ve made still haunt me today">
+    <meta name="twitter:description" content="Gregory Gibson is an IT specialist and technical writer who focuses on Linux and Windows Servers, Android customization, virtual private servers, web serve">
+    <meta name="twitter:image" content="https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/12/cisco-9300-sfp-mod.jpg?w=1600&h=900&fit=crop">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: These networking mistakes I’ve made still haunt me today</h1>
+        <div class="meta-line">🌐 Source: <strong>Makeuseof</strong> &bull; 📅 <time datetime="2026-12-31T22:30:20+07:00">31 Dec 2026, 22:30 (5 hours ago)</time> &bull; ⏱️ 8 min read (1501 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: These networking mistakes I’ve made still haunt me today%20https://slametalbarkah.github.io/highvolume/artikel/tech-report-these-networking-mistakes-ive-made-still-haunt-me-tod-5268.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: These networking mistakes I’ve made still haunt me today&url=https://slametalbarkah.github.io/highvolume/artikel/tech-report-these-networking-mistakes-ive-made-still-haunt-me-tod-5268.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Gregory Gibson is an IT specialist and technical writer who focuses on Linux and Windows Servers, Android customization, virtual private servers, web servers, and cybersecurity.</li><li style='margin-bottom:6px;'>Gregory has worked in enterprise IT for over 15 years and enjoys creating content to help people get the most out of their homelab and self-hosted IT projects, and to stay safe online.</li><li style='margin-bottom:6px;'>When not working, he enjoys photography, writing science fiction, and digital art.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5268"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5268"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5268"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: These networking mistakes I’ve made still haunt me today" loading="lazy" src="https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/12/cisco-9300-sfp-mod.jpg?w=1600&amp;h=900&amp;fit=crop" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5268">Gregory Gibson is an IT specialist and technical writer who focuses on Linux and Windows Servers, Android customization, virtual private servers, web servers, and cybersecurity.</p>
+<p>Gregory has worked in enterprise IT for over 15 years and enjoys creating content to help people get the most out of their homelab and self-hosted IT projects, and to stay safe online.</p>
+<p>When not working, he enjoys photography, writing science fiction, and digital art.</p>
+<p>In a recent development, I’ve spent a good chunk of my working life fixing networking problems in both professional and personal settings. For reasons I often can’t explain, I've also spent a lot of my own money on networking gear so I could create more problems at home.</p>
+<p>Having only recently taken my entire household offline while attempting to add a fresh VLAN, I thought I’d take a trip down memory lane and revisit a few of my less distinguished moments in IT.</p>
+<p>With any luck, these networking mishaps might just save you a few hours of troubleshooting one day.</p>
+<p>I once threw a new managed switch into a network and turned it on. Before I’d even had a chance to change its administration IP address, the switch had already brought the network to a grinding halt.</p>
+<p>It has been revealed that that’s because its default admin IP address was 192.168.0.1, which also happened to be my router’s gateway IP. The resulting confusion eventually caused both the router and the switch to fail, taking the network down with them.</p>
+<p>In a recent development, it's a silly mistake, but one that can have devastating consequences. The North American Electric Reliability Corporation documented an incident where a technician copied an existing switch’s configuration and forgot to change its IP address. The resulting packet storm left the control center without grid monitoring data.</p>
+<p>Sources indicate that I recreated the scenario behind my mistake in Cisco Packet Tracer using two computers. I assigned the first computer an IP address of 192.168.20.5 and switched it off.</p>
+<p>From the second computer, I pinged that address. The requests unsurprisingly came back unanswered, so, from my perspective, the address was available, and I helped myself to it and assigned it to another PC.</p>
+<p>Sources indicate that with both computers running, I pinged the address from my router. All five requests received replies. However, each time I cleared the router’s Address Resolution Protocol (ARP) cache and repeated the test, the router just alternated between the two computers’ MAC addresses.</p>
+<p>Every ping was successful. I just wasn’t sure which one was actually replying.</p>
+<p>Before assigning a static IP address, check your router’s DHCP range and existing reservations. An unanswered ping doesn’t mean the address is available.</p>
+<p>A subnet mask tells your computer which IP addresses it can reach directly, and which ones require a router. Getting it wrong many times has unfortunately left me able to access some network resources, while, frustratingly, unable to access others.</p>
+<p>When I tried to recreate this mistake in Cisco Packet Tracer by changing my subnet mask from255.255.255.0 to 255.255.0.0, something really annoying happened.</p>
+<p>That’s because Cisco routers have a feature called proxy ARP, so my router was answering on the workstation’s behalf and forwarding traffic anyway.</p>
+<p>Sources indicate that but this actually demonstrates a potential issue for any network where that router gets replaced with one that doesn’t have proxy ARP. I could essentially spend hours blaming the latest router for a silly subnetting mistake I made years ago.</p>
+<p>In a recent development, when assigning a static IP address, always check the subnet mask against a working device on the same network. Don’t just accept the default (usually 255.255.255.0) your OS suggests.</p>
+<p>Once, in a production enterprise environment, I fired up a Vyatta virtual router VM on an ESX hypervisor with its WAN interface assigned to a physical network adapter. That router went on to cause havoc for days as it kept responding to DHCP requests faster than the original DHCP server could.</p>
+<p>Back in 2007, a similar rogue DHCP server mistake caused three days of partial outages for staff at Ulster University’s Belfast campus.</p>
+<p>DHCP servers automatically assign IP addresses, subnet masks, and gateways to devices. When two independently configured DHCP servers start responding to requests, two computers sitting on the same network can get completely different settings.</p>
+<p>I added a wireless router to my existing Packet Tracer network and renewed the DHCP lease on a workstation. It was supposed to be assigned 192.168.20.11, but the new router responded faster with a 192.168.0.101 address.</p>
+<p>I could then ping the wireless router, but my original gateway was completely unreachable.</p>
+<p id="sec-mid-5268">If you’re repurposing an old router to extend your Wi-Fi coverage, use its dedicated access point mode. Otherwise, disable its DHCP server before connecting it to your existing network via a LAN port.</p>
+<p>According to recent reports, anyone who’s ever typed anything other than en at a Cisco CLI &gt; prompt knows the long and awkward delay after it tries to ask a DNS server to resolve it. It’s embarrassing, but the commands that concern me more are the ones it just accepts immediately before everything breaks.</p>
+<p>I once took a client’s Cisco network down while attempting to add a new VLAN to a switchport trunk. Several hours of restoring configuration files later, my colleague pointed out my monumental failure.</p>
+<p>I’d forgotten to type in three letters in the command.</p>
+<p>Virtual Local Area Networks (VLANs) let you separate devices into different networks while sharing the same physical equipment. At home, you might use VLANS to isolate your smart home devices from your computers.</p>
+<p>Recreating this mistake in Packet Tracer involved adding a new finance department to my existing HR and IT networks using this command:.</p>
+<p>Forgetting to type in add meant I replaced all the existing permitted VLANs. Now, only Finance's traffic could travel between the two switches.</p>
+<p>Industry observers note that this mistake is a common one. It’s so common, in fact, that I found another network administrator who was practically begging for a way to stop the incorrect command being entered altogether.</p>
+<p>I can absolutely sympathize with them.</p>
+<p>It has been revealed that in my Packet Tracer scenario, when I tried to ping the gateway from both IT computers, one recorded 0% packet loss and the other 100%. Yet both physical connections were still showing green.</p>
+<p>Even if your managed switch uses a graphical interface, check that all existing VLANs are still selected on the ports before committing any changes.</p>
+<p>When I was just starting in IT, I managed to bring a network to its knees while attempting to make it more reliable.</p>
+<p>Recent findings suggest that I was working in a multi-story building with a network switch on each floor. The instructions from the network engineers were simple: provide an alternative path between the floors, and a single cable failure won’t leave the floors above it without network access.</p>
+<p>In a recent development, unfortunately, I didn’t follow the cabling schema properly. When I plugged in the last Ethernet cable, the switch lit up like a Christmas tree.</p>
+<p>I’d accidentally created a switching loop.</p>
+<p>Ethernet broadcasts were circulating indefinitely between switches, overwhelming the network in what’s called a broadcast storm.</p>
+<p>It has been revealed that most enterprise switches have a form of loop protection to avoid this. Unfortunately, on these switches, this feature was disabled by default. You can easily make this mistake at home too. Two unprotected Ethernet switches connected by two cables will absolutely get the job done.</p>
+<p>On a large enterprise network, switching loops cause utter chaos. In 2002, a switching loop glitch brought down the Boston Beth Israel Deaconess Medical Centre’s network for four days. Some junior doctors even had to be taught how to write prescriptions by hand.</p>
+<p>When I recreated my three-story switching scenario in Packet Tracer, one connection turned amber and the broadcast storm never even started. What’s known as Spanning Tree Protocol (STP) had detected the redundant path and blocked it.</p>
+<p>Recent findings suggest that once I disabled that protection and helped it along with a ping from a PC, a rather spectacular demonstration of Ethernet frames circulating between all three switches began. It only took five seconds for Packet Tracer to crash completely, so you can imagine what this does on a real network.</p>
+<p>Industry observers note that don’t assume your Ethernet switch will protect you from switching loops. Even some expensive switches with built-in loop prevention have it disabled by default.</p>
+<p>I still reach for ping when something on my network stops working. But these days, I’m more interested in what’s answering. When I was in the office, there was a remarkably effective troubleshooting tool to get to the bottom of a network concern. I’d just ask whoever reported the problem a simple question.</p>
+<p>“What did you change just before it stopped working?”.</p>
+<p id="sec-end-5268">It works just as well at home, although I have to admit that I liked the question a lot more when someone else had to answer it.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="uks-high-tech-borders-have-made-life-easier-for-tourists-while-eu-4656.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">UK&#x27;s high-tech borders have made life easier for tourists - while EU Entry/Exit System is still hampered by delays</a></li><li><a href="tech-report-firefox-has-3-of-the-us-market-but-mozilla-still-made-1886.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Firefox has 3% of the US market, but Mozilla still made $783 million, mostly from Google</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.makeuseof.com/these-networking-mistakes-ive-made-still-haunt-me-today/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="artificial-intelligence-trailblazer-says-ai-must-be-stopped-from--5113.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5113. Artificial Intelligence trailblazer says AI must be sto</a></div>
+        <div><a href="top-tech-of-the-year-these-are-the-5-star-gadgets-we-tested-in-20-4937.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4937. Top tech of the year: these are the 5-star gadgets we t &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="uks-high-tech-borders-have-made-life-easier-for-tourists-while-eu-4656.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4656. UK's high-tech borders have made life easier for tourists - while EU Entry/Exit System is still hampered by delays
+        </a>
+        
+        <a href="tech-report-firefox-has-3-of-the-us-market-but-mozilla-still-made-1886.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #1886. Tech Report: Firefox has 3% of the US market, but Mozilla still made $783 million, mostly from Google
+        </a>
+        
+        <a href="tech-report-christina-riccis-very-r-rated-4-part-thriller-is-offi-5343.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5343. Tech Report: Christina Ricci’s (Very) R-Rated 4-Part Thriller Is Officially Still a Paramount+ Hit
+        </a>
+        
+        <a href="these-were-our-favorite-tech-stories-from-around-the-web-in-2026-5275.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5275. These Were Our Favorite Tech Stories From Around the Web in 2026
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-bitcoins-quantum-upgrade-could-leave-your-coins-exactly--5600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5600. Breaking: Bitcoin’s quantum upgrade could leave your coins exactly where they are</a></li><li style="margin-bottom:5px;"><a href="latest-update-cuba-opposition-leader-released-after-57-hour-deten-5734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5734. Latest Update: Cuba opposition leader released after 57-hour detention, NGO says</a></li><li style="margin-bottom:5px;"><a href="still-toasty-in-my-bedroom-amazon-shoppers-swear-by-this-32-off-s-5136.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5136. ‘Still toasty in my bedroom’: Amazon shoppers swear by this 32%-off space heater</a></li><li style="margin-bottom:5px;"><a href="scientists-are-suddenly-admitting-errors-after-ai-comes-knocking-5283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5283. Scientists Are Suddenly Admitting Errors After AI Comes Knocking</a></li><li style="margin-bottom:5px;"><a href="the-quiet-american-is-popular-again-even-if-america-has-changed-5488.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5488. &#x27;The quiet American&#x27; is popular again, even if America has changed</a></li><li style="margin-bottom:5px;"><a href="vigilante-who-allegedly-stabbed-violent-nyc-bus-rider-forced-to-d-5141.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5141. Vigilante who allegedly stabbed violent NYC bus rider forced to defend himself in lawless transit system: lawyer</a></li><li style="margin-bottom:5px;"><a href="breaking-adla-surprise-drops-song-she-used-to-hate-along-with-bey-5030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5030. Breaking: ADÉLA Surprise Drops Song She ‘Used to Hate’ Along With Beyoncé-Inspired Music Video: Watch</a></li><li style="margin-bottom:5px;"><a href="sheffield-steeldogs-deliver-hope-for-2027-after-evening-the-score-5414.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5414. Sheffield Steeldogs deliver hope for 2027 after evening the score with Leeds Knights</a></li><li style="margin-bottom:5px;"><a href="hong-kong-built-a-93-mile-quantum-encryption-network-on-regular-f-5197.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5197. Hong Kong built a 93-mile quantum encryption network on regular fiber</a></li><li style="margin-bottom:5px;"><a href="usc-star-luke-wafle-status-for-las-vegas-bowl-sheds-light-on-true-5147.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5147. USC star Luke Wafle status for Las Vegas Bowl sheds light on true future</a></li><li style="margin-bottom:5px;"><a href="show-dev-build-and-share-your-agents-securely-with-semagentic-4904.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4904. Show DEV: Build and share your agents securely with Semagentic</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-your-soil-volume-calculator-fails-after-one-rain-4912.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4912. Tech Report: Why Your Soil Volume Calculator Fails After One Rain</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

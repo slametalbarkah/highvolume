@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The case of the flaky Dynamo export tests</title>
+    <meta name="description" content="Recent findings suggest that for months, Dynamo export tests have been intermittently failing with “AssertionError: whole graph export entails exactly one ">
+    <meta name="keywords" content="case, flaky, dynamo, export, tests">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/the-case-of-the-flaky-dynamo-export-tests-5695.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="The case of the flaky Dynamo export tests">
+    <meta property="og:description" content="Recent findings suggest that for months, Dynamo export tests have been intermittently failing with “AssertionError: whole graph export entails exactly one ">
+    <meta property="og:image" content="https://canada1.discourse-cdn.com/flex036/uploads/pytorch1/original/1X/5fdb06218ad11b3a65ec2b66c11c131cca6d05b9.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/the-case-of-the-flaky-dynamo-export-tests-5695.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T03:14:11+07:00">
+    <meta name="pubdate" content="2023-03-11T09:47:14+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The case of the flaky Dynamo export tests", "image": ["https://canada1.discourse-cdn.com/flex036/uploads/pytorch1/original/1X/5fdb06218ad11b3a65ec2b66c11c131cca6d05b9.png"], "datePublished": "2023-03-11T09:47:14+07:00", "dateModified": "2027-01-01T03:14:11+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/the-case-of-the-flaky-dynamo-export-tests-5695.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "The case of the flaky Dynamo export tests", "item": "https://slametalbarkah.github.io/highvolume/artikel/the-case-of-the-flaky-dynamo-export-tests-5695.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding The case of the flaky Dynamo export tests?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that for months, Dynamo export tests have been intermittently failing with “AssertionError: whole graph export entails exactly one call”. Flaky tests that you can’t reproduce are pretty difficult to debug, since you can’t easily make a change and see if it fixes the problem o"}}, {"@type": "Question", "name": "What are the key details about The case of the flaky Dynamo export tests?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, when trying to debug a tricky problem, it pays to reduce experiment iteration time. In my case, it took a few minutes to run the full test suite: I wanted to trigger the flaky test to trigger within the first few runs. I initially wanted to do this by running all the tes"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2023-03-11T09:47:14+07:00">
+    <meta property="article:modified_time" content="2027-01-01T03:14:11+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The case of the flaky Dynamo export tests">
+    <meta name="twitter:description" content="Recent findings suggest that for months, Dynamo export tests have been intermittently failing with “AssertionError: whole graph export entails exactly one ">
+    <meta name="twitter:image" content="https://canada1.discourse-cdn.com/flex036/uploads/pytorch1/original/1X/5fdb06218ad11b3a65ec2b66c11c131cca6d05b9.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>The case of the flaky Dynamo export tests</h1>
+        <div class="meta-line">🌐 Source: <strong>Pytorch</strong> &bull; 📅 <time datetime="2023-03-11T09:47:14+07:00">11 Mar 2023, 09:47 (1391 days ago)</time> &bull; ⏱️ 7 min read (1477 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=The case of the flaky Dynamo export tests%20https://slametalbarkah.github.io/highvolume/artikel/the-case-of-the-flaky-dynamo-export-tests-5695.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=The case of the flaky Dynamo export tests&url=https://slametalbarkah.github.io/highvolume/artikel/the-case-of-the-flaky-dynamo-export-tests-5695.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that for months, Dynamo export tests have been intermittently failing with “AssertionError: whole graph export entails exactly one call”.</li><li style='margin-bottom:6px;'>According to recent reports, when trying to debug a tricky problem, it pays to reduce experiment iteration time.</li><li style='margin-bottom:6px;'>In a recent development, next, I wanted to better understand what exactly was going on when things failed.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5695"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5695"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5695"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="The case of the flaky Dynamo export tests" loading="lazy" src="https://canada1.discourse-cdn.com/flex036/uploads/pytorch1/original/1X/5fdb06218ad11b3a65ec2b66c11c131cca6d05b9.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5695">Recent findings suggest that for months, Dynamo export tests have been intermittently failing with “AssertionError: whole graph export entails exactly one call”. Flaky tests that you can’t reproduce are pretty difficult to debug, since you can’t easily make a change and see if it fixes the problem or not. So when I noticed that my local pytest runs were reliably failing in a similar way (so reliably, that initially I thought that they were failing deterministically), I figured I should stop what I was doing and get to the bottom of the problem, because it seemed pretty unlikely anyone else would be able to figure it out otherwise.</p>
+<p>According to recent reports, when trying to debug a tricky problem, it pays to reduce experiment iteration time. In my case, it took a few minutes to run the full test suite: I wanted to trigger the flaky test to trigger within the first few runs. I initially wanted to do this by running all the tests in a fixed order, and then delta debugging removing running tests until the flakiness went away. But it turns out pytest doesn’t really have any built-in way to do this; stock unittest does, but in fact the tests stop failing when you don’t run with unittest (for those guessing at home, this is an notable clue!) However, pytest does support boolean operators in the -k argument flag, e.g., you can say -k foo and bar to select tests that only contain foo and bar in their name. So I used this to successively pare down tests to something that could be run in a few seconds: PYTHONUNBUFFERED=1 pytest test/dynamo/test_dynamic_shapes.py   -k 'Unspec and export and not dupes and not reorder' -v -x -s. Great.</p>
+<p>In a recent development, next, I wanted to better understand what exactly was going on when things failed. A good start is to turn on DEBUG logging and look through the logs. Unfortunately, turning on logging also makes the bug go away. So it’s back to good old fashioned print debugging. After a bit of triangulating, I finally determine that in the buggy case, we’re arriving at this block of code:.</p>
+<p>We successfully setup the Dynamo frame callback, we call fn and… the frame callback just doesn’t get called.</p>
+<p>It has been revealed that OK, so this sounds like something has gone wrong with the callback setup. Can we log that? Yes we can! torch/csrc/dynamo/eval_frame.c has an undocumented TORCHDYNAMO_DEBUG preprocessor macro that, if defined, turns on a bunch of debug logging that looks like this:.</p>
+<p>(There is in fact a very notable clue in this log, though I didn’t figure it out until later.) I also added some more debug logs for when we modify the eval frame callback, to see if we were unsetting the custom frame callback and then forgetting to reset it. And indeed, this is precisely what was happening:.</p>
+<p>Compare this with the success case right below, which re-enables the custom callback:.</p>
+<p>Modifying the internal exception callback to reset the Dynamo callback indeed “fixed” the test failures. But there were some unresolved mysteries. Why was the callback internal erroring? Why did this fail nondeterministically? Was it possible that we intentionally were keeping the callback disabled in case of error?</p>
+<p>In a recent development, I decided I wanted to understand why the test was failing nondeterministically. What was different about this test versus another? Here was an example of a test that was succeeding:.</p>
+<p>Recent findings suggest that each begin log line tells us whenever Dynamo’s custom frame handler is invoked. We see some context manager stuff, a call to enable_dynamic, and then a call to the actual function to be traced. Everything before the function is skipped, and the function itself creates a cache entry. This all makes sense, and we can line up each log entry with actual Python code that is executing after the eval frame is setup.</p>
+<p>It has been revealed that we see some familiar faces: this trace still calls enable_dynamic. But then, there are a bunch of random frames that don’t seem to correspond at all to the Python code executing. Where did it come from? There are some clues: there are a lot of clues to __del__, which is responsible for object finalization. And this , where the heck did that come from?</p>
+<p>Sources indicate that it’s the GC! I swiftly check what happens if I disable GC with pytest-gc, and indeed, this also solves the problem. Non-determinism mystery solved: the failure happens nondeterministically because when GC triggers is nondeterministic; and you have to get unlucky enough to trigger a GC right after Dynamo’s frame handler is installed, but before we actually get to the actual frame in question. We can also confirm this by installing the frame handler after entering the context managers. This also explains why the error is easier to reproduce in pytest: pytest has some reference cycles in its implementations, and causes the GC to run a lot more frequently.</p>
+<p>According to recent reports, so, we have multiple ways we could fix the problem. It also seems like maybe it’s a good idea not to run Dynamo during GC? cpython - How to detect if frame evaluation is occurring during GC in Python - Stack Overflow Though, I did some CPython reading and it seems to not be possible. But does this mean we’re done debugging?</p>
+<p id="sec-mid-5695">Why is it a problem for GC to run while the Dynamo frame handler is installed? Although it’s weird, it seems like the frame handler should still get called as normal. But instead, the callback is failing with an internal error. But how can it be failing with an internal error if we never actually call the callback?</p>
+<p>We can force CPython to print out what a raised exception is, and then restore the exception so that it keeps propagating as normal, using the following trick:.</p>
+<p>(It’s notable to use Py_XINCREF, since ptype/pvalue/ptraceback could be NULL).</p>
+<p>In a recent development, the printed backtrace demonstrates that we’re failing on the very first line of the callback handler. I can’t even print: before the print runs, I just immediately fail out. Could it be… that there is already a Python error active when I enter the eval frame? A quick check of PyErr_Occurred() before the callback confirms this!</p>
+<p>Sources indicate that why is there a Python error active? I’m not really sure, but I’m reminded of a little bit of CPython trivia: when a generator is exhausted, it finishes by raising a GeneratorExit exception. So maybe we’re in the process of unwinding a generator when this happens?</p>
+<p>I submit my first patch, and go to bed.</p>
+<p>In a recent development, in the morning, all of the regular test suite is passing… but some tests running under the ‘dynamo’ configuration are failing. Sometimes, fixing bugs in Dynamo can cause previously passing tests to start failing because of latent bugs. I could have skipped those tests and moved on with my life.</p>
+<p>I resolve that I should at least convince myself that the new failures are not my fault. Fortunately, the failures are deterministic. Oddly, the test in question is xfail’ed, but now we are somehow skipping xfail handling and still erroring with the exception. I use pdb to step through the stack unwinding and confirm that, yes, somehow we’re just not hitting the finally handler. Fortunately, it turns out just throwing an exception and having a non-trivial handler is sufficient to repro the problem.</p>
+<p>I carefully inspect Dynamo’s rewritten bytecode and confirm that, yes, the bytecode is still properly setting up the context manager. It seems like there’s something wrong with my patch. I can think of a few possible alternate ways to write it that might work….</p>
+<p>Alban, who at this point I’ve roped into the sordid saga, wants to understand why there is an error active at frame entry. Alban reads through the source code for _PyEval_EvalFrameDefault and notices two things:.</p>
+<p>It has been revealed that this is consistent with everything we’ve seen so far: the naughty frames are invariably  frames, and I do a quick test and confirm that, indeed, throwflag is true when we get here. It also seems clear that returning NULL is different from unwinding, since unwinding causes a bunch of extra finalization code to run. This leads us to our final patch:.</p>
+<p>This is the end of our debugging story. No stone has been left unturned: we have successfully explained every observed behavior in the original problem. By continually asking why, we have avoided landing an incorrect fix which would have suppressed the initial problem, but opened us up to an even more subtle and more rarely triggered bug. The moral of the story?</p>
+<p id="sec-end-5695">Final PR: Fix flaky Dynamo export tests by ezyang · Pull Request #96488 · pytorch/pytorch · GitHub.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="show-hn-rebut-0-llm-rust-gate-to-catch-weak-or-tampered-ai-writte-1058.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Show HN: Rebut – $0-LLM Rust gate to catch weak or tampered AI-written tests</a></li><li><a href="violence-for-its-own-sake-tests-polands-response-to-youth-radical-2978.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">‘Violence for Its Own Sake’ Tests Poland’s Response to Youth Radicalisation</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev-discuss.pytorch.org/t/debugging-story-the-case-of-the-flaky-dynamo-export-tests/1124" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-how-to-manage-windows-11-updates-1994.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #1994. Industry News: How to manage Windows 11 updates</a></div>
+        <div><a href="top-10-ai-tools-in-2023-that-will-make-your-life-easier-5205.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #5205. Top 10 AI Tools in 2023 That Will Make Your Life Easier &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="koreas-newly-introduced-cdmo-law-swaps-licensing-for-registration-5573.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5573. Korea's newly introduced CDMO law swaps licensing for registration at export-only plants
+        </a>
+        
+        <a href="trump-signs-new-us-export-bank-law-blocking-his-own-family-from-p-5467.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5467. Trump signs new US export bank law blocking his own family from profiting off its deals
+        </a>
+        
+        <a href="amid-protect-college-sports-act-questions-northern-super-league-i-5452.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5452. Amid Protect College Sports Act questions, Northern Super League is a case study
+        </a>
+        
+        <a href="industry-news-procedural-generation-the-curous-case-of-the-detect-5381.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5381. Industry News: Procedural Generation: The curous case of the detective game boom
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-bitcoins-quantum-upgrade-could-leave-your-coins-exactly--5600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5600. Breaking: Bitcoin’s quantum upgrade could leave your coins exactly where they are</a></li><li style="margin-bottom:5px;"><a href="latest-update-cuba-opposition-leader-released-after-57-hour-deten-5734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5734. Latest Update: Cuba opposition leader released after 57-hour detention, NGO says</a></li><li style="margin-bottom:5px;"><a href="still-toasty-in-my-bedroom-amazon-shoppers-swear-by-this-32-off-s-5136.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5136. ‘Still toasty in my bedroom’: Amazon shoppers swear by this 32%-off space heater</a></li><li style="margin-bottom:5px;"><a href="scientists-are-suddenly-admitting-errors-after-ai-comes-knocking-5283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5283. Scientists Are Suddenly Admitting Errors After AI Comes Knocking</a></li><li style="margin-bottom:5px;"><a href="the-quiet-american-is-popular-again-even-if-america-has-changed-5488.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5488. &#x27;The quiet American&#x27; is popular again, even if America has changed</a></li><li style="margin-bottom:5px;"><a href="vigilante-who-allegedly-stabbed-violent-nyc-bus-rider-forced-to-d-5141.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5141. Vigilante who allegedly stabbed violent NYC bus rider forced to defend himself in lawless transit system: lawyer</a></li><li style="margin-bottom:5px;"><a href="breaking-adla-surprise-drops-song-she-used-to-hate-along-with-bey-5030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5030. Breaking: ADÉLA Surprise Drops Song She ‘Used to Hate’ Along With Beyoncé-Inspired Music Video: Watch</a></li><li style="margin-bottom:5px;"><a href="sheffield-steeldogs-deliver-hope-for-2027-after-evening-the-score-5414.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5414. Sheffield Steeldogs deliver hope for 2027 after evening the score with Leeds Knights</a></li><li style="margin-bottom:5px;"><a href="hong-kong-built-a-93-mile-quantum-encryption-network-on-regular-f-5197.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5197. Hong Kong built a 93-mile quantum encryption network on regular fiber</a></li><li style="margin-bottom:5px;"><a href="usc-star-luke-wafle-status-for-las-vegas-bowl-sheds-light-on-true-5147.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5147. USC star Luke Wafle status for Las Vegas Bowl sheds light on true future</a></li><li style="margin-bottom:5px;"><a href="show-dev-build-and-share-your-agents-securely-with-semagentic-4904.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4904. Show DEV: Build and share your agents securely with Semagentic</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-your-soil-volume-calculator-fails-after-one-rain-4912.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4912. Tech Report: Why Your Soil Volume Calculator Fails After One Rain</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

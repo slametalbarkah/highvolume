@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show HN: Raxis – I rebuilt PyTorch's core to understand how it works</title>
+    <meta name="description" content="PyTorch's core, reforged one axis at a time. Industry observers note that raxis is a from-scratch re-implementation of the core of PyTorch, the ATen tensor">
+    <meta name="keywords" content="show, raxis, rebuilt, pytorch, core, understand">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/show-hn-raxis-i-rebuilt-pytorchs-core-to-understand-how-it-works-4954.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Show HN: Raxis – I rebuilt PyTorch's core to understand how it works">
+    <meta property="og:description" content="PyTorch's core, reforged one axis at a time. Industry observers note that raxis is a from-scratch re-implementation of the core of PyTorch, the ATen tensor">
+    <meta property="og:image" content="https://opengraph.githubassets.com/165f7a5b0bd1c5d020733f39b5cce96550101e30003eb2785c9714880a430f40/pgmesa/raxis">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/show-hn-raxis-i-rebuilt-pytorchs-core-to-understand-how-it-works-4954.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T02:34:10+07:00">
+    <meta name="pubdate" content="2026-12-30T21:05:21+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Show HN: Raxis – I rebuilt PyTorch's core to understand how it works", "image": ["https://opengraph.githubassets.com/165f7a5b0bd1c5d020733f39b5cce96550101e30003eb2785c9714880a430f40/pgmesa/raxis"], "datePublished": "2026-12-30T21:05:21+07:00", "dateModified": "2027-01-01T02:34:10+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/show-hn-raxis-i-rebuilt-pytorchs-core-to-understand-how-it-works-4954.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Show HN: Raxis – I rebuilt PyTorch's core to understand how it works", "item": "https://slametalbarkah.github.io/highvolume/artikel/show-hn-raxis-i-rebuilt-pytorchs-core-to-understand-how-it-works-4954.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Show HN: Raxis – I rebuilt PyTorch's core to understand how it works?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that raxis is a from-scratch re-implementation of the core of PyTorch, the ATen\ntensor library and the autograd engine, in C++20 with Python bindings. It is\ndistilled from the PyTorch source: it keeps the techniques that make ATen fast\n(TensorIterator, vectorized kernels with"}}, {"@type": "Question", "name": "What are the key details about Show HN: Raxis – I rebuilt PyTorch's core to understand how it works?", "acceptedAnswer": {"@type": "Answer", "text": "I started it to understand how PyTorch works inside, rebuilding each piece from\nits source. Then the goal became a codebase that anyone curious about the same\nthing can read end to end, while running at PyTorch speed on CPU and close to it\non NVIDIA GPUs (without cuDNN)."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-30T21:05:21+07:00">
+    <meta property="article:modified_time" content="2027-01-01T02:34:10+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Show HN: Raxis – I rebuilt PyTorch's core to understand how it works">
+    <meta name="twitter:description" content="PyTorch's core, reforged one axis at a time. Industry observers note that raxis is a from-scratch re-implementation of the core of PyTorch, the ATen tensor">
+    <meta name="twitter:image" content="https://opengraph.githubassets.com/165f7a5b0bd1c5d020733f39b5cce96550101e30003eb2785c9714880a430f40/pgmesa/raxis">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Show HN: Raxis – I rebuilt PyTorch's core to understand how it works</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 <time datetime="2026-12-30T21:05:21+07:00">30 Dec 2026, 21:05 (1 day ago)</time> &bull; ⏱️ 8 min read (1558 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Show HN: Raxis – I rebuilt PyTorch's core to understand how it works%20https://slametalbarkah.github.io/highvolume/artikel/show-hn-raxis-i-rebuilt-pytorchs-core-to-understand-how-it-works-4954.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Show HN: Raxis – I rebuilt PyTorch's core to understand how it works&url=https://slametalbarkah.github.io/highvolume/artikel/show-hn-raxis-i-rebuilt-pytorchs-core-to-understand-how-it-works-4954.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that raxis is a from-scratch re-implementation of the core of PyTorch, the ATen
+tensor library and the autograd engine, in C++20 with Python bindings.</li><li style='margin-bottom:6px;'>I started it to understand how PyTorch works inside, rebuilding each piece from
+its source.</li><li style='margin-bottom:6px;'>Along the way I wrote Rebuilding PyTorch,
+a series of articles on my blog about the ideas that make PyTorch, and Raxis,
+fast and flexible: what a tensor is, iterating n dimensions, TensorIterator,
+SIMD kernels, reductions and threads, autograd and the GPU.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4954"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4954"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4954"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Show HN: Raxis – I rebuilt PyTorch's core to understand how it works" loading="lazy" src="https://opengraph.githubassets.com/165f7a5b0bd1c5d020733f39b5cce96550101e30003eb2785c9714880a430f40/pgmesa/raxis" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4954">PyTorch's core, reforged one axis at a time.</p>
+<p>Industry observers note that raxis is a from-scratch re-implementation of the core of PyTorch, the ATen
+tensor library and the autograd engine, in C++20 with Python bindings. It is
+distilled from the PyTorch source: it keeps the techniques that make ATen fast
+(TensorIterator, vectorized kernels with runtime CPU dispatch, BLAS/MKL)
+without the breadth and indirection that make the original hard to read.</p>
+<p>I started it to understand how PyTorch works inside, rebuilding each piece from
+its source. Then the goal became a codebase that anyone curious about the same
+thing can read end to end, while running at PyTorch speed on CPU and close to it
+on NVIDIA GPUs (without cuDNN).</p>
+<p>Along the way I wrote Rebuilding PyTorch,
+a series of articles on my blog about the ideas that make PyTorch, and Raxis,
+fast and flexible: what a tensor is, iterating n dimensions, TensorIterator,
+SIMD kernels, reductions and threads, autograd and the GPU. Each one puts the
+PyTorch and Raxis code side by side, with numbers measured on both. The series
+intro also tells how Raxis was built,
+and where AI tools helped.</p>
+<p>Status: alpha. CPU and CUDA. Tensors with views and broadcasting, type
+promotion, elementwise ops, reductions, matmul, autograd, and an nn/optim
+package with enough to train MLPs, CNNs (Conv1d/2d, pooling, BatchNorm),
+vision transformers and GPT-2 (Embedding, LayerNorm, GELU, scaled dot product
+attention), on the CPU or on an NVIDIA GPU.</p>
+<p>In a recent development, wheels for Windows (x86-64), Linux (x86-64 and aarch64, e.g. a 64-bit
+Raspberry Pi OS) and macOS (Apple silicon, macOS 14+), Python 3.10 to 3.14. Raxis has no runtime dependencies; numpy is optional (.numpy(),
+raxis.from_numpy).</p>
+<p>For NVIDIA GPUs, install it with the CUDA backend (Windows and Linux x86-64):.</p>
+<p>According to recent reports, the backend is a package of its own, as JAX's CUDA plugins, so the CPU wheel
+stays small: pip install raxis-cuda12 / raxis-cuda13 is the same. It
+pulls the raxis of its version and NVIDIA's cuBLAS wheel; the CUDA runtime is
+linked in, so only the driver is needed. import raxis loads it, and
+raxis.cuda.is_available() tells whether there is a GPU to use.</p>
+<p>Much of the code comes from PyTorch, and many places carry a // From: aten/src/ATen/... comment pointing
+to the original.</p>
+<p>To follow a + b from Python to the kernel:.</p>
+<p>What happens at run time on that path, with the threads, the loops and the
+vector registers, is drawn in
+One a + b, all the way down.</p>
+<p>Sources indicate that each example runs the same code with Raxis or with PyTorch (--backend raxis
+or --backend torch), saves its model in PyTorch's checkpoint format, and has
+a script that uses the trained model. On an RTX 5070 Ti (CUDA 13.0, driver
+610), float32 with TF32 matmuls and convolutions in both libraries, PyTorch
+2.14.1+cu130:.</p>
+<p>Test accuracy for CIFAR-10, the best val loss for the GPTs; the times are
+whole runs. The ResNet is convolutions and batch norm: PyTorch runs them with
+cuDNN, 4.6 s per epoch, and Raxis with im2col and a cuBLAS gemm, 8.3 s. Raxis
+does not use cuDNN, so that the way a convolution becomes a matrix product
+stays readable in the repo. The ViT and the GPTs are matrix multiplications,
+layer norm and attention (Raxis's own FlashAttention-2 style kernel, against
+PyTorch's memory-efficient one), and there Raxis is within 10%. GPT-2's
+losses agree to four decimals: the same weights and batches give the same
+training. Random numbers differ between the libraries, so the other results
+do too.</p>
+<p>The pretrained weights come from Hugging Face as safetensors files, read with
+numpy, so running them needs only Raxis, numpy and, for GPT-2's tokenizer,
+tiktoken (PyTorch only for --backend torch). Details and the recipes are in
+each example's directory. examples/ also has notebooks that train MLPs on
+two moons and MNIST and a CNN on MNIST, on the CPU (timed in
+Against my earlier projects).</p>
+<p>On the GPU. The same RTX 5070 Ti, with the same TF32 flags in both
+libraries: their defaults in bench_training.py (TF32 for convolutions only),
+TF32 matmuls too in nanoGPT, as its train.py does. Median training step:.</p>
+<p id="sec-mid-4954">Sources indicate that the CNN is where cuDNN pays off, as in the ResNet. At batch 64 the MLP is small
+enough that its step is bound by the kernel launches, not by the GPU.</p>
+<p>On the CPU. Measured on a Ryzen 7 9700X (Zen 5, 8 cores, AVX512) with
+Windows 11, 8 threads, PyTorch 2.14.1 and Intel MKL in both libraries. The
+scripts and notebooks to reproduce them are in the repo (see
+Build from source). nanoGPT's character-level
+Shakespeare model, trained with examples/nanogpt/train.py (nanoGPT's
+model.py with only the imports changed):.</p>
+<p>In a recent development, median time of a training step (forward, backward, gradient clipping and
+AdamW). The full config would take ~5.1 h with Raxis and ~7.2 h with
+PyTorch on this CPU for its 5000 iterations, but the val loss stops
+improving around iteration 2000 and the model overfits afterwards, so both
+were stopped early: the table has the best val loss up to iteration 2000
+(1750 for Raxis, 2000 for PyTorch), against 1.4697 in nanoGPT's README.</p>
+<p>Ops. A selection of scripts/bench_ops.py (float32, forward only unless
+noted). Over its 388 cases the median ratio Raxis/PyTorch is 0.87x. The cases
+beyond 2x are the large 3x3 convolutions, where PyTorch uses oneDNN's direct
+convolution and Raxis im2col plus an MKL gemm, and GELU on 1024 x 4096, where
+PyTorch also calls oneDNN (1.9x to 3x between runs).</p>
+<p>ARM. On GitHub's ARM runners (Apple M1 and Neoverse, shared machines,
+so no table) the median ratio Raxis/PyTorch over the same cases is 0.79x to
+0.88x in float32 and float64.</p>
+<p>According to recent reports, against NumPy. Raxis wheels are 8-10 MB, smaller than NumPy's (13-17 MB),
+while PyTorch's CPU wheels take 110-180 MB. On 1000 x 1000 elementwise ops
+Raxis and PyTorch both run 3 to 30x faster than NumPy here (add 0.017 vs
+0.565 ms, exp 0.123 vs 0.944 ms). Part of it is threads: NumPy's own
+functions are
+single-threaded by design,
+only its BLAS calls use several. The rest, for the cheapest ops, is memory:
+on Windows each latest NumPy output comes fresh from the system and pays its page
+faults, while Raxis and PyTorch reuse memory through mimalloc. On 100 x 100
+arrays the three are on par.</p>
+<p>Recent findings suggest that against my earlier projects. Median training step of the notebooks'
+models, on the same CPU, with Raxis, PyTorch and the two projects that came
+before Raxis: SynapX 0.4.0 (autograd in
+C++ on top of libtorch) and SynapGrad
+(autograd in pure Python on top of NumPy). Measured with
+scripts/lineage/training_split.py:.</p>
+<p>Industry observers note that the notebooks reach the same accuracy with every library (MNIST: ~97.6% val
+with the MLP, ~98.6% with the CNN). Most of PyTorch's time in the CNN is Dropout:
+its CPU random numbers come from a serial mt19937, Raxis draws them from
+Philox in parallel, the generator PyTorch itself uses on CUDA.</p>
+<p>Requirements: a C++20 compiler (MSVC 17+, GCC 12+, Clang 14+), CMake 3.22+ and
+uv.</p>
+<p>uv sync installs the pinned build and test dependencies from uv.lock,
+including Intel MKL from PyPI and PyTorch, the reference the tests compare
+against. build_libraxis.py builds libraxis with CMake and installs it into
+the raxis/ package; with --cuda it also builds the CUDA backend (needs
+the CUDA toolkit, 12.8 or newer, which brings cuBLAS), and import raxis
+loads that build before any installed raxis-cuda* package. To work on the
+C++ side, libraxis/CMakePresets.json
+has debug and release presets; CMakeLists.txt lists the build options
+(RAXIS_USE_*).</p>
+<p>According to recent reports, scripts/bench_ops.py benchmarks each op against PyTorch and NumPy,
+scripts/bench_training.py times a training step of the example models,
+scripts/lineage measures what made my earlier projects slow, and
+examples/ holds the notebooks and the examples. raxis.save
+and raxis.load use PyTorch's checkpoint format, so a model trained with one
+library can be used with the other.</p>
+<p>libraxis is a C++20 library with a CMake package, so a C++ project can use
+the tensors, the ops and autograd without Python:.</p>
+<p>Sources indicate that build and install it from libraxis/ with CMake (cmake --install), shared by
+default. -DRAXIS_BUILD_STATIC=ON (CMake 3.24+) builds a static library
+instead, to link into a program with no libraxis next to it: the package then
+installs SLEEF and mimalloc with it, finds MKL again in the consuming project,
+and Raxis::Raxis links the whole archive, because the CPU kernels register
+themselves from static initializers that a linker would otherwise drop. The
+whole library with static MKL is about 30 MB, against more than 300 MB for
+libtorch's CPU library. The CUDA backend needs the shared build. The C++ API
+follows PyTorch's ATen, but it is not documented yet and may still change.</p>
+<p>The nn modules and the optimizers are Python only, as they were in PyTorch
+before libtorch's C++ frontend. They are thin layers over ops that C++ already
+has (convolution, layer norm, attention, the fused Adam kernel), so a C++
+nn in the style of libtorch's torch::nn would build on those. It has not been
+added for now; it may be later, if it proves worth it.</p>
+<p id="sec-end-4954">Industry observers note that MIT. Raxis includes code derived from PyTorch (BSD-3-Clause) and links SLEEF,
+mimalloc, Intel MKL (x86-64), OpenBLAS (Linux aarch64) and, in the CUDA
+packages, the CUDA runtime and CUB: see
+THIRD_PARTY_NOTICES.txt.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-show-hn-quick-reviewreview-and-understand-code-that-5730.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Show HN: Quick Review.Review and understand code that agents write for yourself</a></li><li><a href="show-dev-build-and-share-your-agents-securely-with-semagentic-4904.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Show DEV: Build and share your agents securely with Semagentic</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://github.com/pgmesa/raxis" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-a-proposal-for-an-undersea-data-center-came-to-a-ti-4295.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4295. Latest Update: A proposal for an undersea data center c</a></div>
+        <div><a href="breaking-when-retirees-should-keep-4-to-5-years-of-expenses-in-ca-3108.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3108. Breaking: When Retirees Should Keep 4 to 5 Years of Exp &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-show-hn-quick-reviewreview-and-understand-code-that-5730.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5730. Industry News: Show HN: Quick Review.Review and understand code that agents write for yourself
+        </a>
+        
+        <a href="show-hn-helios-ade-all-your-coding-agents-in-single-chat-across-m-5731.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5731. Show HN: Helios ADE, all your coding agents in single chat, across machines
+        </a>
+        
+        <a href="breaking-show-hn-cmetal-an-experimental-c-compiler-that-runs-on-a-5728.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5728. Breaking: Show HN: CMetal, an experimental C compiler that runs on Apple Silicon GPUs
+        </a>
+        
+        <a href="show-hn-toad-in-the-hole-grokbot-but-for-voice-ios-5726.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5726. Show HN: Toad in the Hole – grokbot but for voice [iOS]
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-bitcoins-quantum-upgrade-could-leave-your-coins-exactly--5600.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5600. Breaking: Bitcoin’s quantum upgrade could leave your coins exactly where they are</a></li><li style="margin-bottom:5px;"><a href="latest-update-cuba-opposition-leader-released-after-57-hour-deten-5734.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5734. Latest Update: Cuba opposition leader released after 57-hour detention, NGO says</a></li><li style="margin-bottom:5px;"><a href="still-toasty-in-my-bedroom-amazon-shoppers-swear-by-this-32-off-s-5136.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5136. ‘Still toasty in my bedroom’: Amazon shoppers swear by this 32%-off space heater</a></li><li style="margin-bottom:5px;"><a href="scientists-are-suddenly-admitting-errors-after-ai-comes-knocking-5283.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5283. Scientists Are Suddenly Admitting Errors After AI Comes Knocking</a></li><li style="margin-bottom:5px;"><a href="the-quiet-american-is-popular-again-even-if-america-has-changed-5488.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5488. &#x27;The quiet American&#x27; is popular again, even if America has changed</a></li><li style="margin-bottom:5px;"><a href="vigilante-who-allegedly-stabbed-violent-nyc-bus-rider-forced-to-d-5141.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5141. Vigilante who allegedly stabbed violent NYC bus rider forced to defend himself in lawless transit system: lawyer</a></li><li style="margin-bottom:5px;"><a href="breaking-adla-surprise-drops-song-she-used-to-hate-along-with-bey-5030.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5030. Breaking: ADÉLA Surprise Drops Song She ‘Used to Hate’ Along With Beyoncé-Inspired Music Video: Watch</a></li><li style="margin-bottom:5px;"><a href="sheffield-steeldogs-deliver-hope-for-2027-after-evening-the-score-5414.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5414. Sheffield Steeldogs deliver hope for 2027 after evening the score with Leeds Knights</a></li><li style="margin-bottom:5px;"><a href="hong-kong-built-a-93-mile-quantum-encryption-network-on-regular-f-5197.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5197. Hong Kong built a 93-mile quantum encryption network on regular fiber</a></li><li style="margin-bottom:5px;"><a href="usc-star-luke-wafle-status-for-las-vegas-bowl-sheds-light-on-true-5147.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #5147. USC star Luke Wafle status for Las Vegas Bowl sheds light on true future</a></li><li style="margin-bottom:5px;"><a href="show-dev-build-and-share-your-agents-securely-with-semagentic-4904.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4904. Show DEV: Build and share your agents securely with Semagentic</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-your-soil-volume-calculator-fails-after-one-rain-4912.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #4912. Tech Report: Why Your Soil Volume Calculator Fails After One Rain</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
