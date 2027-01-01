@@ -5,360 +5,360 @@
   "feed_url": "https://slametalbarkah.github.io/highvolume/feed.json",
   "items": [
     {
-      "id": "5600",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-bitcoins-quantum-upgrade-could-leave-your-coins-exactly--5600.html",
-      "title": "Breaking: Bitcoin’s quantum upgrade could leave your coins exactly where they are",
-      "content_text": "Even if Bitcoin activates Waystone in 2027, updating your wallet would leave the spending rules on the bitcoin you already own unchanged. If you hold your own keys, you’d need a wallet that supports the upgrade and a transaction that moves your coins under the new rules. If somebody else holds your bitcoin, you’d be relying on them to make that decision for you. Until this week, I thought there would at least be a fairly straightforward way to follow part of that migration. We could watch how mu",
-      "image": "https://cryptoslate.com/wp-content/uploads/2026/12/597164-e4cb-bitcoin-boat-unchanged-berth.webp",
-      "date_published": "2027-01-01T02:45:52+07:00",
+      "id": "7492",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/show-hn-a-1400-elo-chess-engine-in-a-single-htmlcss-file-no-javas-7492.html",
+      "title": "Show HN: A ~1400 ELO chess engine in a single HTML/CSS file. No JavaScript/WASM",
+      "content_text": "I wrote my own chess engine from scratch, and stuffed it into css rules so you don’t have to. Sources indicate that how does it work? It runs a 5-ply alpha-beta search in a single standalone HTML/CSS file with zero JavaScript or WASM — using Chrome 154+ CSS if(), range style() queries, @function, @container, and paused @keyframes animation latches to store board state, generate legal moves across all 64 squares, and evaluate the game tree. In a recent development, what does that^ mean? Basically",
+      "image": "https://opengraph.githubassets.com/f49af8694eef69d29e0a6f62adddecc64ed4337f3a5bb915eb4dec0648707ca0/mitchazj/pure-css-chess",
+      "date_published": "2027-01-01T12:41:18+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "5734",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-cuba-opposition-leader-released-after-57-hour-deten-5734.html",
-      "title": "Latest Update: Cuba opposition leader released after 57-hour detention, NGO says",
-      "content_text": "Cuban authorities have freed prominent opposition leader Manuel Cuesta Morua just days after security forces detained him and several other dissidents after the United States conducted air attacks on the island, according to Cubalex, a human rights and legal aid organisation that focuses on the Caribbean nation. In a recent development, “A lot of cities are [still] full of military presence,” spokesperson Camila Remon told Al Jazeera on Thursday. “As far as we know, right now, Cuesta Morua is th",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/afp_6b36824e302d-1798734414.jpg?resize=1920%2C1440",
-      "date_published": "2027-01-01T02:42:42+07:00",
+      "id": "7377",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-katy-perry-review-star-delivers-singalong-set-with-tech--7377.html",
+      "title": "Breaking: Katy Perry review: Star delivers singalong set with tech twist at Atlantis New Year's Eve party",
+      "content_text": "Closing a year in the UAE marked by event cancellations and international acts rescheduling arena dates, pop star Katy Perry sang into the new year at Atlantis, The Palm with high energy, emotional moments and a side of tech anxiety. Perry, 42, took to the stage at about 10.30pm, opening with the 2010 hit California Gurls, complete with dancers sporting muscle costumes, perhaps a nod to LA's Muscle Beach. She followed with an upbeat remix of Teenage Dream, asking the crowd, “I know you've got re",
+      "image": "https://www.thenationalnews.com/resizer/v2/DSY754HAFFBYNIXXRUECHBDM7Y.jpg?auth=9b8e902b9748d914a7b782712fe3d666c2f0ef0e5f4b1e65585444cb3085f8eb&smart=true&width=1200&height=630",
+      "date_published": "2027-01-01T12:18:27+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "5136",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/still-toasty-in-my-bedroom-amazon-shoppers-swear-by-this-32-off-s-5136.html",
-      "title": "‘Still toasty in my bedroom’: Amazon shoppers swear by this 32%-off space heater",
-      "content_text": "It’s finally getting chilly outside, and if you’re like me, it’s a struggle to get out of bed in the morning when the floor is cold and all you want to do is stay wrapped up in a large blanket. According to recent reports, the Lasko Ceramic Tower Space Heater is currently 32% off on Amazon, bringing its price down to just $54.49 for a limited time. It’s an Amazon bestseller, with over 40,000 purchased in the past month. All you need to do to get this space heater going is pick a temperature, and",
-      "image": "https://nypost.com/wp-content/uploads/sites/2/2026/12/lasko-space-heater-.jpg?quality=75&strip=all&w=1200",
-      "date_published": "2027-01-01T02:40:26+07:00",
+      "id": "7498",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/show-hn-erebusid-zero-knowledge-identity-protocol-in-rust-and-cir-7498.html",
+      "title": "Show HN: ErebusID – Zero-knowledge identity protocol in Rust and Circom",
+      "content_text": "Sovereign Identity through Primordial Darkness. Prove you are human. Prove you are unique. Prove you are of legal age. Without revealing your name, your birthdate, your nationality, or anything else. No database. No registry. No token. No king. The first 100 to solve the puzzle in the whitepaper become the Genesis Guardians. In a recent development, kaito Hoshikawa is not available for interviews. The protocol belongs to those who verify it. Sovereign Identity through Primordial Darkness. A prot",
+      "image": "https://opengraph.githubassets.com/8f3bc417fb722e0f5c0bc0c6bc24c569f422e6f102e1b55c3566a1063947928b/erebusid/erebusid",
+      "date_published": "2027-01-01T12:18:02+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "5283",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/scientists-are-suddenly-admitting-errors-after-ai-comes-knocking-5283.html",
-      "title": "Scientists Are Suddenly Admitting Errors After AI Comes Knocking",
-      "content_text": "The scientists behind 185 published papers have now admitted to errors in their data or their figures after an AI audit caught them and they were notified by its creator, Jack Yuan. While damage control outlets such as STAT have been spinning these AI findings as 'critics seizing' to 'sow public doubt,' these numbers (the 185) come from Science Audit, a site built by entrepreneur Yuan. His AI systems download the data files behind published papers and look for numbers that don't add up, such as ",
-      "image": "https://files.zhedge.com/cdn-cgi/image/width=1200,quality=85,format=auto/https://cms.zerohedge.com/sites/default/files/2026-12/Peer%20review%20comes%20knocking.png",
-      "date_published": "2027-01-01T02:40:00+07:00",
-      "language": "en",
-      "tags": [
-        "AI & Tech"
-      ]
-    },
-    {
-      "id": "5488",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/the-quiet-american-is-popular-again-even-if-america-has-changed-5488.html",
-      "title": "'The quiet American' is popular again, even if America has changed",
-      "content_text": "There were also fresh translations in Spain and Vietnam, plus long-reads about the book in Foreign Policy, on Substack, and even in a small Pennsylvania newspaper. Ho Chi Min City, Vietnam: Sitting on the patio of the Hotel Continental, where Graham Greene drank syrupy-sweet vermouth and wrote \"The Quiet American,\" I tried to inhabit the author's vision. Experience a more refined e-paper today. It has been revealed that the plaza where a bomb went off in the book smelled of diesel. In the monsoo",
-      "image": "https://media.assettype.com/deccanherald%2F2026-12-31%2F03xvv673%2Fthumbnail.jpg?rect=0%2C0%2C800%2C420&w=1200&ar=40%3A21&auto=format%2Ccompress&ogImage=true&mode=crop",
-      "date_published": "2027-01-01T02:38:12+07:00",
+      "id": "7309",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-lis-7309.html",
+      "title": "Zepto raises ₹444 crore from existing backers in pre-IPO round, listing remains elusive",
+      "content_text": "Quick commerce firm Zepto Ltd has raised  ₹444 crore through a pre-initial public offering (IPO) placement, according to a public notice published in a local newspaper on 1 January 2027. The company allotted 145 million compulsorily convertible preference shares (CCPS), with a face value of  ₹10 each, at an problem price of  ₹30.63 per share on 31 December 2026. Recent findings suggest that growth equity firm Glade Brook led the round, receiving 78 million convertible shares for  ₹239 crore. Con",
+      "image": "https://www.livemint.com/lm-img/img/2027/01/01/1600x900/logo/ZEPTO-FUNDRAISE--0_1762415975110_1762415983754_1798780292106_7H6v_616e1bbd-0adf-408a-8d76-5f29cbceee9f_8vG0.JPG",
+      "date_published": "2027-01-01T12:17:55+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "5141",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/vigilante-who-allegedly-stabbed-violent-nyc-bus-rider-forced-to-d-5141.html",
-      "title": "Vigilante who allegedly stabbed violent NYC bus rider forced to defend himself in lawless transit system: lawyer",
-      "content_text": "The vigilante charged with fatally stabbing a violent city bus rider was forced to defend himself thanks to the Significant Apple’s lawless transit system, his defense attorney argued Wednesday. “Unfortunately we’ve come to this in our city where violence on the subway and on the buses has come to a high level and our citizens have to defend themselves,” lawyer Jose Nieves told The Post in Queens court as his client, Kelvis Araujo, was set to testify in front of a grand jury. Araujo, 31, who has",
-      "image": "https://nypost.com/wp-content/uploads/sites/2/2026/12/153327811.jpg?quality=75&strip=all&w=1200",
-      "date_published": "2027-01-01T02:37:40+07:00",
+      "id": "7244",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/steam-adds-7-newly-introduced-free-to-play-games-you-can-download-7244.html",
+      "title": "Steam Adds 7 Newly introduced Free-To-Play Games You Can Download Now (January 1)",
+      "content_text": "Industry observers note that steam is easily one of the best places to find free games, with an ever-expanding library of free-to-play releases across virtually every genre imaginable. While some of the platform's biggest free games have been around for years, there are countless smaller indie developers releasing their projects for free on a near-daily basis, and you never know when you might stumble across your next favorite game. In a recent development, if you're looking to ring in the Upcom",
+      "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/12/steam-logo-on-an-orange-red-background-2dc1ce45aee7d3f8c6512021720f2225.jpg?w=1600&h=900&fit=crop",
+      "date_published": "2027-01-01T12:15:21+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "5030",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-adla-surprise-drops-song-she-used-to-hate-along-with-bey-5030.html",
-      "title": "Breaking: ADÉLA Surprise Drops Song She ‘Used to Hate’ Along With Beyoncé-Inspired Music Video: Watch",
-      "content_text": "ADÉLA isn’t done with 2026 just yet. With one day left until the newly introduced year, the Slovakian pop star surprise released new song “Nasty Dirty Gross,” along with a music video inspired by Beyoncé. Sources indicate that the hedonistic electro-pop track arrived Thursday (Dec. 31), one day after ADÉLA teased at the end of her debut Substack post that the fan-favorite previously-unreleased cut might finally be hitting streaming services. According to recent reports, “I cannot wait to see you",
-      "image": "https://www.billboard.com/wp-content/uploads/2026/12/adela-nasty-dirty-gross-screenshot-billboard-1800.jpg?w=1024",
-      "date_published": "2027-01-01T02:34:16+07:00",
-      "language": "en",
-      "tags": [
-        "Gadgets"
-      ]
-    },
-    {
-      "id": "5414",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/sheffield-steeldogs-deliver-hope-for-2027-after-evening-the-score-5414.html",
-      "title": "Sheffield Steeldogs deliver hope for 2027 after evening the score with Leeds Knights",
-      "content_text": "A busy Ice Sheffield witnessed another entertaining all-Yorkshire affair in what is an annual New Year’s Eve contest between the two teams. Just over a week on from Leeds seeing off the Steeldogs 3-1 at Elland Road, it was a case of role reversal in South Yorkshire, with all four games between the two so far this season going the way of the home team. Did you know with a Digital subscription to Yorkshire Post, you can get access to all of our premium content, as well as benefiting from fewer ads",
-      "image": "https://www.yorkshirepost.co.uk/webimg/b25lY21zOjZjYzM1M2E4LWZkZjctNDVjNi1iMDAwLWFlMmZhYzU5ODVmNjoyZjU5OTE3ZS1kMDFhLTQ3OTItODk4NS04YWE5YjlkODVhZjg=.jpg?width=1200&auto=webp&quality=75&crop=3:2,smart&trim=",
-      "date_published": "2027-01-01T02:33:48+07:00",
+      "id": "7203",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/canada-to-broadcast-indigenous-land-acknowledgments-from-space-7203.html",
+      "title": "Canada To Broadcast Indigenous \"Land Acknowledgments\" From Space?",
+      "content_text": "By every measure imaginable, Canada has become a progressive nightmare state led by Mark Carney's liberal government. Freedom of speech is on the chopping block, children are regularly indoctrinated with LGBT propaganda in public schools, guns ownership is being incrementally erased and government backed euthanasia now accounts for 1 in every 8 deaths in the country every year. However, one of the worst aspects of living in Canada might just be the incessant indigenous land acknowledgments. Land",
+      "image": "https://files.zhedge.com/cdn-cgi/image/width=1200,quality=85,format=auto/https://cms.zerohedge.com/sites/default/files/2026-12/NativeSat1.jpg",
+      "date_published": "2027-01-01T12:15:00+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "5197",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/hong-kong-built-a-93-mile-quantum-encryption-network-on-regular-f-5197.html",
-      "title": "Hong Kong built a 93-mile quantum encryption network on regular fiber",
-      "content_text": "The takeaway: Researchers in Hong Kong have built a 93-mile encryption network that uses quantum chips to generate and distribute security keys over commercial optical fiber. The system is designed to protect sensitive data as advances in quantum computing and artificial intelligence raise concerns about the long-term security of conventional encryption. It also runs quantum key distribution (QKD) alongside two other forms of encryption over the same fiber, potentially allowing banks and infrast",
-      "image": "https://www.techspot.com/images2/news/bigimage/2026/12/2026-12-31-image-30.jpg",
-      "date_published": "2027-01-01T02:33:00+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "5147",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/usc-star-luke-wafle-status-for-las-vegas-bowl-sheds-light-on-true-5147.html",
-      "title": "USC star Luke Wafle status for Las Vegas Bowl sheds light on true future",
-      "content_text": "A day after Luke Wafle hinted he was on his way to Las Vegas by posting a clip from “Swingers” on his Instagram story, he’s officially made it to Sin City, and he’s ready to go. Per Pete Thamel, Wafle is expected to play in the Las Vegas Bowl, putting an end to what’s been a phenomenal freshman season. Following Thamel’s report, Wafle has also been spotted with the team, participating in pregame warmups. Wafle’s potential absence from the game came after an exhausting week that started on Monday",
-      "image": "https://nypost.com/wp-content/uploads/sites/2/2026/12/newspress-collage-c3x3cittf-1798745140579.jpg?quality=75&strip=all&1798727211&w=1200",
-      "date_published": "2027-01-01T02:32:07+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "4904",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/show-dev-build-and-share-your-agents-securely-with-semagentic-4904.html",
-      "title": "Show DEV: Build and share your agents securely with Semagentic",
-      "content_text": "Industry observers note that as I poked around building my own agents, the idea of having someone else's code that can literally talk to me constantly looking, reading and running things on my computer scared the heck out of my daylight. As a system software engineer by trade (I spent years building Windows from the inside), this is the opposite of the software anyone should use. So, in one evening I thought what if I build an agent harness assuming all the models are malicious and all the custo",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fov9g5xvla1cexnhcnslv.png",
-      "date_published": "2027-01-01T02:31:57+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "4912",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-why-your-soil-volume-calculator-fails-after-one-rain-4912.html",
-      "title": "Tech Report: Why Your Soil Volume Calculator Fails After One Rain",
-      "content_text": "Sources indicate that to calculate the volume of air in soil, subtract the solid mineral volume and the volumetric water content from the total bulk soil volume: V_air = V_total * (1 - (bulkDensity / particleDensity) - volumetricWater). In a typical garden loam with a bulk density of 1.30 g/cm³, a particle density of 2.65 g/cm³, and 25% volumetric water, air occupies roughly 25.9% of the bed's total cubic volume. Last spring, I watched a 4x8-foot raised bed lose three inches of height after a si",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fquoready.com%2Fdevto-media%2Fsprouttally%2Fwhy-your-soil-volume-calculator-fails-after-78bf1fc0-cover.webp",
-      "date_published": "2027-01-01T02:31:25+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "4920",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/yes-its-another-devkit-post-i-promise-i-have-other-hobbies-4920.html",
-      "title": "Yes, It's Another DevKit Post. I Promise I Have Other Hobbies.",
-      "content_text": "At this point, DevKit and I are probably spending more time together than I spend sleeping. I've been working on DevKit, a local-first developer diagnostics CLI written in Rust. And this time, I've got a small milestone: I've closed all the presently open problems except the one assigned to ongoing work. DevKit is designed to identify common project-level problems without requiring cloud services or making an LLM responsible for deciding what's wrong. The architecture follows one principle:. Det",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzp2u6wpx61qs9fxsiqlh.png",
-      "date_published": "2027-01-01T02:31:22+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "5201",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-amazon-just-confirmed-an-expiration-date-for-my-old-kind-5201.html",
-      "title": "Breaking: Amazon just confirmed an expiration date for my old Kindle, but I'm still going to use it",
-      "content_text": "Amazon recently declared on its support pages that guaranteed security updates for my 2018 Kindle Paperwhite will expire on December 31, 2026. While the news is bad on paper, in practice it's not quite so dire. I'll still be able to read my ebooks when the clock strikes midnight on Upcoming Year's Eve, and Amazon hasn't announced aims to stop this particular Kindle from accessing the Kindle Store. All that's expiring is a guarantee that the device's software will continue to receive security pat",
-      "image": "https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/07/kindle-paperwhite-on-black-book-shelf.jpg?w=1600&h=900&fit=crop",
-      "date_published": "2027-01-01T02:31:21+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "4928",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-why-your-3mm-finger-joint-box-fails-fit-and-svg-math-4928.html",
-      "title": "Breaking: Why Your 3mm Finger Joint Box Fails Fit (And SVG Math)",
-      "content_text": "In a recent development, in woodworking and laser-cut fabrication, a box joint uses symmetrical, uniformly spaced square fingers along the entire edge of two mating boards, whereas a finger joint (often called a comb joint or variable tab-and-slot joint) can use asymmetric, non-uniform, or interlocked tab geometries tailored to structural load or enclosure assembly. When you laser-cut a 3mm finger joint box from an uncompensated SVG, both joint types fail the exact same way: the laser vaporizes ",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fquoready.com%2Fdevto-media%2Fkerfshape%2Fwhy-your-3mm-finger-joint-box-fails-fit-and-a6994e87-cover.webp",
-      "date_published": "2027-01-01T02:31:02+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "4979",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/andy-cohen-is-engaged-to-kevin-sobieski-4979.html",
-      "title": "Andy Cohen Is Engaged to Kevin Sobieski",
-      "content_text": "Sources indicate that the Bravo boss unveiled Thursday that he popped the question to his fiancé Kevin Sobieski. “We’re engaged!” Cohen wrote on the social media post featuring a photo of himself on one knee proposing to Sobieski, with a breathtaking sunset in the background. The Watch What Happens Live host and the businessman were first publicly linked in June, with Cohen confirming their relationship on SiriusXM’s Andy Cohen Live. He also revealed that he met Sobieski in July 2025 at a 4th of",
-      "image": "https://www.hollywoodreporter.com/wp-content/uploads/2026/12/GettyImages-2292225644-H-2026.jpg?w=1296&h=730&crop=1",
-      "date_published": "2027-01-01T02:30:59+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "4933",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/pattern-scale-calculator-linear-vs-piecewise-svg-math-4933.html",
-      "title": "Pattern Scale Calculator: Linear vs Piecewise SVG Math",
-      "content_text": "According to recent reports, to convert a 10 point CGPA to a 4 point GPA, multiply your 10-point score by 0.4 (using (cgpa / 10) * 4) for a direct proportional scale, or apply a piecewise threshold table when your institution maps grades non-linearly. For example, an 8.5 CGPA converts to 3.40 on a strict linear 4.0 scale, whereas university-specific conversion bands may map 8.5 to 3.60 or 3.70 depending on credit-hour cutoffs. When you build a browser-based pattern scale calculator or normalized",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fquoready.com%2Fdevto-media%2Fstitchspool%2Fpattern-scale-calculator-linear-vs-piecewise-052af34f-cover.webp",
-      "date_published": "2027-01-01T02:30:41+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "5203",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-i-typed-my-isp-routers-model-number-into-a-public-s-5203.html",
-      "title": "Latest Update: I typed my ISP router's model number into a public security database, and it listed ten known flaws I didn't know were present",
-      "content_text": "Plenty has been written about why you shouldn't trust an ISP's router. There's a lot less about how to check the one you actually have. I only checked mine by accident. Last month I switched off UPnP on the white Syrotech fiber box from my ISP, and I thought that was enough. Then one random evening I read the sticker underneath. It stated SY-GPON-1110-WDONT. I typed that into the National Vulnerability Database, the US government's public list of known security flaws, and ten entries came back f",
-      "image": "https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/12/img20261229154437-jpg.jpeg?w=1600&h=900&fit=crop",
-      "date_published": "2027-01-01T02:30:23+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "5348",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/netflixs-18-episode-fantasy-series-based-on-norse-mythology-is-th-5348.html",
-      "title": "Netflix's 18-Episode Fantasy Series Based On Norse Mythology Is The Perfect Binge",
-      "content_text": "Among Netflix’s many original fantasy TV highlights is one based on Norse mythology that is one of the platform’s best shows to binge-watch. The fantasy genre is one of the most versatile ones, as it can perfectly blend with other genres to bring more complete experiences to the audience. Fantasy has brought some of the best TV shows of all time, and Netflix has stood out in its production of great fantasy shows in recent years. Industry observers note that netflix has produced a variety of fant",
-      "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/12/netflix-ragnarok-tv-show-ab5d401db476abd4ef95ca5dcfb90dd4.jpg?w=1600&h=900&fit=crop",
-      "date_published": "2027-01-01T02:30:22+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "5344",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/marvel-confirms-upcoming-base-for-classic-hero-all-details-5344.html",
-      "title": "Marvel Confirms Upcoming Base For Classic Hero, All Details",
-      "content_text": "Recent findings suggest that some Marvel superheroes have maintained bases/headquarters for most, if not the entirety of their existence. The Fantastic Four have the Baxter Building, the X-Men have the X-Mansion, Doctor Strange has his Sanctum Sanctorum, and the Avengers have Avengers Mansion, to name a few examples. Others have been more mobile with how they operate, like James Rhodes, a.k.a. War Machine. Since being introduced in 1979’s Iron Man #118, “Rhodey” has not only been cemented as one",
-      "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/08/marvel-logo-2.png?w=1600&h=900&fit=crop",
-      "date_published": "2027-01-01T02:30:22+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "5015",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-59-years-later-captain-kirks-funniest-star-trek-episode--5015.html",
-      "title": "Breaking: 59 Years Later, Captain Kirk’s Funniest ‘Star Trek’ Episode Is Still a Sci-Fi Classic",
-      "content_text": "In a recent development, star Trek has spent nearly six decades tackling some of humanity's most complicated issues. From racial prejudice and religious intolerance to the ethics of artificial intelligence, the franchise has used science fiction as a vehicle to explore subjects that are often difficult to discuss. But as much as I appreciate Star Trek’s willingness to engage with weighty topics, I also love it when the franchise has absolutely no interest in being taken seriously. Sources indica",
-      "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/chorus/uploads/chorus_asset/file/9374271/tribbles.jpg?w=1200&h=675&fit=crop",
-      "date_published": "2027-01-01T02:30:22+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "5202",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/i-connected-my-gaming-pc-to-my-home-server-and-it-changed-what-my-5202.html",
-      "title": "I connected my gaming PC to my home server, and it changed what my homelab can do",
-      "content_text": "Sources indicate that my home server consists of a decent little mini PC that handles everything I throw at it: Home Assistant, Immich, Jellyfin, AdGuard Home, and a long list of other Docker containers. Its internals give me plenty of headroom, but as useful as it is, there are some tasks that it simply isn't equipped to handle. That's where my gaming desktop PC comes into play. Instead of leaving my powerful machine idling all day, I've connected its hardware to a few services running on my mi",
-      "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/09/mini-pc-on-desktop.jpg?w=1600&h=900&fit=crop",
-      "date_published": "2027-01-01T02:30:20+07:00",
-      "language": "en",
-      "tags": [
-        "Hardware & Chips"
-      ]
-    },
-    {
-      "id": "5343",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-christina-riccis-very-r-rated-4-part-thriller-is-offi-5343.html",
-      "title": "Tech Report: Christina Ricci’s (Very) R-Rated 4-Part Thriller Is Officially Still a Paramount+ Hit",
-      "content_text": "In a recent development, hannah Hunt is an entertainment journalist and critic at Collider with over five years of experience covering film, television, video games, comics, and tabletop gaming. She specializes in horror, science fiction, and gaming, contributing reviews, exclusive interviews, breaking news, original features, and on-location reporting. Her criticism spans some of entertainment’s biggest franchises, including Scream, Evil Dead, Halloween, Marvel's Spider-Man, Star Wars, and Five",
-      "image": "https://static0.colliderimages.com/wordpress/wp-content/uploads/2026/12/yellowjackets-lost-the-plot-thumb-700x467-279883-18f91b751509ebe0afd2e985692d5360.jpg?w=1600&h=900&fit=crop",
-      "date_published": "2027-01-01T02:30:19+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "4939",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/xbox-cloud-gaming-latency-measure-your-connection-4939.html",
-      "title": "Xbox Cloud Gaming latency: measure your connection",
-      "content_text": "Recent findings suggest that xbox Cloud Gaming latency becomes a concrete topic: according to the announcement published on the Xbox blog on 3 September 2026, relayed by Jeu.video, cloud play time included in Game Pass will be capped from November 2026: 15 hours a month for Ultimate, 10 for Premium and 5 for Essential. When play time is counted by the hour, you want it to be good, and knowing how to measure your connection becomes useful. Industry observers note that this article first recalls t",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fspan.observer%2Fwp-content%2Fuploads%2F2026%2F10%2Flatence-xbox-cloud-gaming-mesurer-reseau-photo-202610301628.webp",
-      "date_published": "2027-01-01T02:30:19+07:00",
-      "language": "en",
-      "tags": [
-        "AI & Tech"
-      ]
-    },
-    {
-      "id": "4943",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-the-refusal-log-is-the-differentiator-4943.html",
-      "title": "Latest Update: The refusal log is the differentiator",
-      "content_text": "According to recent reports, everyone building AI for hardware is racing to show what the agents can do. That's the easy part, and honestly, it's the part I'm least excited about. What I think actually matters — the thing that decides whether an engineer will trust the output with their board — is what the agents refuse to do, and how loudly they say so. Here's how InnoSynth EDA Studio handles it, and it's the reason I think the refusal log is the feature:. It has been revealed that every job li",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F2xcch33eyb4lri02x2sa.png",
-      "date_published": "2027-01-01T02:30:05+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "5629",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/millions-of-kids-just-got-2-free-shares-of-spacex-heres-what-pare-5629.html",
-      "title": "Millions of Kids Just Got 2 Free Shares of SpaceX. Here's What Parents Should Do Next.",
-      "content_text": "By Neil Patel – Dec 31, 2026 at 2:30PM EST. 10 stocks we like better than Space Exploration Technologies ›. It has been revealed that trump Accounts were created by last year's One Massive Beautiful Bill Act to give American children a head start on investing. The idea is simple: Open an account early, invest in the stock market, and let it grow until adulthood. Private donors can chip in, and Elon Musk just made one of the splashiest gifts yet. In November, Space Exploration Technologies (SPCX ",
-      "image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F37b007c0f22ed8338db6d00d95e381ad8608d6e2-1280x720.png&w=1200&op=resize",
-      "date_published": "2027-01-01T02:30:02+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "5625",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-airbnb-vs-gamestop-which-stock-is-a-better-buy-for-20-5625.html",
-      "title": "Tech Report: Airbnb vs. GameStop: Which Stock Is a Better Buy for 2027?",
-      "content_text": "By Brendan Coffey – Updated Dec 31, 2026 at 2:30PM EST. 10 stocks we like better than Airbnb ›. One company is expanding a global travel marketplace. The other is reshaping a shrinking retail business while sitting on a large cash cushion. So which is the better buy: Airbnb (ABNB -2.44%) or GameStop (GME -0.12%)? Airbnb runs an online marketplace that connects millions of hosts with travelers looking for stays and experiences. GameStop sells games, collectibles, and entertainment products throug",
-      "image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F7983a0234774f460e8c581b653d69b390bcdeb4b-2000x1200.jpg&w=1200&op=resize",
-      "date_published": "2027-01-01T02:30:02+07:00",
+      "id": "6685",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/iran-claims-revenge-for-khamenei-killing-is-certain-as-trump-weig-6685.html",
+      "title": "Iran claims revenge for Khamenei killing is ‘certain’ as Trump weighs Tehran ‘dust-off’",
+      "content_text": "Iran’s military leaders warned Thursday that revenge for the killing of former Supreme Leader Ali Khamenei is now a certainty and any resumed US strikes on the country would spark an unlimited regional war. The developments came as President Trump is reportedly weighing fresh strikes on Iran. According to officials briefed on a meeting Wednesday between Trump, his Cabinet and top national security advisors, the administration is actively preparing for potential combat operations. Sources indicat",
+      "image": "https://nypost.com/wp-content/uploads/sites/2/2026/12/153426550.jpg?quality=75&strip=all&w=1200",
+      "date_published": "2027-01-01T12:14:27+07:00",
       "language": "en",
       "tags": [
         "Business & Policy"
       ]
     },
     {
-      "id": "4946",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/my-boolean-column-was-lying-when-false-means-not-applicable-4946.html",
-      "title": "My boolean column was lying: when false means \"not applicable\"",
-      "content_text": "In the 1980s, the UK government named certain house designs as defective, mostly precast concrete systems whose steel can rust from the inside. I turned the official lists into a small dataset. It has 37 rows and five columns. What could go wrong? In a recent development, one of the columns is repair_scheme_1993: did an approved repair scheme exist for that type? True or false. In a recent development, which designated types had no scheme? Here are four rows and the obvious filter:. On the full ",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7jhz9z8tegeb22jak4qk.png",
-      "date_published": "2027-01-01T02:30:00+07:00",
+      "id": "7396",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-hello-2027-new-year-celebrations-around-the-world-in-pho-7396.html",
+      "title": "Breaking: Hello, 2027! New Year celebrations around the world, in photos",
+      "content_text": "WELCOME 2027. The Quezon Memorial Shrine lights up as Quezon City ushers in the Fresh Year with a 10-minute fireworks display at the Quezon Memorial Circle on January 1, 2027. MANILA, Philippines — Revelers around the globe gather under night skies that erupt in a symphony of colors, marking a moment of collective joy to bid 2026 goodbye and welcome what they hope will be a peaceful and prosperous 2027. From the iconic locations in Sydney to Fresh York’s Times Square, here’s a glimpse into the f",
+      "image": "https://www.rappler.com/tachyon/2027/01/quezon-city-new-year-january-1-2027-002-scaled.jpg",
+      "date_published": "2027-01-01T12:13:37+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "5704",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/show-hn-self-hosting-rust-compiler-from-the-language-reference-ba-5704.html",
-      "title": "Show HN: Self-hosting Rust compiler from the Language Reference (badr)",
-      "content_text": "If you wish to make an apple pie from scratch, you must first invent the\nuniverse. According to recent reports, -- Carl Sagan, Cosmos (1980), p. 218. badc is a set of compilers for C, C3, Fortran, Hare, Modula-2, Rust, and Zig. They\nshare one backend, which holds an SSA optimizer, code generators for x86-64,\nARM64, and WebAssembly, an assembler, a linker, an archiver, DWARF and PDB\nwriters, an in-process JIT, and an SSA interpreter. Each frontend lowers its\nlanguage straight to the SSA IR, with ",
-      "image": "https://opengraph.githubassets.com/c721106b100a95380712c305e393844b0b0604f3446746e7732e6b94bb49e3f0/kromych/badc",
-      "date_published": "2027-01-01T02:29:12+07:00",
+      "id": "7245",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/8-fantasy-audiobooks-you-can-finish-in-a-weekend-7245.html",
+      "title": "8 Fantasy Audiobooks You Can Finish in a Weekend",
+      "content_text": "In a recent development, beatriz Valero de Urquia is a Books & Literature author at Collider, where she focuses on Lists surrounding recent bestsellers, classical novels, and everything in between. Beatriz began her career as a technology writer at a startup in the UK. Almost a decade later, journalism has taken her to five cities across three continents and into business reporting, cultural criticism, and live TV commentary. Beatriz also has a core belief that a book is always better than the m",
+      "image": "https://static0.colliderimages.com/wordpress/wp-content/uploads/2026/07/a-wizard-of-earthsea.jpg?w=1600&h=900&fit=crop",
+      "date_published": "2027-01-01T12:07:18+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "5148",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/sandra-bullock-shares-never-before-seen-photos-with-adopted-son-l-5148.html",
-      "title": "Sandra Bullock shares never-before-seen photos with adopted son Louis as she marks his 17th birthday in emotional tribute",
-      "content_text": "Sandra Bullock shared a touching tribute to her son, Louis, on his 17th birthday. The “Practical Magic” star shared an Instagram post with rare throwback photos and videos of her adoptive child on Thursday. In another image, Bullock stood next to Louis as they looked out at gorgeous grass scenery. One of Bullock’s videos also showed Louis hysterically laughing while playing with a bowl of pasta with red sauce. To accompany the footage, Bullock shared a sweet message to her son. “Around this time",
-      "image": "https://pagesix.com/wp-content/uploads/sites/3/2026/12/153393014.jpg?quality=75&strip=all&w=1200",
-      "date_published": "2027-01-01T02:28:28+07:00",
+      "id": "6279",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-andy-cohen-slams-ai-during-cnns-new-years-eve-live-th-6279.html",
+      "title": "Tech Report: Andy Cohen Slams AI During CNN’s ‘New Year’s Eve Live’: “That B*tch Is Not Our Friend”",
+      "content_text": "As the Fresh Year’s drinks flow, Andy Cohen is ringing in 2027 with a message condemning artificial intelligence. During CNN’s Newly introduced Year’s Eve Live broadcast on Thursday, the Emmy winner declared “that bitch is not our friend” as he and co-host Anderson Cooper played a game of “Agree or Disagree” with guest Bridget Everett, who posed the hypothetical, “I’ve caught myself talking to AI like it’s a close friend of mine.”. “I haven’t. Not my friend,” he insisted. “That bitch is not my f",
+      "image": "https://deadline.com/wp-content/uploads/2026/12/P118CD4V-e1798779875421.jpg?w=1024",
+      "date_published": "2027-01-01T12:04:58+07:00",
+      "language": "en",
+      "tags": [
+        "AI & Tech"
+      ]
+    },
+    {
+      "id": "6202",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/1989-letter-and-ega-sprites-found-in-unallocated-sectors-of-princ-6202.html",
+      "title": "1989 letter and EGA sprites found in unallocated sectors of Prince of Persia",
+      "content_text": "Industry observers note that A shipped 1990 game disk wasn't supposed to carry a freelancer's confession, a studio's failed port, or a debate over the hero's skin tone--yet sector-by-sector cloning handed all of it to anyone who bothered to look. While testing FloppoScope, a browser-based floppy analyzer, on Internet Archive images, dropping in Disk 1 of Prince of Persia v1.1 for MS-DOS turned up 119 KB of unmapped data tucked behind a completely normal 360 KB 5.25-inch layout. Screenshot of dis",
+      "image": "https://repository-images.githubusercontent.com/1407990784/5e94346d-d430-44ce-ac85-28e56f86cb5d",
+      "date_published": "2027-01-01T12:03:08+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "6267",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-ryan-seacrest-rings-in-2027-on-dick-clarks-latest-yea-6267.html",
+      "title": "Tech Report: Ryan Seacrest Rings in 2027 on ‘Dick Clark’s Latest Year’s Rockin’ Eve’",
+      "content_text": "A tuxedoed Ryan Seacrest once again counted down the seconds to the start of 2027 on ABC’s “Dick Clark’s Fresh Year’s Rockin’ Eve With Ryan Seacrest 2027” — alongside a packed roster of celebs, musical guests and more on the annual broadcast. According to recent reports, seacrest was joined by artist and actress Rita Ora, who served as co-host and mingled with the crowds in Times Square, before shortly appearing atop One Times Square before the ball drop. Seacrest first co-hosted the 2005-06 edi",
+      "image": "https://variety.com/wp-content/uploads/2026/12/Ryan-Seacrest-Times-Square.jpg?w=1000&h=563&crop=1",
+      "date_published": "2027-01-01T12:02:00+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7484",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-why-indie-agencies-are-handing-over-their-operation-7484.html",
+      "title": "Latest Update: Why indie agencies are handing over their operation to AI agents",
+      "content_text": "Use code SAVE2027 on all passes to save. Ends Dec. 31. Small independent marketing agencies are turning to AI agents to help them offer a greater range of services to more clients. Butler/Till, for example, expects to manage 20% of its clients’ media dollars through media buying agents next year. Marketing services companies across the industry have adopted AI agents for various tasks. Pittsburgh-headquartered performance agency Level uses agents for media buying, QA and campaign reporting. The ",
+      "image": "https://digiday.com/wp-content/uploads/sites/3/2026/01/ai-human-collab-digiday.jpeg",
+      "date_published": "2027-01-01T12:01:00+07:00",
+      "language": "en",
+      "tags": [
+        "AI & Tech"
+      ]
+    },
+    {
+      "id": "7483",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/from-agent-ads-to-human-loyalty-publishers-make-their-2027-bold-c-7483.html",
+      "title": "From agent ads to human loyalty: Publishers make their 2027 bold calls",
+      "content_text": "According to recent reports, use code SAVE2027 on all passes to save. Ends Dec. 31. If you think 2026 was a head rush, things are about to heat up. After several tumultuous years, publishers are finding firmer footing in the generative AI era and making bolder bets on what comes next. Industry observers note that we asked a range of C-suite execs at major publishers to send us their bold calls for 2027. Their predictions range from AI companies becoming major media buyers to publishers competing",
+      "image": "https://digiday.com/wp-content/uploads/sites/3/2026/01/split-audiences-digiday.jpg",
+      "date_published": "2027-01-01T12:01:00+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "6951",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/19-must-watch-fresh-reveals-and-movies-in-january-2027-on-netflix-6951.html",
+      "title": "19 must-watch fresh reveals and movies in January 2027 on Netflix, Prime Video, Apple TV and more — featuring 'The Pitt,' 'Traitors,' Star Wars and more",
+      "content_text": "Latest year, new watchlist. January 2027 is coming in hot with a slew of new indicates and movies across Netflix, Prime Video, HBO Max, Apple TV and other major streaming services. So much for that New Year's resolution to spend less time on the couch. Noah Wyle is clocking in for another stressful shift in season 3 of \"The Pitt,\" while Jeremy Renner bids farewell to \"Mayor of Kingstown.\" Sci-fi fans are particularly spoiled this month between the return of Netflix's \"3 Body Problem,\" \"Star Wars",
+      "image": "https://cdn.mos.cms.futurecdn.net/LDaVJSHF6arTUE8y2YfVwi-2000-80.jpg",
+      "date_published": "2027-01-01T12:01:00+07:00",
+      "language": "en",
+      "tags": [
+        "Gadgets"
+      ]
+    },
+    {
+      "id": "6180",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/one-enabled-flag-two-lists-hand-checking-a-missing-model-6180.html",
+      "title": "One Enabled Flag, Two Lists: Hand-Checking a Missing Model",
+      "content_text": "Recent findings suggest that when a teammate reports that a team model is missing from their chat client, the admin screen for that model answers a narrower question than it appears to. It shows one enabled flag plus two ID lists, and the project's setup guide asks you to check both enablement and accessibility. This walkthrough keeps those two questions apart and applies them to an invented record where a member is covered by a group while the model is switched off — the case where \"the group i",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxloq8mi2fcunjkx1joh6.png",
+      "date_published": "2027-01-01T12:00:48+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7513",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-biggest-sporting-events-of-2027-afcon-cricket-world-cup--7513.html",
+      "title": "Breaking: Biggest sporting events of 2027: AFCON, Cricket World Cup and more",
+      "content_text": "The new year promises to deliver top-level sporting action worldwide, with major tournaments set to be played across football, cricket, rugby and more. As we enter 2027, Al Jazeera has your guide to the year ahead:. Our list begins with African football’s premier competition, the Africa Cup of Nations, better known as “AFCON”. The competition returns to East Africa for the first time in 51 years, as Kenya, Uganda and Tanzania co-host AFCON 2027 from June 19 to July 17. Senegal will defend the ti",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-06-14T131849Z_1691119216_UP1EM6E10ZB6L_RTRMADP_3_CRICKET-T20-WORLDCUP-IND-PAK-1798200134.jpg?resize=1920%2C1440",
+      "date_published": "2027-01-01T12:00:35+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7246",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/industry-news-the-legend-of-zelda-heroes-of-hyrule-figure-collect-7246.html",
+      "title": "Industry News: The Legend Of Zelda: Heroes Of Hyrule Figure Collection Rolls out March 2027",
+      "content_text": "There's no doubt that The Legend of Zelda enjoyed a historic year as a franchise in 2026, as it celebrated 40 years since appearing on Nintendo's first major home console, the NES. To cap those celebrations off, fans got to enjoy a wonderful remake of the most beloved game in the series to date, as Ocarina of Time returned for a fresh generation to experience. In even better news, there's every chance that this year could prove to be just as fun, with all sorts going on that's directly connected",
+      "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/09/link-aiming-his-bow-while-jumping-in-the-legend-of-zelda_-tears-of-the-kingdom.jpg?w=1600&h=900&fit=crop",
+      "date_published": "2027-01-01T12:00:23+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "6329",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/10-perfect-peanuts-comics-to-help-you-ring-in-the-newly-introduce-6329.html",
+      "title": "10 Perfect 'Peanuts' Comics to Help You Ring in the Newly introduced Year",
+      "content_text": "It has been revealed that charles Schulz’s comic strip Peanuts ran for 50 years. It began on Oct. 2, 1950, and concluded on Feb. 13, 2000. Over that time, Charlie Brown, Lucy, Snoopy, and the rest of the Peanuts gang saw the arrival of 50 different years, even if they didn’t seem to age a single day in that time. And despite their permanent adolescence, the characters often pointed out the passing of the previous year and the arrival of a newly introduced one. It has been revealed that here are ",
+      "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/screen-shot-2026-12-30-at-3-14-12-pm-9aaf95039239fa92077f076e80ea04e3.jpg?w=1200&h=675&fit=crop",
+      "date_published": "2027-01-01T12:00:22+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "6192",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/river-1-base-open-weights-266t-moe-private-deploy-reality-check-6192.html",
+      "title": "River-1-Base Open Weights: 2.66T MoE Private Deploy Reality Check",
+      "content_text": "Originally published at antarstack.com/blog/river-1-base-open-weights-self-hosted. River AI released River-1-Base on December 31, 2026: a 2.66-trillion-parameter open-weight Mixture-of-Experts foundation model with 52.8B parameters active per token, 50.4× sparsity, and a native 1M-token context (River launch post, Hugging Face). In a recent development, the Hugging Face API reports about 5.32 TB of BF16 safetensors (totalFileSize 5,323,222,466,295 bytes) across 254 shards, with roughly 2.661T BF",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhbx6a48lbod223vd5pkv.png",
+      "date_published": "2027-01-01T12:00:09+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7437",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/should-you-forget-ionq-and-buy-this-other-quantum-computing-stock-7437.html",
+      "title": "Should You Forget IonQ and Buy This Other Quantum Computing Stock Instead?",
+      "content_text": "By Micah Zimmerman – Jan 1, 2027 at 12:00AM EST. 10 stocks we like better than Infleqtion ›. Industry observers note that forget is a strong word. If a friend asked me whether to forget IonQ (IONQ -4.22%) and buy another quantum computing stock instead, I'd push back on the premise. IonQ isn't broken, and it doesn't need to be tossed aside. So let me be fair to IonQ first. NYSE · As of 4:00 PM ET 12/31/26. The business is growing fast. Third-quarter revenue jumped 336% year over year to a record",
+      "image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F33502d8250148a8ae9a850821673088b574fb5a5-3840x2160.jpg&w=1200&op=resize",
+      "date_published": "2027-01-01T12:00:03+07:00",
+      "language": "en",
+      "tags": [
+        "Business & Policy"
+      ]
+    },
+    {
+      "id": "6195",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/industry-news-open-doors-2026-indian-masters-students-in-the-us-f-6195.html",
+      "title": "Industry News: Open Doors 2026 — Indian Master's Students in the US Fell 34%",
+      "content_text": "The Open Doors 2026 report from the Institute of International Education (IIE), released on 16 November 2026, highlights that India is still the largest sender of students to the United States, but the number fell 6.5% to 339,435 in 2025/26. The massive drop was at the master's level: Indian graduate students fell 34%, while Indians on Optional Practical Training (OPT) rose 27%. If you are a CSE, IT or BCA student thinking of an MS in the US for 2027, plan for a harder visa process and keep a st",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fskills101.in%2Fblog-covers%2Fopen-doors-2026-indian-students-ms-in-us.webp",
+      "date_published": "2027-01-01T12:00:03+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7372",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/ai-is-changing-health-care-heres-how-one-company-is-speeding-up-d-7372.html",
+      "title": "AI is changing health care: Here's how one company is speeding up discoveries",
+      "content_text": "From apps that give doctors more time with their patients to tools that simulate a human cell and its response to drugs, AI is being used to improve medical care. But there is still a gap between what Big Tech executives promise – such as AI finding cures for cancer and blunting the impact of Alzheimer's disease – and the reality of making these things happen. Founded in 2022, Inovia Bio, which has offices in London and Dubai, wants to speed up the process of turning AI medical aspirations into ",
+      "image": "https://www.thenationalnews.com/resizer/v2/5ZKMERB6CBHTLLRVKYFN3IRXQA.jpg?auth=38abd935fbd0bc9163b3da599a68df0e0b6345ac9896dfbcad61603e18b9efe9&smart=true&width=1200&height=630",
+      "date_published": "2027-01-01T12:00:01+07:00",
+      "language": "en",
+      "tags": [
+        "AI & Tech"
+      ]
+    },
+    {
+      "id": "6198",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/reading-a-405-compile-benchmark-without-getting-fooled-6198.html",
+      "title": "Reading a 405 compile benchmark without getting fooled",
+      "content_text": "It has been revealed that this week we covered three projects whose numbers stop a scroll. A headless browser in a single 26 MB file, with 933 pages fetched at 29 MB of memory against 1,011 MB for headless Chromium. A C and C++ compiler that builds RocksDB in 1.98 s where GCC 16 needs 19 minutes 7 s. A machine setup for coding agents that, according to its author, removed about 70% of the \"machine-caused\" errors compared with his Macs. Every one of those figures came from the people who built th",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm9c6xrm6d24t4aepubrx.png",
+      "date_published": "2027-01-01T12:00:01+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7398",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/its-time-to-act-while-we-still-can-7398.html",
+      "title": "It’s time to act. While we still can.",
+      "content_text": "MARIA. Nobel Peace laureate and Rappler CEO at the Social Good Summit 2025 in Pasay City on November 16, 2025. Industry observers note that in her response to Pope Leo XIV’s Message for the 60th World Day of Peace, “Disarming Technology, Serving Peace: Politics as Preventive Responsibility,” Nobel Peace Prize laureate Maria Ressa cites three things in the Pope’s message that, she notes, “sounds the alarm” — “Speed. Prevention. Power.”. It has been revealed that “Five years ago, in my Nobel lectu",
+      "image": "https://www.rappler.com/tachyon/2025/11/maria-ressa-sgs-rappler-november-16-2025-017-scaled.jpg",
+      "date_published": "2027-01-01T12:00:00+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7302",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/vancouver-island-university-professor-explores-changing-views-on--7302.html",
+      "title": "Vancouver Island University professor explores changing views on childhood vaccines",
+      "content_text": "Finding out about the factors that influence vaccine decisions might be considered polarizing, but it’s also potentially life-saving. “Notions of ‘vaccine fatigue’ are showing up in some parents’ attitudes, and we’re also noticing a national drop in coverage rates since the pandemic,” says Robin Humble, a nursing professor at Vancouver Island University (VIU) who’s exploring whether vaccine fatigue or the growing politicization of vaccines is influencing parents’ attitudes and potential decision",
+      "image": "https://nationalpost.com/wp-content/uploads/sites/2/2026/12/Robin-Humble1.jpg?resize=1200,800",
+      "date_published": "2027-01-01T12:00:00+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7292",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-alan-healy-cork-luas-metrolink-and-the-projects-to--7292.html",
+      "title": "Latest Update: Alan Healy: Cork Luas, MetroLink and the projects to watch in 2027",
+      "content_text": "Construction on a Cork Luas is likely to begin in 2031 or 2032. Entering 2027, Ireland has a growing list of infrastructure projects it hopes to see get started or well underbway. Metros, hospitals, tram lines, upcoming housing and the usual bridges, bypasses and an event centre. For Cork, there will be plenty to see, particularly around retail. It was 106 years ago that the Roches Stores building was destroyed in the Burning of Cork. The building has moved through a few iterations since it was ",
+      "image": "https://www.irishexaminer.com/cms_media/module_img/10671/5335666_10_org_Luas_20Cork_20Preferred_20Route_202026_20indicative_20view_20through_20Daunt_27s_20Square.jpg",
+      "date_published": "2027-01-01T12:00:00+07:00",
+      "language": "en",
+      "tags": [
+        "Gadgets"
+      ]
+    },
+    {
+      "id": "7200",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/your-risk-of-death-doubles-every-8-years-7200.html",
+      "title": "Your risk of death doubles every 8 years",
+      "content_text": "Industry observers note that this content is locked. Please login or become a member. At 39, Andrew Steele has about a 1 in 1,000 chance of dying this year. If he reaches his 90s, it will be closer to 1 in 6. Yet for giant tortoises and some fish and salamanders, the risk of death stays flat with age. That contrast drew Steele, author of Ageless: The Newly introduced Science of Getting Older Without Getting Old, from physics to longevity science. No transcript available for this video. According",
+      "image": "https://bigthink.com/wp-content/uploads/2026/12/Screenshot-2026-12-22-at-5.18.23-PM-1.png?resize=1200,630",
+      "date_published": "2027-01-01T12:00:00+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "6209",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/adding-an-ai-voice-assistant-to-a-school-app-what-actually-takes--6209.html",
+      "title": "Adding an AI voice assistant to a school app: what actually takes the time",
+      "content_text": "Recent findings suggest that adding a voice assistant to an existing app is now a days-long job rather than a\nquarter-long one. The model is an API call. Speech recognition is already on the\ndevice. A demo works almost immediately. Sources indicate that the distance between that demo and something you would trust with a timetable, a\nfee, or a date is where the work is, and almost none of it is model work. This is\nthe engineering, not a launch note. The assistant described here is still in\ndevelo",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fr59z5k9av03uj1ubzvk0.png",
+      "date_published": "2027-01-01T12:00:00+07:00",
+      "language": "en",
+      "tags": [
+        "AI & Tech"
+      ]
+    },
+    {
+      "id": "6205",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/tryhackme-aoc-2026-side-quest-3-doctors-orders-6205.html",
+      "title": "TryHackMe AoC 2026 - Side Quest 3 - Doctors Orders",
+      "content_text": "From the main site in http://doc.thm:8080/ with the following look:. And upon cruising around we find the following page with search capability (http://doc.thm:8080/towncryer/search) and if we search for ‘clinic’ we find the following hit:. It has been revealed that we can see a username ‘RidgeRunner_84’ and the following statement: “Nobody knows the back paths round Clinic Road better than me these days. Quiet up that end after dark, peaceful even. You'd be amazed what you pick up just walking ",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fysh0b3zskhv4ydfxo71n.png",
+      "date_published": "2027-01-01T12:00:00+07:00",
       "language": "en",
       "tags": [
         "General"

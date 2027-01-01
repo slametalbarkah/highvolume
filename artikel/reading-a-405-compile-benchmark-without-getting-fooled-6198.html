@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading a 405 compile benchmark without getting fooled</title>
+    <meta name="description" content="It has been revealed that this week we covered three projects whose numbers stop a scroll. A headless browser in a single 26 MB file, with 933 pages fetche">
+    <meta name="keywords" content="reading, compile, benchmark, without, getting, fooled">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/reading-a-405-compile-benchmark-without-getting-fooled-6198.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Reading a 405 compile benchmark without getting fooled">
+    <meta property="og:description" content="It has been revealed that this week we covered three projects whose numbers stop a scroll. A headless browser in a single 26 MB file, with 933 pages fetche">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm9c6xrm6d24t4aepubrx.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/reading-a-405-compile-benchmark-without-getting-fooled-6198.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T12:05:37+07:00">
+    <meta name="pubdate" content="2027-01-01T12:00:01+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Reading a 405 compile benchmark without getting fooled", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm9c6xrm6d24t4aepubrx.png"], "datePublished": "2027-01-01T12:00:01+07:00", "dateModified": "2027-01-01T12:05:37+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/reading-a-405-compile-benchmark-without-getting-fooled-6198.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Reading a 405 compile benchmark without getting fooled", "item": "https://slametalbarkah.github.io/highvolume/artikel/reading-a-405-compile-benchmark-without-getting-fooled-6198.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Reading a 405 compile benchmark without getting fooled?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that this week we covered three projects whose numbers stop a scroll. A headless browser in a single 26 MB file, with 933 pages fetched at 29 MB of memory against 1,011 MB for headless Chromium. A C and C++ compiler that builds RocksDB in 1.98 s where GCC 16 needs 19 minutes 7 s"}}, {"@type": "Question", "name": "What are the key details about Reading a 405 compile benchmark without getting fooled?", "acceptedAnswer": {"@type": "Answer", "text": "Every one of those figures came from the people who built the thing. None of them is fake. And none of them tells you what you actually want to know, which is whether your project would see the same ratio. This article is a checklist for reading that kind of claim before you let it decide a migratio"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-01T12:00:01+07:00">
+    <meta property="article:modified_time" content="2027-01-01T12:05:37+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Reading a 405 compile benchmark without getting fooled">
+    <meta name="twitter:description" content="It has been revealed that this week we covered three projects whose numbers stop a scroll. A headless browser in a single 26 MB file, with 933 pages fetche">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm9c6xrm6d24t4aepubrx.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Reading a 405 compile benchmark without getting fooled</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 <time datetime="2027-01-01T12:00:01+07:00">01 Jan 2027, 12:00 (1 hour ago)</time> &bull; ⏱️ 4 min read (835 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Reading a 405 compile benchmark without getting fooled%20https://slametalbarkah.github.io/highvolume/artikel/reading-a-405-compile-benchmark-without-getting-fooled-6198.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Reading a 405 compile benchmark without getting fooled&url=https://slametalbarkah.github.io/highvolume/artikel/reading-a-405-compile-benchmark-without-getting-fooled-6198.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that this week we covered three projects whose numbers stop a scroll.</li><li style='margin-bottom:6px;'>Every one of those figures came from the people who built the thing.</li><li style='margin-bottom:6px;'>It has been revealed that A benchmark is four choices stacked on top of each other: the workload, the baseline, the machine, and what you decide to count.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-6198"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-6198"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-6198"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Reading a 405 compile benchmark without getting fooled" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm9c6xrm6d24t4aepubrx.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-6198">It has been revealed that this week we covered three projects whose numbers stop a scroll. A headless browser in a single 26 MB file, with 933 pages fetched at 29 MB of memory against 1,011 MB for headless Chromium. A C and C++ compiler that builds RocksDB in 1.98 s where GCC 16 needs 19 minutes 7 s. A machine setup for coding agents that, according to its author, removed about 70% of the "machine-caused" errors compared with his Macs.</p>
+<p>Every one of those figures came from the people who built the thing. None of them is fake. And none of them tells you what you actually want to know, which is whether your project would see the same ratio. This article is a checklist for reading that kind of claim before you let it decide a migration.</p>
+<p>It has been revealed that A benchmark is four choices stacked on top of each other: the workload, the baseline, the machine, and what you decide to count. Vendors usually state the first two and leave the rest in a footnote or a repository README.</p>
+<p>Industry observers note that take the compiler. The public claim is "405× faster to build", "1.21× faster to run", "1.74× smaller binaries". Those are geometric means over a set of programs. The number that gets quoted in a video title, RocksDB in 1.98 s against 19 minutes 7 s for GCC 16 and 15 minutes 57 s for Clang 23, is a single build of a single project. Both are true. Only one of them is a claim about your build.</p>
+<p>The baseline is where most of the ratio lives.</p>
+<p>Industry observers note that in the compiler's case the comparison is against single-threaded GCC and Clang builds. That is a legitimate way to measure a compiler's throughput, and it is also the slowest reasonable configuration of the alternative. Run the same build with -j32 on a many-core machine and the gap narrows by a factor you can compute in your head.</p>
+<p>On the browser side the baseline is headless Chromium. The reported numbers, again from the vendor's own benchmark: 933 pages at 29 MB of memory against 1,011 MB, 3.8 s against 14.5 s, 20 ms to first image against 144 ms, 26 MB on disk against 273 MB. These are comparisons of two tools doing the same job in one scripted scenario. That makes them useful as a sanity check and weak as a forecast: the next site you need to fetch may use an API the latest engine does not implement yet.</p>
+<p>Recent findings suggest that "26 MB" is the size of the file on disk. It is not the resident memory of the process, and the vendor says so in the fine print.</p>
+<p>"70% fewer errors" is the author's own measurement of his own assistant runs, compared against the machines he was using before. It is a personal observation about a workflow, not a result from a controlled study, and the README says as much.</p>
+<p id="sec-mid-6198">"1.98 s" is a build time with -O3 on a specified machine. It is not link time, not test time, and not the time your CI spends waiting for a runner.</p>
+<p>A benchmark number usually answers one narrower question than the headline suggests. Finding that question is most of the reading.</p>
+<p>The most useful section of a README is the one that says where it breaks.</p>
+<p>Industry observers note that for the browser: Arm v8.0 and v8.1 are not supported, so a Raspberry Pi 4 is out. The Windows build requires AVX2. The project is days old.</p>
+<p>For the compiler: the numbers live on the vendor's site, and the repository README ships no benchmarks. The working platform is Linux on x86-64; arm64 is experimental. The licence is MIT with a runtime exception.</p>
+<p>According to recent reports, for the agent machine: it is alpha software version 0.0.8, installation wipes the disk, the target is a separate PC with 8 GB of RAM and 128 GB of disk, Arm is not supported, and the machine sends one anonymous ping after setup. The author writes plainly that if you have one computer, it is not for you.</p>
+<p>In a recent development, none of these caveats cancels the result. They tell you which situation the result applies to.</p>
+<p>If those five answers are not in the post, the post is a teaser. You can still use it, but only as a pointer to the source.</p>
+<p>Recent findings suggest that we keep covering vendor numbers because they are the fastest way to learn that a thing exists and roughly what it claims. In our own posts and captions we now write plainly when a figure is the builder's own measurement and when we have not re-run it. That sentence costs one line and saves the reader from treating a benchmark as a guarantee.</p>
+<p id="sec-end-6198">So: the next time a title notes 405×, open the repository, find the benchmark section, and check whether there is one.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-here-are-fun-ways-to-celebrate-upcoming-years-eve-i-6676.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Here are fun ways to celebrate Upcoming Year&#x27;s Eve in L.A. without getting drenched</a></li><li><a href="cargo-portable-cross-compile-portable-rust-binaries-without-docke-3915.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">cargo-portable: Cross-compile portable Rust binaries without Docker, gcc, or preinstalled cross-compiler sysroot</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/fntai__top/reading-a-405x-compile-benchmark-without-getting-fooled-5bja" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="ai-is-changing-health-care-heres-how-one-company-is-speeding-up-d-7372.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7372. AI is changing health care: Here&#x27;s how one company is s</a></div>
+        <div><a href="its-time-to-act-while-we-still-can-7398.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7398. It’s time to act. While we still can. &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-using-light-dark-without-getting-caught-out-7154.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7154. Industry News: Using light-dark() without getting caught out
+        </a>
+        
+        <a href="industry-news-here-are-fun-ways-to-celebrate-upcoming-years-eve-i-6676.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6676. Industry News: Here are fun ways to celebrate Upcoming Year's Eve in L.A. without getting drenched
+        </a>
+        
+        <a href="cargo-portable-cross-compile-portable-rust-binaries-without-docke-3915.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3915. cargo-portable: Cross-compile portable Rust binaries without Docker, gcc, or preinstalled cross-compiler sysroot
+        </a>
+        
+        <a href="coinbase-can-put-bitcoin-purchase-costs-on-your-tax-form-without--7427.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7427. Coinbase can put Bitcoin purchase costs on your tax form without reporting them to the IRS
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="show-hn-a-1400-elo-chess-engine-in-a-single-htmlcss-file-no-javas-7492.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7492. Show HN: A ~1400 ELO chess engine in a single HTML/CSS file. No JavaScript/WASM</a></li><li style="margin-bottom:5px;"><a href="breaking-katy-perry-review-star-delivers-singalong-set-with-tech--7377.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7377. Breaking: Katy Perry review: Star delivers singalong set with tech twist at Atlantis New Year&#x27;s Eve party</a></li><li style="margin-bottom:5px;"><a href="show-hn-erebusid-zero-knowledge-identity-protocol-in-rust-and-cir-7498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7498. Show HN: ErebusID – Zero-knowledge identity protocol in Rust and Circom</a></li><li style="margin-bottom:5px;"><a href="zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-lis-7309.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7309. Zepto raises ₹444 crore from existing backers in pre-IPO round, listing remains elusive</a></li><li style="margin-bottom:5px;"><a href="steam-adds-7-newly-introduced-free-to-play-games-you-can-download-7244.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7244. Steam Adds 7 Newly introduced Free-To-Play Games You Can Download Now (January 1)</a></li><li style="margin-bottom:5px;"><a href="canada-to-broadcast-indigenous-land-acknowledgments-from-space-7203.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7203. Canada To Broadcast Indigenous &quot;Land Acknowledgments&quot; From Space?</a></li><li style="margin-bottom:5px;"><a href="iran-claims-revenge-for-khamenei-killing-is-certain-as-trump-weig-6685.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6685. Iran claims revenge for Khamenei killing is ‘certain’ as Trump weighs Tehran ‘dust-off’</a></li><li style="margin-bottom:5px;"><a href="breaking-hello-2027-new-year-celebrations-around-the-world-in-pho-7396.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7396. Breaking: Hello, 2027! New Year celebrations around the world, in photos</a></li><li style="margin-bottom:5px;"><a href="8-fantasy-audiobooks-you-can-finish-in-a-weekend-7245.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #7245. 8 Fantasy Audiobooks You Can Finish in a Weekend</a></li><li style="margin-bottom:5px;"><a href="tech-report-andy-cohen-slams-ai-during-cnns-new-years-eve-live-th-6279.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6279. Tech Report: Andy Cohen Slams AI During CNN’s ‘New Year’s Eve Live’: “That B*tch Is Not Our Friend”</a></li><li style="margin-bottom:5px;"><a href="1989-letter-and-ega-sprites-found-in-unallocated-sectors-of-princ-6202.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6202. 1989 letter and EGA sprites found in unallocated sectors of Prince of Persia</a></li><li style="margin-bottom:5px;"><a href="tech-report-ryan-seacrest-rings-in-2027-on-dick-clarks-latest-yea-6267.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #6267. Tech Report: Ryan Seacrest Rings in 2027 on ‘Dick Clark’s Latest Year’s Rockin’ Eve’</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
