@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevRel newsletter — December 2026</title>
+    <meta name="description" content="Industry observers note that hello from the Elastic DevRel team! In this newsletter, we cover version 9.6 of Elasticsearch, the latest blogs and videos, an">
+    <meta name="keywords" content="devrel, newsletter, december">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/devrel-newsletter-december-2026-9216.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="DevRel newsletter — December 2026">
+    <meta property="og:description" content="Industry observers note that hello from the Elastic DevRel team! In this newsletter, we cover version 9.6 of Elasticsearch, the latest blogs and videos, an">
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt97d79f90e765cc55/6b1a26bbb61431ea2875a432/Blog_Header_Templates_(27).png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/devrel-newsletter-december-2026-9216.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:48+07:00">
+    <meta name="pubdate" content="2026-12-11T00:21:17+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "DevRel newsletter — December 2026", "image": ["https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt97d79f90e765cc55/6b1a26bbb61431ea2875a432/Blog_Header_Templates_(27).png"], "datePublished": "2026-12-11T00:21:17+07:00", "dateModified": "2027-01-01T21:47:48+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/devrel-newsletter-december-2026-9216.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "DevRel newsletter — December 2026", "item": "https://slametalbarkah.github.io/highvolume/artikel/devrel-newsletter-december-2026-9216.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding DevRel newsletter — December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that hello from the Elastic DevRel team! In this newsletter, we cover version 9.6 of Elasticsearch, the latest blogs and videos, and upcoming events like Elastic{ON}."}}, {"@type": "Question", "name": "What are the key details about DevRel newsletter — December 2026?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, elastic 9.6 is out! The theme is closing the gaps that slow people down: data sitting outside the cluster, alerts nobody has time to read, conversations that stop when a shift ends, and investigations that lose their context between pages. The short version:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T00:21:17+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:48+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DevRel newsletter — December 2026">
+    <meta name="twitter:description" content="Industry observers note that hello from the Elastic DevRel team! In this newsletter, we cover version 9.6 of Elasticsearch, the latest blogs and videos, an">
+    <meta name="twitter:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt97d79f90e765cc55/6b1a26bbb61431ea2875a432/Blog_Header_Templates_(27).png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>DevRel newsletter — December 2026</h1>
+        <div class="meta-line">🌐 Source: <strong>Elastic</strong> &bull; 📅 <time datetime="2026-12-11T00:21:17+07:00">11 Dec 2026, 00:21 (21 days ago)</time> &bull; ⏱️ 8 min read (1544 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=DevRel newsletter — December 2026%20https://slametalbarkah.github.io/highvolume/artikel/devrel-newsletter-december-2026-9216.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=DevRel newsletter — December 2026&url=https://slametalbarkah.github.io/highvolume/artikel/devrel-newsletter-december-2026-9216.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that hello from the Elastic DevRel team!</li><li style='margin-bottom:6px;'>In a recent development, elastic 9.6 is out!</li><li style='margin-bottom:6px;'>Elastic Security gets AlertZero, an agentic layer with four agents working the alert queue, Entity Analytics that names which entities to open first, and Elastic Defend covering Linux ransomware plus your own YARA rules for memory scanning.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9216"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9216"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9216"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="DevRel newsletter — December 2026" loading="lazy" src="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt97d79f90e765cc55/6b1a26bbb61431ea2875a432/Blog_Header_Templates_(27).png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9216">Industry observers note that hello from the Elastic DevRel team! In this newsletter, we cover version 9.6 of Elasticsearch, the latest blogs and videos, and upcoming events like Elastic{ON}.</p>
+<p>In a recent development, elastic 9.6 is out! The theme is closing the gaps that slow people down: data sitting outside the cluster, alerts nobody has time to read, conversations that stop when a shift ends, and investigations that lose their context between pages. The short version:.</p>
+<p>Elastic Security gets AlertZero, an agentic layer with four agents working the alert queue, Entity Analytics that names which entities to open first, and Elastic Defend covering Linux ransomware plus your own YARA rules for memory scanning.</p>
+<p>Kibana and Elastic Agent Builder let you describe a dashboard visual and get a saved custom panel, and conversations can now be shared with the team and stay live.</p>
+<p>Elasticsearch queries Parquet, NDJSON, and CSV files in Amazon S3 with no ingest step, turns documents into clean Markdown through a newly introduced inference task type, and keeps building out Columnar Mode.</p>
+<p>Elastic Observability makes ES|QL the alerting language and stores every alert as searchable data, keeps APM investigations in context from service map down to a single span, and puts an AI SRE into private preview.</p>
+<p>Recent findings suggest that most teams ration alert coverage by headcount, so the queue decides what gets looked at. AlertZero, in technical preview, runs four agents called Watches across it: Triage, Hunt, Detection, and Forensics. They work day and night, connect signals that arrived separately, and hand back conclusions with the evidence attached. You pick which Watches run, how much each may do on its own, and which model they use, and you can read the reasoning behind every conclusion. What comes back is a list of Proposed Actions, each with the investigation and evidence behind it, so review starts from a conclusion you can check rather than a raw alert.</p>
+<p>Elastic Security Labs has written this up in detail already: inbox zero for your alert queue and automating alert triage.</p>
+<p>Kibana's catalog covers what most dashboards need. Custom panels cover the rest, such as the host health board, the request flow diagram, the funnel, and the branded banner. Describe what you want and the agent writes the ES|QL query and an HTML template to match it. The interesting decision is what happens next. An earlier version regenerated the panel on every dashboard load, which meant a colleague saw something different from what you built, so now the AI runs only while you are chatting and the template is saved inside the dashboard. Panels respond to the time picker, KQL bar, and filters; follow your Kibana theme; and render in a sandbox with no scripts and no network, which is what makes it safe to let an agent write one.</p>
+<p>Read the blog or live documentation.</p>
+<p>A risk score never noted which entity to open first. Now, six attention signals pick out the ones whose situation is changing with period comparisons across 24 hours, 7 days, or 30 days and filters by type, risk, criticality, source, or watchlist. Identities are resolved across sources, so maria.chen in Okta and CORP\mchen in Active Directory show up as one person with matching for Windows and CrowdStrike SIDs, Entra GUIDs, and Microsoft 365 UPNs. An AI brief summarizes the view and names up to three entities to investigate first. It's generally available on Enterprise and covered with the rest of the Security release in the roundup.</p>
+<p>Recent findings suggest that most AI chat products share a conversation as a frozen copy. Agent Builder shares the real thread. Whoever you share with can read the history, keep asking questions with the agent's context intact, and leave notes for the team that do not trigger a reply, with each message showing who wrote it. Access is private, restricted, or public; it covers one conversation and nothing else; and it falls away on its own if someone loses access to the agent. Any participant can prompt, and everyone sees the answer. It was built for the shift handoff: You share the thread instead of writing a summary of it. Read the details here.</p>
+<p>In a recent development, getting document content into a shape an agent can use has meant a multistage OCR pipeline where every stage loses something. A new document_extraction task type on the inference API does it in one call with Jina Reader behind it and a preconfigured .jina-reader endpoint ready to use. Defaults are picked per content type, so PDFs are read from their text layer, images go through OCR rather than being captioned, and web pages come back without the navigation. Pass a URL instead of the file and nothing gets downloaded first. For scans, the pdf+ preset combines layout detection with jina-ocr-v1, which we covered in September. There are two more Inference Service changes that ship alongside it: non-streaming chat completion, which unblocks Kibana chat behind proxies that block streaming, and opt-in prompt caching for multi-turn Agent Builder workflows.</p>
+<p>Setup and examples per content type are in this blog.</p>
+<p>Reaching archived data has meant standing up a second query engine with its own language and permission model. ES|QL Data Federation, in technical preview, reads Parquet, NDJSON, and CSV/TSV files in Amazon S3 with the same FROM syntax you use for an index. Register a data source, point a dataset at your files, and query. There is no ingest step and no mapping to write, because the schema is worked out at query time. Hive-style partition detection means only matching directories get scanned, and a registered dataset behaves like an index everywhere ES|QL runs, Agent Builder included. Some of the work done here speeds up every ES|QL query, not just federated ones: String filters are 40 to 115 times faster. GCS, Azure Blob Storage, and databases are next.</p>
+<p>Check out the overview covering the architecture and hands-on guide with a public dataset you can query with no credentials of your own!</p>
+<p>A dependency map now sits on service overview and transaction pages, centered on the service you are looking at. The bigger change is that drilling down no longer costs you your context: Click a service in Discover or on the map and the flyouts stack from service to transaction to full trace to a single span, with Back at every step and filters and time range in sync the whole way. Previously each step was a different page. Investigations can also start from the agent, with Add to chat on an alert or Investigate map on the service map, and findings come back ordered by severity.</p>
+<p>GenAI traces also reach the Stack as a technical preview, which we covered in September.</p>
+<p>Check out the full walkthrough from a checkout alert down to the failing span on the OpenTelemetry Demo in this blog.</p>
+<p>In a recent development, elastic® nightshift AI SRE is an AI SRE in private preview on Elastic Observability Serverless with four engines you can run together or on their own: context, detection, investigation, and remediation. It shows its queries and the raw data at every step, which is the part that decides whether anyone trusts the output. It's free for existing customers during early access, and there is a waitlist.</p>
+<p id="sec-mid-9216">Three integrations arrive with nothing to deploy:.</p>
+<p>Vercel for logs, traces, and real-user performance through its built-in log drains.</p>
+<p>Supabase for Postgres, Auth, and APIs with dashboards and SLOs that install themselves.</p>
+<p>Temporal in beta, one API key to catch stuck workflows.</p>
+<p>See the full observability roundup here.</p>
+<p>Everything above, plus the rest of the release, is in the Elastic 9.6 blog.</p>
+<p>Sources indicate that jina AI: Ben-Amin York Jr. explains how to ask a scanned, table-heavy PDF a question in plain language and get an answer stamped with the page it came from.</p>
+<p>MCP: The Elastic Cloud Serverless connector is live in Claude’s directory. Sean Story walks us through what the submission review checks and the surprises to blueprint for.</p>
+<p>Context Engine: Discover how we’re building a context engine to cut agent token use by 71% with Anish Mathur.</p>
+<p>Streams: Bahubali Shetti and Luca Wintergerst introduce Streams, a upcoming AI observability feature that transforms logs into a primary investigation signal.</p>
+<p>Kibana Universal Alerting: Learn how to turn ES|QL queries into alert data with Tia Milosevic and Jason Rhodes.</p>
+<p>SIEM: Find out how Elastic SIEM grades 1,781 detection rules on noise, speed, and threat coverage with Kseniia Ignatovych, Samir Bousseaden and Terrance DeJesus.</p>
+<p>Jev vs. Claude Haiku: Do you need an LLM to make this choice? by JP Hwang.</p>
+<p>Elastic nightshift AI SRE walkthrough by Roshan Gonsalkorale.</p>
+<p>What if Kibana doesn't have the visualization you need? by Teresa Alvarez Soler.</p>
+<p>Featured blogs from the community:.</p>
+<p>Elasticsearch Query Internals: What Actually Happens Between _search and the Response by Shiv Jani.</p>
+<p>Logs You Can Actually Search: ECS Fields and End-to-End Correlation IDs in Spring Boot by Aziz Gasimov.</p>
+<p>Elastic{ON} tour, our one-day conference series around the world, is back! Register and join us in:.</p>
+<p id="sec-end-9216">It has been revealed that join your local Elastic User Group chapter for the latest news on upcoming events! You can also find us on meetup.com. If you’re interested in presenting at a meetup, send an email to meetups@elastic.co.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="december-2026-newsletter-9224.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">December 2026 Newsletter</a></li><li><a href="tech-report-inflation-rises-to-10pc-in-december-on-costly-food-en-7807.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Inflation rises to 10pc in December on costly food, energy</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.elastic.co/blog/devrel-newsletter-december-2026" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta-9044.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9044. Breaking: Oblivious HTTP (OHTTP): Raising the Bar for P</a></div>
+        <div><a href="the-2027-rivian-r2-more-than-lives-up-to-the-hype-8959.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8959. The 2027 Rivian R2 more than lives up to the hype &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="december-2026-newsletter-9224.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9224. December 2026 Newsletter
+        </a>
+        
+        <a href="latest-sunrises-late-december-and-early-january-9314.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9314. Latest sunrises late December and early January
+        </a>
+        
+        <a href="wednesday-december-9-2026-security-releases-9168.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9168. Wednesday, December 9, 2026 Security Releases
+        </a>
+        
+        <a href="whats-latest-in-ai-infrastructure-and-orchestration-in-december-9037.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9037. What’s latest in AI infrastructure and orchestration in December
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

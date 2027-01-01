@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introducing AptMQL-Bench: A Text-to-MQL Benchmark</title>
+    <meta name="description" content="Industry observers note that large language models increasingly sit between people and their data, whether answering questions in a chat interface or actin">
+    <meta name="keywords" content="introducing, aptmql, bench, text, benchmark">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/introducing-aptmql-bench-a-text-to-mql-benchmark-9336.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Introducing AptMQL-Bench: A Text-to-MQL Benchmark">
+    <meta property="og:description" content="Industry observers note that large language models increasingly sit between people and their data, whether answering questions in a chat interface or actin">
+    <meta property="og:image" content="https://images.contentstack.io/v3/assets/blt7151619cb9560896/blt5c2f53194b13b0b9/6ad756ea7d4a2873cc903907/Blog_Meta_Image_Template_Brand_Refresh.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/introducing-aptmql-bench-a-text-to-mql-benchmark-9336.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:59+07:00">
+    <meta name="pubdate" content="2026-10-21T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Introducing AptMQL-Bench: A Text-to-MQL Benchmark", "image": ["https://images.contentstack.io/v3/assets/blt7151619cb9560896/blt5c2f53194b13b0b9/6ad756ea7d4a2873cc903907/Blog_Meta_Image_Template_Brand_Refresh.png"], "datePublished": "2026-10-21T07:00:00+07:00", "dateModified": "2027-01-01T21:47:59+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/introducing-aptmql-bench-a-text-to-mql-benchmark-9336.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Introducing AptMQL-Bench: A Text-to-MQL Benchmark", "item": "https://slametalbarkah.github.io/highvolume/artikel/introducing-aptmql-bench-a-text-to-mql-benchmark-9336.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Introducing AptMQL-Bench: A Text-to-MQL Benchmark?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that large language models increasingly sit between people and their data, whether answering questions in a chat interface or acting as agents that query databases directly. Either way, the model must reliably translate a request into the query language the database speaks."}}, {"@type": "Question", "name": "What are the key details about Introducing AptMQL-Bench: A Text-to-MQL Benchmark?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, for SQL, progress on this task has been driven by large benchmarks such as BIRD1 and Spider2. MQL, the query language of MongoDB, has received less attention despite the fact that MongoDB is one of the world’s most popular and widely used databases."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-10-21T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:59+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Introducing AptMQL-Bench: A Text-to-MQL Benchmark">
+    <meta name="twitter:description" content="Industry observers note that large language models increasingly sit between people and their data, whether answering questions in a chat interface or actin">
+    <meta name="twitter:image" content="https://images.contentstack.io/v3/assets/blt7151619cb9560896/blt5c2f53194b13b0b9/6ad756ea7d4a2873cc903907/Blog_Meta_Image_Template_Brand_Refresh.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Introducing AptMQL-Bench: A Text-to-MQL Benchmark</h1>
+        <div class="meta-line">🌐 Source: <strong>Mongodb</strong> &bull; 📅 <time datetime="2026-10-21T07:00:00+07:00">21 Oct 2026, 07:00 (72 days ago)</time> &bull; ⏱️ 8 min read (1540 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Introducing AptMQL-Bench: A Text-to-MQL Benchmark%20https://slametalbarkah.github.io/highvolume/artikel/introducing-aptmql-bench-a-text-to-mql-benchmark-9336.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Introducing AptMQL-Bench: A Text-to-MQL Benchmark&url=https://slametalbarkah.github.io/highvolume/artikel/introducing-aptmql-bench-a-text-to-mql-benchmark-9336.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that large language models increasingly sit between people and their data, whether answering questions in a chat interface or acting as agents that query databases directly.</li><li style='margin-bottom:6px;'>According to recent reports, for SQL, progress on this task has been driven by large benchmarks such as BIRD1 and Spider2.</li><li style='margin-bottom:6px;'>In this blog post, we introduce AptMQL-Bench (Access-Patterns-Based Text-to-MQL), a Text-to-MQL benchmark obtained by converting existing Text-to-SQL datasets.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9336"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9336"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9336"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Introducing AptMQL-Bench: A Text-to-MQL Benchmark" loading="lazy" src="https://images.contentstack.io/v3/assets/blt7151619cb9560896/blt5c2f53194b13b0b9/6ad756ea7d4a2873cc903907/Blog_Meta_Image_Template_Brand_Refresh.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9336">Industry observers note that large language models increasingly sit between people and their data, whether answering questions in a chat interface or acting as agents that query databases directly. Either way, the model must reliably translate a request into the query language the database speaks.</p>
+<p>According to recent reports, for SQL, progress on this task has been driven by large benchmarks such as BIRD1 and Spider2. MQL, the query language of MongoDB, has received less attention despite the fact that MongoDB is one of the world’s most popular and widely used databases.</p>
+<p>In this blog post, we introduce AptMQL-Bench (Access-Patterns-Based Text-to-MQL), a Text-to-MQL benchmark obtained by converting existing Text-to-SQL datasets. We also present the agent-driven conversion pipeline that produced it.</p>
+<p>AptMQL-Bench: the benchmark dataset. It consists of 21 new MongoDB databases along with 3,186 natural-language requests, migrated from BIRD1, spanning domains such as commerce, science, sports, and finance.</p>
+<p>A technical report describing our proposed conversion pipeline for access-pattern schema design, data-preserving migration, and SQL-to-MQL translation.</p>
+<p>Evaluation script, including our proposed soft execution accuracy (Soft-EX).</p>
+<p>Existing Text-to-MQL approaches take one of two routes. The NL-to-mongosh dataset3 starts from native MongoDB data, pairing 766 synthetically generated requests with the eight MongoDB Atlas sample databases. Other works convert existing Text-to-SQL datasets mechanically: DocSpider4 maps each relational table to its own collection one-to-one, while TEND-v25 and its multilingual extension MultiTEND6 embed tables along foreign keys (FK).</p>
+<p>However, doing these conversions well is not trivial. Mechanical denormalizations along foreign keys, in particular, can be fragile. In our experiments, three out of 24 databases failed to migrate due to infinite recursion on self-referential keys, while another three produced individual documents so large that they didn't fit in MongoDB's 16 MB document limit. Additionally, on eight other databases, rows whose foreign keys resolved to no surviving parent were silently dropped, reaching 25.9% row loss in the worst case.</p>
+<p>Finally, as we show below, these conversions also lead to schemas with poor scalability characteristics.</p>
+<p>Industry observers note that as Figure 1 highlights, we treat schema design as a first-class step and then revise that design while migrating the data. The pipeline is driven by coding agents (e.g., Claude Code) with human review at designated quality gates, and runs in three stages.</p>
+<p>Figure 1. The conversion pipeline: document schema design, migration and validation, and SQL-to-MQL translation, each driven by a coding agent with human review at the quality gates.</p>
+<p>Industry observers note that 1. Access-pattern schema design. Given the source SQLite database and its column descriptions, an agent first infers a real-world application the database would serve and the access patterns it would generate. The agent then designs a high-level conceptual schema (which collections exist and how they relate), and a low-level logical schema, specifying each collection’s fields, data types, and mappings from the source database. Both follow a design guidebook we curated from three MongoDB University courses. A reviewer then confirms each modeling choice and verifies that every source table remains retrievable from the design.</p>
+<p>This approach ensures that the resulting schemas adhere to MongoDB's golden rule for schema design: data that is accessed together should be stored together.</p>
+<p>It has been revealed that 2. Migration and validation. To catch errors or omissions in the schema design and migration code, the agent runs three automated checks after each migration: (1) queries over each MongoDB collection retrieve the same data as corresponding queries over the original SQL tables, (2) references between collections point to existing documents, and (3) nothing on the SQLite side was left behind. Anything that fails is surfaced to a human reviewer, who then works with the agent to fix the design or the migration code. We repeat this until every check passes.</p>
+<p>3. SQL-to-MQL translation, then optimization. Each reference SQL query from the source benchmark is translated into MQL by an agent, which revises the translation until automated checks confirm that both queries return identical results. Translations that pass are correct but often still relational in shape. For instance, they'll contain redundant $lookup stages that fetch already-embedded documents. A second pass rewrites them to use embedded fields and precomputed aggregates directly; 1,444 MQL queries (45.32%) were optimized this way, and a reviewer confirmed each one is equivalent to the original translation. BIRD's external knowledge evidence is rewritten in the same spirit, so its field references point to MongoDB paths rather than SQL columns, and each rewritten evidence is checked by a reviewer against the ground-truth MQL.</p>
+<p>We compare the characteristics of schemas produced by our access-pattern design approach against the two mechanical strategies on the same source data.</p>
+<p>Table 1. DB migration results. 24 databases: the 21 BIRD databases in AptMQL-Bench plus 3 Spider databases used in the scaling experiments.</p>
+<p>Recent findings suggest that one-to-one is lossless by construction: every row becomes its own document, but the result merely mirrors the relational schema, at a cost we measure below. Foreign key embedding fails outright on six out of 24 DBs, while in 8 other cases the migration is lossy.</p>
+<p>On execution time, we find that the performance of the three designs diverges as the size of the underlying DBs is increased. To measure this, we took three DBs from Spider (bike_1, car_1, and pets_1) and 11 DBs from BIRD. We then expanded each DB by appending synthetic rows (see our paper for more details on this procedure), obtaining different versions of these DBs with sizes up to ~200 MB.</p>
+<p id="sec-mid-9336">Figure 2. Execution time of the ground-truth MQLs as database size grows (log-log, averaged across databases), for each conversion strategy.</p>
+<p>Figure 2 shows the resulting execution times. At 200 MB, access-pattern MQLs run about 11× faster than foreign key embedding and roughly two orders of magnitude faster than a one-to-one migration on the Spider datasets. On BIRD, the speedup over one-to-one grows from around 40× on the original databases to 77× once they reach the largest sizes investigated.</p>
+<p>These results demonstrate the advantages of the workload-driven schema design advocated in this work.</p>
+<p>We evaluated eight models in total (five open-weight, three proprietary), each with and without BIRD's external knowledge evidence.</p>
+<p>Sources indicate that table 2. Soft execution accuracy (Soft-EX) on AptMQL-Bench. Full results, including execution success rate and Strict-EX, are in the paper.</p>
+<p>Industry observers note that the results show that the benchmark is challenging for every model. The strongest model, Claude Opus 4.5, reaches only 57.38% Soft-EX without external knowledge and 70.34% with it. External knowledge helps every model, adding 12–19 points.</p>
+<p>Some of the latest models (Gemma 4 and the Claude family of models) produce executable MQL about 98–99% of the time, confirming that invalid MQL is more and more rare and that the remaining difficulty is semantic rather than syntactic.</p>
+<p>In metrics borrowed from Text-to-SQL, strict execution accuracy (Strict-EX) requires the returned result to equal the gold result field-for-field, so a prediction that hands back the whole document instead of a single projected field is marked wrong, even though it contains the right answer, and even though returning the document is the idiomatic thing to do in MongoDB.</p>
+<p>According to recent reports, we therefore propose soft execution accuracy (Soft-EX): a prediction is correct if it returns the same rows as the gold result, with matching values for every ground-truth field. Extra fields are allowed, but extra or missing rows and incorrect values are not.</p>
+<p>Table 3. The following examples illustrate the difference between Strict-EX and Soft-EX.</p>
+<p>According to recent reports, with external knowledge, Opus 4.5 scores 50.44% under Strict-EX but 70.34% under Soft-EX. To confirm that this gap is due only to extra fields, we manually reviewed all 634 queries where the two metrics disagree, which covers every prediction that Soft-EX accepts but Strict-EX rejects.</p>
+<p>In every case, the prediction returned the same rows as the gold result, with matching values for every gold field, and differed only by including extra fields. Strict-EX therefore marks these predictions wrong even though they contain the complete gold answer.</p>
+<p>Benchmark and databases: Hugging Face dataset.</p>
+<p>Conversion pipeline prompts and evaluation scripts are here.</p>
+<p>1 Jinyang Li et al. 2023. Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs. Advances in Neural Information Processing Systems, 36:42330–42357.</p>
+<p>2 Tao Yu et al. 2018. Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL Task. In Proceedings of the 2018 Conference on Empirical Methods in Natural Language Processing, pages 3911–3921, Brussels, Belgium. Association for Computational Linguistics.</p>
+<p>3 MongoDB Education AI. 2025. Natural Language to MongoDB Shell (mongosh) Benchmark. Hugging Face dataset. https://huggingface.co/datasets/mongodb-eai/natural-language-to-mongosh.</p>
+<p>It has been revealed that 4 Arif Görkem Özer, Recep Firat Cekinel, Ismail Hakki Toroslu, and Pinar Karagoz. 2025. DocSpider: A Dataset of Cross-Domain Natural Language Querying for MongoDB. Natural Language Processing, 31(6):1367–1398.</p>
+<p>5 Jinwei Lu, Yuanfeng Song, Zhiqian Qin, Haodi Zhang, Chen Zhang, and Raymond Chi-Wing Wong. 2025. Bridging the Gap: Enabling Natural Language Queries for NoSQL Databases through Text-to-NoSQL Translation. Preprint, arXiv:2502.11201.</p>
+<p id="sec-end-9336">In a recent development, 6 Zhiqian Qin, Yuanfeng Song, Jinwei Lu, Yuanwei Song, Shuaimin Li, and Chen Jason Zhang. 2025. MultiTEND: A Multilingual Benchmark for Natural Language to NoSQL Query Translation. In Findings of the Association for Computational Linguistics: ACL 2025, pages 24632–24657, Vienna, Austria. Association for Computational Linguistics.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="urban-rail-introducing-peruvians-to-the-underground-metro-9448.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Urban rail: Introducing Peruvians to the underground metro</a></li><li><a href="all-motogp-teams-agree-on-introducing-a-transfer-window-carlos-ez-8342.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">“All MotoGP teams agree on introducing a transfer window&quot; - Carlos Ezpeleta</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.mongodb.com/company/research/introducing-aptmql-bench-text-to-mql-benchmark" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="valve-escaped-windows-now-steam-is-breaking-free-from-the-pc-itse-7000.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7000. Valve escaped Windows. Now Steam is breaking free from </a></div>
+        <div><a href="when-a-google-ai-overview-sends-you-to-baidu-urls-and-theres-some-3921.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3921. When a Google AI Overview sends you to Baidu URLs and…  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="urban-rail-introducing-peruvians-to-the-underground-metro-9448.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9448. Urban rail: Introducing Peruvians to the underground metro
+        </a>
+        
+        <a href="tech-report-beyond-text-editing-source-code-algebra-for-coding-ag-9319.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9319. Tech Report: Beyond Text Editing: Source Code Algebra for Coding Agents
+        </a>
+        
+        <a href="introducing-the-experimental-info-function-9265.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9265. Introducing the Experimental info() Function
+        </a>
+        
+        <a href="introducing-the-ux-research-working-group-9241.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9241. Introducing the UX Research Working Group
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

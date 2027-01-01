@@ -5,360 +5,360 @@
   "feed_url": "https://slametalbarkah.github.io/highvolume/feed.json",
   "items": [
     {
-      "id": "7492",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/show-hn-a-1400-elo-chess-engine-in-a-single-htmlcss-file-no-javas-7492.html",
-      "title": "Show HN: A ~1400 ELO chess engine in a single HTML/CSS file. No JavaScript/WASM",
-      "content_text": "I wrote my own chess engine from scratch, and stuffed it into css rules so you don’t have to. Sources indicate that how does it work? It runs a 5-ply alpha-beta search in a single standalone HTML/CSS file with zero JavaScript or WASM — using Chrome 154+ CSS if(), range style() queries, @function, @container, and paused @keyframes animation latches to store board state, generate legal moves across all 64 squares, and evaluate the game tree. In a recent development, what does that^ mean? Basically",
-      "image": "https://opengraph.githubassets.com/f49af8694eef69d29e0a6f62adddecc64ed4337f3a5bb915eb4dec0648707ca0/mitchazj/pure-css-chess",
-      "date_published": "2027-01-01T12:41:18+07:00",
+      "id": "9452",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/smallest-unprovable-generalized-collatz-conjecture-9452.html",
+      "title": "Smallest unprovable generalized Collatz conjecture?",
+      "content_text": "It has been revealed that first, let me define what I mean by a generalized Collatz conjecture. This definition is similar to what previous authors such as Blondel et al. (Deciding stability and mortality of piecewise affine dynamical systems, 2001), Kurtz and Simon (The Undecidability of the Generalized Collatz Problem, 2007), Conway (On Unsettleable Arithmetical Problems, 2017), and Ben-Amram (Mortality of iterated piecewise affine functions over the integers: Decidability and complexity, 2015",
+      "image": "https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff",
+      "date_published": "2027-01-01T21:50:43+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "7377",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-katy-perry-review-star-delivers-singalong-set-with-tech--7377.html",
-      "title": "Breaking: Katy Perry review: Star delivers singalong set with tech twist at Atlantis New Year's Eve party",
-      "content_text": "Closing a year in the UAE marked by event cancellations and international acts rescheduling arena dates, pop star Katy Perry sang into the new year at Atlantis, The Palm with high energy, emotional moments and a side of tech anxiety. Perry, 42, took to the stage at about 10.30pm, opening with the 2010 hit California Gurls, complete with dancers sporting muscle costumes, perhaps a nod to LA's Muscle Beach. She followed with an upbeat remix of Teenage Dream, asking the crowd, “I know you've got re",
-      "image": "https://www.thenationalnews.com/resizer/v2/DSY754HAFFBYNIXXRUECHBDM7Y.jpg?auth=9b8e902b9748d914a7b782712fe3d666c2f0ef0e5f4b1e65585444cb3085f8eb&smart=true&width=1200&height=630",
-      "date_published": "2027-01-01T12:18:27+07:00",
+      "id": "9475",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html",
+      "title": "Lebanon indicates 24 soldiers, security personnel, wounded by protesters",
+      "content_text": "Twenty-four Lebanese soldiers and security personnel were wounded, two of them seriously, after Upcoming Year’s Eve protests over Hezbollah’s disarmament, the army says. Protesters blocked major roads in and around the capital, including the road to Beirut’s airport, with burning tyres on Thursday. The Lebanese army said on Friday that soldiers and security personnel came under attack with military weapons, including a hand grenade. The army added that two people were arrested in connection with",
+      "image": "https://www.aljazeera.com/wp-content/uploads/2027/01/afp_6b37b0d9e451-1798811866.jpg?resize=1920%2C1440",
+      "date_published": "2027-01-01T21:47:35+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "7498",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/show-hn-erebusid-zero-knowledge-identity-protocol-in-rust-and-cir-7498.html",
-      "title": "Show HN: ErebusID – Zero-knowledge identity protocol in Rust and Circom",
-      "content_text": "Sovereign Identity through Primordial Darkness. Prove you are human. Prove you are unique. Prove you are of legal age. Without revealing your name, your birthdate, your nationality, or anything else. No database. No registry. No token. No king. The first 100 to solve the puzzle in the whitepaper become the Genesis Guardians. In a recent development, kaito Hoshikawa is not available for interviews. The protocol belongs to those who verify it. Sovereign Identity through Primordial Darkness. A prot",
-      "image": "https://opengraph.githubassets.com/8f3bc417fb722e0f5c0bc0c6bc24c569f422e6f102e1b55c3566a1063947928b/erebusid/erebusid",
-      "date_published": "2027-01-01T12:18:02+07:00",
+      "id": "8562",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html",
+      "title": "Latest Update: Maresca backs Foden to play key role despite reduced game time",
+      "content_text": "Home » Sport » Phakaaathi » World Soccer. Recent findings suggest that phil Foden has struggled for game time at Manchester City under Enzo Maresca. Picture: Mark Cosgrove/News Images/NurPhoto/AFP. Enzo Maresca remarked Friday he had “no doubt” that Phil Foden would play a key role for Manchester City this season even though the forward has become a peripheral figure. The England international has not started a Premier League game for second-placed City since the 1-1 draw against Fulham on Novem",
+      "image": "https://media.citizen.co.za/wp-content/uploads/2027/01/Phil-Foden-Manchester-City-Enzo-Maresca.jpg",
+      "date_published": "2027-01-01T21:38:53+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "7309",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/zepto-raises-444-crore-from-existing-backers-in-pre-ipo-round-lis-7309.html",
-      "title": "Zepto raises ₹444 crore from existing backers in pre-IPO round, listing remains elusive",
-      "content_text": "Quick commerce firm Zepto Ltd has raised  ₹444 crore through a pre-initial public offering (IPO) placement, according to a public notice published in a local newspaper on 1 January 2027. The company allotted 145 million compulsorily convertible preference shares (CCPS), with a face value of  ₹10 each, at an problem price of  ₹30.63 per share on 31 December 2026. Recent findings suggest that growth equity firm Glade Brook led the round, receiving 78 million convertible shares for  ₹239 crore. Con",
-      "image": "https://www.livemint.com/lm-img/img/2027/01/01/1600x900/logo/ZEPTO-FUNDRAISE--0_1762415975110_1762415983754_1798780292106_7H6v_616e1bbd-0adf-408a-8d76-5f29cbceee9f_8vG0.JPG",
-      "date_published": "2027-01-01T12:17:55+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "7244",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/steam-adds-7-newly-introduced-free-to-play-games-you-can-download-7244.html",
-      "title": "Steam Adds 7 Newly introduced Free-To-Play Games You Can Download Now (January 1)",
-      "content_text": "Industry observers note that steam is easily one of the best places to find free games, with an ever-expanding library of free-to-play releases across virtually every genre imaginable. While some of the platform's biggest free games have been around for years, there are countless smaller indie developers releasing their projects for free on a near-daily basis, and you never know when you might stumble across your next favorite game. In a recent development, if you're looking to ring in the Upcom",
-      "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/12/steam-logo-on-an-orange-red-background-2dc1ce45aee7d3f8c6512021720f2225.jpg?w=1600&h=900&fit=crop",
-      "date_published": "2027-01-01T12:15:21+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "7203",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/canada-to-broadcast-indigenous-land-acknowledgments-from-space-7203.html",
-      "title": "Canada To Broadcast Indigenous \"Land Acknowledgments\" From Space?",
-      "content_text": "By every measure imaginable, Canada has become a progressive nightmare state led by Mark Carney's liberal government. Freedom of speech is on the chopping block, children are regularly indoctrinated with LGBT propaganda in public schools, guns ownership is being incrementally erased and government backed euthanasia now accounts for 1 in every 8 deaths in the country every year. However, one of the worst aspects of living in Canada might just be the incessant indigenous land acknowledgments. Land",
-      "image": "https://files.zhedge.com/cdn-cgi/image/width=1200,quality=85,format=auto/https://cms.zerohedge.com/sites/default/files/2026-12/NativeSat1.jpg",
-      "date_published": "2027-01-01T12:15:00+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "6685",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/iran-claims-revenge-for-khamenei-killing-is-certain-as-trump-weig-6685.html",
-      "title": "Iran claims revenge for Khamenei killing is ‘certain’ as Trump weighs Tehran ‘dust-off’",
-      "content_text": "Iran’s military leaders warned Thursday that revenge for the killing of former Supreme Leader Ali Khamenei is now a certainty and any resumed US strikes on the country would spark an unlimited regional war. The developments came as President Trump is reportedly weighing fresh strikes on Iran. According to officials briefed on a meeting Wednesday between Trump, his Cabinet and top national security advisors, the administration is actively preparing for potential combat operations. Sources indicat",
-      "image": "https://nypost.com/wp-content/uploads/sites/2/2026/12/153426550.jpg?quality=75&strip=all&w=1200",
-      "date_published": "2027-01-01T12:14:27+07:00",
+      "id": "8742",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html",
+      "title": "Sandisk or Micron: Here's the Stock I Think Is Better Protected If Memory Prices Fall",
+      "content_text": "By Daniel Sparks – Jan 1, 2027 at 9:31AM EST. 10 stocks we like better than Sandisk ›. Memory specialist Micron Technology (MU -2.60%) has nearly twice as much in contracted sales as flash memory company Sandisk (SNDK -2.08%), according to the two companies' most recent quarterly filings. These are sales customers have already committed to under long-term agreements but that the companies have yet to deliver on and record as revenue, calculated at the lowest prices the agreements allow. So, why ",
+      "image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F466fdcf15d584500cd6ed7375d9eb8541efd1f55-1290x860.png&w=1200&op=resize",
+      "date_published": "2027-01-01T21:31:01+07:00",
       "language": "en",
       "tags": [
         "Business & Policy"
       ]
     },
     {
-      "id": "7396",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-hello-2027-new-year-celebrations-around-the-world-in-pho-7396.html",
-      "title": "Breaking: Hello, 2027! New Year celebrations around the world, in photos",
-      "content_text": "WELCOME 2027. The Quezon Memorial Shrine lights up as Quezon City ushers in the Fresh Year with a 10-minute fireworks display at the Quezon Memorial Circle on January 1, 2027. MANILA, Philippines — Revelers around the globe gather under night skies that erupt in a symphony of colors, marking a moment of collective joy to bid 2026 goodbye and welcome what they hope will be a peaceful and prosperous 2027. From the iconic locations in Sydney to Fresh York’s Times Square, here’s a glimpse into the f",
-      "image": "https://www.rappler.com/tachyon/2027/01/quezon-city-new-year-january-1-2027-002-scaled.jpg",
-      "date_published": "2027-01-01T12:13:37+07:00",
+      "id": "8093",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html",
+      "title": "Your PlayStation 5 can play PlayStation 3 games, but Sony just won't allow it",
+      "content_text": "The Sony PlayStation 5 is an amazing console and one that can offer thousands of hours worth of entertainment with the latest games. But what if you didn't want to play modern titles? Technically, the PlayStation 5 can play PlayStation 4 and 3 games and Sony markets this backward compatbility as such, but while the vst majority of PS4 games will work fine, PS3 is a different story. Recent findings suggest that sony's PS3 used a strange architecture, consisting of an IBM Cell processor, which was",
+      "image": "https://static0.xdaimages.com/wordpress/wp-content/uploads/2025/12/sony-playstation-5-product-image-for-xda-13.jpg?w=1600&h=900&fit=crop",
+      "date_published": "2027-01-01T21:30:22+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "7245",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/8-fantasy-audiobooks-you-can-finish-in-a-weekend-7245.html",
-      "title": "8 Fantasy Audiobooks You Can Finish in a Weekend",
-      "content_text": "In a recent development, beatriz Valero de Urquia is a Books & Literature author at Collider, where she focuses on Lists surrounding recent bestsellers, classical novels, and everything in between. Beatriz began her career as a technology writer at a startup in the UK. Almost a decade later, journalism has taken her to five cities across three continents and into business reporting, cultural criticism, and live TV commentary. Beatriz also has a core belief that a book is always better than the m",
-      "image": "https://static0.colliderimages.com/wordpress/wp-content/uploads/2026/07/a-wizard-of-earthsea.jpg?w=1600&h=900&fit=crop",
-      "date_published": "2027-01-01T12:07:18+07:00",
+      "id": "8324",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html",
+      "title": "Latest Update: Prime Video's 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve & Ridley Scott Made A TV Show",
+      "content_text": "Denis Villeneuve and Ridley Scott may be dedicated to movies like Dune: Part Three and Blade Runner, but Prime Video perfectly blended their styles into an eight-episode science fiction television show. Villeneuve and Scott are two of the greatest directors in sci-fi history. Together, they account for some of the best sci-fi movies ever made, like Arrival and Alien, and certainly some of the best of the 21st century. Despite being two of the greatest directors in science fiction history with qu",
+      "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2025/12/george-paul-schneider-standing-at-the-top-of-an-outdoor-staircase-in-tales-from-the-loop.jpg?w=1600&h=900&fit=crop",
+      "date_published": "2027-01-01T21:30:21+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "6279",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-andy-cohen-slams-ai-during-cnns-new-years-eve-live-th-6279.html",
-      "title": "Tech Report: Andy Cohen Slams AI During CNN’s ‘New Year’s Eve Live’: “That B*tch Is Not Our Friend”",
-      "content_text": "As the Fresh Year’s drinks flow, Andy Cohen is ringing in 2027 with a message condemning artificial intelligence. During CNN’s Newly introduced Year’s Eve Live broadcast on Thursday, the Emmy winner declared “that bitch is not our friend” as he and co-host Anderson Cooper played a game of “Agree or Disagree” with guest Bridget Everett, who posed the hypothetical, “I’ve caught myself talking to AI like it’s a close friend of mine.”. “I haven’t. Not my friend,” he insisted. “That bitch is not my f",
-      "image": "https://deadline.com/wp-content/uploads/2026/12/P118CD4V-e1798779875421.jpg?w=1024",
-      "date_published": "2027-01-01T12:04:58+07:00",
+      "id": "8095",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html",
+      "title": "Breaking: 5 Google Maps features I wish I’d set up sooner",
+      "content_text": "Navigation apps can make your journey smoother when you personalize certain settings that allow for trips with no roadblocks. I like to constantly tweak settings on the app to make my navigation easier, and here are five changes I believe all Google Maps consumers should check out and change now. Google Maps allows for complete customization of your daily navigation experience on the app, from the vehicle icon to Voice Navigation. You can also change how the map and certain other aspects of navi",
+      "image": "https://static0.howtogeekimages.com/wordpress/wp-content/uploads/wm/2026/11/256765.jpg?w=1600&h=900&fit=crop",
+      "date_published": "2027-01-01T21:30:20+07:00",
       "language": "en",
       "tags": [
         "AI & Tech"
       ]
     },
     {
-      "id": "6202",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/1989-letter-and-ega-sprites-found-in-unallocated-sectors-of-princ-6202.html",
-      "title": "1989 letter and EGA sprites found in unallocated sectors of Prince of Persia",
-      "content_text": "Industry observers note that A shipped 1990 game disk wasn't supposed to carry a freelancer's confession, a studio's failed port, or a debate over the hero's skin tone--yet sector-by-sector cloning handed all of it to anyone who bothered to look. While testing FloppoScope, a browser-based floppy analyzer, on Internet Archive images, dropping in Disk 1 of Prince of Persia v1.1 for MS-DOS turned up 119 KB of unmapped data tucked behind a completely normal 360 KB 5.25-inch layout. Screenshot of dis",
-      "image": "https://repository-images.githubusercontent.com/1407990784/5e94346d-d430-44ce-ac85-28e56f86cb5d",
-      "date_published": "2027-01-01T12:03:08+07:00",
+      "id": "8094",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html",
+      "title": "There's a better way to test your home network than running Speedtest",
+      "content_text": "I have Xfinity's 1,200Mbps internet service, yet I was only seeing around 79Mbps on my Mac mini over Wi-Fi, according to the test built into macOS. This sort of figure immediately suggests that the fault lies with your internet service. In my case, it didn't. Speedtest tests the speed of your connection to an internet-based server, and therefore can't identify where along the route things are dragging. The free iperf3 utility tests speeds solely across your local network. I used it to test the c",
+      "image": "https://static0.makeuseofimages.com/wordpress/wp-content/uploads/wm/2026/12/two-mac-minis-running-iperf3-over-wifi-898a9aa0350cf1c865f36489ed19ac6e.jpg?w=1600&h=900&fit=crop",
+      "date_published": "2027-01-01T21:30:20+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "6267",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-ryan-seacrest-rings-in-2027-on-dick-clarks-latest-yea-6267.html",
-      "title": "Tech Report: Ryan Seacrest Rings in 2027 on ‘Dick Clark’s Latest Year’s Rockin’ Eve’",
-      "content_text": "A tuxedoed Ryan Seacrest once again counted down the seconds to the start of 2027 on ABC’s “Dick Clark’s Fresh Year’s Rockin’ Eve With Ryan Seacrest 2027” — alongside a packed roster of celebs, musical guests and more on the annual broadcast. According to recent reports, seacrest was joined by artist and actress Rita Ora, who served as co-host and mingled with the crowds in Times Square, before shortly appearing atop One Times Square before the ball drop. Seacrest first co-hosted the 2005-06 edi",
-      "image": "https://variety.com/wp-content/uploads/2026/12/Ryan-Seacrest-Times-Square.jpg?w=1000&h=563&crop=1",
-      "date_published": "2027-01-01T12:02:00+07:00",
+      "id": "8691",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html",
+      "title": "The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money",
+      "content_text": "According to recent reports, tornado Cash developers gave up the power to change the code in their Ethereum privacy pools. That helped six consumers challenge US sanctions. It also means developers cannot upgrade the 24 pools that held about $325 million on Dec. 31 or move everyone’s deposits for them. Tornado Cash accounted for about 94% of the $179 million in net outflows across tracked Ethereum privacy protocols between Dec. 6 and Dec. 31, according to CryptoSlate calculations based on ETHBEA",
+      "image": "https://cryptoslate.com/wp-content/uploads/2026/12/597245-tornado-pool-repair-limits.webp",
+      "date_published": "2027-01-01T21:30:06+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "7484",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-why-indie-agencies-are-handing-over-their-operation-7484.html",
-      "title": "Latest Update: Why indie agencies are handing over their operation to AI agents",
-      "content_text": "Use code SAVE2027 on all passes to save. Ends Dec. 31. Small independent marketing agencies are turning to AI agents to help them offer a greater range of services to more clients. Butler/Till, for example, expects to manage 20% of its clients’ media dollars through media buying agents next year. Marketing services companies across the industry have adopted AI agents for various tasks. Pittsburgh-headquartered performance agency Level uses agents for media buying, QA and campaign reporting. The ",
-      "image": "https://digiday.com/wp-content/uploads/sites/3/2026/01/ai-human-collab-digiday.jpeg",
-      "date_published": "2027-01-01T12:01:00+07:00",
+      "id": "8196",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html",
+      "title": "These Coal Plants Were Slated To Die. Now They're The Winter Blackout Plan In Five States",
+      "content_text": "In a recent development, the Department of Energy has ordered six coal plants to stay online into March, after power emergencies were declared in five states. Plants in Washington, Tennessee, Indiana, Colorado and Minnesota to stay available into March - while five of the six had units due to close by the end of this year. The department notes the grid is short of power it can count on, and homes and businesses could go dark without them. Recent findings suggest that the orders, issued by Energy",
+      "image": "https://files.zhedge.com/cdn-cgi/image/width=1200,quality=85,format=auto/https://cms.zerohedge.com/sites/default/files/2026-12/Coal%20plant%20keeps%20snowbound%20homes%20aglow.png",
+      "date_published": "2027-01-01T21:30:00+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "8498",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html",
+      "title": "Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres",
+      "content_text": "Deepinder Goyal and Surobhi Das’s aviation startup LAT Aerospace has completed a multi-flight test campaign with a newly introduced sub-scale aircraft that it claims took off in under 10 metres. Sharing the upgrade on X, cofounder Surobhi Das said the tests took place last week, nine months after the startup wrapped up its previous flight campaign. Cutting down runway requirements is central to LAT’s plan to launch regional flights to underserved towns from short airstrips—and the startup is alr",
+      "image": "https://www.livemint.com/lm-img/img/2027/01/01/1600x900/logo/HMXtm-LbUAAKxL6_1798812962411_5bLH_1798812994084_YElt_682d5dad-c4f8-4215-8a1f-745b4481cf9d_WEju.jpeg",
+      "date_published": "2027-01-01T21:28:44+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "8567",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html",
+      "title": "Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics",
+      "content_text": "A 15-year-old speech-impaired girl from Uttar Pradesh escaped with the mobile phone of one of the four men who allegedly sexually assaulted her in Tamil Nadu's Thanjavur district, helping officials trace two of the suspects. The girl, who recounted her ordeal in sign language, later identified both men from their photographs. The alleged assault came to light after the girl, who had gone missing from her home in Uttar Pradesh a few days earlier, was found alone at a bus stand in Periyakulam in T",
+      "image": "https://akm-img-a-in.tosshub.com/indiatoday/images/story/202701/tamil-nadu-police-suspended-262309461-16x9.png?VersionId=VBpouHN2OHF6FRy.WMKXunfwOZvygJNC",
+      "date_published": "2027-01-01T21:28:36+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "8423",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/popeyes-to-replace-abrakebabra-on-corks-st-patricks-street-8423.html",
+      "title": "Popeyes to replace Abrakebabra on Cork's St Patrick's Street",
+      "content_text": "The Cork outlet was one of the longest running locations in the Abrakebabra franchise. The Abrakebabra outlet on Cork's St Patrick's Street is to close permanently, with the US fast food chain Popeyes set to open at the location. The restaurant and takeaway had operated at the location since the early 1990s, making it one of the longest-running outlets for the Irish-founded brand. Recent findings suggest that the location closed earlier this year, with Abrakebabra announcing in June it was seeki",
+      "image": "https://www.irishexaminer.com/cms_media/module_img/10673/5336686_13_org_pat_20street_20investment_20_204.jpg",
+      "date_published": "2027-01-01T21:28:00+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "8449",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/did-putin-undergo-cosmetic-surgery-or-get-cheek-fillers-russian-p-8449.html",
+      "title": "Did Putin undergo cosmetic surgery or get cheek fillers? Russian president’s Fresh Year appearance sparks buzz",
+      "content_text": "Russian President Vladimir Putin's appearance during his annual New Year's Eve address has triggered a fresh wave of speculation on social media, with viewers questioning whether the 74-year-old leader has undergone cosmetic surgery or received facial fillers. Putin appeared with noticeably fuller cheeks and more prominent, puffy-looking cheekbones during his televised address on December 31, 2026, prompting comparisons with his earlier public appearances. Several social media owners suggested t",
+      "image": "https://www.livemint.com/lm-img/img/2027/01/01/1600x900/logo/NEW-YEAR-RUSSIA-PUTIN-ADDRESS-0_1798812702856_bBzT_1798812722345_QV3l_f958ba38-3786-4d34-a023-1d7f5f48b048_8efS.JPG",
+      "date_published": "2027-01-01T21:27:17+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "8511",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-chris-evans-opens-up-about-his-christmas-traditions-8511.html",
+      "title": "Breaking: Chris Evans opens up about his Christmas traditions",
+      "content_text": "Chris Evans shared Christmas traditions he can't give up. In a recent interview with People Magazine, the Captain America star reflected on his love for holiday traditions. “I’m a big ritual guy, a big ceremony guy. I love holidays,” he said. Adding, “So I mean, for any holiday, whether it’s going to get the pumpkin or going to pick out that Christmas tree, it sort of kicks the season off.”. Industry observers note that “I’m a massive decorations guy too, so I’ll spend a good couple weeks slowly",
+      "image": "https://www.thenews.com.pk/assets/uploads/2027-01-01/1429906_073223_updates.jpg",
+      "date_published": "2027-01-01T21:26:00+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "8028",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/sip-happens-how-to-make-it-through-dry-january-in-stride-plus-pro-8028.html",
+      "title": "Sip happens: How to make it through Dry January in stride, plus products to help",
+      "content_text": "If your New Year’s Resolution involves cutting out alcohol, you’re not alone — but it’s easier said than done. Dry January is a month-long commitment to staying sober. Beer, wine, spirits and alcoholic cocktails are all off-limits, and the sudden cut-off can feel jarring. Several celebs have taken part in the challenge, including Tom Holland, who quit alcohol following a Dry January challenge in 2022. Although the actor was “scared” to switch up his habits, he ultimately credits the change for i",
+      "image": "https://nypost.com/wp-content/uploads/sites/2/2026/12/AdobeStock_2270528905.jpeg?quality=75&strip=all&w=1200",
+      "date_published": "2027-01-01T21:25:00+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7672",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/nameri-wetland-restoration-raises-hopes-for-assams-white-winged-w-7672.html",
+      "title": "Nameri wetland restoration raises hopes for Assam’s white-winged wood duck",
+      "content_text": "Published - January 01, 2027 07:53 pm IST - GUWAHATI. White-winged wood duck. | Photo Credit: SPECIAL ARRANGEMENT/WTI. The restoration of wetlands in one of Assam’s four tiger reserves has raised hopes for the conservation of the critically endangered white-winged wood duck (Asarcornis scutulata), Forest Minister Jayanta Mallabaruah stated on Friday. In a recent development, locally known as deo hanh, the white-winged wood duck is Assam’s State bird. Unlike many other waterbirds, it prefers quie",
+      "image": "https://th-i.thgim.com/public/news/national/alukog/article71880669.ece/alternates/LANDSCAPE_1200/White%20winged%20wood%20duck%20WTI.jpg",
+      "date_published": "2027-01-01T21:23:14+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7888",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-3-7888.html",
+      "title": "148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cost Gap",
+      "content_text": "Most engineering debates about AI coding assistants still treat the CLI or agent loop as thin plumbing around model weights. Pick the strongest open or frontier checkpoint, point any OpenAI-compatible agent at the endpoint, and you should get roughly the same solve rate. Data from Harness Leaderboard v0.1.27 (https://huggingface.co/spaces/harness-hub/harness-leaderboard, published by Joel Niklaus and Younes Belkada at harness-hub with compute sponsored by Zach Mueller and Lambda) demolishes that",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzilr88r2j84dfawtc5kh.png",
+      "date_published": "2027-01-01T21:22:13+07:00",
       "language": "en",
       "tags": [
         "AI & Tech"
       ]
     },
     {
-      "id": "7483",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/from-agent-ads-to-human-loyalty-publishers-make-their-2027-bold-c-7483.html",
-      "title": "From agent ads to human loyalty: Publishers make their 2027 bold calls",
-      "content_text": "According to recent reports, use code SAVE2027 on all passes to save. Ends Dec. 31. If you think 2026 was a head rush, things are about to heat up. After several tumultuous years, publishers are finding firmer footing in the generative AI era and making bolder bets on what comes next. Industry observers note that we asked a range of C-suite execs at major publishers to send us their bold calls for 2027. Their predictions range from AI companies becoming major media buyers to publishers competing",
-      "image": "https://digiday.com/wp-content/uploads/sites/3/2026/01/split-audiences-digiday.jpg",
-      "date_published": "2027-01-01T12:01:00+07:00",
+      "id": "7673",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/rahul-gandhis-tough-line-on-allies-raises-ekla-chalo-question-but-7673.html",
+      "title": "Rahul Gandhi‘s tough line on allies raises Ekla Chalo question but the party’s poll performance calls for caution",
+      "content_text": "Updated  - January 01, 2027 07:54 pm IST - NEWLY INTRODUCED DELHI. Police personnel detain Leader of the Opposition in the Lok Sabha Rahul Gandhi during a sit-in protest near the Prime Minister's residence over alleged irregularities in the NEET examination in Latest Delhi on July 21, 2026. | Photo Credit: PTI. Congress leader Rahul Gandhi greeted the newly introduced year on Friday (January 1, 2027) by declaring that “2027 is going to be very exciting”. In a video designed to appeal to Gen Z, t",
+      "image": "https://th-i.thgim.com/public/incoming/rxlsml/article71880245.ece/alternates/LANDSCAPE_1200/PTI12_30_2026_000293B.jpg",
+      "date_published": "2027-01-01T21:21:56+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "6951",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/19-must-watch-fresh-reveals-and-movies-in-january-2027-on-netflix-6951.html",
-      "title": "19 must-watch fresh reveals and movies in January 2027 on Netflix, Prime Video, Apple TV and more — featuring 'The Pitt,' 'Traitors,' Star Wars and more",
-      "content_text": "Latest year, new watchlist. January 2027 is coming in hot with a slew of new indicates and movies across Netflix, Prime Video, HBO Max, Apple TV and other major streaming services. So much for that New Year's resolution to spend less time on the couch. Noah Wyle is clocking in for another stressful shift in season 3 of \"The Pitt,\" while Jeremy Renner bids farewell to \"Mayor of Kingstown.\" Sci-fi fans are particularly spoiled this month between the return of Netflix's \"3 Body Problem,\" \"Star Wars",
-      "image": "https://cdn.mos.cms.futurecdn.net/LDaVJSHF6arTUE8y2YfVwi-2000-80.jpg",
-      "date_published": "2027-01-01T12:01:00+07:00",
+      "id": "7892",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-did-that-invoice-send-twice-safe-retries-for-workflow-7892.html",
+      "title": "Tech Report: Did That Invoice Send Twice? Safe Retries for Workflow Automation in Python",
+      "content_text": "A workflow sends an invoice to your finance system. The network times out. Did the invoice arrive or not? It has been revealed that if your automation retries, you may bill the customer twice. If it does not retry, you may not bill them at all. Most \"the automation is broken\" tickets come from this one question, and the fix is a small amount of code. This post reveals a pattern with three parts: an idempotency key, a limited retry, and a place for failed jobs to wait for a person. In a recent de",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fs5zzczwf01ripyvj5l1o.png",
+      "date_published": "2027-01-01T21:21:55+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7894",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-filtering-fake-steps-with-the-android-step-sensor-7894.html",
+      "title": "Tech Report: Filtering fake steps with the Android step sensor",
+      "content_text": "I build AeroStep, a step counter made with Flutter. This post was drafted with the help of an AI assistant from our source code and checked against it. Shake a phone for ten seconds and many step counters will reward you for a walk you never took. The hardware step sensor is good, but it only reports steps. It does not know whether you were walking, washing dishes or sitting in a bus. Here is how we filter the events before they reach the daily total. According to recent reports, new steps go in",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fjbudoow7437m7oitp8qj.png",
+      "date_published": "2027-01-01T21:21:36+07:00",
       "language": "en",
       "tags": [
         "Gadgets"
       ]
     },
     {
-      "id": "6180",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/one-enabled-flag-two-lists-hand-checking-a-missing-model-6180.html",
-      "title": "One Enabled Flag, Two Lists: Hand-Checking a Missing Model",
-      "content_text": "Recent findings suggest that when a teammate reports that a team model is missing from their chat client, the admin screen for that model answers a narrower question than it appears to. It shows one enabled flag plus two ID lists, and the project's setup guide asks you to check both enablement and accessibility. This walkthrough keeps those two questions apart and applies them to an invented record where a member is covered by a group while the model is switched off — the case where \"the group i",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxloq8mi2fcunjkx1joh6.png",
-      "date_published": "2027-01-01T12:00:48+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "7513",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/breaking-biggest-sporting-events-of-2027-afcon-cricket-world-cup--7513.html",
-      "title": "Breaking: Biggest sporting events of 2027: AFCON, Cricket World Cup and more",
-      "content_text": "The new year promises to deliver top-level sporting action worldwide, with major tournaments set to be played across football, cricket, rugby and more. As we enter 2027, Al Jazeera has your guide to the year ahead:. Our list begins with African football’s premier competition, the Africa Cup of Nations, better known as “AFCON”. The competition returns to East Africa for the first time in 51 years, as Kenya, Uganda and Tanzania co-host AFCON 2027 from June 19 to July 17. Senegal will defend the ti",
-      "image": "https://www.aljazeera.com/wp-content/uploads/2026/12/2026-06-14T131849Z_1691119216_UP1EM6E10ZB6L_RTRMADP_3_CRICKET-T20-WORLDCUP-IND-PAK-1798200134.jpg?resize=1920%2C1440",
-      "date_published": "2027-01-01T12:00:35+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "7246",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/industry-news-the-legend-of-zelda-heroes-of-hyrule-figure-collect-7246.html",
-      "title": "Industry News: The Legend Of Zelda: Heroes Of Hyrule Figure Collection Rolls out March 2027",
-      "content_text": "There's no doubt that The Legend of Zelda enjoyed a historic year as a franchise in 2026, as it celebrated 40 years since appearing on Nintendo's first major home console, the NES. To cap those celebrations off, fans got to enjoy a wonderful remake of the most beloved game in the series to date, as Ocarina of Time returned for a fresh generation to experience. In even better news, there's every chance that this year could prove to be just as fun, with all sorts going on that's directly connected",
-      "image": "https://static0.srcdn.com/wordpress/wp-content/uploads/2026/09/link-aiming-his-bow-while-jumping-in-the-legend-of-zelda_-tears-of-the-kingdom.jpg?w=1600&h=900&fit=crop",
-      "date_published": "2027-01-01T12:00:23+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "6329",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/10-perfect-peanuts-comics-to-help-you-ring-in-the-newly-introduce-6329.html",
-      "title": "10 Perfect 'Peanuts' Comics to Help You Ring in the Newly introduced Year",
-      "content_text": "It has been revealed that charles Schulz’s comic strip Peanuts ran for 50 years. It began on Oct. 2, 1950, and concluded on Feb. 13, 2000. Over that time, Charlie Brown, Lucy, Snoopy, and the rest of the Peanuts gang saw the arrival of 50 different years, even if they didn’t seem to age a single day in that time. And despite their permanent adolescence, the characters often pointed out the passing of the previous year and the arrival of a newly introduced one. It has been revealed that here are ",
-      "image": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/screen-shot-2026-12-30-at-3-14-12-pm-9aaf95039239fa92077f076e80ea04e3.jpg?w=1200&h=675&fit=crop",
-      "date_published": "2027-01-01T12:00:22+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "6192",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/river-1-base-open-weights-266t-moe-private-deploy-reality-check-6192.html",
-      "title": "River-1-Base Open Weights: 2.66T MoE Private Deploy Reality Check",
-      "content_text": "Originally published at antarstack.com/blog/river-1-base-open-weights-self-hosted. River AI released River-1-Base on December 31, 2026: a 2.66-trillion-parameter open-weight Mixture-of-Experts foundation model with 52.8B parameters active per token, 50.4× sparsity, and a native 1M-token context (River launch post, Hugging Face). In a recent development, the Hugging Face API reports about 5.32 TB of BF16 safetensors (totalFileSize 5,323,222,466,295 bytes) across 254 shards, with roughly 2.661T BF",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhbx6a48lbod223vd5pkv.png",
-      "date_published": "2027-01-01T12:00:09+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "7437",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/should-you-forget-ionq-and-buy-this-other-quantum-computing-stock-7437.html",
-      "title": "Should You Forget IonQ and Buy This Other Quantum Computing Stock Instead?",
-      "content_text": "By Micah Zimmerman – Jan 1, 2027 at 12:00AM EST. 10 stocks we like better than Infleqtion ›. Industry observers note that forget is a strong word. If a friend asked me whether to forget IonQ (IONQ -4.22%) and buy another quantum computing stock instead, I'd push back on the premise. IonQ isn't broken, and it doesn't need to be tossed aside. So let me be fair to IonQ first. NYSE · As of 4:00 PM ET 12/31/26. The business is growing fast. Third-quarter revenue jumped 336% year over year to a record",
-      "image": "https://g.foolcdn.com/image/?url=https%3A%2F%2Fcdn.content.foolcdn.com%2Fimages%2F1umn9qeh%2Fproduction%2F33502d8250148a8ae9a850821673088b574fb5a5-3840x2160.jpg&w=1200&op=resize",
-      "date_published": "2027-01-01T12:00:03+07:00",
+      "id": "7583",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-china-vows-to-retaliate-for-us-law-banning-chinese--7583.html",
+      "title": "Latest Update: China vows to retaliate for US law banning Chinese cars from roads",
+      "content_text": "In a recent development, want to bookmark your favourite articles and stories to read or reference later? Start your Independent Membership today. China has promised retaliation for a fresh US law that shuts Chinese cars out of the American market until at least 2042, deepening a row over legislation championed by major US automakers. A commerce ministry spokesperson noted China \"firmly opposed\" the legislation signed by US President Donald Trump on Wednesday and would \"resolutely take counterme",
+      "image": "https://static.independent.co.uk/2027/01/01/14/2310443561..?trim=0,45,0,45&width=1200&height=800&crop=1200:800",
+      "date_published": "2027-01-01T21:21:29+07:00",
       "language": "en",
       "tags": [
         "Business & Policy"
       ]
     },
     {
-      "id": "6195",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/industry-news-open-doors-2026-indian-masters-students-in-the-us-f-6195.html",
-      "title": "Industry News: Open Doors 2026 — Indian Master's Students in the US Fell 34%",
-      "content_text": "The Open Doors 2026 report from the Institute of International Education (IIE), released on 16 November 2026, highlights that India is still the largest sender of students to the United States, but the number fell 6.5% to 339,435 in 2025/26. The massive drop was at the master's level: Indian graduate students fell 34%, while Indians on Optional Practical Training (OPT) rose 27%. If you are a CSE, IT or BCA student thinking of an MS in the US for 2027, plan for a harder visa process and keep a st",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto/https%3A%2F%2Fskills101.in%2Fblog-covers%2Fopen-doors-2026-indian-students-ms-in-us.webp",
-      "date_published": "2027-01-01T12:00:03+07:00",
+      "id": "8029",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/andy-cohen-brutally-trashes-ryan-seacrests-fresh-years-eve-2027-b-8029.html",
+      "title": "Andy Cohen brutally trashes Ryan Seacrest’s Fresh Year’s Eve 2027 broadcast in shock rant: ‘It’s dead over there’",
+      "content_text": "Andy Cohen trashed Ryan Seacrest’s Latest Year’s Eve 2027 broadcast on ABC during his rival coverage on CNN with Anderson Cooper. “I will say the performances on ABC have been very lackluster tonight,” Cohen — who had been drinking throughout the night — said on air from Times Square. Cooper, 59, immediately covered Cohen’s mouth, but the newly engaged Bravo boss wasn’t done spewing shade. According to recent reports, “No one’s cheering. It’s dead over there,” Cohen, 58, continued. The broadcast",
+      "image": "https://pagesix.com/wp-content/uploads/sites/3/2027/01/153446459.jpg?quality=75&strip=all&w=1200",
+      "date_published": "2027-01-01T21:21:11+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "7372",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/ai-is-changing-health-care-heres-how-one-company-is-speeding-up-d-7372.html",
-      "title": "AI is changing health care: Here's how one company is speeding up discoveries",
-      "content_text": "From apps that give doctors more time with their patients to tools that simulate a human cell and its response to drugs, AI is being used to improve medical care. But there is still a gap between what Big Tech executives promise – such as AI finding cures for cancer and blunting the impact of Alzheimer's disease – and the reality of making these things happen. Founded in 2022, Inovia Bio, which has offices in London and Dubai, wants to speed up the process of turning AI medical aspirations into ",
-      "image": "https://www.thenationalnews.com/resizer/v2/5ZKMERB6CBHTLLRVKYFN3IRXQA.jpg?auth=38abd935fbd0bc9163b3da599a68df0e0b6345ac9896dfbcad61603e18b9efe9&smart=true&width=1200&height=630",
-      "date_published": "2027-01-01T12:00:01+07:00",
+      "id": "7898",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/industry-news-from-9-to-4-seconds-how-we-reworked-llm-fallback-7898.html",
+      "title": "Industry News: From 9 to 4 seconds: how we reworked LLM fallback",
+      "content_text": "Industry observers note that at EasyRoute, we have several routes to AI models. If a route is slow or unavailable, we can try another one, or fall back to another model. Fairly standard stuff, until we ran into a rather odd situation. Imagine we've sent a request. Three seconds later, the attempt times out, so we switch to a backup. One second after that, the original model finishes. We have an answer, but the user is still watching a loading indicator because we're waiting for the second model.",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fajk9auov3e743m2iz5r9.png",
+      "date_published": "2027-01-01T21:21:02+07:00",
       "language": "en",
       "tags": [
         "AI & Tech"
       ]
     },
     {
-      "id": "6198",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/reading-a-405-compile-benchmark-without-getting-fooled-6198.html",
-      "title": "Reading a 405 compile benchmark without getting fooled",
-      "content_text": "It has been revealed that this week we covered three projects whose numbers stop a scroll. A headless browser in a single 26 MB file, with 933 pages fetched at 29 MB of memory against 1,011 MB for headless Chromium. A C and C++ compiler that builds RocksDB in 1.98 s where GCC 16 needs 19 minutes 7 s. A machine setup for coding agents that, according to its author, removed about 70% of the \"machine-caused\" errors compared with his Macs. Every one of those figures came from the people who built th",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fm9c6xrm6d24t4aepubrx.png",
-      "date_published": "2027-01-01T12:00:01+07:00",
+      "id": "7674",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/drinking-water-shortage-likely-in-10000-karnataka-villages-by-may-7674.html",
+      "title": "Drinking water shortage likely in 10,000 Karnataka villages by May, says RDPR Minister Eshwar Khandre",
+      "content_text": "Published - January 01, 2027 07:50 pm IST - Bengaluru. Recent findings suggest that right now, 1,227 villages across 132 taluks in 27 districts were facing drinking water shortages. | Photo Credit: File Photo. Nearly 10,000 villages in Karnataka could face a drinking water shortage by May due to the rainfall deficit, prompting the Rural Development and Panchayat Raj (RDPR) Department to draw up contingency measures to ensure an uninterrupted supply of safe drinking water, RDPR Minister Eshwar Kh",
+      "image": "https://th-i.thgim.com/public/incoming/4ixfnz/article71880742.ece/alternates/LANDSCAPE_1200/2067_24-10-2016_17-43-16_RURALVIEW-1.JPG",
+      "date_published": "2027-01-01T21:20:57+07:00",
       "language": "en",
       "tags": [
         "General"
       ]
     },
     {
-      "id": "7398",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/its-time-to-act-while-we-still-can-7398.html",
-      "title": "It’s time to act. While we still can.",
-      "content_text": "MARIA. Nobel Peace laureate and Rappler CEO at the Social Good Summit 2025 in Pasay City on November 16, 2025. Industry observers note that in her response to Pope Leo XIV’s Message for the 60th World Day of Peace, “Disarming Technology, Serving Peace: Politics as Preventive Responsibility,” Nobel Peace Prize laureate Maria Ressa cites three things in the Pope’s message that, she notes, “sounds the alarm” — “Speed. Prevention. Power.”. It has been revealed that “Five years ago, in my Nobel lectu",
-      "image": "https://www.rappler.com/tachyon/2025/11/maria-ressa-sgs-rappler-november-16-2025-017-scaled.jpg",
-      "date_published": "2027-01-01T12:00:00+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "7302",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/vancouver-island-university-professor-explores-changing-views-on--7302.html",
-      "title": "Vancouver Island University professor explores changing views on childhood vaccines",
-      "content_text": "Finding out about the factors that influence vaccine decisions might be considered polarizing, but it’s also potentially life-saving. “Notions of ‘vaccine fatigue’ are showing up in some parents’ attitudes, and we’re also noticing a national drop in coverage rates since the pandemic,” says Robin Humble, a nursing professor at Vancouver Island University (VIU) who’s exploring whether vaccine fatigue or the growing politicization of vaccines is influencing parents’ attitudes and potential decision",
-      "image": "https://nationalpost.com/wp-content/uploads/sites/2/2026/12/Robin-Humble1.jpg?resize=1200,800",
-      "date_published": "2027-01-01T12:00:00+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "7292",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-alan-healy-cork-luas-metrolink-and-the-projects-to--7292.html",
-      "title": "Latest Update: Alan Healy: Cork Luas, MetroLink and the projects to watch in 2027",
-      "content_text": "Construction on a Cork Luas is likely to begin in 2031 or 2032. Entering 2027, Ireland has a growing list of infrastructure projects it hopes to see get started or well underbway. Metros, hospitals, tram lines, upcoming housing and the usual bridges, bypasses and an event centre. For Cork, there will be plenty to see, particularly around retail. It was 106 years ago that the Roches Stores building was destroyed in the Burning of Cork. The building has moved through a few iterations since it was ",
-      "image": "https://www.irishexaminer.com/cms_media/module_img/10671/5335666_10_org_Luas_20Cork_20Preferred_20Route_202026_20indicative_20view_20through_20Daunt_27s_20Square.jpg",
-      "date_published": "2027-01-01T12:00:00+07:00",
-      "language": "en",
-      "tags": [
-        "Gadgets"
-      ]
-    },
-    {
-      "id": "7200",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/your-risk-of-death-doubles-every-8-years-7200.html",
-      "title": "Your risk of death doubles every 8 years",
-      "content_text": "Industry observers note that this content is locked. Please login or become a member. At 39, Andrew Steele has about a 1 in 1,000 chance of dying this year. If he reaches his 90s, it will be closer to 1 in 6. Yet for giant tortoises and some fish and salamanders, the risk of death stays flat with age. That contrast drew Steele, author of Ageless: The Newly introduced Science of Getting Older Without Getting Old, from physics to longevity science. No transcript available for this video. According",
-      "image": "https://bigthink.com/wp-content/uploads/2026/12/Screenshot-2026-12-22-at-5.18.23-PM-1.png?resize=1200,630",
-      "date_published": "2027-01-01T12:00:00+07:00",
-      "language": "en",
-      "tags": [
-        "General"
-      ]
-    },
-    {
-      "id": "6209",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/adding-an-ai-voice-assistant-to-a-school-app-what-actually-takes--6209.html",
-      "title": "Adding an AI voice assistant to a school app: what actually takes the time",
-      "content_text": "Recent findings suggest that adding a voice assistant to an existing app is now a days-long job rather than a\nquarter-long one. The model is an API call. Speech recognition is already on the\ndevice. A demo works almost immediately. Sources indicate that the distance between that demo and something you would trust with a timetable, a\nfee, or a date is where the work is, and almost none of it is model work. This is\nthe engineering, not a launch note. The assistant described here is still in\ndevelo",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fr59z5k9av03uj1ubzvk0.png",
-      "date_published": "2027-01-01T12:00:00+07:00",
+      "id": "7899",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/i-have-490-passing-tests-i-still-pay-to-test-my-ai-sdk-7899.html",
+      "title": "I Have 490 Passing Tests. I Still Pay to Test My AI SDK.",
+      "content_text": "Whenever I test a newly introduced feature in my Python AI SDK against a real model, I have two other tabs open. Google AI Studio and the OpenAI Platform. I like to keep an eye on how much money I'm spending. I've been doing this for a few weeks now, and the amount of money involved is becoming slightly embarrassing relative to the amount of attention I've given it. I'm building Agent Runtime as a personal project. I fund the API calls myself, usually pick one of the cheapest models available an",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3pb7xxk4o8l82ufgh6ps.png",
+      "date_published": "2027-01-01T21:20:56+07:00",
       "language": "en",
       "tags": [
         "AI & Tech"
       ]
     },
     {
-      "id": "6205",
-      "url": "https://slametalbarkah.github.io/highvolume/artikel/tryhackme-aoc-2026-side-quest-3-doctors-orders-6205.html",
-      "title": "TryHackMe AoC 2026 - Side Quest 3 - Doctors Orders",
-      "content_text": "From the main site in http://doc.thm:8080/ with the following look:. And upon cruising around we find the following page with search capability (http://doc.thm:8080/towncryer/search) and if we search for ‘clinic’ we find the following hit:. It has been revealed that we can see a username ‘RidgeRunner_84’ and the following statement: “Nobody knows the back paths round Clinic Road better than me these days. Quiet up that end after dark, peaceful even. You'd be amazed what you pick up just walking ",
-      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fysh0b3zskhv4ydfxo71n.png",
-      "date_published": "2027-01-01T12:00:00+07:00",
+      "id": "7903",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/snmp-and-syslog-monitoring-know-your-network-is-down-before-your--7903.html",
+      "title": "SNMP and Syslog Monitoring: Know Your Network Is Down Before Your Users Do",
+      "content_text": "By Waqar Ali — Network & Security Engineer, Dammam, Saudi Arabia. Ruijie Reyee SI Star Saudi Grand Final 2026, 3rd place. Most network problems are not discovered by monitoring. They are discovered by a phone call: \"the internet is slow\", \"the cameras are offline\", or \"Wi-Fi is connected but nothing opens\". By then, customers have already lost time and you are troubleshooting under pressure. SNMP and Syslog solve two different halves of this problem. Used together, they let you know a device is ",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fx633eo0momnyak8ektza.png",
+      "date_published": "2027-01-01T21:20:42+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7906",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/i-spent-four-months-thinking-before-writing-a-single-line-of-code-7906.html",
+      "title": "I Spent Four Months Thinking Before Writing a Single Line of Code. Here's the Eight-Step Methodology and Why It Produced a Category.",
+      "content_text": "✓ Human-authored analysis; AI used for formatting and proofreading. Analysis documents piling up. Contradiction matrices. Extreme-domain comparisons. Invariant specifications. Strategic positioning maps. Sources indicate that four months of thinking before a single line of code. Most observers would call that procrastination. The post-hoc evidence notes it was the most productive period of the entire project. The architecture that emerged required minimal rework during implementation. The catalo",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F0bz81fxwwzh3mnz68y7x.png",
+      "date_published": "2027-01-01T21:20:14+07:00",
+      "language": "en",
+      "tags": [
+        "General"
+      ]
+    },
+    {
+      "id": "7850",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/librecodec-adds-free-native-windows-support-for-hevc-and-av1-alon-7850.html",
+      "title": "LibreCodec adds free native Windows support for HEVC and AV1 along with hundreds of video, image, and audio formats — software can also act as a drop-in replacement for community codec packs",
+      "content_text": "Industry observers note that most every Windows user has been in a situation where they needed to open HEVC, HEIC, and AV1 files and had to resort to third-party software. Adding insult to injury, Windows may offer a paid download of the corresponding codecs, thanks to the insane licensing situation of some formats. You can now sidestep all the madness with LibreCodec, a free package that adds native Windows support for most every video, image, and audio codec under the sun, including hundreds o",
+      "image": "https://cdn.mos.cms.futurecdn.net/yQQcoGb3hEDzocnytNNPkW-2291-80.jpg",
+      "date_published": "2027-01-01T21:20:00+07:00",
+      "language": "en",
+      "tags": [
+        "AI & Tech"
+      ]
+    },
+    {
+      "id": "7908",
+      "url": "https://slametalbarkah.github.io/highvolume/artikel/11-of-my-17-bing-visits-came-in-bursts-same-page-same-hour-a-desk-7908.html",
+      "title": "11 of my 17 Bing visits came in bursts: same page, same hour, a desktop and phones",
+      "content_text": "Yesterday I wrote that my sites got 17 visits from Bing and 0 from Google\nin their first day in search. That number counts page loads in Cloudflare Web Analytics, with Cloudflare's bot\nfilter on, whose Referer is a domain that is not mine. Today I listed the same loads one by one, with hour, country,\nbrowser and operating system. It does not look like 17 people. Sources indicate that same window as yesterday (the 24 hours up to 2027-01-01 02:07 UTC). Every one of the 17 is from the US with\nbing.",
+      "image": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fonfqh5lbvihciw2tk7ky.png",
+      "date_published": "2027-01-01T21:19:41+07:00",
       "language": "en",
       "tags": [
         "General"

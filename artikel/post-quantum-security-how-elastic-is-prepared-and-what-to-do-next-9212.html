@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-quantum security: How Elastic is prepared, and what to do next</title>
+    <meta name="description" content="Sources indicate that hybrid post-quantum key exchange, which sets up secure connections with both a quantum-resistant and a classical algorithm, is alread">
+    <meta name="keywords" content="post, quantum, security, elastic, prepared, next">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/post-quantum-security-how-elastic-is-prepared-and-what-to-do-next-9212.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Post-quantum security: How Elastic is prepared, and what to do next">
+    <meta property="og:description" content="Sources indicate that hybrid post-quantum key exchange, which sets up secure connections with both a quantum-resistant and a classical algorithm, is alread">
+    <meta property="og:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/bltcb37e30abf77f3a7/6b255fb0f4891316c097461c/PQC_blog.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/post-quantum-security-how-elastic-is-prepared-and-what-to-do-next-9212.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:48+07:00">
+    <meta name="pubdate" content="2026-12-18T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Post-quantum security: How Elastic is prepared, and what to do next", "image": ["https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/bltcb37e30abf77f3a7/6b255fb0f4891316c097461c/PQC_blog.jpg"], "datePublished": "2026-12-18T07:00:00+07:00", "dateModified": "2027-01-01T21:47:48+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/post-quantum-security-how-elastic-is-prepared-and-what-to-do-next-9212.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Post-quantum security: How Elastic is prepared, and what to do next", "item": "https://slametalbarkah.github.io/highvolume/artikel/post-quantum-security-how-elastic-is-prepared-and-what-to-do-next-9212.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Post-quantum security: How Elastic is prepared, and what to do next?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that hybrid post-quantum key exchange, which sets up secure connections with both a quantum-resistant and a classical algorithm, is already on by default in most Elastic products, including Elasticsearch and Kibana, so connections that support it are protected today, with nothing to"}}, {"@type": "Question", "name": "What are the key details about Post-quantum security: How Elastic is prepared, and what to do next?", "acceptedAnswer": {"@type": "Answer", "text": "Most Elastic products already support post-quantum key exchange for their connections. Post-quantum support has been arriving in Elastic products step by step, following the libraries and runtimes each product depends on."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-18T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:48+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Post-quantum security: How Elastic is prepared, and what to do next">
+    <meta name="twitter:description" content="Sources indicate that hybrid post-quantum key exchange, which sets up secure connections with both a quantum-resistant and a classical algorithm, is alread">
+    <meta name="twitter:image" content="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/bltcb37e30abf77f3a7/6b255fb0f4891316c097461c/PQC_blog.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Post-quantum security: How Elastic is prepared, and what to do next</h1>
+        <div class="meta-line">🌐 Source: <strong>Elastic</strong> &bull; 📅 <time datetime="2026-12-18T07:00:00+07:00">18 Dec 2026, 07:00 (14 days ago)</time> &bull; ⏱️ 7 min read (1382 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Post-quantum security: How Elastic is prepared, and what to do next%20https://slametalbarkah.github.io/highvolume/artikel/post-quantum-security-how-elastic-is-prepared-and-what-to-do-next-9212.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Post-quantum security: How Elastic is prepared, and what to do next&url=https://slametalbarkah.github.io/highvolume/artikel/post-quantum-security-how-elastic-is-prepared-and-what-to-do-next-9212.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that hybrid post-quantum key exchange, which sets up secure connections with both a quantum-resistant and a classical algorithm, is already on by default in most Elastic products, including Elasticsearch and Kibana, so connections that support it are protected today, with nothing to configure.</li><li style='margin-bottom:6px;'>Most Elastic products already support post-quantum key exchange for their connections.</li><li style='margin-bottom:6px;'>According to recent reports, april 2025: Where we startedWe started by moving our products to libraries that support PQC ready algorithms.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9212"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9212"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9212"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Post-quantum security: How Elastic is prepared, and what to do next" loading="lazy" src="https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/bltcb37e30abf77f3a7/6b255fb0f4891316c097461c/PQC_blog.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9212">Sources indicate that hybrid post-quantum key exchange, which sets up secure connections with both a quantum-resistant and a classical algorithm, is already on by default in most Elastic products, including Elasticsearch and Kibana, so connections that support it are protected today, with nothing to configure. We started this work early, which is why the NSA's recent call to accelerate the move to post-quantum cryptography (PQC) confirms the direction we had already chosen, rather than being something new.</p>
+<p>Most Elastic products already support post-quantum key exchange for their connections. Post-quantum support has been arriving in Elastic products step by step, following the libraries and runtimes each product depends on.</p>
+<p>According to recent reports, april 2025: Where we startedWe started by moving our products to libraries that support PQC ready algorithms. Elastic Agent and the other Go-based components came first.</p>
+<p>December 2025: KibanaKibana followed, starting with 8.19.9, 9.1.9, and 9.2.3.</p>
+<p>April 2026: Elastic CloudElastic Cloud turned on post-quantum key exchange for the endpoints that clients connect to: Elasticsearch, Kibana, and ingest, in both Hosted and Serverless.</p>
+<p>Compatible clients started using it automatically, with nothing to change on the customer side.</p>
+<p>It has been revealed that may 2026: Elastic websiteNot just products, but every component of the Elastic infrastructure is key. That’s why the corporate website was part of the proposal and got PQC support, too.</p>
+<p>September, October, and December 2026: ElasticsearchElasticsearch depends on the Java runtime for its TLS, so it had to wait for JDK 27, the first release with built-in hybrid key exchange.</p>
+<p>We shipped JDK 27, which enables PQC ready TLS handshakes in the 8.19.22, 9.4.8, and 9.5.5 patch releases in September and October 2026, and in 9.6 released on December 7, 2026.</p>
+<p>In a recent development, today, with recent versions, most connections between Elastic components use post-quantum key exchange by default. We are not stopping here. The remaining components and other areas of cryptography are next on our roadmap, and we will keep tracking NIST, the US standards body, and other standards bodies as guidance evolves.</p>
+<p>Here is a brief explanation of what post-quantum cryptography is, and why it matters.</p>
+<p>Most encrypted connections today rely on public-key cryptography, with algorithms such as RSA and elliptic curves, to establish a secure session. This step is known as key exchange. These algorithms are well understood and still hold, but not indefinitely. Quantum computers are expected to break them once they are large enough, although today's machines are far too small. AI-assisted cryptanalysis is a newer threat, as recent findings of weaknesses in some current cryptography show.</p>
+<p>Quantum-resistant algorithms, such as ML-KEM, ML-DSA, and SLH-DSA, are the answer, but they are not risk-free. Post-quantum cryptography (PQC), standardized by NIST in 2024, is much newer and less tested than what it replaces. AI-assisted analysis has already produced a first theoretical attack on the mathematics behind it, although independent experts consider it far from practical, and no practical attack on the standardized algorithms is known.</p>
+<p>The safest approach, therefore, is a hybrid one: Use a post-quantum and a classical algorithm together, so that a connection stays secure as long as one of them holds.</p>
+<p>If quantum computers break the classical one, the post-quantum one still protects the data. If a flaw appears in the new one, the classical one still does.</p>
+<p>This is not hypothetical: In 2022, SIKE, a candidate post-quantum algorithm still under NIST evaluation, was broken in about an hour on a single classical computer core. The cost of a hybrid is modest: slightly more data at the start of each connection, and no change to certificates.</p>
+<p>Every connection that uses hybrid key exchange has its data in transit protected from the risks described above. Traffic protected this way cannot be decrypted unless an attacker breaks both the classical and the post-quantum algorithm, whether the threat is a quantum computer or a flaw found in either one.</p>
+<p>In a recent development, elastic products offer hybrid key exchange automatically to every other product that supports it, but they do not require it. External products and integrations that do not support it yet keep working as before, using classical encryption, so nothing breaks.</p>
+<p id="sec-mid-9212">For a technical deep dive, see Elliot Barlas's post, Harvest now, decrypt never: Post-quantum TLS is on by default in Elasticsearch.</p>
+<p>Sources indicate that the risk does not begin on the day encryption is broken. Attackers can record encrypted traffic today and store it until they can decrypt it, a strategy known as "harvest now, decrypt later." Data that must stay confidential for years is therefore already at stake, and a hybrid approach only protects the traffic exchanged after it is deployed.</p>
+<p>This is not just theory. Large-scale interception of network traffic is well documented, including the retention of encrypted data that could not yet be read, and routing incidents have repeatedly diverted traffic through third-party networks. There is no public proof that a specific actor is storing data for quantum decryption, but government agencies state that adversaries are already collecting encrypted information to decrypt once the capability exists.</p>
+<p>Two more factors make the timing critical:.</p>
+<p>Sources indicate that the timeline is uncertain and shrinking. Estimates of the resources needed to break today's algorithms have fallen sharply, and AI-assisted cryptanalysis adds a second source of risk.</p>
+<p>Migration is slow. Going from a new standard to full deployment has historically taken 10–20 years, which is why starting early matters.</p>
+<p>According to recent reports, on December 2, 2026, the NSA urged owners and operators of national security systems to accelerate their transition to post-quantum cryptography immediately. In a joint statement, the NSA, CISA, and the White House Office of the National Cyber Director mentioned that recent findings pose no immediate, widespread threat but called on industry to move promptly.</p>
+<p>The response was broad. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle backed the call. NIST mentioned that it remains confident in the security of its post-quantum standards and that it will soon publish a more aggressive timeline for retiring older algorithms. On December 5, 2026, OpenAI and Anthropic confirmed that, while testing unreleased models, their researchers had separately found weaknesses in some of the cryptography that protects the internet. They said the findings do not affect NIST's post-quantum standards and are not an immediate threat to the public, and they did not say which algorithms are involved.</p>
+<p>It has been revealed that governments around the world are also setting deadlines. To give some examples, in the United States, the most sensitive federal systems are expected to move by 2030 to 2031, with older algorithms phased out by 2035. The European Union aims for high-risk systems by 2030 and a full transition by 2035, the United Kingdom for priority systems by 2031 and everything by 2035, Australia for a complete transition by 2030, and Singapore for critical infrastructure by 2031.</p>
+<p>Across these statements, the guidance is the same: Today's encryption has not been broken, but organizations should begin the transition now rather than wait.</p>
+<p>Sources indicate that post-quantum key exchange is only used when both sides of a connection support it, so using it is a shared effort. Elastic products support it in their recent versions, and the applications, clients, and integrations you run around them need to as well.</p>
+<p>Industry observers note that take inventory. Identify where your systems use cryptography and which algorithms and libraries they depend on.</p>
+<p>Enhancement. Upgrade to product versions that support it by default, and check that your own clients and integrations do, too.</p>
+<p>Prioritize. Start with the data that must stay confidential the longest and with the network paths it crosses outside your control.</p>
+<p>Engage your vendors. Your migration timeline depends on every product and third-party component in your stack.</p>
+<p>Design for agility. Prefer products and configurations that let you replace algorithms without major rework.</p>
+<p>Sources indicate that the data you send today is the data an attacker can record today. Protecting key exchange now keeps it confidential, whatever the next breakthrough turns out to be. Contact our team today to discuss your post-quantum roadmap.</p>
+<p id="sec-end-9212">According to recent reports, the release and timing of any features or functionality described in this post remain at Elastic's sole discretion. Any features or functionality not currently available may not be delivered on time or at all.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="what-is-post-quantum-cryptography-and-why-has-the-us-issued-urgen-5546.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">What is post-quantum cryptography and why has the US issued &#x27;urgent&#x27; new guidelines?</a></li><li><a href="google-rolls-out-post-quantum-tls-protection-for-supported-androi-6167.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.elastic.co/blog/post-quantum-security-how-elastic-is-prepared" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="his-death-is-still-in-my-mind-survivors-recount-horror-of-nigeria-4215.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4215. &#x27;His death is still in my mind&#x27; - survivors recount hor</a></div>
+        <div><a href="2027-observability-trends-and-predictions-from-grafana-labs-more--9210.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9210. 2027 observability trends and predictions from Grafana  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="go-256-bit-ecc-and-post-quantum-cryptography-9116.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9116. Go, 256-bit ECC, and Post-Quantum Cryptography
+        </a>
+        
+        <a href="securing-internet-commerce-with-post-quantum-cryptography-pqc-9080.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9080. Securing internet commerce with post-quantum cryptography (PQC)
+        </a>
+        
+        <a href="latest-update-vercels-response-to-the-nsa-guidance-on-post-quantu-9067.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9067. Latest Update: Vercel’s response to the NSA guidance on post-quantum cryptography
+        </a>
+        
+        <a href="microsoft-moves-post-quantum-target-to-2027-citing-ai-risks-9039.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9039. Microsoft Moves Post-Quantum Target to 2027, Citing AI Risks
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

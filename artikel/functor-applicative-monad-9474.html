@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Functor, Applicative, Monad</title>
+    <meta name="description" content="Sadly, after years of resistance, I have finally written a Monad Tutorial. According to recent reports, I was tasked with doing this as a live presentation">
+    <meta name="keywords" content="functor, applicative, monad">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/functor-applicative-monad-9474.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Functor, Applicative, Monad">
+    <meta property="og:description" content="Sadly, after years of resistance, I have finally written a Monad Tutorial. According to recent reports, I was tasked with doing this as a live presentation">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/functor-applicative-monad-9474.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T22:08:05+07:00">
+    <meta name="pubdate" content="2027-01-01T21:13:39+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Functor, Applicative, Monad", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2027-01-01T21:13:39+07:00", "dateModified": "2027-01-01T22:08:05+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/functor-applicative-monad-9474.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Functor, Applicative, Monad", "item": "https://slametalbarkah.github.io/highvolume/artikel/functor-applicative-monad-9474.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Functor, Applicative, Monad?", "acceptedAnswer": {"@type": "Answer", "text": "Sadly, after years of resistance, I have finally written a Monad\nTutorial."}}, {"@type": "Question", "name": "What are the key details about Functor, Applicative, Monad?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, I was tasked with doing this as a live presentation. However, I don’t\nbelieve watching a presentation is an effective way to learn hard\nskills. Educational\nresearch consistently finds that actively practicing outperforms\npassively consuming. So, my approach is unusually "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-01T21:13:39+07:00">
+    <meta property="article:modified_time" content="2027-01-01T22:08:05+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Functor, Applicative, Monad">
+    <meta name="twitter:description" content="Sadly, after years of resistance, I have finally written a Monad Tutorial. According to recent reports, I was tasked with doing this as a live presentation">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Functor, Applicative, Monad</h1>
+        <div class="meta-line">🌐 Source: <strong>Vitez</strong> &bull; 📅 <time datetime="2027-01-01T21:13:39+07:00">01 Jan 2027, 21:13 (1 hour ago)</time> &bull; ⏱️ 13 min read (2695 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Functor, Applicative, Monad%20https://slametalbarkah.github.io/highvolume/artikel/functor-applicative-monad-9474.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Functor, Applicative, Monad&url=https://slametalbarkah.github.io/highvolume/artikel/functor-applicative-monad-9474.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sadly, after years of resistance, I have finally written a Monad
+Tutorial.</li><li style='margin-bottom:6px;'>According to recent reports, I was tasked with doing this as a live presentation.</li><li style='margin-bottom:6px;'>There are many monad explanations online already, but not
+too many well-structured paths based on real practice.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9474"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9474"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9474"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Functor, Applicative, Monad" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9474">Sadly, after years of resistance, I have finally written a Monad
+Tutorial.</p>
+<p>According to recent reports, I was tasked with doing this as a live presentation. However, I don’t
+believe watching a presentation is an effective way to learn hard
+skills. Educational
+research consistently finds that actively practicing outperforms
+passively consuming. So, my approach is unusually exercise-driven, and a
+little experimental. A coworker described it as “Socraticmaxxing”.</p>
+<p>There are many monad explanations online already, but not
+too many well-structured paths based on real practice. One other
+exercise-focused public resource I would recommend is The Monad
+Challenges (disclaimer: I contributed a tiny amount to them). As the
+Challenges say:.</p>
+<p>Recent findings suggest that monads cannot be taught. They must be discovered. The problem with
+monad tutorials is that they are predicated on someone
+teaching/explaining monads. But you must explore them yourself. You will
+never really understand monads until you do this.</p>
+<p>Here, I’ll provide another (very different) path for that vital
+exploration.</p>
+<p>It’s tough to give precise prerequisites, but you should at least
+know how to fully unpack the definitions of datatypes, understand the
+mechanics of typeclasses, and be able to mentally perform basic type
+applications.</p>
+<p>These are some extra instructions for instructors, on how to run
+these lessons as a live presentation. Again, deliberate practice is far
+more vital than attending such a thing.</p>
+<p>Click to view some code and setup instructions for selecting random
+learners without replacement until everyone has had a turn.</p>
+<p>Be as Socratic as possible. Spend the time maximizing your students’
+cognition, not your own. Calling on people randomly and instantaneously
+seems to help with this. Be a little too literal. If someone asks you to
+type something, but forgets some syntax, type what they actually remarked. Make some mistakes on purpose when they’d have learning value (e.g. when
+they’re common mistakes people actually make). Never answer questions
+that are part of the exercises, just call on the next random person to
+help out.</p>
+<p>(Say this out loud at the start of the session.).</p>
+<p>This session will be run in the style of “hand and brain”.</p>
+<p>It has been revealed that I’m the hand. I’ll be typing throughout the session on a shared
+screen, so everyone can see.</p>
+<p>You all are the brain. You’ll be doing all the thinking.</p>
+<p>Since I’m merely the hand, I have no brain. I’ll be making some dumb
+mistakes, and some of them will even be intentional! If I make a mistake
+while you’re trying to get me to type something, please correct me.</p>
+<p>Sources indicate that below is literally everything we’re going to learn. It fits on a
+postcard. If you were all perfect Aristotelian scientists, who could
+read this and deduce all the logical implications just by thinking about
+them, we’d already be done.</p>
+<p>Take a screenshot of this, write it down, memorize it. Whatever
+you’ve gotta do. Now let’s get practicing.</p>
+<p>In a recent development, this is the singleton function for a list. What’s its
+type signature?</p>
+<p>Sources indicate that this is the definition of Maybe. What’s the type
+signature of the Just data constructor?</p>
+<p>In a recent development, this is the definition of Validation. What’s the type
+signature of the Success data constructor?</p>
+<p>Industry observers note that what’s the common pattern between the three type signatures above? Write it out as a different, more-general type signature.</p>
+<p>Follow-up: what is f equal to in each of the three
+concrete type signatures above?</p>
+<p>According to recent reports, what’s the mechanism we use in Haskell to structure something like
+the above, where we have a common type signature for a function that has
+different implementations for different types? (short answer).</p>
+<p>Define a Pureable typeclass that provides a method
+pure :: a -&gt; f a.</p>
+<p>It has been revealed that here’s the definition of a NonEmpty list. How would we
+write an instance of Pureable for
+NonEmpty?</p>
+<p>What’s the value of this expression?</p>
+<p>Here’s the definition of Either. How would we write an
+instance of Pureable for Either?</p>
+<p>Note that the e comes along for the ride.</p>
+<p>What is the type of this expression?</p>
+<p>We can find this by starting from
+Just :: a -&gt; Maybe a and replacing the a
+with the Int type.</p>
+<p>What is the type of this expression?</p>
+<p>We can find this by starting from pure :: a -&gt; f a
+and replacing the f with the [] list type
+constructor, and the a with Char.</p>
+<p>What is the type of this expression?</p>
+<p>We can find this by starting from pure :: a -&gt; f a
+and replacing the f with the [] list type
+constructor.</p>
+<p>What is the value of this expression?</p>
+<p>Without finding the value, what is the type of this expression?</p>
+<p>What is the value of this expression?</p>
+<p>What is the value of this expression?</p>
+<p>What is the value of this expression?</p>
+<p>What is the type of this expression?</p>
+<p>What is the value of this expression?</p>
+<p>It’s an IO action producing True.</p>
+<p>What is the type of this expression?</p>
+<p>What is the value of this expression?</p>
+<p>It’s a list containing one IO action that will produce
+the Char 'x'.</p>
+<p>According to recent reports, here’s the definition of Reader. How would we write an
+instance of Pureable for Reader?</p>
+<p>From above, the definition of Pureable was:.</p>
+<p>Sources indicate that here’s the definition of Writer. How would we write an
+instance of Pureable for Writer?</p>
+<p>Sources indicate that here’s the definition of State. How would we write an
+instance of Pureable for State?</p>
+<p>It has been revealed that how would we write an instance of Pureable for
+(-&gt;) (i.e. the function arrow, as seen below)?</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>map applies a function to every element of a list. What’s its type signature?</p>
+<p>Write a definition of the map function.</p>
+<p>Industry observers note that map only works on lists. How can we generalize the type
+signature?</p>
+<p>We want different implementations of fmap for different
+types. How should we do this? (short answer).</p>
+<p>Define a Functor typeclass that provides the
+fmap method.</p>
+<p>Industry observers note that hoogle Functor and look at the list of types that are instances of
+it. Everyone pick an interesting instance, and put it in the chat.</p>
+<p>Industry observers note that here’s the definition of a NonEmpty list. How would we
+write an instance of Functor for NonEmpty?</p>
+<p>What does this expression evaluate to?</p>
+<p>What does this expression evaluate to?</p>
+<p>Sources indicate that here’s the definition of Maybe. How would we write an
+instance of Functor for Maybe?</p>
+<p>What does this expression evaluate to?</p>
+<p>What does this expression evaluate to?</p>
+<p>What does this expression evaluate to?</p>
+<p>What does this expression evaluate to?</p>
+<p>It has been revealed that there’s an operator for fmap defined like this. What’s
+its type signature?</p>
+<p>Rewrite the fmap function for Maybe using
+the &lt;$&gt; operator version.</p>
+<p>Why can’t this be inside the Functor instance
+declaration?</p>
+<p>Unlike fmap, &lt;$&gt; is not a visible
+method of Functor so we get an error. Instead,
+&lt;$&gt; is defined as a standalone definition.</p>
+<p>According to recent reports, here’s the definition of Either. How would we write an
+instance of Functor for Either?</p>
+<p>What does this expression evaluate to?</p>
+<p>What does this expression evaluate to?</p>
+<p>What does this expression evaluate to?</p>
+<p>What does this expression evaluate to?</p>
+<p>According to recent reports, here’s the definition of a 2-element tuple. How would we write an
+instance of Functor for (,)?</p>
+<p>What does this expression evaluate to?</p>
+<p>What does this expression evaluate to?</p>
+<p>It doesn’t! This is a type error.</p>
+<p>What does this expression evaluate to?</p>
+<p>In a recent development, here’s the definition of a 3-element tuple. How would we write an
+instance of Functor for (,,)?</p>
+<p>What does this expression evaluate to?</p>
+<p>These exercises might be enlightening, but have more of a
+“brainteaser” flavor.</p>
+<p>Sources indicate that how would we write an instance of Functor for (-&gt;)
+(i.e. the function arrow, as seen below)?</p>
+<p>To figure this out, we can first replace every f in
+fmap’s type signature with ((-&gt;) r).</p>
+<p>Then, we simplify by moving operators from prefix to infix form.</p>
+<p>Industry observers note that finally, we have to notice (.)’s type signature matches
+this. If needed, we can find it by hoogling.</p>
+<p>What does this expression evaluate to?</p>
+<p>What does this expression evaluate to?</p>
+<p>What does this expression evaluate to?</p>
+<p>Here’s the definition of Reader. How would we write an
+instance of Functor for Reader?</p>
+<p>Here’s the definition of Writer. How would we write an
+instance of Functor for Writer?</p>
+<p>It has been revealed that here’s the definition of State. How would we write an
+instance of Functor for State?</p>
+<p>Here’s the definition of IO. How would we write an
+instance of Functor for IO?</p>
+<p>What’s the type of this expression?</p>
+<p>What’s the type of this expression?</p>
+<p>What’s the type of this expression?</p>
+<p>In a recent development, what’s the common structure of all three examples above? What might
+we want to do as a next step?</p>
+<p>Recent findings suggest that fmap on m a producing m (m a). We could collapse the ms back to a single-layer
+m a.</p>
+<p>What’s the type signature of a function that does that?</p>
+<p id="sec-mid-9474">Define a typeclass Joinable that provides the
+join operation.</p>
+<p>Define an instance of Joinable for
+Maybe.</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>Define an instance of Joinable for
+Either.</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>Define an instance of Joinable for [].</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the type of this expression?</p>
+<p>What’s the type of this expression?</p>
+<p>What’s the type of this expression?</p>
+<p>What’s the type of this expression?</p>
+<p>Define an instance of Joinable for
+NonEmpty.</p>
+<p>Define an instance of Joinable for
+Reader.</p>
+<p>Define an instance of Joinable for
+Writer.</p>
+<p>Define an instance of Joinable for
+State.</p>
+<p>Define an instance of Joinable for
+((-&gt;) r).</p>
+<p>Define an instance of Joinable for IO.</p>
+<p>We previously found the type of this expression:.</p>
+<p>Using what we’ve learned, alter this expression to have type
+IO String.</p>
+<p>Sources indicate that we can combine fmap and join into a single
+function that we’ll call bind. What’s the type of
+bind in this example?</p>
+<p>We previously saw the type of this expression:.</p>
+<p>Rewrite the expression to have type Either Error Int.</p>
+<p>Let’s combine &lt;$&gt; and join into one
+function again. What’s the type of bind here?</p>
+<p>Change this expression to have type [Node].</p>
+<p>Sources indicate that let’s once again combine &lt;$&gt; and join
+into a single bind function. What’s the type of
+bind here?</p>
+<p>What’s the common pattern in the three examples above? Extract a
+fully-general type signature for bind.</p>
+<p>Don’t forget the reliance on fmap and join
+above!</p>
+<p>Industry observers note that haskell actually uses an operator version of bind, with
+the same type but spelled like =&lt;&lt;. Rewrite each of
+these to use =&lt;&lt; instead of bind.</p>
+<p>In a recent development, okay, Haskell actually actually mostly uses a flipped
+version of =&lt;&lt; spelled like &gt;&gt;=
+(but still pronounced “bind”). Given this type signature for
+=&lt;&lt;:.</p>
+<p>What’s the type signature of &gt;&gt;=, the equivalent
+of flip (=&lt;&lt;)?</p>
+<p>Rewrite these expressions to use &gt;&gt;= (the flipped
+=&lt;&lt;).</p>
+<p>It’s a bit annoying to have to write constraints like
+(Functor m, Joinable m, Pureable m) instead of a single
+typeclass. What would &gt;&gt;=’s type signature be if we
+used a Monad typeclass as a name for “joinable pureable
+functors”?</p>
+<p>Write out a Monad typeclass definition, which provides a
+single method (&gt;&gt;=).</p>
+<p>Don’t forget the constraints to provide the
+fmap,join, and pure
+functions!</p>
+<p>Recent findings suggest that let’s clean up our typeclass hierarchy a bit. It turns out we can
+implement join in terms of the &gt;&gt;= that
+Monad gives us. (This is similar to how we implemented
+&lt;$&gt; as a standalone version of fmap.)
+Implement this standalone function:.</p>
+<p>Given that standalone join, how can we write a cleaner
+version of the typeclass definition of Monad below?</p>
+<p>Given that definition, what’s the relationship between
+Monad and Functor?</p>
+<p>What are all the functions usable with our current Monad
+typeclass?</p>
+<p>Define a Monad instance for Maybe.</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>Define a Monad instance for NonEmpty.</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>Define a Monad instance for Either e.</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>Type error, no instance for Num String.</p>
+<p>Define a Monad instance for (,).</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>Define a Monad instance for (,,) w1 w2.</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>Define a Monad instance for Reader.</p>
+<p>According to recent reports, what’s the value of this expression? Look up the types of anything
+you don’t know.</p>
+<p>Define a Monad instance for Writer w.</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>Define a Monad instance for State s.</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>What does it mean to say “IO is a
+Monad”?</p>
+<p>IO is an instance of the Monad typeclass,
+i.e. it implements &gt;&gt;= and all of fmap,
+pure, etc.</p>
+<p>According to recent reports, compare the types of &gt;&gt;= and &gt;&gt;
+(look them up on Hoogle if you don’t know). What’s the difference? Why
+might &gt;&gt; be useful? How might we pronounce
+&gt;&gt;?</p>
+<p>Sources indicate that the difference is &gt;&gt; is missing an
+a -&gt; function argument. &gt;&gt; lets us
+ignore previous values, while still sequencing actions. We can pronounce
+it as “and then”.</p>
+<p>Recall this section of the Postcard from Aristotle:.</p>
+<p>On the left is do notation and on the right is desugared
+notation. Here are the rules for desugaring:.</p>
+<p>In a recent development, we have one more operation to introduce: &lt;*&gt;
+(pronounced “ap”). What’s the type of &lt;*&gt; in this
+example?</p>
+<p>What’s the type of &lt;*&gt; in this example?</p>
+<p>What’s the type of &lt;*&gt; in this example?</p>
+<p>Sources indicate that based on the three examples above, what’s the common pattern? What’s
+the type of &lt;*&gt; in general?</p>
+<p>Write out an Applicative typeclass definition, which
+provides a single method &lt;*&gt;.</p>
+<p>According to recent reports, let’s clean up our typeclass hierarchy a bit. In Haskell,
+pure is a method of the Applicative typeclass,
+not a separate Pureable class. Instead of
+Monad having (Functor m, Pureable m)
+constraints, it has a single Applicative constraint, and
+every Applicative is a Functor. Make these
+changes.</p>
+<p>Define an Applicative instance for [].</p>
+<p>What’s the value of this expression?</p>
+<p>Define an Applicative instance for
+NonEmpty.</p>
+<p>Define an Applicative instance for
+Maybe.</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>Define an Applicative instance for
+Either.</p>
+<p>What’s the value of this expression?</p>
+<p>What’s the value of this expression?</p>
+<p>What are the types of these three operators?</p>
+<p>Compare and contrast the three type signatures. What are the
+differences?</p>
+<p>Existence and placement of f in the first argument.</p>
+<p>What’s the relationship between Functor,
+Applicative, and Monad?</p>
+<p>It has been revealed that every Monad is an Applicative, and every
+Applicative is a Functor. They each have an
+operation with a similar type, just with small tweaks to one argument. Also, Applicative gives us pure and
+Monad gives us join.</p>
+<p>Industry observers note that we’ve now covered everything on the Postcard from Aristotle. You can
+use it as a reminder, but for true Haskell fluency, you should
+eventually memorize everything on the postcard.</p>
+<p id="sec-end-9474">Recent findings suggest that even trained professional musicians practice difficult new passages
+hundreds or thousands of times. In the same way, even the 150+ exercises
+here are likely not enough to get truly fluent in the Functor,
+Applicative, and Monad parts of Haskell. However, if you’ve done them
+all, you’ll certainly have made progress in the right direction. Keep
+practicing.</p>
+<p style="margin-top: 25px;">
+<a href="https://vitez.me/functor-applicative-monad" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="gran-hopes-yorkshire-accent-will-give-edge-on-traitors-7986.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7986. Gran hopes Yorkshire accent will give edge on Traitors</a></div>
+        <div><a href="whats-open-and-closed-on-new-years-day-in-the-gta-8446.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8446. What’s open and closed on New Year’s Day in the GTA &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9452. Smallest unprovable generalized Collatz conjecture?
+        </a>
+        
+        <a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters
+        </a>
+        
+        <a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time
+        </a>
+        
+        <a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8742. Sandisk or Micron: Here's the Stock I Think Is Better Protected If Memory Prices Fall
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

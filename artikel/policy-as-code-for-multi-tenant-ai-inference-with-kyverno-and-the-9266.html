@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Policy as code for multi-tenant AI inference with Kyverno and the Gateway API</title>
+    <meta name="description" content="Posted on December 28, 2026 by Alessandro Fael Garcia and Ciara Stacke, F5. CNCF projects highlighted in this post. In a recent development, platform teams">
+    <meta name="keywords" content="policy, code, multi, tenant, inference, kyverno">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-9266.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Policy as code for multi-tenant AI inference with Kyverno and the Gateway API">
+    <meta property="og:description" content="Posted on December 28, 2026 by Alessandro Fael Garcia and Ciara Stacke, F5. CNCF projects highlighted in this post. In a recent development, platform teams">
+    <meta property="og:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-20.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-9266.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:52+07:00">
+    <meta name="pubdate" content="2026-12-28T19:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API", "image": ["https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-20.jpg"], "datePublished": "2026-12-28T19:00:00+07:00", "dateModified": "2027-01-01T21:47:52+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-9266.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/highvolume/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API", "item": "https://slametalbarkah.github.io/highvolume/artikel/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-9266.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Policy as code for multi-tenant AI inference with Kyverno and the Gateway API?", "acceptedAnswer": {"@type": "Answer", "text": "Posted on December 28, 2026\n\t\tby Alessandro Fael Garcia and Ciara Stacke, F5."}}, {"@type": "Question", "name": "What are the key details about Policy as code for multi-tenant AI inference with Kyverno and the Gateway API?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, platform teams run AI models on shared Kubernetes clusters. With the Gateway API Inference Extension, a team routes traffic to a model the same way it routes traffic to any other backend: an HTTPRoute points at an InferencePool. An InferencePool is a group of model server po"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-28T19:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:52+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Policy as code for multi-tenant AI inference with Kyverno and the Gateway API">
+    <meta name="twitter:description" content="Posted on December 28, 2026 by Alessandro Fael Garcia and Ciara Stacke, F5. CNCF projects highlighted in this post. In a recent development, platform teams">
+    <meta name="twitter:image" content="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-20.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Policy as code for multi-tenant AI inference with Kyverno and the Gateway API</h1>
+        <div class="meta-line">🌐 Source: <strong>Cncf</strong> &bull; 📅 <time datetime="2026-12-28T19:00:00+07:00">28 Dec 2026, 19:00 (4 days ago)</time> &bull; ⏱️ 8 min read (1504 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Policy as code for multi-tenant AI inference with Kyverno and the Gateway API%20https://slametalbarkah.github.io/highvolume/artikel/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-9266.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Policy as code for multi-tenant AI inference with Kyverno and the Gateway API&url=https://slametalbarkah.github.io/highvolume/artikel/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-9266.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Posted on December 28, 2026
+		by Alessandro Fael Garcia and Ciara Stacke, F5.</li><li style='margin-bottom:6px;'>In a recent development, platform teams run AI models on shared Kubernetes clusters.</li><li style='margin-bottom:6px;'>To share a cluster, the platform team gives each team an RBAC role in its own namespace, so teams can create their own routes and model servers without waiting on a ticket.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9266"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9266"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9266"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Policy as code for multi-tenant AI inference with Kyverno and the Gateway API" loading="lazy" src="https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-20.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9266">Posted on December 28, 2026
+		by Alessandro Fael Garcia and Ciara Stacke, F5.</p>
+<p>CNCF projects highlighted in this post.</p>
+<p>In a recent development, platform teams run AI models on shared Kubernetes clusters. With the Gateway API Inference Extension, a team routes traffic to a model the same way it routes traffic to any other backend: an HTTPRoute points at an InferencePool. An InferencePool is a group of model server pods with an endpoint picker, which chooses the best pod for each request.</p>
+<p>Figure 1: How a request reaches a model.</p>
+<p>To share a cluster, the platform team gives each team an RBAC role in its own namespace, so teams can create their own routes and model servers without waiting on a ticket.</p>
+<p>That role answers only one question: may this user do this, to this kind of object, in this namespace? It decides who may create an HTTPRoute, but not which model the route sends traffic to. It doesn’t see which GPUs a Deployment requests either, or who pays for them. When some models run on expensive GPUs and some are trained on sensitive data, those are the decisions the platform team needs to make.</p>
+<p>This post walks through three scenarios where a well-meaning team, using only the permissions it was given, makes a change the platform team never approved, and the Kyverno policies, written in CEL (Common Expression Language), that address those permissions. The scenarios run on NGINX Gateway Fabric, an open source Gateway API implementation that supports the Inference Extension, but the policies work with any implementation that supports InferencePools.</p>
+<p>The cluster has three namespaces:.</p>
+<p>Industry observers note that kubernetes’ built-in edit role doesn’t cover Gateway API or Inference Extension resources, so the platform team wrote its own, and both teams have it: each may create HTTPRoutes, ReferenceGrants, Deployments, and InferencePools in its own namespace. What sets the teams apart is data that only the platform team can change: a list of the models each team may use, and namespace labels such as tier.</p>
+<p>Figure 2: The starting state: each team’s models and routes.</p>
+<p>team-assistant wants better answers for its enterprise customers. The small model handles common questions, but when a customer asks about a renewal discount, it replies with steps to reset a password. Rather than file a ticket and wait for a bigger model, team-assistant uses the access it already has, and in each scenario, RBAC allows the request through.</p>
+<p>Figure 3: The three scenarios, what RBAC can’t see in each, and the policy that closes it.</p>
+<p>Scenario 1: Cross-namespace model sharing.</p>
+<p>Industry observers note that team-assistant creates a upcoming route to team-research’s fine-tuned model, in another namespace. NGINX Gateway Fabric refuses it: the Gateway API requires a ReferenceGrant before a route can use a backend in another namespace, and every conformant implementation marks the route RefNotPermitted until that grant exists.</p>
+<p>Sources indicate that so team-assistant asks team-research to share the model. A developer on team-research creates a grant for it, the route starts working, and team-assistant’s customers get answers from a model trained on team-research’s internal data.</p>
+<p>Figure 4: Scenario 1: an assistant-pro route to team-research’s model, allowed by a ReferenceGrant.</p>
+<p>The ReferenceGrant goes through three checks:.</p>
+<p>Figure 5: Three checks on one ReferenceGrant.</p>
+<p>restrict-inferencepool-referencegrants enables Kyverno’s governance. Teams may keep sharing Services, but only the platform team may share models:.</p>
+<p>The rule is plain CEL with no lookups, so Kyverno can also generate a native ValidatingAdmissionPolicy from it (spec.autogen.validatingAdmissionPolicy.enabled: true). The API server then enforces the rule itself, so it holds even if Kyverno is unavailable. When team-research tries to share the model again, the request is denied:.</p>
+<p>Scenario 2: Unapproved model routing.</p>
+<p>Recent findings suggest that the platform team shares its own models with all tenants through a single ReferenceGrant, a reasonable way to offer models as a service. A separate approval list says which team may use which model, and team-assistant’s entry lists only llama-8b.</p>
+<p>team-assistant edits its own HTTPRoute and changes one line: llama-8b becomes llama-70b. Every customer request now goes to the large model on top-end GPUs, and nothing checks the approval list.</p>
+<p>Figure 6: Scenario 2: the assistant route now sends every request to llama-70b.</p>
+<p>The edited HTTPRoute goes through three checks:.</p>
+<p>In a recent development, restrict-model-access answers Kyverno’s question. It reads each team’s approved models from a ConfigMap that only the platform team can edit, and compares them with the route’s backends:.</p>
+<p id="sec-mid-9266">resource.Get comes from Kyverno’s CEL libraries and reads an object from the cluster during admission. The policy matches pools by namespace and name rather than by a model label, because a tenant could give its own pool any label. variables.refs also includes the targets of RequestMirror filters, since a mirror sends a copy of every request to a second backend.</p>
+<p>It has been revealed that checking backends isn’t enough on its own. Every team’s routes attach to the same Gateway listener, and the Gateway API gives a longer path priority across namespaces, so team-research could attach a route to assistant.example with a longer path and take team-assistant’s customer traffic. restrict-model-access wouldn’t stop it, since the backend is on team-research’s own list. A second policy, restrict-route-hostnames, checks each route’s hostnames against a platform-owned list.</p>
+<p>When team-assistant tries to switch again, the denial tells it who to ask:.</p>
+<p>Scenario 3: Unbudgeted GPU workloads.</p>
+<p>That leaves running the model itself. team-assistant deploys its own copy of the large model in its own namespace, with the same Helm chart the platform team uses. The approval list only applies to routes, so it doesn’t stop a Deployment. The latest model server requests H100 GPUs and has no cost center, so nobody is billed for GPUs that cost money from the moment they’re scheduled.</p>
+<p>Figure 8: Scenario 3: shadow-70b, team-assistant’s own copy of the large model.</p>
+<p>The Deployment goes through three checks:.</p>
+<p>Two policies answer Kyverno’s questions:.</p>
+<p>The tier check finds the GPU class in the pod template and reads the tier from the namespace:.</p>
+<p>Both policies check bare Pods and every workload kind, so a StatefulSet or a Job gets the same treatment as a Deployment.</p>
+<p>It has been revealed that team-assistant’s redeploy is denied for the missing cost center. With one added, it’s denied for its tier:.</p>
+<p>Figure 9: The same Deployment, denied first for its missing cost center and then for its tier.</p>
+<p>Cleaning up objects created before the policies.</p>
+<p>Admission control only checks upcoming changes. Everything team-assistant created before the policies existed is still running: the route to team-research’s model, the route to the large model, and the model server on H100 GPUs that nobody pays for.</p>
+<p>Figure 10: Admission checks latest changes, and background scans report what already exists.</p>
+<p>Kyverno’s background scans check existing objects against each policy and record the results in PolicyReports. After the three scenarios, they report four failures:.</p>
+<p>The ReferenceGrant rule isn’t in the list: it depends on who made the request, which a background scan can’t know, so it doesn’t run in the background.</p>
+<p>According to recent reports, that list is your to-do list before you switch a policy from Audit to Deny. Policy Reporter shows it for the whole cluster, filtered by namespace or policy, so each team can get its own.</p>
+<p>According to recent reports, kyverno can also clean up. A DeletingPolicy runs on a schedule and deletes whatever matches it, and the repository includes one that removes model servers with no cost center from tenant namespaces. Install it only after the owners have seen the report.</p>
+<p>What these scenarios don’t cover.</p>
+<p>Putting these learnings into practice.</p>
+<p>The policies read only Gateway API objects, Inference Extension objects, and plain Kubernetes workloads, so they work with any Gateway API implementation that supports InferencePools.</p>
+<p>Industry observers note that the demo, with every policy and its Kyverno CLI tests, is in the nginx/nginx-demos repository, in the nginx-gateway-fabric/inference-governance-with-kyverno folder. It needs only Docker, make, and git, and it runs a kind cluster with simulated models, so you don’t need GPUs. make test runs the policy tests without a cluster, and make up followed by make demo runs every scenario in this post, plus fail-open pools, which adds a fifth finding to the background scan. make scenario S=2-unapproved-model-routing runs one on its own.</p>
+<p>Sources indicate that the demo runs on Kubernetes v1.37.0, NGINX Gateway Fabric 2.8.0 with the llm-d endpoint picker, Gateway API Inference Extension v1.6.2, and Kyverno 1.19.2. The repository also has four more scenarios: fail-open pools, priority caps by tier, network isolation for model pods, and per-route rate limits, where Kyverno generates an NGINX Gateway Fabric RateLimitPolicy for each tenant route.</p>
+<p>We presented these scenarios at KyvernoCon, at KubeCon + CloudNativeCon North America 2026, and you can watch the session recording. The slides are in the same folder as the demo.</p>
+<p id="sec-end-9266">In a recent development, the gateway in this demo is NGINX Gateway Fabric, an open source Gateway API implementation from F5 with support for the Inference Extension. To try it with your own models or to contribute, visit the project on GitHub.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="speed-of-doing-business-with-policy-backup-gave-fillip-to-industr-7702.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Speed of Doing Business with policy backup gave fillip to industrial projects in A.P. in 2026, says report</a></li><li><a href="avi-benlolo-canadas-cuba-policy-lacks-a-moral-compass-8442.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Avi Benlolo: Canada’s Cuba policy lacks a moral compass</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="the-aprilia-lessons-jorge-martin-learned-that-he-can-apply-at-yam-8313.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8313. The Aprilia lessons Jorge Martin learned that he can ap</a></div>
+        <div><a href="2026-the-year-cybercriminals-hired-an-ai-workforce-8986.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8986. 2026: The year cybercriminals hired an AI workforce &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="google-confirms-gemini-code-theft-and-anti-distillation-sampling--9438.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9438. Google Confirms Gemini Code Theft And Anti-Distillation Sampling via @sejournal, @martinibuster
+        </a>
+        
+        <a href="tech-report-beyond-text-editing-source-code-algebra-for-coding-ag-9319.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9319. Tech Report: Beyond Text Editing: Source Code Algebra for Coding Agents
+        </a>
+        
+        <a href="fighting-maintainer-fatigue-in-kyverno-automation-first-ai-second-9271.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9271. Fighting maintainer fatigue in Kyverno: Automation first, AI second, and an OpenShell sandbox around it all
+        </a>
+        
+        <a href="latest-update-building-headless-ai-sre-agents-with-clickstack-mcp-9229.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9229. Latest Update: Building headless AI SRE agents with ClickStack MCP API keys
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

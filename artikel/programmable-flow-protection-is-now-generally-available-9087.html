@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmable Flow Protection is now generally available</title>
+    <meta name="description" content="Generic DDoS protection works well for protocols it understands. Think about HTTP traffic: DDoS protection can access the full context of the application, ">
+    <meta name="keywords" content="programmable, flow, protection, generally, available">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/programmable-flow-protection-is-now-generally-available-9087.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Programmable Flow Protection is now generally available">
+    <meta property="og:description" content="Generic DDoS protection works well for protocols it understands. Think about HTTP traffic: DDoS protection can access the full context of the application, ">
+    <meta property="og:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01M9KRMBNJSAP4GW2JZRCQKMBY.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/programmable-flow-protection-is-now-generally-available-9087.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:46:15+07:00">
+    <meta name="pubdate" content="2026-12-14T21:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Programmable Flow Protection is now generally available", "image": ["https://blog.cloudflare.com/_emdash/api/media/file/01M9KRMBNJSAP4GW2JZRCQKMBY.png"], "datePublished": "2026-12-14T21:00:00+07:00", "dateModified": "2027-01-01T21:46:15+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/programmable-flow-protection-is-now-generally-available-9087.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Programmable Flow Protection is now generally available", "item": "https://slametalbarkah.github.io/highvolume/artikel/programmable-flow-protection-is-now-generally-available-9087.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Programmable Flow Protection is now generally available?", "acceptedAnswer": {"@type": "Answer", "text": "Generic DDoS protection works well for protocols it understands. Think about HTTP traffic: DDoS protection can access the full context of the application, such as headers and body, and fingerprint a surge in spurious traffic and block it. But when an application uses a custom protocol, for example f"}}, {"@type": "Question", "name": "What are the key details about Programmable Flow Protection is now generally available?", "acceptedAnswer": {"@type": "Answer", "text": "Meanwhile, the people who built the protocol know what a valid packet looks like and they could create the custom logic that separates valid from malicious traffic."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-14T21:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:46:15+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Programmable Flow Protection is now generally available">
+    <meta name="twitter:description" content="Generic DDoS protection works well for protocols it understands. Think about HTTP traffic: DDoS protection can access the full context of the application, ">
+    <meta name="twitter:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01M9KRMBNJSAP4GW2JZRCQKMBY.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Programmable Flow Protection is now generally available</h1>
+        <div class="meta-line">🌐 Source: <strong>Cloudflare</strong> &bull; 📅 <time datetime="2026-12-14T21:00:00+07:00">14 Dec 2026, 21:00 (18 days ago)</time> &bull; ⏱️ 10 min read (2027 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Programmable Flow Protection is now generally available%20https://slametalbarkah.github.io/highvolume/artikel/programmable-flow-protection-is-now-generally-available-9087.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Programmable Flow Protection is now generally available&url=https://slametalbarkah.github.io/highvolume/artikel/programmable-flow-protection-is-now-generally-available-9087.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Generic DDoS protection works well for protocols it understands.</li><li style='margin-bottom:6px;'>Meanwhile, the people who built the protocol know what a valid packet looks like and they could create the custom logic that separates valid from malicious traffic.</li><li style='margin-bottom:6px;'>Industry observers note that today, Programmable Flow Protection (PFP) is generally available (GA) for Magic Transit customers.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9087"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9087"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9087"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Programmable Flow Protection is now generally available" loading="lazy" src="https://blog.cloudflare.com/_emdash/api/media/file/01M9KRMBNJSAP4GW2JZRCQKMBY.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9087">Generic DDoS protection works well for protocols it understands. Think about HTTP traffic: DDoS protection can access the full context of the application, such as headers and body, and fingerprint a surge in spurious traffic and block it. But when an application uses a custom protocol, for example for a gaming application or media stream, DDoS protection has limited context on what legitimate requests look like. It can still rely onÂ network-layer signals such as packet rates, source reputation, and anomalies in the IP and UDP headers, but a UDP floodÂ of random payloads can look a lot like real traffic. The safe fallback, a rate limit on the port, can't tell players from bots and will likely impact legitimate traffic.</p>
+<p>Meanwhile, the people who built the protocol know what a valid packet looks like and they could create the custom logic that separates valid from malicious traffic.</p>
+<p>Industry observers note that today, Programmable Flow Protection (PFP) is generally available (GA) for Magic Transit customers. With PFP, you turn that knowledge into a C program that decides, packet by packet, whether UDP traffic to your network passes or drops. The program is deployed straight onto the Cloudflare global network and it runs at the edge so your application only sees the clean traffic.</p>
+<p>It has been revealed that we introduced Programmable Flow Protection in betaÂ earlier this year, and it's already in production protecting traffic for gaming applications. It's the first DDoS mitigation service that runs code written by its customers, for their own protocols, on CloudflareâsÂ network.</p>
+<p>In a recent development, running your own code on live traffic only works if you can check that code first, so that's where most of our work since the beta has gone. In this post, we'll cover what changed, how to verify a program on your own machine and test it against real traffic, and how to deploy it. Along the way, we'll show short programs for game, media, QUIC, and VPN protocols.</p>
+<p>All Magic Transit customers can add PFP to their contractÂ â contact your account team to get started.</p>
+<p>Recent findings suggest that A program deployed on PFP is a C function, cf_ebpf_main, that receives each ingress UDP packet to your protected prefixes, starting at the IP header, and returns CF_EBPF_PASSÂ or CF_EBPF_DROP. Cloudflare compiles it to eBPFÂ and runs it in user space on the server that receives the packet, after our existing DDoS mitigations. Helper functions let the program keep state per source IP or per flow, send a challenge back to the client, compute hashes and keyed hashes, and tag packets for Network Analytics.</p>
+<p>On each server, a packet goes through four steps.Â The allowlisted sources pass.Â If the packet doesn't match the expression of the rule for that data center, it passes. If the program has blocklisted the source IP, the packet drops without running the program. Otherwise the program runs and its verdict applies. If a program can't run for any reason, the packet passes. Programmable Flow Protection fails open, so a program that can't run doesn't block your traffic.</p>
+<p>Industry observers note that when you upload a program, we compile it in a sandbox with clangÂ and a fixed set of flags, and then run pfp-verifierÂ on the result. The verifier is built on PREVAIL, an open-source eBPF verifier based on abstract interpretation. Instead of running the program on sample packets, it follows every path through the program. At each instruction, it tracks what each register could hold, such as a range of numbers or a pointer at a known offset into the packet. It accepts the program only if it can prove three things for every possible input: every memory access stays inside memory the program is allowed to touch, every loop terminates, and every path returns a known verdict.</p>
+<p>Recent findings suggest that for this reason, the QUIC snippet shown below validates its pointer against headers.data_endÂ prior to parsing header fields. Omitting this check causes the verifier to block the upload, resulting in Upper bound must be at most packet_size. We pair static verification with strict runtime isolation to protect shared edge infrastructure. User-defined code executes solely in user space, never in the kernel, and it interacts only with approved helper functions, allowing custom code to run safely across shared infrastructure.</p>
+<p>Our API runs the pfp-verifierÂ release published on crates.io. With the clangÂ version listed in the docsÂ and the same flags, you can run exactly the same check before you upload anything. Here it checks the QUIC program from later in this post:.</p>
+<p>In a recent development, the output is the number of eBPF instructions in the program. A program can have up to 10,000, and every program in this post uses fewer than 200. The examplesÂ directory has a MakefileÂ that compiles and verifies all of its programs in one step. To check your own program the same way, copy it into the directory and run make:.</p>
+<p>For real-time applications like online gaming or voice communications, latency impact per packet is a crucial factor. Across our global network, we continuously measure execution duration for every invocation. Data collected over the week leading up to December 1, 2026, demonstrates that 96% of executions finished in under 32 microseconds, with 99% completing within 64 microseconds. To put this performance into perspective, since light travels approximately 6 km through optical fiber in 32 microseconds, running your custom filtering logic directly at our edge adds less delay than adding a tiny stretch of physical fiber to your path.</p>
+<p>While verification guarantees that a program is safe, checkingÂ whether it correctly admits legitimate users and filters out malicious traffic requires testing against actual packet data.Â This is where the built-in PCAP debug endpointÂ can help.</p>
+<p>The PCAP debug endpoint runs an uploaded program against a packet capture and returns the same capture with the verdict and any tag as a comment on each packet. When the program sends a challenge, the challenge appears in the capture right after the packet that triggered it. Send a capture of legitimate traffic and one of attack traffic, up to 5 MB each, and check both in Wireshark:.</p>
+<p>When both captures look right, a rule in monitoring mode shows what the program would do on live traffic, without dropping anything. The next sections cover programs for common protocols, and then how rules deploy them.</p>
+<p id="sec-mid-9087">Most UDP applications operate according to predictable patterns clients have to follow, such as fixed magic bytes, specific protocol versions, defined packet lengths, or initial handshake sequences. Malicious floods typically fail these structural requirements.Â The snippets detailed below provide examples for core use cases across online gaming, real-time audio, video streaming, and encrypted tunnels. Every program builds cleanly using our standard flags and successfully satisfies pfp-verifier.</p>
+<p>Game protocols are usually proprietary, so generic mitigation has nothing to check them against. The header validationÂ example checks a game header field by field: magic value, version, message type, and declared length. It tags each kind of drop with its own value, so Network Analytics shows why packets were dropped. For floods from spoofed source IPs, the challenge-responseÂ example drops the first packet from an unknown source and has Cloudflare send back a random nonce. A real client echoes it and is verified for an hour. But a spoofed source never receives the nonce, so it never gets through. The flow handshakeÂ and rate limitingÂ examples cover protocols that open with a connect message, and clients that send too much.</p>
+<p>WebRTC and many conferencing platforms carry STUN, DTLS, TURN, and RTP on the same UDP port. RFC 9443Â tells them apart by the first byte of the payload, and anything outside those ranges isn't media traffic:.</p>
+<p>QUICÂ has two rules that make many floods easy to recognize. Every QUIC version 1 packet sets the fixed bit (0x40) in its first byte. And RFC 9000Â requires clients to pad every datagram that carries an Initial packet to at least 1,200 bytes, and requires servers to discard smaller ones. Discarding them on our network means they never cross your links or reach your QUIC stack:.</p>
+<p>Recent findings suggest that the program computes the payload length from the bytes actually received, not from the UDP length field, which an attacker controls. It compiles to 67 instructions. For floods of correctly padded Initial packets, add a per-source rate limit like the one in the rate limitingÂ example.</p>
+<p>According to recent reports, wireGuardÂ messages start with a type byte and three zero bytes, and three of the four message types have a fixed size. Once the program has checked that the reserved bytes are zero, it can check the size of each message type:.</p>
+<p>If you protect many tenants with different protocols, you don't need a separate program for each of them. Parameter maps let a program look up a value for an exact IP address, such as a destination address mapped to a protocol profile, and switch to the matching checks. You update the maps through the API. Running programs use the upcoming values without being recompiled, and the update reaches our network through Quicksilver, our distributed key-value store. If you host DNS, Advanced DNS ProtectionÂ already understands the DNS protocol, and Programmable Flow Protection covers the rest of your UDP services.</p>
+<p>Industry observers note that you can use rules to decide where a program runs and whether its verdicts apply. A rule has a scope (global, a region, or a single data center), a mode (enabled, monitoring, or disabled), and an expression on source and destination IP and port. In monitoring mode, the program runs on live traffic and records its verdicts in Network Analytics, but every packet passes.Â Each data center runs only its most specific rule. That lets you try a new program on part of your traffic, while the rest of the network keeps running what you have today. A first deployment can look like this:.</p>
+<p>Sources indicate that updating a program switches every rule that uses it to the upcoming version at once, everywhere, which is what you want for an urgent fix. For a change you'd rather try on part of your traffic first, upload the new code as a separate program, such as game-filter-v2, and move rules to it one at a time. To roll back, point each rule at the previous program with one API request per rule.</p>
+<p>According to recent reports, programs keep state on each server, and that state is reset when a rule switches programs or a server restarts. A client that was verified with a challenge should therefore be able to answer a new one at any time, as the challenge-response example does.</p>
+<p>Industry observers note that if you use a coding agent, the new programmable-flow-protectionÂ skill in cloudflare/skillsÂ points it at the right documentation pages. It also warns about mistakes that pass verification but only show up under attack traffic or during a rollout. Some examples of this includeÂ passing the flood when Cloudflare can't send a challenge, limiting each source IP when the attack spoofs its sources or when real players shareÂ one address, and updating a shared program in place. It installs with the Cloudflare plugin:.</p>
+<p>For detailed instructions, refer to the installation instructions.</p>
+<p>Programmable Flow Protection is available as an add-on for Magic Transit, with BYOIPÂ or Cloudflare-leased IP addresses. To add it to your account, contact your account team. They will turn on the program features you need, such as state tables, challenges, and parameter maps. If you're not a Magic Transit customer yet, tell us about the protocols you want to protect.</p>
+<p>According to recent reports, to write your first program, start with the Get started guide, which goes from an empty file to a rule in monitoring mode. Then clone pfp-tools, run makeÂ in examples/, and adapt the example closest to your protocol. If you write a program for a protocol we haven't covered, or the examples don't answer a question you have, open an matter in pfp-tools.</p>
+<p>Weâll never share your email address.</p>
+<p id="sec-end-9087">Thanks for subscribing! You're all set to receive our newest blog posts.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-fedora-community-blog-fedoras-forgejo-mcp-server-is-3989.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Fedora Community Blog: Fedora’s Forgejo MCP server is now generally available</a></li><li><a href="google-cloud-private-service-connect-for-elastic-cloud-serverless-9228.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Google Cloud Private Service Connect for Elastic Cloud Serverless is now generally available</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.cloudflare.com/programmable-flow-protection-ga/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="zbe-the-changes-to-low-emission-zones-in-spain-in-2027-5593.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #5593. ZBE: The changes to low-emission zones in Spain in 2027</a></div>
+        <div><a href="latest-update-doctors-explain-whats-really-behind-the-mystery-vir-8269.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8269. Latest Update: Doctors Explain What’s Really Behind the &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="google-cloud-private-service-connect-for-elastic-cloud-serverless-9228.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9228. Google Cloud Private Service Connect for Elastic Cloud Serverless is now generally available
+        </a>
+        
+        <a href="tech-report-aws-continuum-for-code-vulnerabilities-is-now-general-9077.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9077. Tech Report: AWS Continuum for code vulnerabilities is now generally available
+        </a>
+        
+        <a href="industry-news-fedora-community-blog-fedoras-forgejo-mcp-server-is-3989.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3989. Industry News: Fedora Community Blog: Fedora’s Forgejo MCP server is now generally available
+        </a>
+        
+        <a href="batch-processing-now-available-in-beta-on-ai-gateway-9145.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9145. Batch processing now available in beta on AI Gateway
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

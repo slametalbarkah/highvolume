@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Building and testing a Windows app without leaving Fedora</title>
+    <meta name="description" content="Tulip Nebula. Image by DKovich [cropped]. According to recent reports, at home, my wife (whom I have not yet converted to Linux) needed to lock the Windows">
+    <meta name="keywords" content="tech, building, testing, windows, without, leaving">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/tech-report-building-and-testing-a-windows-app-without-leaving-fe-9232.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Tech Report: Building and testing a Windows app without leaving Fedora">
+    <meta property="og:description" content="Tulip Nebula. Image by DKovich [cropped]. According to recent reports, at home, my wife (whom I have not yet converted to Linux) needed to lock the Windows">
+    <meta property="og:image" content="https://fedoramagazine.org/wp-content/uploads/2026/12/build-windows-app-in-fedora.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/tech-report-building-and-testing-a-windows-app-without-leaving-fe-9232.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:49+07:00">
+    <meta name="pubdate" content="2026-12-09T15:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Building and testing a Windows app without leaving Fedora", "image": ["https://fedoramagazine.org/wp-content/uploads/2026/12/build-windows-app-in-fedora.jpg"], "datePublished": "2026-12-09T15:00:00+07:00", "dateModified": "2027-01-01T21:47:49+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-building-and-testing-a-windows-app-without-leaving-fe-9232.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Tech Report: Building and testing a Windows app without leaving Fedora", "item": "https://slametalbarkah.github.io/highvolume/artikel/tech-report-building-and-testing-a-windows-app-without-leaving-fe-9232.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Tech Report: Building and testing a Windows app without leaving Fedora?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, at home, my wife (whom I have not yet converted to Linux) needed to lock the Windows keyboard for a few minutes, and the options in the Microsoft Store were all paid. I decided to write the app myself. The catch: I only program on Linux."}}, {"@type": "Question", "name": "What are the key details about Tech Report: Building and testing a Windows app without leaving Fedora?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that that is how KeyPause was born: a keyboard locker written in Rust, with a tray icon and a Ctrl+Alt+L shortcut. Creation was entirely on Fedora, from the first cargo latest to the final .exe."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-09T15:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:49+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tech Report: Building and testing a Windows app without leaving Fedora">
+    <meta name="twitter:description" content="Tulip Nebula. Image by DKovich [cropped]. According to recent reports, at home, my wife (whom I have not yet converted to Linux) needed to lock the Windows">
+    <meta name="twitter:image" content="https://fedoramagazine.org/wp-content/uploads/2026/12/build-windows-app-in-fedora.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Building and testing a Windows app without leaving Fedora</h1>
+        <div class="meta-line">🌐 Source: <strong>Fedoramagazine</strong> &bull; 📅 <time datetime="2026-12-09T15:00:00+07:00">09 Dec 2026, 15:00 (23 days ago)</time> &bull; ⏱️ 8 min read (1515 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Tech Report: Building and testing a Windows app without leaving Fedora%20https://slametalbarkah.github.io/highvolume/artikel/tech-report-building-and-testing-a-windows-app-without-leaving-fe-9232.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Tech Report: Building and testing a Windows app without leaving Fedora&url=https://slametalbarkah.github.io/highvolume/artikel/tech-report-building-and-testing-a-windows-app-without-leaving-fe-9232.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, at home, my wife (whom I have not yet converted to Linux) needed to lock the Windows keyboard for a few minutes, and the options in the Microsoft Store were all paid.</li><li style='margin-bottom:6px;'>Recent findings suggest that that is how KeyPause was born: a keyboard locker written in Rust, with a tray icon and a Ctrl+Alt+L shortcut.</li><li style='margin-bottom:6px;'>Windows only ran inside a virtual machine, as a test target.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9232"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9232"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9232"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Tech Report: Building and testing a Windows app without leaving Fedora" loading="lazy" src="https://fedoramagazine.org/wp-content/uploads/2026/12/build-windows-app-in-fedora.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9232">Tulip Nebula. Image by DKovich [cropped].</p>
+<p>According to recent reports, at home, my wife (whom I have not yet converted to Linux) needed to lock the Windows keyboard for a few minutes, and the options in the Microsoft Store were all paid. I decided to write the app myself. The catch: I only program on Linux.</p>
+<p>Recent findings suggest that that is how KeyPause was born: a keyboard locker written in Rust, with a tray icon and a Ctrl+Alt+L shortcut. Creation was entirely on Fedora, from the first cargo latest to the final .exe.</p>
+<p>Windows only ran inside a virtual machine, as a test target. Fedora was the base for everything.</p>
+<p>Sources indicate that my first mistake was running rustup target add. There is no rustup here: Rust came from dnf, and Fedora packages the Windows target separately. Use the following command to install the required packages:.</p>
+<p>The mingw64-rust package pulls in two additional packages: rust-std-static-x86_64-pc-windows-gnu which is the Rust standard library compiled for the Windows target and mingw64-gcc which is the MinGW-w64 linker, part of the toolchain that produces Windows binaries on Linux.</p>
+<p>With that, the build works as usual:.</p>
+<p>According to recent reports, the main dependency is the windows crate, which exposes the Win32 API. Features are enabled one at a time as needed: Win32_UI_WindowsAndMessaging for the window and the hook, Win32_UI_Shell for the tray, Win32_System_LibraryLoader for loading the icon. It is a large crate, and compiling only what you use makes a difference in build time.</p>
+<p>The package mingw64-gcc brings in x86_64-w64-mingw32-windres, the MinGW resource compiler. With it, you can embed icons in the .exe without any Windows tool.</p>
+<p>In Cargo.toml, the embed-resource crate is added as a build dependency and compiles keypause.rc, which lists the icons. The icons themselves are generated with Python and Pillow, also on Fedora. (The original strategy was to draw them in an image editor, however, Claude did a fairly decent job in Python.).</p>
+<p>To test, I created a Windows 11 VM with QEMU/KVM and virt-manager using these packages:.</p>
+<p>To take effect, libvirt requires that you log out and back in.</p>
+<p>The VM had 8 GB of RAM, 4 vCPUs, a 64 GB qcow2 disk, and the default libvirt NAT network, which puts the host at 192.168.122.1.</p>
+<p>It has been revealed that windows 11 requires UEFI with Secure Boot and TPM 2.0. When creating the VM, check "Customize configuration before install" and make sure the firmware is OVMF with Secure Boot (the secboot variant) and that a TPM is emulated by swtpm (CRB model, version 2.0).</p>
+<p>virt-manager warns that the emulator may not have search permission on the ISO path. The VM runs as the qemu user, which cannot traverse your home directory. Answering "Yes" applies an ACL to the folders in the path. The alternative is to move the ISO to /var/lib/libvirt/images/, which also avoids SELinux denials.</p>
+<p>Inside the VM, I installed SPICE Guest Tools and enabled Developer Mode.</p>
+<p>To get the compiled binary into the Windows VM, the simplest solution was Python's built-in HTTP server running on Fedora, with Edge running inside the VM downloading the files. Zero configuration: Python already ships with Fedora, and Edge already ships with Windows. No shared folder (virtiofs requires WinFsp and virtio drivers on Windows), no Samba, no SSH.</p>
+<p>(If you are old school, you are probably thinking: "back in my day, this was not that simple." I call it the ecosystem growing up.).</p>
+<p>Sources indicate that there is one firewalld detail: virbr0, the VM network interface, sits in the libvirt zone, which blocks ports by default. Without opening the port, the VM cannot reach the server:.</p>
+<p>The rule lasts until reboot. To make it permanent, use --permanent and then --reload. It opens the port only to the VM network, not to the outside network.</p>
+<p>It has been revealed that here I came across the most annoying bug of the project. The upcoming icons did not show up in the VM. Comparing file sizes, I saw the VM was receiving a 15,068,559-byte .exe instead of the 15,117,825-byte one.</p>
+<p>Sources indicate that the cause: I had started the server after a cd into a build folder that Cargo recreated when I added build.rs. The process was running in the old, by then deleted, directory. The fix is the -d option, which resolves the path on every request:.</p>
+<p>According to recent reports, A similar problem: Edge was serving a cached version. The fix was to add the version to the URL using  ?v=N  and change N on every build.</p>
+<p>In a recent development, one problem remained unsolved: Ctrl+V between Fedora and the VM did not work, even with the SPICE agent running. My suspicion is the virt-manager clipboard on Wayland. The workaround was to use the same HTTP server to deliver the long texts and commands as an HTML page. If you know the cause, let me know in the comments. 🙂.</p>
+<p id="sec-mid-9232">It has been revealed that keyPause uses a global keyboard hook (WH_KEYBOARD_LL), and that hook is what makes the lock work. That was exactly the part that needed testing on real Windows. I did not want a test to pass on Wine and the app to fail on my wife's computer. Hence the VM.</p>
+<p>Only the packaging. There is no official Microsoft tool to generate .msix packages on Linux.</p>
+<p>It has been revealed that the layout (executable, manifest, and logos) was assembled on Fedora by a script. On the VM, only the Windows SDK's makeappx.exe ran:.</p>
+<p>To test the package without a signature, with Developer Mode enabled:.</p>
+<p>Publishing the app is done through in the Microsoft Store so the final signature is done by the Store itself at submission.</p>
+<p>One idea for the future is to run makeappx on a GitHub Actions Windows runner and take even that step off my machine (in my head, it will work).</p>
+<p>Everything else was done on Fedora: code, build, icons, MSIX layout, manifest, and git/GitHub.</p>
+<p>Edit on Fedora, build with cargo build --target x86_64-pc-windows-gnu, refresh the page in the VM with a new ?v=N, test, repeat.</p>
+<p>Industry observers note that first: check dnf before installing a toolchain from elsewhere. The Rust Windows target is available in Fedora as a package. This removes the need for rustup.</p>
+<p>According to recent reports, second: when the problem looks like it is in the code, first check whether the binary you are testing is the binary you just compiled. The file size in Properties settles the question in seconds.</p>
+<p>Third: the simplest tool solved what a shared folder would have complicated. An http.server and the VM's browser were enough.</p>
+<p>The code is on GitHub under GPL-3.0: https://github.com/coisadedev-apps/keypause. A Linux version (evdev/udev, RPM in COPR) is in planning.</p>
+<p>Recent findings suggest that claude Code assisted in writing the Rust code. Every build was tested on the VM, and I solved the environment problems myself.</p>
+<p>In a recent development, igor Giamoniano is a developer and teacher from São Paulo, Brazil. He contributes to the Brazilian Portuguese translation of the Linux kernel documentation, has sent fixes to Fedora and GNU coreutils, and runs Coisa de Dev, where he teaches Linux and programming to a Brazilian audience. You can find his open source work on GitHub.</p>
+<p>According to recent reports, the Rust standard library compiled for the Windows target is rust-std-static-x86_64-pc-windows-gnu. mingw64-gcc is the MinGW-w64 linker, part of the toolchain that produces Windows binaries on Linux.</p>
+<p>FYI, that std package also Provides: mingw64-rust and Requires: mingw64-gcc, so you could use that as a complete shorthand: dnf install mingw64-rust.</p>
+<p>In a recent development, only the packaging. There is no official Microsoft tool to generate .msix packages on Linux.</p>
+<p>Industry observers note that is .msix strictly required? If not, then I would suggest to take a look on InnoSetup.</p>
+<p>Thanks for the suggestion! You’re right, .msix isn’t strictly required. The Microsoft Store also accepts regular .exe/.msi installers these days. I went with MSIX because when the app ships through the Store, Microsoft signs the package, so I don’t need to buy a code-signing certificate. It also gives clean install/uninstall and automatic updates. It was also easy to build from Fedora with open tools, which was the point of the article.</p>
+<p>Recent findings suggest that that remarked, Inno Setup is a great option for distributing outside the Store (direct download from a website, for example), and it runs fine under Wine, so it would fit the “never leave Fedora” workflow too. I might cover that in a follow-up!</p>
+<p>Good catch, thanks Josh! I didn’t realize mingw64-rust already pulls in mingw64-gcc as a dependency. That makes the setup a one-liner. I’ll ask the editors if we can revision the article.</p>
+<p>It has been revealed that one more reason I should have mentioned: for paid apps, MSIX is effectively required. EXE/MSI apps in the Store can’t use Microsoft’s commerce and licensing (pricing, free trials), so you’d need your own payment system.</p>
+<p>Inno Setup is still a great fit for direct downloads, though.</p>
+<p id="sec-end-9232">I’ve made the requested change to the original article. Just leave comment here if there are any further problems.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-i-finally-have-iphone-mirroring-on-windows-without--8118.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: I finally have iPhone mirroring on Windows without Apple&#x27;s help</a></li><li><a href="tech-report-cert-in-flags-critical-adobe-photoshop-flaws-and-wind-8468.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: CERT-In flags critical Adobe Photoshop flaws and Windows security bug, warns of data theft and hacker attacks</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://fedoramagazine.org/building-and-testing-a-windows-app-without-leaving-fedora/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="meet-maturing-design-systems-a-brand-newly-introduced-smashing-bo-7133.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7133. Meet Maturing Design Systems, A Brand-Newly introduced </a></div>
+        <div><a href="industry-news-microsoft-patches-1300-flaws-warns-of-exchange-zero-6164.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #6164. Industry News: Microsoft Patches 1,300+ Flaws, Warns of &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-open-sourcing-infire-lessons-from-building-an-inferen-9101.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9101. Tech Report: Open-sourcing Infire: Lessons from building an inference engine in Rust
+        </a>
+        
+        <a href="tech-report-one-of-the-most-critical-windows-vulnerabilities-ever-8879.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8879. Tech Report: One of the most critical Windows vulnerabilities ever keeps getting hammered
+        </a>
+        
+        <a href="tech-report-cert-in-flags-critical-adobe-photoshop-flaws-and-wind-8468.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8468. Tech Report: CERT-In flags critical Adobe Photoshop flaws and Windows security bug, warns of data theft and hacker attacks
+        </a>
+        
+        <a href="industry-news-i-finally-have-iphone-mirroring-on-windows-without--8118.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8118. Industry News: I finally have iPhone mirroring on Windows without Apple's help
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

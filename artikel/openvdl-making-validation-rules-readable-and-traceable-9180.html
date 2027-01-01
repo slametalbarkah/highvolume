@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenVDL: Making Validation Rules Readable and Traceable</title>
+    <meta name="description" content="Contributed by Simone Desantis, CTO at Openapi, and Francesco Bianco. The part of validation I keep coming back to is what happens after the check has been">
+    <meta name="keywords" content="openvdl, making, validation, rules, readable, traceable">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/openvdl-making-validation-rules-readable-and-traceable-9180.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="OpenVDL: Making Validation Rules Readable and Traceable">
+    <meta property="og:description" content="Contributed by Simone Desantis, CTO at Openapi, and Francesco Bianco. The part of validation I keep coming back to is what happens after the check has been">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/openvdl-making-validation-rules-readable-and-traceable-9180.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:45+07:00">
+    <meta name="pubdate" content="2026-11-26T08:58:53+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenVDL: Making Validation Rules Readable and Traceable", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-11-26T08:58:53+07:00", "dateModified": "2027-01-01T21:47:45+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/openvdl-making-validation-rules-readable-and-traceable-9180.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "OpenVDL: Making Validation Rules Readable and Traceable", "item": "https://slametalbarkah.github.io/highvolume/artikel/openvdl-making-validation-rules-readable-and-traceable-9180.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding OpenVDL: Making Validation Rules Readable and Traceable?", "acceptedAnswer": {"@type": "Answer", "text": "Contributed by Simone Desantis, CTO at Openapi, and Francesco Bianco."}}, {"@type": "Question", "name": "What are the key details about OpenVDL: Making Validation Rules Readable and Traceable?", "acceptedAnswer": {"@type": "Answer", "text": "The part of validation I keep coming back to is what happens after the check has been written. A rule looks straightforward inside one application. Once several services depend on their own versions of it, a small change raises larger questions: who else uses this assumption, and will they interpret"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-26T08:58:53+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:45+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OpenVDL: Making Validation Rules Readable and Traceable">
+    <meta name="twitter:description" content="Contributed by Simone Desantis, CTO at Openapi, and Francesco Bianco. The part of validation I keep coming back to is what happens after the check has been">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>OpenVDL: Making Validation Rules Readable and Traceable</h1>
+        <div class="meta-line">🌐 Source: <strong>Linux</strong> &bull; 📅 <time datetime="2026-11-26T08:58:53+07:00">26 Nov 2026, 08:58 (36 days ago)</time> &bull; ⏱️ 4 min read (872 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=OpenVDL: Making Validation Rules Readable and Traceable%20https://slametalbarkah.github.io/highvolume/artikel/openvdl-making-validation-rules-readable-and-traceable-9180.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=OpenVDL: Making Validation Rules Readable and Traceable&url=https://slametalbarkah.github.io/highvolume/artikel/openvdl-making-validation-rules-readable-and-traceable-9180.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Contributed by Simone Desantis, CTO at Openapi, and Francesco Bianco.</li><li style='margin-bottom:6px;'>The part of validation I keep coming back to is what happens after the check has been written.</li><li style='margin-bottom:6px;'>According to recent reports, in my work at Openapi SpA, dealing with data from different sources has made those questions feel very practical.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9180"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9180"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9180"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="OpenVDL: Making Validation Rules Readable and Traceable" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9180">Contributed by Simone Desantis, CTO at Openapi, and Francesco Bianco.</p>
+<p>The part of validation I keep coming back to is what happens after the check has been written. A rule looks straightforward inside one application. Once several services depend on their own versions of it, a small change raises larger questions: who else uses this assumption, and will they interpret it the same way?</p>
+<p>According to recent reports, in my work at Openapi SpA, dealing with data from different sources has made those questions feel very practical. I want to be able to follow a rule back to its definition and understand why it is there. That is the motivation behind OpenVDL, the Open Validation Description Language, a v0.1 draft open specification for representing validators as portable documents.</p>
+<p>Industry observers note that consider an IBAN moving from a form to a backend and then into a batch job. Imagine that each system gives a different answer. Before changing any code, I would want to put the three definitions side by side. Do they normalize the input the same way? Are they checking the same constraints? Which version of the format do they assume?</p>
+<p>OpenVDL starts from the idea that this definition deserves its own document. An engine would interpret it in the application’s language, while the rules would remain available for everyone to read and review.</p>
+<p>The project’s IBAN example is a useful place to begin. This excerpt describes the steps a reader would expect to discuss when reviewing the rule:.</p>
+<p>According to recent reports, I can follow the sequence without opening an implementation: remove whitespace, uppercase the letters, check the shape, apply Mod 97. I can also see what is missing. The example does not cover the required length and structure for each country. Making a rule readable gives another person a chance to notice those gaps and explain how to fill them.</p>
+<p>Industry observers note that the draft defines VALID for checks that pass, INVALID for a failed rule, and ERROR when evaluation cannot finish. I find that last distinction particularly useful. If an engine cannot resolve a required validator, the application needs to know that it has no answer. A rule ID in the diagnostic can help a maintainer find the part of the definition that needs attention.</p>
+<p>The next requirement is often small. Imagine that an internal service should accept only addresses at acme.com. I would like to keep that decision close to the service’s policy while retaining a reference to the shared email rules. This excerpt from the extension example reveals the proposed approach:.</p>
+<p id="sec-mid-9180">Reading it, I can tell where the base rules come from and where the local restriction begins. Later, someone changing that restriction would have a named, versioned document to review. They would still need to check the dependency, but they would have a clear place to start.</p>
+<p>A different requirement is choosing a validator by country. The VAT example declares the input fields and imports national definitions, then routes them here:.</p>
+<p>Sources indicate that the unsupported-country result is ERROR: there is no applicable definition to consult. These snippets describe the draft’s intended behavior. They are material for discussion, rather than evidence of a complete implementation running today.</p>
+<p>Industry observers note that the part I most want to develop is the record behind a rule. A registry changes its format. A numbering plan expands. Someone checks the source and updates the validator. Months later, another maintainer encounters the upcoming constraint and has to work out why it exists.</p>
+<p>OpenVDL proposes keeping relevant facts inside the document, including their source, impact, confidence, and effective date. The model is still taking shape. My hope is that someone opening a validator later can recover enough of the reasoning to make the next change with confidence.</p>
+<p>That also gives contributors a useful starting point. Knowing a particular identifier well, including its awkward exceptions, can be as valuable to this work as knowing how to build an engine.</p>
+<p>That idea has a history. LIVR already describes portable rules in JSON; JSON Schema offers constraints and composition. libphonenumber and python-stdnum show how much knowledge identifier validation requires. What interests me is bringing the checks and their supporting knowledge together in a shared, versioned format.</p>
+<p>Recent findings suggest that writing OpenVDL in an RFC-style format for the first time brought an unexpected mix of excitement and pride. It also made me pay closer attention to statements that felt obvious in conversation. Once written as a requirement, a sentence has to give another implementer enough information to act on it.</p>
+<p>Industry observers note that there is plenty left to clarify. Consistent results across languages need shared test vectors, precise semantics, and independent implementations. OpenVDL has not been submitted to the IETF and is not an IETF standard; we intend to submit an individual Internet-Draft after a first round of feedback.</p>
+<p id="sec-end-9180">Recent findings suggest that the repository contains the draft and examples. I would welcome a validator for a format you know, a test case that exposes an ambiguity, or an concern explaining where the model falls short. Those are the conversations I hope this draft starts: people bringing their own experience to a rule we can read together.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="2027-im-in-this-race-to-win-makinde-rules-out-withdrawal-from-pre-8585.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">2027: ‘I’m In This Race To Win’, Makinde Rules Out Withdrawal From Presidential Race</a></li><li><a href="mandarin-first-in-xinjiang-what-chinas-new-rules-mean-for-uighur--7528.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Mandarin-first in Xinjiang: What China’s new rules mean for Uighur language</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.linux.com/news/openvdl-making-validation-rules-readable-and-traceable/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-the-next-generation-of-bionic-hands-is-hereand-they-c-8833.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8833. Tech Report: The next generation of bionic hands is her</a></div>
+        <div><a href="exploring-distributed-prometheusrs-horizontally-scalable-metrics--9217.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9217. Exploring Distributed Prometheus.rs: Horizontally Scala &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-czech-measures-meet-eu-state-aid-rules-european-com-9383.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9383. Industry News: Czech measures meet EU state aid rules, European Commission concludes
+        </a>
+        
+        <a href="mongodb-atlas-extends-data-validation-to-customer-managed-keys-9281.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9281. MongoDB Atlas Extends Data Validation to Customer-Managed Keys
+        </a>
+        
+        <a href="aws-is-making-a-higher-standard-of-security-possible-8999.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8999. AWS is making a higher standard of security possible
+        </a>
+        
+        <a href="making-data-security-an-advantage-in-the-ai-era-8832.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8832. Making data security an advantage in the AI era
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

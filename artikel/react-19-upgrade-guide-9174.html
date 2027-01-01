@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React 19 Upgrade Guide</title>
+    <meta name="description" content="The improvements added to React 19 require some breaking changes, but we’ve worked to make the upgrade as smooth as possible, and we don’t expect the chang">
+    <meta name="keywords" content="react, upgrade, guide">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/react-19-upgrade-guide-9174.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="React 19 Upgrade Guide">
+    <meta property="og:description" content="The improvements added to React 19 require some breaking changes, but we’ve worked to make the upgrade as smooth as possible, and we don’t expect the chang">
+    <meta property="og:image" content="https://react.dev/images/og/blog-2024-04-25-react-19-upgrade-guide.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/react-19-upgrade-guide-9174.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:46:24+07:00">
+    <meta name="pubdate" content="2024-04-25T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "React 19 Upgrade Guide", "image": ["https://react.dev/images/og/blog-2024-04-25-react-19-upgrade-guide.png"], "datePublished": "2024-04-25T07:00:00+07:00", "dateModified": "2027-01-01T21:46:24+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/react-19-upgrade-guide-9174.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "React 19 Upgrade Guide", "item": "https://slametalbarkah.github.io/highvolume/artikel/react-19-upgrade-guide-9174.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding React 19 Upgrade Guide?", "acceptedAnswer": {"@type": "Answer", "text": "The improvements added to React 19 require some breaking changes, but we’ve worked to make the upgrade as smooth as possible, and we don’t expect the changes to impact most apps."}}, {"@type": "Question", "name": "What are the key details about React 19 Upgrade Guide?", "acceptedAnswer": {"@type": "Answer", "text": "To help make the upgrade to React 19 easier, we’ve published a react@18.3 release that is identical to 18.2 but adds warnings for deprecated APIs and other changes that are needed for React 19."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2024-04-25T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:46:24+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="React 19 Upgrade Guide">
+    <meta name="twitter:description" content="The improvements added to React 19 require some breaking changes, but we’ve worked to make the upgrade as smooth as possible, and we don’t expect the chang">
+    <meta name="twitter:image" content="https://react.dev/images/og/blog-2024-04-25-react-19-upgrade-guide.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>React 19 Upgrade Guide</h1>
+        <div class="meta-line">🌐 Source: <strong>React</strong> &bull; 📅 <time datetime="2024-04-25T07:00:00+07:00">25 Apr 2024, 07:00 (981 days ago)</time> &bull; ⏱️ 11 min read (2190 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=React 19 Upgrade Guide%20https://slametalbarkah.github.io/highvolume/artikel/react-19-upgrade-guide-9174.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=React 19 Upgrade Guide&url=https://slametalbarkah.github.io/highvolume/artikel/react-19-upgrade-guide-9174.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>The improvements added to React 19 require some breaking changes, but we’ve worked to make the upgrade as smooth as possible, and we don’t expect the changes to impact most apps.</li><li style='margin-bottom:6px;'>To help make the upgrade to React 19 easier, we’ve published a react@18.3 release that is identical to 18.2 but adds warnings for deprecated APIs and other changes that are needed for React 19.</li><li style='margin-bottom:6px;'>We recommend upgrading to React 18.3 first to help identify any issues before upgrading to React 19.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9174"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9174"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9174"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="React 19 Upgrade Guide" loading="lazy" src="https://react.dev/images/og/blog-2024-04-25-react-19-upgrade-guide.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9174">The improvements added to React 19 require some breaking changes, but we’ve worked to make the upgrade as smooth as possible, and we don’t expect the changes to impact most apps.</p>
+<p>To help make the upgrade to React 19 easier, we’ve published a react@18.3 release that is identical to 18.2 but adds warnings for deprecated APIs and other changes that are needed for React 19.</p>
+<p>We recommend upgrading to React 18.3 first to help identify any issues before upgrading to React 19.</p>
+<p>For a list of changes in 18.3 see the Release Notes.</p>
+<p>In this post, we will guide you through the steps for upgrading to React 19:.</p>
+<p>In a recent development, if you’d like to help us test React 19, follow the steps in this upgrade guide and report any problems you encounter. For a list of fresh features added to React 19, see the React 19 release post.</p>
+<p>We introduced a new JSX transform in 2020 to improve bundle size and use JSX without importing React. In React 19, we’re adding additional improvements like using ref as a prop and JSX speed improvements that require the new transform.</p>
+<p>If the fresh transform is not enabled, you will see this warning:.</p>
+<p>We expect most apps will not be affected since the transform is enabled in most environments already. For manual instructions on how to upgrade, please see the announcement post.</p>
+<p>To install the latest version of React and React DOM:.</p>
+<p>If you’re using TypeScript, you also need to update the types.</p>
+<p>We’re also including a codemod for the most common replacements. See TypeScript changes below.</p>
+<p>To help with the upgrade, we’ve worked with the team at codemod.com to publish codemods that will automatically revision your code to many of the fresh APIs and patterns in React 19.</p>
+<p>All codemods are available in the react-codemod repo and the Codemod team have joined in helping maintain the codemods. To run these codemods, we recommend using the codemod command instead of the react-codemod because it runs faster, handles more complex code migrations, and provides better support for TypeScript.</p>
+<p>Run all codemods listed in this guide with the React 19 codemod recipe:.</p>
+<p>This will run the following codemods from react-codemod:.</p>
+<p>Industry observers note that this does not include the TypeScript changes. See TypeScript changes below.</p>
+<p>Changes that include a codemod include the command below.</p>
+<p>For a list of all available codemods, see the react-codemod repo.</p>
+<p>In previous versions of React, errors thrown during render were caught and rethrown. In DEV, we would also log to console.error, resulting in duplicate error logs.</p>
+<p>In React 19, we’ve improved how errors are handled to reduce duplication by not re-throwing:.</p>
+<p>Recent findings suggest that this change should not impact most apps, but if your production error reporting relies on errors being re-thrown, you may need to revision your error handling. To support this, we’ve added newly introduced methods to createRoot and hydrateRoot for custom error handling:.</p>
+<p>For more info, see the docs for createRoot and hydrateRoot.</p>
+<p>PropTypes were deprecated in April 2017 (v15.5.0).</p>
+<p>In React 19, we’re removing the propType checks from the React package, and using them will be silently ignored. If you’re using propTypes, we recommend migrating to TypeScript or another type-checking solution.</p>
+<p>In a recent development, we’re also removing defaultProps from function components in place of ES6 default parameters. Class components will continue to support defaultProps since there is no ES6 alternative.</p>
+<p>Codemod propTypes to TypeScript with:.</p>
+<p>Legacy Context was deprecated in October 2018 (v16.6.0).</p>
+<p>According to recent reports, legacy Context was only available in class components using the APIs contextTypes and getChildContext, and was replaced with contextType due to subtle bugs that were easy to miss. In React 19, we’re removing Legacy Context to make React slightly smaller and faster.</p>
+<p>If you’re still using Legacy Context in class components, you’ll need to migrate to the new contextType API:.</p>
+<p>String refs were deprecated in March, 2018 (v16.3.0).</p>
+<p>Industry observers note that class components supported string refs before being replaced by ref callbacks due to multiple downsides. In React 19, we’re removing string refs to make React simpler and easier to understand.</p>
+<p>If you’re still using string refs in class components, you’ll need to migrate to ref callbacks:.</p>
+<p>Codemod string refs with ref callbacks:.</p>
+<p>Module pattern factories were deprecated in August 2019 (v16.9.0).</p>
+<p>This pattern was rarely used and supporting it causes React to be slightly larger and slower than necessary. In React 19, we’re removing support for module pattern factories, and you’ll need to migrate to regular functions:.</p>
+<p>createFactory was deprecated in February 2020 (v16.13.0).</p>
+<p>Using createFactory was common before broad support for JSX, but it’s rarely used today and can be replaced with JSX. In React 19, we’re removing createFactory and you’ll need to migrate to JSX:.</p>
+<p>In React 18, we updated react-test-renderer/shallow to re-export react-shallow-renderer. In React 19, we’re removing react-test-render/shallow to prefer installing the package directly:.</p>
+<p>Shallow rendering depends on React internals and can block you from future upgrades. We recommend migrating your tests to @testing-library/react or @testing-library/react-native.</p>
+<p>We’ve moved act from react-dom/test-utils to the react package:.</p>
+<p>To fix this warning, you can import act from react:.</p>
+<p>All other test-utils functions have been removed. These utilities were uncommon, and made it too easy to depend on low level implementation details of your components and React. In React 19, these functions will error when called and their exports will be removed in a future version.</p>
+<p>See the warning page for alternatives.</p>
+<p>Codemod ReactDOMTestUtils.act to React.act:.</p>
+<p>ReactDOM.render was deprecated in March 2022 (v18.0.0). In React 19, we’re removing ReactDOM.render and you’ll need to migrate to using ReactDOM.createRoot:.</p>
+<p>Codemod ReactDOM.render to ReactDOMClient.createRoot:.</p>
+<p>ReactDOM.hydrate was deprecated in March 2022 (v18.0.0). In React 19, we’re removing ReactDOM.hydrate you’ll need to migrate to using ReactDOM.hydrateRoot,.</p>
+<p>Codemod ReactDOM.hydrate to ReactDOMClient.hydrateRoot:.</p>
+<p>ReactDOM.unmountComponentAtNode was deprecated in March 2022 (v18.0.0). In React 19, you’ll need to migrate to using root.unmount().</p>
+<p>For more see root.unmount() for createRoot and hydrateRoot.</p>
+<p id="sec-mid-9174">Codemod unmountComponentAtNode to root.unmount:.</p>
+<p>ReactDOM.findDOMNode was deprecated in October 2018 (v16.6.0).</p>
+<p>It has been revealed that we’re removing findDOMNode because it was a legacy escape hatch that was slow to execute, fragile to refactoring, only returned the first child, and broke abstraction levels (see more here). You can replace ReactDOM.findDOMNode with DOM refs:.</p>
+<p>React 19 supports ref as a prop, so we’re deprecating the element.ref in place of element.props.ref.</p>
+<p>Accessing element.ref will warn:.</p>
+<p>We are deprecating react-test-renderer because it implements its own renderer environment that doesn’t match the environment people use, promotes testing implementation details, and relies on introspection of React’s internals.</p>
+<p>The test renderer was created before there were more viable testing strategies available like React Testing Library, and we now recommend using a modern testing library instead.</p>
+<p>In React 19, react-test-renderer logs a deprecation warning, and has switched to concurrent rendering. We recommend migrating your tests to @testing-library/react or @testing-library/react-native for a modern and well supported testing experience.</p>
+<p>React 19 includes several fixes and improvements to Strict Mode.</p>
+<p>When double rendering in Strict Mode in development, useMemo and useCallback will reuse the memoized results from the first render during the second render. Components that are already Strict Mode compatible should not notice a difference in behavior.</p>
+<p>Recent findings suggest that as with all Strict Mode behaviors, these features are designed to proactively surface bugs in your components during development so you can fix them before they are shipped to production. For example, during development, Strict Mode will double-invoke ref callback functions on initial mount, to simulate what happens when a mounted component is replaced by a Suspense fallback.</p>
+<p>In React 19, when a component suspends, React will immediately commit the fallback of the nearest Suspense boundary without waiting for the entire sibling tree to render. After the fallback commits, React schedules another render for the suspended siblings to “pre-warm” lazy requests in the rest of the tree:.</p>
+<p>Previously, when a component suspended, the suspended siblings were rendered and then the fallback was committed.</p>
+<p>In React 19, when a component suspends, the fallback is committed and then the suspended siblings are rendered.</p>
+<p>This change means Suspense fallbacks display faster, while still warming lazy requests in the suspended tree.</p>
+<p>UMD was widely used in the past as a convenient way to load React without a build step. Now, there are modern alternatives for loading modules as scripts in HTML documents. Starting with React 19, React will no longer produce UMD builds to reduce the complexity of its testing and release process.</p>
+<p>To load React 19 with a script tag, we recommend using an ESM-based CDN such as esm.sh.</p>
+<p>Industry observers note that this release includes changes to React internals that may impact libraries that ignore our pleas to not use internals like SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED. These changes are necessary to land improvements in React 19, and will not break libraries that follow our guidelines.</p>
+<p>Sources indicate that based on our Versioning Policy, these updates are not listed as breaking changes, and we are not including docs for how to upgrade them. The recommendation is to remove any code that depends on internals.</p>
+<p>To reflect the impact of using internals, we have renamed the SECRET_INTERNALS suffix to:.</p>
+<p>_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE.</p>
+<p>In the future we will more aggressively block accessing internals from React to discourage usage and ensure people are not blocked from upgrading.</p>
+<p>We’ve cleaned up the TypeScript types based on the removed APIs in React 19. Some of the removed have types been moved to more relevant packages, and others are no longer needed to describe React’s behavior.</p>
+<p>We’ve published types-react-codemod to migrate most type related breaking changes:.</p>
+<p>If you have a lot of unsound access to element.props, you can run this additional codemod:.</p>
+<p>Check out types-react-codemod for a list of supported replacements. If you feel a codemod is missing, it can be tracked in the list of missing React 19 codemods.</p>
+<p>This change is included in the react-19 codemod preset as no-implicit-ref-callback-return .</p>
+<p>According to recent reports, due to the introduction of ref cleanup functions, returning anything else from a ref callback will now be rejected by TypeScript. The fix is usually to stop using implicit returns:.</p>
+<p>The original code returned the instance of the HTMLDivElement and TypeScript wouldn’t know if this was supposed to be a cleanup function or not.</p>
+<p>This change is included in the react-19 codemod preset as refobject-defaults.</p>
+<p>Sources indicate that A long-time complaint of how TypeScript and React work has been useRef. We’ve changed the types so that useRef now requires an argument. This significantly simplifies its type signature. It’ll now behave more like createContext.</p>
+<p>According to recent reports, this now also means that all refs are mutable. You’ll no longer hit the matter where you can’t mutate a ref because you initialised it with null:.</p>
+<p>MutableRefObject is now deprecated in favor of a single RefObject type which useRef will always return:.</p>
+<p>It has been revealed that useRef still has a convenience overload for useRef(null) that automatically returns RefObject. To ease migration due to the required argument for useRef, a convenience overload for useRef(undefined) was added that automatically returns RefObject.</p>
+<p>Check out [RFC] Make all refs mutable for prior discussions about this change.</p>
+<p>This change is included in the react-element-default-any-props codemod.</p>
+<p>In a recent development, the props of React elements now default to unknown instead of any if the element is typed as ReactElement. This does not affect you if you pass a type argument to ReactElement:.</p>
+<p>But if you relied on the default, you now have to handle unknown:.</p>
+<p>It has been revealed that you should only need it if you have a lot of legacy code relying on unsound access of element props. Element introspection only exists as an escape hatch, and you should make it explicit that your props access is unsound via an explicit any.</p>
+<p>This change is included in the react-19 codemod preset as scoped-jsx.</p>
+<p>A long-time request is to remove the global JSX namespace from our types in favor of React.JSX. This helps prevent pollution of global types which prevents conflicts between different UI libraries that leverage JSX.</p>
+<p>You’ll now need to wrap module augmentation of the JSX namespace in `declare module ”…”:.</p>
+<p>The exact module specifier depends on the JSX runtime you specified in the compilerOptions of your tsconfig.json:.</p>
+<p>useReducer now has improved type inference thanks to @mfp22.</p>
+<p>However, this required a breaking change where useReducer doesn’t accept the full reducer type as a type parameter but instead either needs none (and rely on contextual typing) or needs both the state and action type.</p>
+<p>The new best practice is not to pass type arguments to useReducer.</p>
+<p>This may not work in edge cases where you can explicitly type the state and action, by passing in the Action in a tuple:.</p>
+<p>If you define the reducer inline, we encourage to annotate the function parameters instead:.</p>
+<p>This is also what you’d also have to do if you move the reducer outside of the useReducer call:.</p>
+<p>For a full list of changes, please see the Changelog.</p>
+<p id="sec-end-9174">Thanks to Andrew Clark, Eli White, Jack Pope, Jan Kassens, Josh Story, Matt Carroll, Noah Lemen, Sophie Alpert, and Sebastian Silbermann for reviewing and editing this post.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="transfer-news-live-man-utd-plan-revealed-arsenal-rival-chelsea-fo-8005.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Transfer news LIVE: Man Utd plan revealed, Arsenal rival Chelsea for Scott, Liverpool upgrade</a></li><li><a href="bg3s-romances-finally-get-a-fan-demanded-upgrade-after-3-years-7953.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">BG3&#x27;s Romances Finally Get a Fan-Demanded Upgrade After 3 Years</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://react.dev/blog/2024/04/25/react-19-upgrade-guide" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-react-conf-2024-recap-9173.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9173. Breaking: React Conf 2024 Recap</a></div>
+        <div><a href="our-commitment-to-opentelemetry-9286.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9286. Our commitment to OpenTelemetry &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-visible-planets-and-night-sky-guide-for-january-9296.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9296. Industry News: Visible planets and night sky guide for January
+        </a>
+        
+        <a href="why-your-backups-are-too-massive-a-practical-guide-to-content-def-9186.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9186. Why Your Backups Are Too Massive: A Practical Guide to Content-Defined Chunking
+        </a>
+        
+        <a href="react-labs-what-weve-been-working-on-february-2024-9175.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9175. React Labs: What We've Been Working On – February 2024
+        </a>
+        
+        <a href="breaking-react-conf-2024-recap-9173.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9173. Breaking: React Conf 2024 Recap
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

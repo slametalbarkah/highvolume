@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Labs: View Transitions, Activity, and more</title>
+    <meta name="description" content="In React Labs posts, we write about projects in active research and development. In this post, we’re sharing two fresh experimental features that are ready">
+    <meta name="keywords" content="react, labs, view, transitions, activity">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/react-labs-view-transitions-activity-and-more-9165.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="React Labs: View Transitions, Activity, and more">
+    <meta property="og:description" content="In React Labs posts, we write about projects in active research and development. In this post, we’re sharing two fresh experimental features that are ready">
+    <meta property="og:image" content="https://react.dev/images/og/blog-2025-04-23-react-labs-view-transitions-activity-and-more.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/react-labs-view-transitions-activity-and-more-9165.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:46:22+07:00">
+    <meta name="pubdate" content="2025-04-23T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "React Labs: View Transitions, Activity, and more", "image": ["https://react.dev/images/og/blog-2025-04-23-react-labs-view-transitions-activity-and-more.png"], "datePublished": "2025-04-23T07:00:00+07:00", "dateModified": "2027-01-01T21:46:22+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/react-labs-view-transitions-activity-and-more-9165.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "React Labs: View Transitions, Activity, and more", "item": "https://slametalbarkah.github.io/highvolume/artikel/react-labs-view-transitions-activity-and-more-9165.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding React Labs: View Transitions, Activity, and more?", "acceptedAnswer": {"@type": "Answer", "text": "In React Labs posts, we write about projects in active research and development. In this post, we’re sharing two fresh experimental features that are ready to try today, and updates on other areas we’re working on now."}}, {"@type": "Question", "name": "What are the key details about React Labs: View Transitions, Activity, and more?", "acceptedAnswer": {"@type": "Answer", "text": "Today, we’re excited to release documentation for two newly introduced experimental features that are ready for testing:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2025-04-23T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:46:22+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="React Labs: View Transitions, Activity, and more">
+    <meta name="twitter:description" content="In React Labs posts, we write about projects in active research and development. In this post, we’re sharing two fresh experimental features that are ready">
+    <meta name="twitter:image" content="https://react.dev/images/og/blog-2025-04-23-react-labs-view-transitions-activity-and-more.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>React Labs: View Transitions, Activity, and more</h1>
+        <div class="meta-line">🌐 Source: <strong>React</strong> &bull; 📅 <time datetime="2025-04-23T07:00:00+07:00">23 Apr 2025, 07:00 (618 days ago)</time> &bull; ⏱️ 17 min read (3335 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=React Labs: View Transitions, Activity, and more%20https://slametalbarkah.github.io/highvolume/artikel/react-labs-view-transitions-activity-and-more-9165.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=React Labs: View Transitions, Activity, and more&url=https://slametalbarkah.github.io/highvolume/artikel/react-labs-view-transitions-activity-and-more-9165.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In React Labs posts, we write about projects in active research and development.</li><li style='margin-bottom:6px;'>Today, we’re excited to release documentation for two newly introduced experimental features that are ready for testing:.</li><li style='margin-bottom:6px;'>We’re also sharing updates on fresh features presently in development:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9165"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9165"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9165"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="React Labs: View Transitions, Activity, and more" loading="lazy" src="https://react.dev/images/og/blog-2025-04-23-react-labs-view-transitions-activity-and-more.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9165">In React Labs posts, we write about projects in active research and development. In this post, we’re sharing two fresh experimental features that are ready to try today, and updates on other areas we’re working on now.</p>
+<p>Today, we’re excited to release documentation for two newly introduced experimental features that are ready for testing:.</p>
+<p>We’re also sharing updates on fresh features presently in development:.</p>
+<p>has shipped in react@19.2.</p>
+<p>and addTransitionType are now available in react@canary.</p>
+<p>View Transitions and Activity are now ready for testing in react@experimental. These features have been tested in production and are stable, but the final API may still change as we incorporate feedback.</p>
+<p>You can try them by upgrading React packages to the most recent experimental version:.</p>
+<p>Read on to learn how to use these features in your app, or check out the newly published docs:.</p>
+<p>Industry observers note that react View Transitions are a upcoming experimental feature that makes it easier to add animations to UI transitions in your app. Under-the-hood, these animations use the new startViewTransition API available in most modern browsers.</p>
+<p>To opt-in to animating an element, wrap it in the new  component:.</p>
+<p>This newly introduced component lets you declaratively define “what” to animate when an animation is activated.</p>
+<p>You can define “when” to animate by using one of these three triggers for a View Transition:.</p>
+<p>By default, these animations use the default CSS animations for View Transitions applied (typically a smooth cross-fade). You can use view transition pseudo-selectors to define “how” the animation runs. For example, you can use * to change the default animation for all transitions:.</p>
+<p>Sources indicate that when the DOM updates due to an animation trigger—like startTransition, useDeferredValue, or a Suspense fallback switching to content—React will use declarative heuristics to automatically determine which  components to activate for the animation. The browser will then run the animation that’s defined in CSS.</p>
+<p>If you’re familiar with the browser’s View Transition API and want to know how React supports it, check out How does  Work in the docs.</p>
+<p>In this post, let’s take a look at a few examples of how to use View Transitions.</p>
+<p>We’ll start with this app, which doesn’t animate any of the following interactions:.</p>
+<p>View Transitions are meant to be used for UI transitions such as navigation, expanding, opening, or re-ordering. They are not meant to replace all the animations in your app.</p>
+<p>Sources indicate that in our example app above, notice that there are already animations when you click the “like” button and in the Suspense fallback glimmer. These are good use cases for CSS animations because they are animating a specific element.</p>
+<p>Our app includes a Suspense-enabled router, with page transitions already marked as Transitions, which means navigations are performed with startTransition:.</p>
+<p>startTransition is a View Transition trigger, so we can add  to animate between pages:.</p>
+<p>When the url changes, the  and upcoming route are rendered. Since the  was updated inside of startTransition, the  is activated for an animation.</p>
+<p>Recent findings suggest that by default, View Transitions include the browser default cross-fade animation. Adding this to our example, we now have a cross-fade whenever we navigate between pages:.</p>
+<p>Since our router already updates the route using startTransition, this one line change to add  activates with the default cross-fade animation.</p>
+<p>If you’re curious how this works, see the docs for How does  work?</p>
+<p>In this example, we’re wrapping the root of the app in  for simplicity, but this means that all transitions in the app will be animated, which can lead to unexpected animations.</p>
+<p>To fix, we’re wrapping route children with "none" so each page can control its own animation:.</p>
+<p>In practice, navigations should be done via “enter” and “exit” props, or by using Transition Types.</p>
+<p>By default,  includes the default cross-fade from the browser.</p>
+<p>To customize animations, you can provide props to the  component to specify which animations to use, based on how the  activates.</p>
+<p>For example, we can slow down the default cross fade animation:.</p>
+<p>And define slow-fade in CSS using view transition classes:.</p>
+<p>See Styling View Transitions for a full guide on styling .</p>
+<p>When two pages include the same element, often you want to animate it from one page to the next.</p>
+<p>To do this you can add a unique name to the :.</p>
+<p>Now the video thumbnail animates between the two pages:.</p>
+<p>By default, React automatically generates a unique name for each element activated for a transition (see How does  work). When React sees a transition where a  with a name is removed and a newly introduced  with the same name is added, it will activate a shared element transition.</p>
+<p>For more info, see the docs for Animating a Shared Element.</p>
+<p>Sometimes, you may want elements to animate differently based on how it was triggered. For this use case, we’ve added a latest API called addTransitionType to specify the cause of a transition:.</p>
+<p>With transition types, you can provide custom animations via props to . Let’s add a shared element transition to the header for “6 Videos” and “Back”:.</p>
+<p>Sources indicate that here we pass a share prop to define how to animate based on the transition type. When the share transition activates from nav-forward, the view transition class slide-forward is applied. When it’s from nav-back, the slide-back animation is activated. Let’s define these animations in CSS:.</p>
+<p>Now we can animate the header along with thumbnail based on navigation type:.</p>
+<p>Suspense will also activate View Transitions.</p>
+<p>To animate the fallback to content, we can wrap Suspense with :.</p>
+<p>In a recent development, by adding this, the fallback will cross-fade into the content. Click a video and see the video info animate in:.</p>
+<p>We can also provide custom animations using an exit on the fallback, and enter on the content:.</p>
+<p>Here’s how we’ll define slide-down and slide-up with CSS:.</p>
+<p>Now, the Suspense content replaces the fallback with a sliding animation:.</p>
+<p>You can also use  to animate lists of items as they re-order, like in a searchable list of items:.</p>
+<p>To activate the ViewTransition, we can use useDeferredValue:.</p>
+<p>Now the items animate as you type in the search bar:.</p>
+<p>By adding a few  components and a few lines of CSS, we were able to add all the animations above into the final result.</p>
+<p>Sources indicate that we’re excited about View Transitions and think they will level up the apps you’re able to build. They’re ready to start trying today in the experimental channel of React releases.</p>
+<p>Let’s remove the slow fade, and take a look at the final result:.</p>
+<p>If you’re curious to know more about how they work, check out How Does  Work in the docs.</p>
+<p>For more background on how we built View Transitions, see: #31975, #32105, #32041, #32734, #32797 #31999, #32031, #32050, #32820, #32029, #32028, and #32038 by @sebmarkbage (thanks Seb!).</p>
+<p>is now available in React’s Canary channel.</p>
+<p>Learn more about React’s release channels here.</p>
+<p>In past updates, we shared that we were researching an API to allow components to be visually hidden and deprioritized, preserving UI state with reduced performance costs relative to unmounting or hiding with CSS.</p>
+<p>We’re now ready to share the API and how it works, so you can start testing it in experimental React versions.</p>
+<p id="sec-mid-9165">is a latest component to hide and show parts of the UI:.</p>
+<p>Recent findings suggest that when an Activity is visible it’s rendered as normal. When an Activity is hidden it is unmounted, but will save its state and continue to render at a lower priority than anything visible on screen.</p>
+<p>You can use Activity to save state for parts of the UI the user isn’t using, or pre-render parts that a user is likely to use next.</p>
+<p>Let’s look at some examples improving the View Transition examples above.</p>
+<p>Effects don’t mount when an Activity is hidden.</p>
+<p>Recent findings suggest that when an  is hidden, Effects are unmounted. Conceptually, the component is unmounted, but React saves the state for later.</p>
+<p>Recent findings suggest that in practice, this works as expected if you have followed the You Might Not Need an Effect guide. To eagerly find problematic Effects, we recommend adding  which will eagerly perform Activity unmounts and mounts to catch any unexpected side effects.</p>
+<p>When a user navigates away from a page, it’s common to stop rendering the old page:.</p>
+<p>Industry observers note that however, this means if the user goes back to the old page, all of the previous state is lost. For example, if the  page has an  field, when the user leaves the page the  is unmounted, and all of the text they had typed is lost.</p>
+<p>Activity allows you to keep the state around as the user changes pages, so when they come back they can resume where they left off. This is done by wrapping part of the tree in  and toggling the mode:.</p>
+<p>In a recent development, with this change, we can improve on our View Transitions example above. Before, when you searched for a video, selected one, and returned, your search filter was lost. With Activity, your search filter is restored and you can pick up where you left off.</p>
+<p>Try searching for a video, selecting it, and clicking “back”:.</p>
+<p>It has been revealed that sometimes, you may want to prepare the next part of the UI a user is likely to use ahead of time, so it’s ready by the time they are ready to use it. This is especially useful if the next route needs to suspend on data it needs to render, because you can help ensure the data is already fetched before the user navigates.</p>
+<p>Recent findings suggest that for example, our app currently needs to suspend to load the data for each video when you select one. We can improve this by rendering all of the pages in a hidden  until the user navigates:.</p>
+<p>Industry observers note that with this revision, if the content on the next page has time to pre-render, it will animate in without the Suspense fallback. Click a video, and notice that the video title and description on the Details page render immediately, without a fallback:.</p>
+<p>When using Activity on a page that uses server-side rendering (SSR), there are additional optimizations.</p>
+<p>If part of the page is rendered with mode="hidden", then it will not be included in the SSR response. Instead, React will schedule a client render for the content inside Activity while the rest of the page hydrates, prioritizing the visible content on screen.</p>
+<p>Recent findings suggest that for parts of the UI rendered with mode="visible", React will de-prioritize hydration of content within Activity, similar to how Suspense content is hydrated at a lower priority. If the user interacts with the page, we’ll prioritize hydration within the boundary if needed.</p>
+<p>These are advanced use cases, but they show the additional benefits considered with Activity.</p>
+<p>In the future, we may add more modes to Activity.</p>
+<p>According to recent reports, for example, a common use case is rendering a modal, where the previous “inactive” page is visible behind the “active” modal view. The “hidden” mode does not work for this use case because it’s not visible and not included in SSR.</p>
+<p>Instead, we’re considering a new mode that would keep the content visible—and included in SSR—but keep it unmounted and de-prioritize updates. This mode may also need to “pause” DOM updates, since it can be distracting to see backgrounded content updating while a modal is open.</p>
+<p>According to recent reports, another mode we’re considering for Activity is the ability to automatically destroy state for hidden Activities if there is too much memory being used. Since the component is already unmounted, it may be preferable to destroy state for the least recently used hidden parts of the app rather than consume too many resources.</p>
+<p>It has been revealed that these are areas we’re still exploring, and we’ll share more as we make progress. For more information on what Activity includes today, check out the docs.</p>
+<p>We’re also developing features to help solve the common problems below.</p>
+<p>As we iterate on possible solutions, you may see some potential APIs we’re testing being shared based on the PRs we are landing. Please keep in mind that as we try different ideas, we often change or remove different solutions after trying them out.</p>
+<p>It has been revealed that when the solutions we’re working on are shared too early, it can create churn and confusion in the community. To balance being transparent and limiting confusion, we’re sharing the problems we’re currently developing solutions for, without sharing a particular solution we have in mind.</p>
+<p>As these features progress, we’ll announce them on the blog with docs included so you can try them out.</p>
+<p>We’re working on a latest set of custom tracks to performance profilers using browser APIs that allow adding custom tracks to provide more information about the performance of your React app.</p>
+<p>This feature is still in progress, so we’re not ready to publish docs to fully release it as an experimental feature yet. You can get a sneak preview when using an experimental version of React, which will automatically add the performance tracks to profiles:.</p>
+<p>Industry observers note that there are a few known issues we proposal to address such as performance, and the scheduler track not always “connecting” work across Suspended trees, so it’s not quite ready to try. We’re also still collecting feedback from early adopters to improve the design and usability of the tracks.</p>
+<p>Once we solve those issues, we’ll publish experimental docs and share that it’s ready to try.</p>
+<p>When we released hooks, we had three motivations:.</p>
+<p>Recent findings suggest that since their release, hooks have been successful at sharing code between components. Hooks are now the favored way to share logic between components, and there are less use cases for render props and higher order components. Hooks have also been successful at supporting features like Fast Refresh that were not possible with class components.</p>
+<p>According to recent reports, unfortunately, some hooks are still hard to think in terms of function instead of lifecycles. Effects specifically are still hard to understand and are the most common pain point we hear from developers. Last year, we spent a significant amount of time researching how Effects were used, and how those use cases could be simplified and easier to understand.</p>
+<p>We found that often, the confusion is from using an Effect when you don’t need to. The You Might Not Need an Effect guide covers many cases for when Effects are not the right solution. However, even when an Effect is the right fit for a problem, Effects can still be harder to understand than class component lifecycles.</p>
+<p>We believe one of the reasons for confusion is that developers tend to think of Effects from the component’s perspective (like a lifecycle), instead of the Effects point of view (what the Effect does).</p>
+<p>Let’s look at an example from the docs:.</p>
+<p>Sources indicate that many people would read this code as “on mount, connect to the roomId. whenever roomId changes, disconnect to the old room and re-create the connection”. However, this is thinking from the component’s lifecycle perspective, which means you will need to think of every component lifecycle state to write the Effect correctly. This can be difficult, so it’s understandable that Effects seem harder than class lifecycles when using the component perspective.</p>
+<p>Instead, it’s better to think from the Effect’s perspective. The Effect doesn’t know about the component lifecycles. It only describes how to start synchronization and how to stop it. When consumers think of Effects in this way, their Effects tend to be easier to write, and more resilient to being started and stopped as many times as is needed.</p>
+<p>In a recent development, we spent some time researching why Effects are thought of from the component perspective, and we think one of the reasons is the dependency array. Since you have to write it, it’s right there and in your face reminding you of what you’re “reacting” to and baiting you into the mental model of ‘do this when these values change’.</p>
+<p>When we released hooks, we knew we could make them easier to use with ahead-of-time compilation. With the React Compiler, you’re now able to avoid writing useCallback and useMemo yourself in most cases. For Effects, the compiler can insert the dependencies for you:.</p>
+<p>Sources indicate that with this code, the React Compiler can infer the dependencies for you and insert them automatically so you don’t need to see or write them. With features like the IDE extension and useEffectEvent, we can provide a CodeLens to show you what the Compiler inserted for times you need to debug, or to optimize by removing a dependency. This helps reinforce the correct mental model for writing Effects, which can run at any time to synchronize your component or hook’s state with something else.</p>
+<p>Our hope is that automatically inserting dependencies is not only easier to write, but that it also makes them easier to understand by forcing you to think in terms of what the Effect does, and not in component lifecycles.</p>
+<p>Later in 2025 we shared the first stable release of React Compiler, and we’re continuing to invest in shipping more improvements.</p>
+<p>We’ve also begun exploring ways to use the React Compiler to provide information that can improve understanding and debugging your code. One idea we’ve started exploring is a latest experimental LSP-based React IDE extension powered by React Compiler, similar to the extension used in Lauren Tan’s React Conf talk.</p>
+<p>Our idea is that we can use the compiler’s static analysis to provide more information, suggestions, and optimization opportunities directly in your IDE. For example, we can provide diagnostics for code breaking the Rules of React, hovers to show if components and hooks were optimized by the compiler, or a CodeLens to see automatically inserted Effect dependencies.</p>
+<p>The IDE extension is still an early exploration, but we’ll share our progress in future updates.</p>
+<p>Many DOM APIs like those for event management, positioning, and focus are difficult to compose when writing with React. This often leads developers to reach for Effects, managing multiple Refs, by using APIs like findDOMNode (removed in React 19).</p>
+<p>We are exploring adding refs to Fragments that would point to a group of DOM elements, rather than just a single element. Our hope is that this will simplify managing multiple children and make it easier to write composable React code when calling DOM APIs.</p>
+<p>Recent findings suggest that fragment refs are still being researched. We’ll share more when we’re closer to having the final API finished.</p>
+<p>We’re also researching ways to enhance View Transitions to support gesture animations such as swiping to open a menu, or scroll through a photo carousel.</p>
+<p>Gestures present new challenges for a few reasons:.</p>
+<p>We believe we’ve found an approach that works well and may introduce a latest API for triggering gesture transitions. For now, we’re focused on shipping , and will revisit gestures afterward.</p>
+<p>When we released React 18 with concurrent rendering, we also released useSyncExternalStore so external store libraries that did not use React state or context could support concurrent rendering by forcing a synchronous render when the store is updated.</p>
+<p>Using useSyncExternalStore comes at a cost though, since it forces a bail out from concurrent features like transitions, and forces existing content to show Suspense fallbacks.</p>
+<p>Now that React 19 has shipped, we’re revisiting this problem space to create a primitive to fully support concurrent external stores with the use API:.</p>
+<p>Our goal is to allow external state to be read during render without tearing, and to work seamlessly with all of the concurrent features React offers.</p>
+<p>This research is still early. We’ll share more, and what the upcoming APIs will look like, when we’re further along.</p>
+<p id="sec-end-9165">Thanks to Aurora Scharff, Dan Abramov, Eli White, Lauren Tan, Luna Wei, Matt Carroll, Jack Pope, Jason Bonta, Jordan Brown, Jordan Eldredge, Mofei Zhang, Sebastien Lorber, Sebastian Markbåge, and Tim Yung for reviewing this post.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="react-labs-what-weve-been-working-on-february-2024-9175.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">React Labs: What We&#x27;ve Been Working On – February 2024</a></li><li><a href="tech-report-its-bombs-not-thunder-cubans-at-home-and-abroad-react-4205.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: &#x27;It&#x27;s bombs, not thunder&#x27;: Cubans at home and abroad react to US attack</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://react.dev/blog/2025/04/23/react-labs-view-transitions-activity-and-more" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="top-home-depot-promo-codes-30-off-in-january-2027-7848.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7848. Top Home Depot Promo Codes: 30% Off in January 2027</a></div>
+        <div><a href="industry-news-improving-firefox-stability-in-the-enterprise-by-re-9134.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9134. Industry News: Improving Firefox Stability in the Enter &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="react-labs-what-weve-been-working-on-february-2024-9175.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9175. React Labs: What We've Been Working On – February 2024
+        </a>
+        
+        <a href="latest-update-from-ai-agents-to-fishing-dashboards-the-latest-sto-9263.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9263. Latest Update: From AI agents to fishing dashboards: The latest stories from Unprompted, the Grafana Labs engineering blog
+        </a>
+        
+        <a href="agento11y-open-source-safety-and-observability-for-local-coding-a-9257.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9257. agento11y: open source safety and observability for local coding agents, by Grafana Labs
+        </a>
+        
+        <a href="sterling-labs-gives-anyone-a-hedge-funds-toolkit-with-clickhouse--9245.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9245. Sterling Labs gives anyone a hedge fund’s toolkit with ClickHouse Cloud and Managed Postgres
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

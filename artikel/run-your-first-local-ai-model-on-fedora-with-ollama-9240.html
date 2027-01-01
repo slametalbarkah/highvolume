@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Run your first local AI model on Fedora with Ollama</title>
+    <meta name="description" content="Sources indicate that you can run an AI chat model on your own Fedora laptop. Once the model is downloaded, Ollama generates responses on your computer wit">
+    <meta name="keywords" content="first, local, model, fedora, ollama">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/run-your-first-local-ai-model-on-fedora-with-ollama-9240.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Run your first local AI model on Fedora with Ollama">
+    <meta property="og:description" content="Sources indicate that you can run an AI chat model on your own Fedora laptop. Once the model is downloaded, Ollama generates responses on your computer wit">
+    <meta property="og:image" content="https://fedoramagazine.org/wp-content/uploads/2026/11/Feature-Image-e1795734468772.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/run-your-first-local-ai-model-on-fedora-with-ollama-9240.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:50+07:00">
+    <meta name="pubdate" content="2026-11-30T15:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Run your first local AI model on Fedora with Ollama", "image": ["https://fedoramagazine.org/wp-content/uploads/2026/11/Feature-Image-e1795734468772.png"], "datePublished": "2026-11-30T15:00:00+07:00", "dateModified": "2027-01-01T21:47:50+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/run-your-first-local-ai-model-on-fedora-with-ollama-9240.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/highvolume/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Run your first local AI model on Fedora with Ollama", "item": "https://slametalbarkah.github.io/highvolume/artikel/run-your-first-local-ai-model-on-fedora-with-ollama-9240.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Run your first local AI model on Fedora with Ollama?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that you can run an AI chat model on your own Fedora laptop. Once the model is downloaded, Ollama generates responses on your computer without sending your prompts to a cloud model service. This article highlights you how, using a tool called Ollama."}}, {"@type": "Question", "name": "What are the key details about Run your first local AI model on Fedora with Ollama?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that A local model is an AI model whose files you download once and run on your own computer. A prompt is the text you type to ask it something. Ollama is the program that downloads models, runs them and gives you a simple way to talk to them from the terminal."}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-11-30T15:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:50+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Run your first local AI model on Fedora with Ollama">
+    <meta name="twitter:description" content="Sources indicate that you can run an AI chat model on your own Fedora laptop. Once the model is downloaded, Ollama generates responses on your computer wit">
+    <meta name="twitter:image" content="https://fedoramagazine.org/wp-content/uploads/2026/11/Feature-Image-e1795734468772.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Run your first local AI model on Fedora with Ollama</h1>
+        <div class="meta-line">🌐 Source: <strong>Fedoramagazine</strong> &bull; 📅 <time datetime="2026-11-30T15:00:00+07:00">30 Nov 2026, 15:00 (32 days ago)</time> &bull; ⏱️ 14 min read (2730 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Run your first local AI model on Fedora with Ollama%20https://slametalbarkah.github.io/highvolume/artikel/run-your-first-local-ai-model-on-fedora-with-ollama-9240.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Run your first local AI model on Fedora with Ollama&url=https://slametalbarkah.github.io/highvolume/artikel/run-your-first-local-ai-model-on-fedora-with-ollama-9240.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that you can run an AI chat model on your own Fedora laptop.</li><li style='margin-bottom:6px;'>Recent findings suggest that A local model is an AI model whose files you download once and run on your own computer.</li><li style='margin-bottom:6px;'>Sources indicate that by the end of this article you will have installed Ollama, run a model, checked that its answer is correct, and checked whether it runs on your CPU or your graphics chip.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9240"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9240"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9240"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Run your first local AI model on Fedora with Ollama" loading="lazy" src="https://fedoramagazine.org/wp-content/uploads/2026/11/Feature-Image-e1795734468772.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9240">Sources indicate that you can run an AI chat model on your own Fedora laptop. Once the model is downloaded, Ollama generates responses on your computer without sending your prompts to a cloud model service. This article highlights you how, using a tool called Ollama.</p>
+<p>Recent findings suggest that A local model is an AI model whose files you download once and run on your own computer. A prompt is the text you type to ask it something. Ollama is the program that downloads models, runs them and gives you a simple way to talk to them from the terminal.</p>
+<p>Sources indicate that by the end of this article you will have installed Ollama, run a model, checked that its answer is correct, and checked whether it runs on your CPU or your graphics chip. You do not need any AI experience. You only need to be comfortable copying commands into a terminal.</p>
+<p>Industry observers note that you need a Fedora laptop or desktop with free disk space: 4.7 GB for deepseek-r1:7b and 5.2 GB for qwen3:8b, plus room for Ollama itself and enough RAM to hold a model. In our tests, ollama ps demonstrated 5.9 GB for Qwen3 8B at a 4096-token context and 6.5 GB at the 8192-token context we use in Step 4. The commands below were tested on this machine:.</p>
+<p>A dedicated GPU is not required. A model with 7 to 8 billion parameters runs on an ordinary laptop CPU, just more slowly than on a GPU.</p>
+<p>The steps also use curl, nano and jq. If any of them is missing, install them first (your favorite text editor can be used in place of nano, if desired):.</p>
+<p>The test laptop in KDE System Information:.</p>
+<p>Install the package from the Fedora repositories:.</p>
+<p>According to recent reports, on Fedora Linux 45, ollama is a small package that also installs ollama-base, ollama-rocm and ollama-vulkan. Vulkan is how Ollama reached the integrated GPU on our laptop, which matters in Step 3.</p>
+<p>The package installs a systemd service but does not start it. Enable and start it in one command:.</p>
+<p>Wait a few seconds, then check that the service is running:.</p>
+<p>You should see active (running) and a version number. If a command fails with "could not connect to ollama server" straight after a start or restart, wait five to ten seconds and try again; the server needs a moment to come up.</p>
+<p>We will use DeepSeek-R1 7B and ask a question with an answer you can check yourself. The first run downloads the model, so it takes a few minutes:.</p>
+<p>This model "thinks out loud" first: you will see its reasoning after a Thinking... line, then ...done thinking., then the answer. A working model ends with 102, because 17 × 6 = 102.</p>
+<p>If the answer is wrong or unrelated, check where the model is running in Step 3.</p>
+<p>To chat interactively instead, run ollama run deepseek-r1:7b with no prompt and type /bye to leave.</p>
+<p>While a model is loaded, ask Ollama where it is running:.</p>
+<p>Industry observers note that look at the PROCESSOR column. It indicates 100% CPU, 100% GPU or a mix.</p>
+<p>It has been revealed that on our test laptop it showed 100% GPU even though the machine has no dedicated graphics card. The Fedora package turns on the Intel integrated GPU (through Vulkan), and on this system the output from that path was nonsense. Forcing the CPU gave correct answers.</p>
+<p>If your answer was wrong and ollama ps shows GPU on an Intel integrated chip, hide the GPU from Ollama with a systemd drop-in:.</p>
+<p>In a recent development, this opens a text editor on a file called override.conf. Type these lines at the top, above the line that says "Edits below this comment will be discarded", then save and exit (in nano: Ctrl+O, Enter, Ctrl+X):.</p>
+<p>Restart the service, wait a few seconds, and repeat the test:.</p>
+<p>You should now get 102 and 100% CPU. Setting OLLAMA_VULKAN=0 alone did not help on our system, so use the line above.</p>
+<p>This looks like a problem between Ollama's Vulkan backend and this graphics driver, not a mistake on your side. If your hardware is different, your result may differ too.</p>
+<p>It has been revealed that A Modelfile lets you save your own settings under a new model name. This step is needed for Step 5, which uses the model you build here. It builds on qwen3:8b, which you pull below, so creating the tuned model adds no second download. This one starts from Qwen3 8B, sets inference to use 10 CPU threads (our CPU has 12 logical processors), and sets an 8192-token context (how much text the model can hold in mind at once).</p>
+<p>Create the Modelfile in the nano editor:.</p>
+<p>Paste the following text into ~/Modelfile.qwen3-8b-10t:.</p>
+<p>Save with Ctrl+O and Enter, then exit nano with Ctrl+X.</p>
+<p>Pull the base model, then build and run your version:.</p>
+<p>Industry observers note that the 10t in the name just means 10 threads. A larger context uses more RAM: on our laptop ollama ps indicated 6.5 GB for this model at 8192. Speed depends on your CPU. Actual CPU use varies, and the best thread count depends on your processor, so compare speed and how responsive your laptop feels before keeping this setting.</p>
+<p>Creating and starting a tuned model (this screenshot is from our Qwen3 14B test, so the model names differ from the commands above):.</p>
+<p>According to recent reports, KDE System Monitor during an earlier DeepSeek run. The load is spread unevenly across the 12 logical processors; setting 10 threads does not mean a fixed 85% load.</p>
+<p>So far the model only talks. An agent framework such as Pi lets it act: Pi gives the model tools for reading and writing files, runs them for the model, and indicates you the results. Install Pi from the Fedora repositories and check the version. We tested Pi 0.80.3:.</p>
+<p>According to recent reports, the newest pi-coding-agent package is right now available on Fedora Linux 45 (and Rawhide). On an older release, run dnf info pi-coding-agent first to see whether the package exists and which version you would get.</p>
+<p>The package is a 16 MiB download and takes about 100 MiB on disk. The first time Pi starts, it downloads two small helper tools, fd and ripgrep.</p>
+<p>When you run the test below, expect long output: in our test, Pi 0.80.3 printed the model's reasoning before each action.</p>
+<p>In a recent development, pi needs to know where Ollama is. If you have never used Pi, create its model configuration file. If you already have a models.json, do not replace it: add the ollama entry under your existing providers instead.</p>
+<p>Paste the following, then save and exit:.</p>
+<p>The id shown above must match the model you built in Step 4. The apiKey is only a placeholder, because Ollama running on your own machine does not check it. Check that the file is valid JSON:.</p>
+<p>The model must support tool calls. Qwen3 does. Our installed deepseek-r1:7b returned a "does not support tools" error in Pi, so we used Qwen3 8B for the file-tool test.</p>
+<p>Start Pi in an empty folder with the model you built in Step 4:.</p>
+<p>Then give it a small task with clearly separated steps:.</p>
+<p id="sec-mid-9240">Pi wrote the file, read it back, and answered that it has exactly 3 lines. Exit Pi with /quit, or with Ctrl+D when the prompt is empty, then check the file from your normal shell:.</p>
+<p>An earlier Pi session with a differently worded prompt: Pi writes the file, reads it, and the final answer is 3.</p>
+<p>One caution from our testing: our first attempt asked for both steps in one sentence, and Pi's read failed with "no such file" even though the file existed afterward. Spelling out the order, as above, worked. Small local models can trip on ordering, so keep tasks small and check the result.</p>
+<p>A local model can only read as much text as its context window holds, and a laptop CPU is slow on long inputs. In an earlier test we gave Qwen3 8B, with an 8K context, a full Fedora AI/ML SIG meeting log of about 86 KB. It timed out.</p>
+<p>When we trimmed the same log to a short summary, Pi loaded the meeting-secretary skill, read the file and extracted the team, themes, links and action items. (That test was run on Fedora Linux 44.).</p>
+<p>The lesson: for long documents, cut the input down first, for example by removing HTML and keeping only the parts you need, and ask for one small thing at a time.</p>
+<p>You now have a local model running on Fedora, a way to check that its answers are right, and a way to see whether it uses your CPU or GPU. If the output looks like nonsense, check ollama ps before blaming the model.</p>
+<p>Next, try the Fedora AI/ML SIG Agent Skills. They are a shared collection of ready-made instructions for AI tools, kept in the SIG’s skills-library repository. Each skill is a folder with a SKILL.md file that explains what it does and how to use it. Start with small, read-only inputs, as in the meeting-log example above.</p>
+<p>Industry observers note that please tell the SIG what works and what does not on your hardware. Post your results on Fedora Discussion with the ai-ml-sig tag, or chat with the SIG on Matrix in #ai-ml:fedoraproject.org. If a skill itself has a bug, open an concern in the skills-library repository. Test results from different laptops help everyone.</p>
+<p>Good luck with your installation, and enjoy running AI on your own Fedora machine.</p>
+<p>Industry observers note that this article was drafted with help from Claude (Anthropic), and the testing steps were guided by ChatGPT (OpenAI). The author ran and verified every step.</p>
+<p>Recent findings suggest that hamza Tauqeer is an MSc Computer Science student at Blekinge Institute of Technology in Sweden. He works in SEO and web development and recently joined the Fedora AI/ML SIG, where he tests local AI tools on Fedora Linux.</p>
+<p>When going through this guide I keep running into an error when attempting to run a model:.</p>
+<p>Did anyone encounter problems like this? I’m running Fedora 45 KDE with a Nvidia GPU.</p>
+<p>I believe the version in the distribution is quite old and doesn’t support many models; it’s better to do it this way:.</p>
+<p>To work with a GPU, the nvidia-cuda package must be installed.</p>
+<p>Or maybe there are some dependencies missing…? Ollama client version (when installed from dnf) is 40.18 atm, so it doesn’t seem to be that old.</p>
+<p>Anyway - the method you’ve suggested works out of the box, thank you very much!</p>
+<p>Yes, I had a similar problem a month or so back, ollama is moving super fast and the rpm package version was like two months old and that was too old to run a couple of the models I wanted to run.</p>
+<p>It has been revealed that that said, I’m a recent project maya convert because it does a much better job (this week who knows about tomorrow.. lol) of dynamically allocating the MOE sections to vram/ram/disk allowing much larger models to run at pretty reasonable speeds. Plus it has a number of nice quality of life features around system monitoring, dynamic refusal abliteration, etc.</p>
+<p>I’m sorry, but the maya project is only available as source code, and it’s not entirely clear where to get the cuda toolkit for Fedora 45.</p>
+<p>It has been revealed that that manual seems to me a good start for beginners. But if you ask me, there are some things missing, which I think are important enough to be worth at least a side mention. For example, there are some settings I had noticed are useful when running models at high contexts that I wish I had discovered earlier, like cache quantization and the ‘num_batch’ parameter.</p>
+<p>Last time I checked in Ollama the default quantization of the cache was ‘f16’; which is far from ideal when you are short on RAM and dealing with lengthy contexts. At ‘q8_0’ the cache takes up half as much space as ‘f16’ at cost of but a negligible quality loss; at ‘q4_0’ the cache takes up a quarter as much space as ‘f16’, though the quality loss is of course larger. So, in that situation (short on RAM and dealing with lengthy contexts), you are better off setting ‘OLLAMA_KV_CACHE_TYPE=q8_0’ or even ‘q4_0’ than leaving it at ‘f16’.</p>
+<p>According to recent reports, another problem I encountered and had to punt in effort to find a solution was models crashing when run from the iGPU and having to work with big contexts; then Ollama kept on throwing ‘DeviceLostErrors’. This I found could be solved by setting ‘PARAMETER num_batch’ to a quarter of its default value in the model file.</p>
+<p>A guide for beginners does not have to go into detail in such subjects, I think. However, it seems to me a mention that cache quantization exists and may be useful to look for if you work with long context windows would have been handy.</p>
+<p>I think this kind of feedback is really useful.</p>
+<p>It’s hard to find the right amount of detail, enough to be useful, but not so much that it overwhelms a reader.</p>
+<p>I’ve started a few experimental guides to see if I can find the right shape for more guides.</p>
+<p>Workstation setup: build-a-local-llm-stack/local-llm-stack-tutorial.md at main · gordonmessmer/build-a-local-llm-stack · GitHub.</p>
+<p>Shared server setup: build-a-local-llm-stack/local-llm-team-server.md at main · gordonmessmer/build-a-local-llm-stack · GitHub.</p>
+<p>Glossary and comparisons: build-a-local-llm-stack/local-llm-stack-decision-guide.md at main · gordonmessmer/build-a-local-llm-stack · GitHub.</p>
+<p>We might also be able to get users set up faster with an interactive guide: Local LLM setup guides for Fedora.</p>
+<p>That one is developed in GitHub - gordonmessmer/local-llm-stack-interactive-guide · GitHub.</p>
+<p>If you’re interested in documentation, please offer feedback or open PRs.</p>
+<p>Recent findings suggest that but remember that these guides are machine-generated drafts. I’ve set them up to help us discuss how much detail is enough, and how to present the information. They haven’t been tested and might not be accurate right now.</p>
+<p>Industry observers note that I maintain ollama on Fedora. Let me try to address some of the questions so far.</p>
+<p>It has been revealed that here is another source of information. AI/ML Special Interest Group - Fedora Project Wiki.</p>
+<p>Recent findings suggest that for nvidia ollama+cuda will not work, cuda is not in fedora, try using the ollama-vulkan package. Similar for intel or even amd gpus, vulkan is a common gpu backend. There is also the specific amd rocm backend.</p>
+<p>In a recent development, ollama upstream does move very fast and new models only work with new ollama’s. ollama in rawhide moves fairly fast, i prioritize its updates because i use ollama for my own local ai. this leaves fedora releases languishing with old ollamas. To try to cover this I have ollama and other ai packages being build for f44 and f45 in this copr. Making sure you're not a bot!</p>
+<p>Sources indicate that in ollama 0.4x, ollama does a better job using the upstream llama.cpp directly, unfortunately not without its own patching. When i update ollama i also update the llama.cpp package so they both use the same b llama.cpp source.</p>
+<p>Recent findings suggest that yes, it is indeed quite a dilemma. Perhaps you could have mentioned each in a paragraph near the end together with a link to further explanation, for those who would be interested in such things as reducing RAM consumption? But I’m certainly not a professional writer so I don’t know if you should listen to my advice.</p>
+<p>According to recent reports, also, I have to say that your more detailed documents on GitHub seem to me very useful for beginners. Or least, they would have been helpful to me back when I had been a beginner; the documentation on ollama.com certainly was not great when I read it.</p>
+<p id="sec-end-9240">I skimmed your GitHub documents, but I fear I can’t give a lot of feedback. I’m not familiar with most of the applications listed there, like Goose AI or Open WebUI. Further, I don’t really have that much time at the moment either. But I did notice that two of those documents mentioned only the model Qwen3.6 27b, but not Qwen3.8 27b. Could it be that those two documents had not yet been updated when placed on GitHub?</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="docker-sandboxes-local-vs-cloud-where-each-agent-task-should-run-9075.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Docker Sandboxes, Local vs. Cloud: Where Each Agent Task Should Run</a></li><li><a href="wake-forest-vs-texas-odds-time-2027-college-football-playoff-pick-7967.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Wake Forest vs. Texas odds, time: 2027 College Football Playoff picks, Rose Bowl prediction from proven model</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://fedoramagazine.org/run-local-ai-model-fedora-ollama/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-a-little-magic-in-decembers-hustle-2026-wallpapers-editi-7156.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7156. Breaking: A Little Magic In December’s Hustle (2026 Wal</a></div>
+        <div><a href="understanding-data-mesh-in-public-sector-pillars-architecture-and-9242.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9242. Understanding data mesh in public sector: Pillars, arch &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="docker-sandboxes-local-vs-cloud-where-each-agent-task-should-run-9075.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9075. Docker Sandboxes, Local vs. Cloud: Where Each Agent Task Should Run
+        </a>
+        
+        <a href="observation-model-fusion-of-lidar-profiles-and-simulated-dust-plu-9407.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9407. Observation-model fusion of lidar profiles and simulated dust plumes for regional transport flux estimation
+        </a>
+        
+        <a href="model-of-integrin-binding-as-a-function-of-light-induced-variatio-9399.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9399. Model of integrin binding as a function of light-induced variations in forces exerted on cells via RGD-terminated, photoswitchable azobenzene surfaces
+        </a>
+        
+        <a href="large-language-model-use-distorts-the-scientific-record-with-hall-9388.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9388. Large language model use distorts the scientific record with hallucinated citations
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

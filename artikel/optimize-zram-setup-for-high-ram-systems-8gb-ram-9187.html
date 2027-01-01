@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimize Zram Setup For High RAM Systems (>8GB RAM)</title>
+    <meta name="description" content="Photo by Liam Briese on Unsplash [cropped]. Due to recent AI development, memory hardware has become either scarce or expensive. In such a scenario we want">
+    <meta name="keywords" content="optimize, zram, setup, high, systems">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/optimize-zram-setup-for-high-ram-systems-8gb-ram-9187.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Optimize Zram Setup For High RAM Systems (>8GB RAM)">
+    <meta property="og:description" content="Photo by Liam Briese on Unsplash [cropped]. Due to recent AI development, memory hardware has become either scarce or expensive. In such a scenario we want">
+    <meta property="og:image" content="https://fedoramagazine.org/wp-content/uploads/2026/12/zram_optimization.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/optimize-zram-setup-for-high-ram-systems-8gb-ram-9187.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:46+07:00">
+    <meta name="pubdate" content="2026-12-28T15:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Optimize Zram Setup For High RAM Systems (>8GB RAM)", "image": ["https://fedoramagazine.org/wp-content/uploads/2026/12/zram_optimization.jpg"], "datePublished": "2026-12-28T15:00:00+07:00", "dateModified": "2027-01-01T21:47:46+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/optimize-zram-setup-for-high-ram-systems-8gb-ram-9187.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Optimize Zram Setup For High RAM Systems (>8GB RAM)", "item": "https://slametalbarkah.github.io/highvolume/artikel/optimize-zram-setup-for-high-ram-systems-8gb-ram-9187.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Optimize Zram Setup For High RAM Systems (>8GB RAM)?", "acceptedAnswer": {"@type": "Answer", "text": "Due to recent AI development, memory hardware has become either scarce or expensive. In such a scenario we want to optimize our usage of what we actually have instead of replacing or upgrading."}}, {"@type": "Question", "name": "What are the key details about Optimize Zram Setup For High RAM Systems (>8GB RAM)?", "acceptedAnswer": {"@type": "Answer", "text": "In this guide, we optimize our RAM capacity by upgrading the zram configuration on Fedora Linux systems by tuning it for better settings for systems with more than 8GB RAM."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-28T15:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:46+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Optimize Zram Setup For High RAM Systems (>8GB RAM)">
+    <meta name="twitter:description" content="Photo by Liam Briese on Unsplash [cropped]. Due to recent AI development, memory hardware has become either scarce or expensive. In such a scenario we want">
+    <meta name="twitter:image" content="https://fedoramagazine.org/wp-content/uploads/2026/12/zram_optimization.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Optimize Zram Setup For High RAM Systems (>8GB RAM)</h1>
+        <div class="meta-line">🌐 Source: <strong>Fedoramagazine</strong> &bull; 📅 <time datetime="2026-12-28T15:00:00+07:00">28 Dec 2026, 15:00 (4 days ago)</time> &bull; ⏱️ 5 min read (1075 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Optimize Zram Setup For High RAM Systems (>8GB RAM)%20https://slametalbarkah.github.io/highvolume/artikel/optimize-zram-setup-for-high-ram-systems-8gb-ram-9187.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Optimize Zram Setup For High RAM Systems (>8GB RAM)&url=https://slametalbarkah.github.io/highvolume/artikel/optimize-zram-setup-for-high-ram-systems-8gb-ram-9187.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Due to recent AI development, memory hardware has become either scarce or expensive.</li><li style='margin-bottom:6px;'>In this guide, we optimize our RAM capacity by upgrading the zram configuration on Fedora Linux systems by tuning it for better settings for systems with more than 8GB RAM.</li><li style='margin-bottom:6px;'>Industry observers note that the zram module creates RAM-based block devices named /dev/zram ( = 0, 1, ...).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9187"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9187"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9187"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Optimize Zram Setup For High RAM Systems (&gt;8GB RAM)" loading="lazy" src="https://fedoramagazine.org/wp-content/uploads/2026/12/zram_optimization.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9187">Photo by Liam Briese on Unsplash [cropped].</p>
+<p>Due to recent AI development, memory hardware has become either scarce or expensive. In such a scenario we want to optimize our usage of what we actually have instead of replacing or upgrading.</p>
+<p>In this guide, we optimize our RAM capacity by upgrading the zram configuration on Fedora Linux systems by tuning it for better settings for systems with more than 8GB RAM.</p>
+<p>The kernel docs define zram as follows:.</p>
+<p>Industry observers note that the zram module creates RAM-based block devices named /dev/zram ( = 0, 1, ...). Pages written to these disks are compressed and stored in memory itself. These disks allow very fast I/O and compression provides good amounts of memory savings. Some of the use cases include /tmp storage, use as swap disks, various caches under /var and maybe many more. 🙂.</p>
+<p>This means it is a very effective way to get more usable memory out of your existing memory. The  compression comes with the cost of a bit of CPU usage. On capable machines this is hardly felt.</p>
+<p>Fedora ships a zram config since Fedora 33 via zram-generator.</p>
+<p>According to recent reports, on Fedora 33 the max zram size was tied to half physical RAM up to 4GB. Starting with Fedora 34 it was moved up to physical RAM up to 8GB.</p>
+<p>The current Fedora zram setup is:.</p>
+<p>For a quick analysis of the provided file:.</p>
+<p>The list of zram compression algorithms available on Fedora's Linux 7.3.x kernel is shown as follows:.</p>
+<p>For systems with greater than 8GB RAM, we can optimize in two ways, bigger zram size or better compression algorithm.</p>
+<p>In a recent development, for zram-size there are two main choices. The safe choice of using the exact same size as the physical RAM (ram), or for specific workloads requiring a lot there is the option of using a zram size of double the physical RAM (ram * 2). Doubling should work fine as long as the user can deal with its potential drawbacks. These include the possibility of needing the OOM (Out Of Memory) killer to rescue the system in the worst scenario. In this guide we will use zram size as the exact same as physical RAM.</p>
+<p>For compression the choice is way easier, zstd fits basically all relevant scenarios with virtually no drawback (as long as we assume a potent enough CPU). For zstd you should expect a compression ratio of 2:1 as a conservative baseline and from 3:1 to 4:1 typically.This should mean a 32GB zram compressed disk can take 16GB of physical space in the conservative scenario and take 10.7GB to 8GB of physical space in the typical scenario.</p>
+<p>Sources indicate that files in /usr/lib shipped with the system are overridden with an equivalent file which appears in /etc. Therefore, we want to create a /etc/systemd/zram-generator.conf override like this:.</p>
+<p>Industry observers note that it is possible to restart the zram on a running system to actually use the fresh parameters. However, the recommendation is to restart the system. This is particularly vital depending on how much memory is presently in use.</p>
+<p id="sec-mid-9187">It has been revealed that the next step is "swappiness". On a common Linux system, the system will try to keep things on RAM as much as possible. It will only swap to disk when the RAM is getting full. When that occurs it will keep moving stuff between RAM and disk as needed.</p>
+<p>According to recent reports, however, since we are using zram, it acts as a swap target but is actually a compressed RAM disk that is backed by your physical RAM. In this case we want the system to be eager to swap to zram instead of using it as a last resort.</p>
+<p>For this we can use the following sysctl settings:.</p>
+<p>zram also supports recompression:.</p>
+<p>With CONFIG_ZRAM_MULTI_COMP, zram can recompress pages using alternative (secondary) compression algorithms. The basic idea is that alternative compression algorithm can provide better compression ratio at a price of (potentially) slower compression/decompression speeds. Alternative compression algorithm can, for example, be more successful compressing huge pages (those that default algorithm failed to compress). Another application is idle pages recompression - pages that are cold and sit in the memory can be recompressed using more effective algorithm and, hence, reduce zsmalloc memory usage.</p>
+<p>This can be used for an interesting use case. Let's say you use two algorithms. You can use a faster one  with worse compression ratio as the main one, and set up a slower but with better compression ratio algorithm for recompression. This would mean you have a better equilibrium between speed and compression.</p>
+<p>There's only one issue which makes this out of scope for this guide and why it is only being briefly touched on. While it is possible to set up the recompression algorithms via zram-generator, you need to provide your own mechanism to actually trigger the recompression step. This can be done by the manual creation of a purpose-built systemd timer and service. Such a pre-built approach is not available on Fedora officially.</p>
+<p>Users interested in this approach are urged to do their own research on the topic.</p>
+<p>With the information presented here, you should get more usable RAM available by means of compressed RAM.</p>
+<p>Advanced users may also want to investigate the two advanced scenarios (double zram size and recompression) and evaluate if they are a good fit for their systems.</p>
+<p>The initial draft of this article was produced artisanally by a human, however parts of the process may have been augmented by AI.</p>
+<p>AI was used in the analysis of the available data (though cross-referenced with external sources) and as part of fact checking and post-draft writing checks (wording and typos).</p>
+<p>As a personal belief of the original author about technical writing, keeping the style of writing intact is of utmost importance, and thus restricts the AI control over the content.</p>
+<p>According to recent reports, mateus is a Software Engineer with a huge interest in the Linux desktop. A Fedora Contributor since 2021, Mateus usually writes guides and similar pieces for Fedora Magazine.</p>
+<p>“For systems with greater than 8GB RAM, Fedora can optimize in two ways, bigger zram size or better compression algorithm.”.</p>
+<p>It has been revealed that I like that Fedora can do bigger zram sizes. Which compression algorithms are you guys planning to add for 8gb+ ram computers desktop/laptop?</p>
+<p id="sec-end-9187">See also Debunking zswap and zram myths.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="google-ads-guide-how-to-set-up-run-and-optimize-campaigns-via-sej-3863.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Google Ads Guide: How To Set Up, Run, And Optimize Campaigns via @sejournal, @brookeosmundson</a></li><li><a href="ram-madhav-in-2027-the-ai-singularity-is-upon-us-7724.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Ram Madhav: In 2027, the AI singularity is upon us</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://fedoramagazine.org/optimize-zram-setup-for-high-ram-systems-8gb-ram/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="12-times-attackers-exploited-critical-ai-discovered-bugs-in-2026-8116.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #8116. 12 times attackers exploited critical AI-discovered bug</a></div>
+        <div><a href="tech-report-6398.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #6398. Tech Report: أرسنال &quot;أرتيتا&quot; يتعثر أمام كريستال بالاس و &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="astronomers-just-doubled-the-number-of-known-transiting-exocomet--9315.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9315. Astronomers Just Doubled the Number of Known Transiting Exocomet Systems
+        </a>
+        
+        <a href="breaking-code-behind-the-air-gap-ship-at-cloud-speed-high-side-de-9081.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9081. Breaking: Code behind the air gap, ship at cloud speed: High-side DevX with Google Antigravity on Google Distributed Cloud
+        </a>
+        
+        <a href="breaking-state-department-takes-systems-offline-amid-cybersecurit-8939.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8939. Breaking: State Department takes systems offline amid cybersecurity investigation
+        </a>
+        
+        <a href="asia-pacific-ends-2026-on-high-cyber-alert-8864.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8864. Asia-Pacific ends 2026 on high cyber alert
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sampling global atmospheric states at the kilometre scale with denoising diffusion</title>
+    <meta name="description" content="A preprint version of the article is available at arXiv. Industry observers note that climate modelling is reaching unprecedented resolution, producing pet">
+    <meta name="keywords" content="sampling, global, atmospheric, states, kilometre, scale">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/sampling-global-atmospheric-states-at-the-kilometre-scale-with-de-9294.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Sampling global atmospheric states at the kilometre scale with denoising diffusion">
+    <meta property="og:description" content="A preprint version of the article is available at arXiv. Industry observers note that climate modelling is reaching unprecedented resolution, producing pet">
+    <meta property="og:image" content="https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs42256-026-01343-4/MediaObjects/42256_2026_1343_Fig1_HTML.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/sampling-global-atmospheric-states-at-the-kilometre-scale-with-de-9294.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:55+07:00">
+    <meta name="pubdate" content="2026-12-29T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Sampling global atmospheric states at the kilometre scale with denoising diffusion", "image": ["https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs42256-026-01343-4/MediaObjects/42256_2026_1343_Fig1_HTML.png"], "datePublished": "2026-12-29T07:00:00+07:00", "dateModified": "2027-01-01T21:47:55+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/sampling-global-atmospheric-states-at-the-kilometre-scale-with-de-9294.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Sampling global atmospheric states at the kilometre scale with denoising diffusion", "item": "https://slametalbarkah.github.io/highvolume/artikel/sampling-global-atmospheric-states-at-the-kilometre-scale-with-de-9294.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Sampling global atmospheric states at the kilometre scale with denoising diffusi?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that climate modelling is reaching unprecedented resolution, producing petabytes of climate data. Artificial intelligence climate model emulators offer a path to computationally cheap analysis of these data, enabling additional scientific insight and scenario planning. Recent"}}, {"@type": "Question", "name": "What are the key details about Sampling global atmospheric states at the kilometre scale with denoising diffusi?", "acceptedAnswer": {"@type": "Answer", "text": "This is a preview of subscription content, access via your institution."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-29T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:55+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sampling global atmospheric states at the kilometre scale with denoising diffusion">
+    <meta name="twitter:description" content="A preprint version of the article is available at arXiv. Industry observers note that climate modelling is reaching unprecedented resolution, producing pet">
+    <meta name="twitter:image" content="https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs42256-026-01343-4/MediaObjects/42256_2026_1343_Fig1_HTML.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Sampling global atmospheric states at the kilometre scale with denoising diffusion</h1>
+        <div class="meta-line">🌐 Source: <strong>Nature</strong> &bull; 📅 <time datetime="2026-12-29T07:00:00+07:00">29 Dec 2026, 07:00 (3 days ago)</time> &bull; ⏱️ 13 min read (2695 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Sampling global atmospheric states at the kilometre scale with denoising diffusion%20https://slametalbarkah.github.io/highvolume/artikel/sampling-global-atmospheric-states-at-the-kilometre-scale-with-de-9294.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Sampling global atmospheric states at the kilometre scale with denoising diffusion&url=https://slametalbarkah.github.io/highvolume/artikel/sampling-global-atmospheric-states-at-the-kilometre-scale-with-de-9294.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>A preprint version of the article is available at arXiv.</li><li style='margin-bottom:6px;'>Industry observers note that climate modelling is reaching unprecedented resolution, producing petabytes of climate data.</li><li style='margin-bottom:6px;'>This is a preview of subscription content, access via your institution.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9294"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9294"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9294"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Sampling global atmospheric states at the kilometre scale with denoising diffusion" loading="lazy" src="https://media.springernature.com/m685/springer-static/image/art%3A10.1038%2Fs42256-026-01343-4/MediaObjects/42256_2026_1343_Fig1_HTML.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9294">A preprint version of the article is available at arXiv.</p>
+<p>Industry observers note that climate modelling is reaching unprecedented resolution, producing petabytes of climate data. Artificial intelligence climate model emulators offer a path to computationally cheap analysis of these data, enabling additional scientific insight and scenario planning. Recent advances have shown promise in faithfully emulating climate data. However, prevailing autoregressive paradigms sample independent climate states only indirectly by generating long trajectories, which must be sifted through after the fact to identify rare climate extremes of outsize interest. Here we present Climate in a Bottle (cBottle), a generative diffusion-based framework emulating global 5-km climate simulations and reanalysis on the HEALPix grid. cBottle directly samples multivariate atmospheric states from a learned conditional distribution without requiring a previous timestep. cBottle consists of two model stages: a global coarse-resolution generator conditioned on sea surface temperatures and solar position, followed by a patch-based 16× super-resolution stage. We demonstrate realistic generation of atmospheric states; reproduction of climate statistics across diurnal to seasonal timescales; successful emulation of storms such as tropical cyclones and large-scale modes such as the Northern Annular Mode; interactive sampling capabilities using classifier guidance to generate extreme events on demand; and multimodal capabilities learned from unpaired reanalysis and simulation data, including zero-shot dataset translation, downscaling and channel infilling. These results show that direct sampling of independent high-resolution states from a learned conditional climate distribution can complement autoregressive emulators for applications that do not require temporal coherence.</p>
+<p>This is a preview of subscription content, access via your institution.</p>
+<p>Industry observers note that all datasets are right now publicly available except for the ICON cycle 3 data48. This is a PB-scale archive of simulation output currently sited at the German Climate Computing Center (DKRZ). Given the data volume, access is by request only. ERA56,51 is available for download via the Copernicus Climate Data Store and is mirrored at many sites around the globe. The monthly SST inputs for the ERA5 model were downloaded from the input4MIPs section of Earth System Grid Federation2,52 (https://esgf-node.ornl.gov/). IBTrACS data41,53, HRRR54 (https://rapidrefresh.noaa.gov/hrrr/) and MRMS55 (https://www.nssl.noaa.gov/projects/mrms/) are currently hosted publicly by NOAA.</p>
+<p>Recent findings suggest that the code is available via GitHub at https://github.com/NVlabs/cBottle and via Zenodo at https://doi.org/10.5281/zenodo.22944589 (ref. 56). Our trained model parameters are available via Hugging Face at https://huggingface.co/nvidia/cbottle/commit/da17b5f24d493961f7c58de54967e953a60dc399.</p>
+<p>In a recent development, eyring, V. et al. Overview of the coupled model intercomparison project phase 6 (CMIP6) experimental design and organization. Geosci. Model Dev. 9, 1937–1958 (2016).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that cinquini, L. et al. The Earth System Grid Federation: an open infrastructure for access to distributed geospatial data. Future Gener. Comput. Syst. 36, 400–417 (2014).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Stevens, B. et al. DYAMOND: the dynamics of the atmospheric general circulation modeled on non-hydrostatic domains. Prog. Earth Planet. Sci. 6, 61 (2019).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>In a recent development, bauer, P., Stevens, B. &amp; Hazeleger, W. A digital twin of Earth for the green transition. Nat. Clim. Change 11, 80–83 (2021).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Stevens, B. et al. Earth virtualization engines (EVE). Earth Syst. Sci. Data 16, 2113–2122 (2024).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>In a recent development, hersbach, H. et al. The ERA5 global reanalysis. Q. J. R. Meteorol. Soc. 146, 1999–2049 (2020).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>According to recent reports, watt-Meyer, O. et al. ACE2: accurately learning subseasonal to decadal atmospheric variability and forced responses. NPJ Clim. Atmos. Sci. 8, 205 (2025).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Kochkov, D. et al. Neural general circulation models for weather and climate. Nature 632, 1060–1066 (2024).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Chapman, W. E. et al. CAMulator: fast emulation of the community atmosphere model. Preprint at https://doi.org/10.48550/arxiv.2504.06007 (2025).</p>
+<p>Recent findings suggest that cresswell-Clay, N. et al. A deep learning Earth system model for efficient simulation of the observed climate. AGU Adv 6, e2025AV001706 (2025).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that karlbauer, M. et al. Advancing parsimonious deep learning weather prediction using the HEALPix mesh. J. Adv. Model. Earth Syst. 16, e2023MS004021 (2024).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that gates, W. L. et al. An overview of the results of the Atmospheric Model Intercomparison Project (AMIP I). Bull. Am. Meteorol. Soc. 80, 29–55 (1999).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Watson-Parris, D. et al. ClimateBench v1.0: a benchmark for data-driven climate projections. J. Adv. Model. Earth Syst. 14, e2021MS002954 (2022).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Wang, M., Souza, A. N., Ferrari, R. &amp; Sapsis, T. Stochastic emulators of spatially resolved extreme temperatures of Earth system models. Preprint at ESS Open Archive https://doi.org/10.22541/essoar.172858084.46299070/v1 (2024).</p>
+<p>Industry observers note that ho, J., Jain, A. &amp; Abbeel, P. Denoising diffusion probabilistic models. Adv. Neural Inf. Process. Syst. 33, 6840–6851 (2020).</p>
+<p>Song, Y. et al. Score-based generative modeling through stochastic differential equations. In International Conference on Learning Representations (ICLR, 2021).</p>
+<p>Karras, T., Aittala, M., Aila, T. &amp; Laine, S. Elucidating the design space of diffusion-based generative models. Adv. Neural Inf. Process. Syst. 35, 26565–26577 (2022).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that li, L., Carver, R., Lopez-Gomez, I., Sha, F. &amp; Anderson, J. Generative emulation of weather forecast ensembles with diffusion models. Sci. Adv. 10, eadk4489 (2024).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that price, I. et al. Probabilistic weather forecasting with machine learning. Nature 637, 84–90 (2025).</p>
+<p>In a recent development, pathak, J. et al. Kilometer-scale convection-allowing model emulation using generative diffusion modeling. Sci. Adv. 12, eadv0423 (2026).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Mardani, M. et al. Residual corrective diffusion modeling for km-scale atmospheric downscaling. Commun. Earth Environ. 6, 124 (2025).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that rozet, F. &amp; Louppe, G. Score-based data assimilation. Adv. Neural Inf. Process. Syst. 36, 40521–40541 (2023).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Industry observers note that manshausen, P. et al. Generative data assimilation of sparse weather station observations at kilometer scales. J. Adv. Model. Earth Syst. 17, e2024MS004505 (2025).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>In a recent development, bassetti, S., Hutchinson, B., Tebaldi, C. &amp; Kravitz, B. DiffESM: conditional emulation of temperature and precipitation in earth system models with 3D diffusion models. J. Adv. Model. Earth Syst. 16, e2023MS004194 (2024).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Quilcaille, Y., Gudmundsson, L., Beusch, L., Hauser, M. &amp; Seneviratne, S. I. Showcasing MESMER-X: spatially resolved emulation of annual maximum temperatures of earth system models. Geophys. Res. Lett. 49, e2022GL099012 (2022).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Recent findings suggest that nguyen, T., Brandstetter, J., Kapoor, A., Gupta, J. K. &amp; Grover, A. ClimaX: a foundation model for weather and climate. In Proc. 40th International Conference on Machine Learning (eds Krause, A. et al.) 25904–25938 (PMLR, 2023).</p>
+<p>It has been revealed that bodnar, C. et al. A foundation model for the Earth system. Nature 641, 1180–1187 (2025).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Schmude, J. et al. Prithvi WxC: foundation model for weather and climate. Preprint at https://doi.org/10.48550/arxiv.2409.13598 (2024).</p>
+<p>It has been revealed that ozdemir, F. et al. Earth System Foundation Model (ESFM): a unified framework for heterogeneous data integration and forecasting. Preprint at https://doi.org/10.48550/arxiv.2605.00850 (2026).</p>
+<p>Wan, Z. Y. et al. Regional climate risk assessment from climate models using probabilistic machine learning. Nat. Mach. Intell. 8, 1560–1568 (2026).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>In a recent development, hess, P., Aich, M., Pan, B. &amp; Boers, N. Fast, scale-adaptive and uncertainty-aware downscaling of Earth system model fields with generative machine learning. Nat. Mach. Intell. 7, 363–373 https://doi.org/10.1038/s42256-025-00980-5 (2025).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Hohenegger, C. et al. ICON-Sapphire: simulating the components of the earth system and their interactions at kilometer and subkilometer scales. Geosci. Model Dev. 16, 779–811 (2023).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that su, X., Song, J., Meng, C. &amp; Ermon, S. Dual diffusion implicit bridges for image-to-image translation. In International Conference on Learning Representations (ICLR, 2023).</p>
+<p>Bar-Tal, O., Yariv, L., Lipman, Y. &amp; Dekel, T. MultiDiffusion: fusing diffusion paths for controlled image generation. In Proc. 40th International Conference on Machine Learning (eds Krause, A. et al.) 1737–1752 (2023).</p>
+<p>It has been revealed that henn, B. et al. AIMIP Phase 1: systematic evaluations of AI weather and climate models. Preprint at https://doi.org/10.48550/arxiv.2605.06944 (2026).</p>
+<p id="sec-mid-9294">Sources indicate that ho, J. et al. Cascaded diffusion models for high fidelity image generation. J. Mach. Learn. Res. 23, 47:1–47:33 (2022).</p>
+<p>MathSciNet 
+    
+                    Google Scholar.</p>
+<p>Chen, T. On the importance of noise scheduling for diffusion models. Preprint at https://doi.org/10.48550/arxiv.2301.10972 (2023).</p>
+<p>Recent findings suggest that balaji, Y. et al. eDiff-I: text-to-image diffusion models with an ensemble of expert denoisers. Preprint at https://doi.org/10.48550/arXiv.2211.01324 (2022).</p>
+<p>Sources indicate that thompson, D. W. &amp; Wallace, J. M. Annular modes in the extratropical circulation. part I: month-to-month variability. J. Clim. 13, 1000–1016 (2000).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that zamo, M. &amp; Naveau, P. Estimation of the continuous ranked probability score with limited information and applications to ensemble weather forecasts. Math. Geosci. 50, 209–234 (2018).</p>
+<p>Article 
+    MathSciNet 
+    
+                    Google Scholar.</p>
+<p>In a recent development, knapp, K. R., Kruk, M. C., Levinson, D. H., Diamond, H. J. &amp; Neumann, C. J. The international best track archive for climate stewardship (IBTrACS) unifying tropical cyclone data. Bull. Am. Meteorol. Soc. 91, 363–376 (2010).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>According to recent reports, dhariwal, P. &amp; Nichol, A. Diffusion models beat gans on image synthesis. Adv. Neural Inf. Process. Syst. 34, 8780–8794 (2021).</p>
+<p>In a recent development, viale, M., Valenzuela, R., Garreaud, R. D. &amp; Ralph, F. M. Impacts of atmospheric rivers on precipitation in southern south america. J. Hydrometeorol. 19, 1671–1687 (2018).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Sources indicate that benita, R., Elad, M. &amp; Keshet, J. Spectral analysis of diffusion models with application to schedule design. Adv. Neural Inf. Process. Syst. 38, 2073–2127 (2025).</p>
+<p>In a recent development, gorski, K. M. et al. HEALPix: a framework for high-resolution discretization and fast analysis of data distributed on the sphere. Astrophys. J. 622, 759 (2005).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>It has been revealed that krachmalnicoff, N. &amp; Tomasi, M. Convolutional neural networks on the HEALPix sphere: a pixel-based algorithm and its application to cmb data analysis. Astron. Astrophys. 628, A129 (2019).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>In a recent development, perraudin, N., Defferrard, M., Kacprzak, T. &amp; Sgier, R. DeepSphere: efficient spherical convolutional neural network with HEALPix sampling for cosmological applications. Astron. Comput. 27, 130–146 (2019).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>According to recent reports, segura, H. et al. nextGEMS: entering the era of kilometer-scale Earth system modeling. Geosci. Model Dev. 18, 7735–7761 (2025).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Sources indicate that everaert, M. N. et al. Exploiting the signal-leak bias in diffusion models. In Proc. IEEE/CVF Winter Conference on Applications of Computer Vision 4025–4034 (IEEE, 2024).</p>
+<p>According to recent reports, liu, X., Gong, C. &amp; Liu, Q. Flow straight and fast: learning to generate and transfer data with rectified flow. In International Conference on Learning Representations (ICLR, 2023).</p>
+<p>Industry observers note that ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS) https://doi.org/10.24381/cds.adbb2d47 (2023).</p>
+<p>According to recent reports, CMIP6Plus input4MIPs AMIP sea surface temperature input data. input4MIPs https://doi.org/10.25981/ESGF.input4MIPs.CMIP6Plus/2583903 (2025).</p>
+<p>In a recent development, gahtan, J. et al. International Best Track Archive for Climate Stewardship (IBTrACS) Project, Version 4r01: Subset Since 1980 https://doi.org/10.25921/82ty-9e16 (NOAA National Centers for Environmental Information, 2024).</p>
+<p>Dowell, D. C. et al. The high-resolution rapid refresh (HRRR): an hourly updating convection-allowing forecast model. Part i: motivation and system description. Weather Forecast. 37, 1371–1395 (2022).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Sources indicate that zhang, J. et al. Multi-radar multi-sensor (MRMS) quantitative precipitation estimation: initial operating capabilities. Bull. Am. Meteorol. Soc. 97, 621–638 (2016).</p>
+<p>Article 
+    
+                    Google Scholar.</p>
+<p>Brenowitz, N. D. et al. NVlabs/cBottle: v2025.8.1. Zenodo https://doi.org/10.5281/zenodo.22944589 (2026).</p>
+<p>We thank B. Stevens and D. Klocke of the Max Planck Institute for Meteorology for providing the ICON cycle 3 simulation in a format perfect for training machine learning models, and we also owe D. Pruitt of NVIDIA a debt for helping transmit this sizeable dataset onto our systems. We also thank O. Watt-Meyer and C. Bretherton of the Allen Institute for Artificial Intelligence for observing that an early version of cBottle was overfitting to the NAM, and K. Kreis (NVIDIA) for helpful discussions about the spectral perspective on diffusion models.</p>
+<p>The authors received no specific funding for this work.</p>
+<p>It has been revealed that noah D. Brenowitz, Tao Ge, Peter Manshausen, Akshay Subramaniam, Aayush Gupta, David M. Hall, Morteza Mardani, Arash Vahdat, Karthik Kashinath &amp; Michael S. Pritchard.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>Search author on:PubMed Google Scholar.</p>
+<p>N.D.B. led the project and developed the coarse-resolution model. T.G. led development and evaluation of the super-resolution model. P.M. led the TC guidance work. A.S. developed the patched-overlap super-resolution inference method and conducted the NAM analysis. A.G. trained the video model and developed the lagged-correlation analysis. D.M.H. created Fig. 1. M.M. contributed to the multidiffusion concept. A.V. helped formulate the multimodal applications of the coarse-resolution model. K.K. acquired the ICON data and supervised T.G., A.S. and A.G.; and M.S.P. supervised N.D.B. and P.M. and guided the scientific analysis and framing. N.D.B., T.G., P.M., A.S., A.G., K.K. and M.S.P. wrote the paper. All authors reviewed the paper.</p>
+<p>Correspondence to
+                Noah D. Brenowitz.</p>
+<p>Sources indicate that all authors are employees of NVIDIA Corporation. NVIDIA Corporation is the applicant or assignee of the following US patent applications related to this work: provisional application 63/796,961, ‘Techniques for Emulating Climate Data Using Cascaded Diffusion Models’, and applications 19/390,360, 19/390,363 and 19/390,368, each titled ‘Emulating Climate Data Using Diffusion Models’. The inventors named on these applications are A.S., T.G., M.S.P., A.G., A.V., M.M., N.D.B., P.M. and K.K. Beyond these patent applications and the authors’ employment by NVIDIA Corporation, the authors have no additional competing interests to disclose.</p>
+<p>It has been revealed that nature Machine Intelligence thanks the anonymous reviewers for their contribution to the peer review of this work. Peer reviewer reports are available.</p>
+<p>Publisher’s note Springer Nature remains neutral with regard to jurisdictional claims in published maps and institutional affiliations.</p>
+<p>2-m air temperature (tas), zonal-wind near surface (uas), precipitation (pr).</p>
+<p>It has been revealed that generations are conditioned on the calendar embedding and monthly average SST. Generated frames with the log-uniform (a,b,c,d) and log-normal noise distributions (e,f,g,h). The time of the frame is shown in title of the first row. Red × marks indicate the subsolar point at each timestep. Coastline panels adapted from Natural Earth data rendered with Cartopy (https://www.naturalearthdata.com/about/terms-of-use/).</p>
+<p>Smaller training-to-validation loss ratios indicate stronger overfitting.</p>
+<p>Sources indicate that panels are shown for Z500 (a,e), surface air temperature (c,g), precipitation (b,f), and sea ice concentration (d,h). a,b,c,d, ERA5. e,f,g,h, cBottle. Coastline panels adapted from Natural Earth data rendered with Cartopy (https://www.naturalearthdata.com/about/terms-of-use/).</p>
+<p>In a recent development, 95% confidence intervals for the validation set means are estimated by bootstrapping over monthly averages. Only data from the validation periods for ICON and ERA5 are used.</p>
+<p>In a recent development, (c) The global average frequency for ERA5 and cBottle with test period indicated by a gray background. Overall, cBottle’s tropical cyclones are similar in train and the test set, albeit with slightly more noise associated with the smaller sample size in (b). Coastline panels adapted from Natural Earth data rendered with Cartopy (https://www.naturalearthdata.com/about/terms-of-use/).</p>
+<p>Industry observers note that precipitation fields from translated ERA5 reanalysis downscaled using cBottle-SR, shown for an atmospheric river event (12:00 UTC, 28 January 2021) and Hurricane Ida (12:00 UTC, 30 August 2021). Coastline panels adapted from Natural Earth data rendered with Cartopy (https://www.naturalearthdata.com/about/terms-of-use/).</p>
+<p>Supplementary Methods and text, Figs. 1–30 and Table 1.</p>
+<p>Industry observers note that springer Nature or its licensor (e.g. a society or other partner) holds exclusive rights to this article under a publishing agreement with the author(s) or other rightsholder(s); author self-archiving of the accepted manuscript version of this article is solely governed by the terms of such publishing agreement and applicable law.</p>
+<p>Brenowitz, N.D., Ge, T., Manshausen, P. et al. Sampling global atmospheric states at the kilometre scale with denoising diffusion. Nat Mach Intell  (2026). https://doi.org/10.1038/s42256-026-01343-4.</p>
+<p>Version of record: 29 December 2026.</p>
+<p>DOI: https://doi.org/10.1038/s42256-026-01343-4.</p>
+<p>Anyone you share the following link with will be able to read this content:.</p>
+<p>Sorry, a shareable link is not presently available for this article.</p>
+<p id="sec-end-9294">Provided by the Springer Nature SharedIt content-sharing initiative.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="solar-yearbook-2026-mexico-revives-utility-scale-pv-development-9334.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Solar Yearbook 2026: Mexico revives utility-scale PV development</a></li><li><a href="pattern-scale-calculator-linear-vs-piecewise-svg-math-4933.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Pattern Scale Calculator: Linear vs Piecewise SVG Math</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.nature.com/articles/s42256-026-01343-4" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="they-told-me-id-be-dead-in-three-months-a-year-later-ill-be-watch-6430.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #6430. They told me I&#x27;d be dead in three months - a year later</a></div>
+        <div><a href="ceria-nanoparticles-reverse-tau-pathology-in-apolipoprotein-e-4-t-9290.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9290. Ceria nanoparticles reverse tau pathology in apolipopro &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="google-confirms-gemini-code-theft-and-anti-distillation-sampling--9438.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9438. Google Confirms Gemini Code Theft And Anti-Distillation Sampling via @sejournal, @martinibuster
+        </a>
+        
+        <a href="tech-report-mexico-rebuilding-rail-on-an-ambitious-scale-9430.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9430. Tech Report: Mexico: Rebuilding rail on an ambitious scale
+        </a>
+        
+        <a href="in-review-10-stories-that-encapsulated-the-global-rail-sector-in--9421.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9421. In review: 10 stories that encapsulated the global rail sector in 2026
+        </a>
+        
+        <a href="spatio-temporal-variability-and-related-atmospheric-patterns-of-c-9409.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9409. Spatio-temporal variability and related atmospheric patterns of compound climate extremes in Morocco
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

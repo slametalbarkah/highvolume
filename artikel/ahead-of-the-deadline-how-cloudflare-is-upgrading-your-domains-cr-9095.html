@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography</title>
+    <meta name="description" content="Youâve probably heardÂ the newsÂ about the Internetâs urgent need to migrate to post-quantum (PQ) cryptography. At Cloudflare, weâre working to accel">
+    <meta name="keywords" content="ahead, deadline, cloudflare, upgrading, domain, cryptography">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/ahead-of-the-deadline-how-cloudflare-is-upgrading-your-domains-cr-9095.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography">
+    <meta property="og:description" content="Youâve probably heardÂ the newsÂ about the Internetâs urgent need to migrate to post-quantum (PQ) cryptography. At Cloudflare, weâre working to accel">
+    <meta property="og:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01M9GV4W3KJNKQ0B4SMF3PZE28.01M9GV4WVGMWMB9601PFSGEPB1.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/ahead-of-the-deadline-how-cloudflare-is-upgrading-your-domains-cr-9095.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:46:16+07:00">
+    <meta name="pubdate" content="2026-12-11T22:59:41+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography", "image": ["https://blog.cloudflare.com/_emdash/api/media/file/01M9GV4W3KJNKQ0B4SMF3PZE28.01M9GV4WVGMWMB9601PFSGEPB1.png"], "datePublished": "2026-12-11T22:59:41+07:00", "dateModified": "2027-01-01T21:46:16+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/ahead-of-the-deadline-how-cloudflare-is-upgrading-your-domains-cr-9095.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography", "item": "https://slametalbarkah.github.io/highvolume/artikel/ahead-of-the-deadline-how-cloudflare-is-upgrading-your-domains-cr-9095.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography?", "acceptedAnswer": {"@type": "Answer", "text": "Youâve probably heardÂ the newsÂ about the Internetâs urgent need to migrate to post-quantum (PQ) cryptography. At Cloudflare, weâre working to accelerate the Internetâs PQ migration, so we wanted to share guidance, key actions, and new features weâre adding to protect sites proxied by Clo"}}, {"@type": "Question", "name": "What are the key details about Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography?", "acceptedAnswer": {"@type": "Answer", "text": "Before we get into it, hereâs the most time-sensitive item: weâre reissuing the Cloudflare-managed certificates on the visitor-to-Cloudflare connection by January 15, 2027, well ahead of the browsersÂ and WindowsÂ deadline. If Cloudflare manages your certificate on this connection, thereâs not"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-11T22:59:41+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:46:16+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography">
+    <meta name="twitter:description" content="Youâve probably heardÂ the newsÂ about the Internetâs urgent need to migrate to post-quantum (PQ) cryptography. At Cloudflare, weâre working to accel">
+    <meta name="twitter:image" content="https://blog.cloudflare.com/_emdash/api/media/file/01M9GV4W3KJNKQ0B4SMF3PZE28.01M9GV4WVGMWMB9601PFSGEPB1.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography</h1>
+        <div class="meta-line">🌐 Source: <strong>Cloudflare</strong> &bull; 📅 <time datetime="2026-12-11T22:59:41+07:00">11 Dec 2026, 22:59 (21 days ago)</time> &bull; ⏱️ 15 min read (2958 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography%20https://slametalbarkah.github.io/highvolume/artikel/ahead-of-the-deadline-how-cloudflare-is-upgrading-your-domains-cr-9095.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography&url=https://slametalbarkah.github.io/highvolume/artikel/ahead-of-the-deadline-how-cloudflare-is-upgrading-your-domains-cr-9095.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Youâve probably heardÂ the newsÂ about the Internetâs urgent need to migrate to post-quantum (PQ) cryptography.</li><li style='margin-bottom:6px;'>Before we get into it, hereâs the most time-sensitive item: weâre reissuing the Cloudflare-managed certificates on the visitor-to-Cloudflare connection by January 15, 2027, well ahead of the browsersÂ and WindowsÂ deadline.</li><li style='margin-bottom:6px;'>Over the last few days, several events have created an urgent need to upgrade the Internetâs cryptography.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9095"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9095"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9095"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography" loading="lazy" src="https://blog.cloudflare.com/_emdash/api/media/file/01M9GV4W3KJNKQ0B4SMF3PZE28.01M9GV4WVGMWMB9601PFSGEPB1.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9095">Youâve probably heardÂ the newsÂ about the Internetâs urgent need to migrate to post-quantum (PQ) cryptography. At Cloudflare, weâre working to accelerate the Internetâs PQ migration, so we wanted to share guidance, key actions, and new features weâre adding to protect sites proxied by Cloudflare right now. Â.</p>
+<p>Before we get into it, hereâs the most time-sensitive item: weâre reissuing the Cloudflare-managed certificates on the visitor-to-Cloudflare connection by January 15, 2027, well ahead of the browsersÂ and WindowsÂ deadline. If Cloudflare manages your certificate on this connection, thereâs nothing you need to do. If you upload your own certificate, you may need to replace it by February 23, 2027; read on for more details.</p>
+<p>Over the last few days, several events have created an urgent need to upgrade the Internetâs cryptography. On December 2, 2026, the US government called on organizations to expeditiously upgradeÂ to post-quantum cryptography (PQC), in response to newly-disclosed mathematical weaknesses in classical cryptography. These weaknesses, which were discovered by AI and then disclosedÂ to the U.S. government, can be exploited without a quantum computer. The math behind PQC does not have the same weaknesses as the math behind classical cryptography, which is why we are immediately transitioning to PQC.</p>
+<p>Several other announcements soon followed:.</p>
+<p>We are ready for all of these changes. Cloudflare has beenÂ pioneering PQ cryptography since 2017, and has been protecting the web with free TLS certificates since 2014. This post will start by covering the features available right now to protect sites proxied by Cloudflare, along with information on what you can do to update your settings on Cloudflare to take maximum advantage of these protections. Then, weâll discuss advanced configurations and fresh features we are releasing, and finish with a guide to next steps you can take.</p>
+<p>A request to a site on Cloudflare rides on two separate TLS connections: one from the visitor to Cloudflare, and another one from Cloudflare to the site's origin server.</p>
+<p>When thinking about PQ migration, there are two components to consider: post-quantum encryption, and post quantum certificates and signatures.Â Encryption protects the confidentiality of the data sent over the TLS connection. Certificates and signatures prove who is communicating at each end, and are important for preventing impersonation and unauthorized access. Both are needed for the PQ migration.</p>
+<p>Both PQ encryption and PQ certificates useÂ public key cryptographyÂ as part of the TLS handshake. The TLS record layer (where actual traffic is sent over TLS) uses symmetric cryptography, which is already PQ, and thus does not need to change.</p>
+<p>Letâs walk through what you need to know about adding PQ encryption and authentication to each of the two TLS connections in the figure above.</p>
+<p>For the Cloudflare-to-origin protection, weâve fully supported PQ encryption and certificates since JuneÂ 2026.</p>
+<p>In a recent development, however, our measurements indicate that the majority of origin-bound traffic does not currently support PQ encryption, with fewer still supporting PQ signatures and certificates. In some situations, remedying this just requires a simple upgrade of your origin server to support PQ. If your origin server is PQ ready, make sure Cloudflare can connect to it over TLS 1.3 and you have the post-quantum hybrid compliance mode enabled; Cloudflare will then force PQ encryption for all connections to your origin.</p>
+<p>Recent findings suggest that and if your origin server does not yet support PQ? Read on to learn how to protect legacy origin servers with a post-quantum Cloudflare Tunnel.</p>
+<p>In a recent development, the visitor-to-Cloudflare connection has had PQ encryption on by default for years. In fact, over 70% of the browser-generated trafficÂ that hits our network uses PQ encryption. Because PQ encryption is only possible with TLS 1.3, itâs worth checking that you havenât disabled TLS 1.3Â for any of your sites.</p>
+<p>Recent findings suggest that what about the PQ certificates on the visitor to Cloudflare connection? Today, no operating system or browser supports public PQ certificates, and weâre working with browser vendors to launch a post-quantum certificate systemÂ for the public webÂ in early 2027.</p>
+<p>But early 2027 is not today, and Chrome, Â AppleÂ and EdgeÂ have advised that they will start rejecting any certificate issued by a CA using a P-256 elliptic curve on March 15, 2027, with WindowsÂ doing the same on February 23, 2027.</p>
+<p>As we wait for the browsers to be ready to trust post-quantum certificates, the interim guidance is to replace certificate authority (CA) certificates that use P-256 elliptic curves with P-384. Â We should be clear that P-384 elliptic curves are not post-quantum. Â However, these P-384Â elliptic curves have longer key lengths, which provides an additional security margin until post-quantum CAs are ready to be trusted by the browsers.</p>
+<p>While all this is great for security, sites that miss the upgrade deadline will be blocked by the browsers. That is not good for site owners that are unprepared for the upgrade. And thatâs why we are taking immediate action to patch all sites proxied by Cloudflare as follows:.</p>
+<p>These steps will protect sites that use certificates managed by Cloudflare. For the minority of customers that manage their own certificates: you will need to reissueÂ any certificate chains that use P-256 CAs yourself (or move to a Cloudflare-managed certificate) before February 23, 2027. Today is a good day to get started on that action.</p>
+<p>According to recent reports, now that weâve covered the basics, weâll get into details, advanced use cases and upcoming features. Â You can also skip all this technical detail, and instead just jump to the end of the blogÂ post for a checklist of actions you could take next.</p>
+<p>Industry observers note that moving from P-256 to P-384 makes ECDSA signing substantially more expensive, increasing CPU use and potentially connection setup latency. And we need to do this for over a hundred million certificates. Rather than accept that cost at face value, we developed upcoming x86-64 and Arm64 assembly optimizations for BoringSSL, including faster field arithmetic and constant-time inversion. In BoringSSLâs benchmarks, the optimized implementation made P-384 signing 14 times faster than its generic implementation. We have submitted this work upstreamÂ where it is under review, so that we can help reduce the cost of P-384 for other organizations and projects that use BoringSSL.</p>
+<p>Industry observers note that the only recommended algorithmÂ for PQ encryption with TLS 1.3 is a key agreement called X25519MLKEM768. Hereâs how to check that this webpage (or any webpage) is using X25519MLKEM768 with Chrome. Right click â Inspect â Security and look for the below.</p>
+<p>You can only get PQ encryption when TLS 1.3 is used; TLS 1.2 and below does not support it.</p>
+<p>Sources indicate that we just want to flag something that many people may understandably miss. If you have TLS 1.3 activatedÂ on the visitor to Cloudflare connection, Cloudflare will connect with PQ encryption to any clients that also support PQ encryption. AndÂ this connection will be secure against downgrade attacks, because TLS 1.3 prevents an attacker from forcing a connection to downgrade to a weaker algorithm (i.e. a non-PQ algorithm) during the ClientHelloÂ message. This protection, which has been built into TLS 1.3 from the very beginning, means that modern clients are protected by PQ encryption, while legacy clients (that donât support TLS 1.3 and/or PQ encryption) can still connect to the site.</p>
+<p>Nevertheless, you may decide that this moment demands setting a minimum TLS versionÂ to TLS 1.3. Because this setting means that certain legacy clients may not be able to connect to your website, it makes sense to check who you might be excluding before flipping the âminimum TLS 1.3â switch. If you use Logpush, check the ClientSSLProtocolÂ field to measure how many requests still arrive over TLS 1.2 or earlier. You can pair this with ClientRequestUserAgentÂ to identify the clients that may be affected before changing the minimum version.</p>
+<p>Over the last few days, weâve heard from organizations that want an even stricter rule: if a client cannot negotiate TLS 1.3 with PQ encryption, it cannot connect to the site. This request is mostly coming from enterprises and financial institutions that are comfortable requiring their end users to run modern browsers, and are comfortable disconnecting older legacy clients.</p>
+<p>In a recent development, this strategy may not make sense for every site; for example, a retailer might prefer to accept older clients rather than turn away visitors. Because every site has its own compatibility requirements, weâre making this rule option available to everyone, even for free accounts. Watch the Cloudflare ChangelogÂ for a release of this feature before the end of December.</p>
+<p>Recent findings suggest that weâre also adding more fine-grained tooling that can be used to coaxÂ clients towards PQ. This way you can present an HTML page, rather than outright blocking them by setting minimum TLS requirements. Specifically, weâre working on adding the negotiated TLS key exchange group to RulesetsÂ and Cloudflare Workers, so you can apply your own TLS policyÂ to a sensitive path like /login without changing the TLS settings for the rest of your site. Â This feature will become available during the week of December 13, 2026. Watch the ChangelogÂ for updates.</p>
+<p>With this newly introduced feature, you could start by logging requests that use a known classical key exchange, then challenge those requests with a WAF custom rule. If you want a stricter policy, you could block HTTP requests to /login unless the client negotiated an approved post-quantum group.</p>
+<p>You could also use a Worker to show a banner asking visitors to patch their browser or client, or pass the negotiated group in a request header so your origin can decide how to respond.</p>
+<p>These options run after the TLS handshake, when Cloudflare can see the request path. This is in contrast to a minimum TLS setting, which applies to the whole hostname because the path isnât available during the handshake. Â.</p>
+<p>Recent findings suggest that letâs move on to the origin connection. Today, more than 30% of traffic from Cloudflare to customer origins is protected by post-quantum encryption. If yours is notÂ one of them yet (check here), here's another option: put it behind Cloudflare Tunnel. Cloudflare Tunnel could be a good solution for those wishing to protect origin servers that cannot easily be updated.</p>
+<p>In a recent development, the connection from cloudflaredÂ to Cloudflare already uses X25519MLKEM768, protecting that connection with PQ encryption without requiring changes to your origin server. As you can see, with this configuration, everything is PQ encrypted except the communication from the cloudflared software agent to the origin server itself. But the cloudflared can be installed âclose toâ or even on the origin server itself, which minimizes this exposure.</p>
+<p>We are also working to add PQ authentication to Tunnel using PQ certificates.</p>
+<p>Recent findings suggest that you might wonder how this is possible, given that as of December 2026, no public root store on any browser or OS can trust any PQ certificates. To get around this, we are using a privateÂ ML-DSA CA, which signs certificates using the post-quantum ML-DSA algorithm. Our internal CA already supports issuing ML-DSA certificates, and will package the corresponding ML-DSA trust anchor in the cloudflared software agent; this allows us to verify ML-DSA certificates directly without depending on support from any root stores. Â.</p>
+<p id="sec-mid-9095">Customers will be able to enable PQ certificates in Cloudflare Tunnel via a configurationÂ flagÂ in January 2027, with this setting becoming generally available by default in February; again, watch our ChangelogÂ for updates.</p>
+<p>According to recent reports, if you don't want to use Cloudflare Tunnel, you can still PQ encrypt the direct connection to your origin today. Here, the configuration changes a little bit: on this connection Cloudflare is the client, the origin server is the server. This means that the origin server determines whether or not we can negotiate PQ encryption. If your server does not support TLS 1.3 PQ encryption and certificates, we can't upgrade it for you, and the connection will not be PQ.</p>
+<p>But we can notice if your origin server is PQ ready, and if so start negotiating PQ with it.</p>
+<p>Automatic key exchangeÂ is on for every zone, on every proposal (and if itâs not for whatever reason, itâs available to be configured).Â About once a monthÂ it scans your origin server to learn which key agreements it supports. When it finds X25519MLKEM768, Cloudflare sends that key share in the initial ClientHello of every fresh connection, establishing PQ encryption with no extra round trip and no setting to change. This already protects more than 45 billion connectionsÂ to origins a day.</p>
+<p>It has been revealed that for PQ encryption to be negotiated, your origin's TLS software has to support TLS 1.3 with X25519MLKEM768. OpenSSL 3.5 and later turn it on by default, and in our docs you can find a more complete list of the other librariesÂ that support PQ. But just turning it on for the origin may not mean itâs actually enabled end-to-end. Check everything that terminates TLS in front of the origin as well: load balancers, WAF appliances and other middleboxes. Then test it from any machine with (for example) OpenSSL 3.5:.</p>
+<p>If the output includes Negotiated TLS1.3 group: X25519MLKEM768, your origin is ready and the next Automatic key exchange scan will find it. We are right now working on an on-demand scanner to allow you to help tell Cloudflare when youâve updated your origin and will announce availability by March 2027. Follow the ChangelogÂ for more updates.</p>
+<p>It has been revealed that if you want a guarantee and not a preference, go to SSL/TLS &gt; OverviewÂ in the dashboard. Select âconfigureâ and under Origin connection &amp; post-quantum encryption, choose the Post-quantum hybridÂ compliance requirement. On TLS 1.3 connections, Cloudflare will then offer your origin nothing but PQ encryption. A TLS 1.3 origin that doesnât support it gets a 525 errorÂ rather than a classical connection, and so does any fetch()Â from a Worker on that zone. To avoid 525 errors, you should first run the test above before you select post-quantum hybridÂ compliance.</p>
+<p>Encryption keeps the traffic private. Certificates prove who is communicating at each end.</p>
+<p>First, itâs notable that you adjust your settings to specify how Cloudflare should validate your origin certificate. For example, in Cloudflareâs encryption modes, selectingÂ Full modeÂ means that Cloudflare encrypts the connection but accepts any certificate your origin presents. Full (strict)Â verifies the certificate is unexpired and is issued by a publicly trusted CA, by Cloudflare Origin CA, or by a CA in your Custom Origin Trust Store.</p>
+<p>As we mentioned earlier, there are no browser or OS root stores that trust a public PQ certificate authority (CA), so we again rely on private ML-DSA certificates (for now). That works here because you control both ends: you can configure the CA that Cloudflare trusts for your zone, and also the certificate served by your origin server. In fact, on the origin side we have two features that have accepted ML-DSA certificatesÂ since June 2026:.</p>
+<p>On your side, configure the origin to require the ML-DSA client certificate and reject anything else. Our guideÂ has the OpenSSL commands and the NGINX configuration, and the launch postÂ explains how it works under the hood.</p>
+<p>It has been revealed that so if your origin negotiates X25519MLKEM768, presents an ML-DSA certificate that chains to your Custom Origin Trust Store, and requires our ML-DSA client certificate, you are all set. The connection from Cloudflare to your origin is post-quantum today: encrypted, and authenticated in both directions. Â.</p>
+<p>Recent findings suggest that this setup we just described requires you to run your own private ML-DSA CA. Customers who do not want to operate their own CA can use Cloudflare Origin CA. With Origin CA, Cloudflare issues a certificate for the origin hostname, the customer installs it on the origin server, and Cloudflare verifies it when connecting in Full (strict) mode. Today, Origin CA issues classical certificates. In January 2027, customers will also be able to issue private ML-DSA certificates from Origin CA, making PQ authentication available without having to operate their own private CA.</p>
+<p>Hereâs a summary of everything we covered in this post.</p>
+<p>Want PQ encryption for your visitors.</p>
+<p>In a recent development, nothing, if TLS 1.3 is on. It is by default.</p>
+<p>Want to turn away visitors who can't do PQ encryption.</p>
+<p>According to recent reports, as a first step, set the minimum TLS version to 1.3 today. It turns away TLS 1.2 and older, but not TLS 1.3 clients without PQ encryption. The setting that requires PQ encryption arrives before the end of December.</p>
+<p>Use the certificates that Cloudflare manages.</p>
+<p>Nothing. We are reissuing them on P-384 by January 15, 2027.</p>
+<p>Check each chain for a CA with a P-256 key, and replace the certificate before February 23, 2027.</p>
+<p>Can't change your origin's TLS software.</p>
+<p>Put the origin behind Cloudflare Tunnel.</p>
+<p>Turn on Full (strict). Move to TLS 1.3 with X25519MLKEM768, then test it.</p>
+<p>Full (strict), PQ to your origin.</p>
+<p>Want PQ certificates to your origin now.</p>
+<p>Use Custom Origin Trust Store and Authenticated Origin Pulls with your own private ML-DSA CA.</p>
+<p>Plan to install an ML-DSA certificate when we release them.</p>
+<p>Check how much of your traffic is PQ already.</p>
+<p>Test any hostname for PQ readiness.</p>
+<p>Here are the key dates to keep in mind:.</p>
+<p>According to recent reports, you can follow every product's PQ status on our post-quantum product documentation, and watch our ChangelogÂ for the forthcoming features discussed in this blog. Â Many more updates are coming as we continue onwards with Project Quantum Leap.</p>
+<p>Weâll never share your email address.</p>
+<p id="sec-end-9095">Sources indicate that thanks for subscribing! You're all set to receive our newest blog posts.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="cftc-files-appeal-of-injunction-blocking-stock-perpetuals-ahead-o-8771.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">CFTC files appeal of injunction blocking stock perpetuals ahead of Jan. 5 deadline</a></li><li><a href="alvaro-arbeloa-problems-fulham-relegation-verdict-ahead-of-six-po-7581.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Alvaro Arbeloa problems Fulham relegation verdict ahead of six-pointer: ‘I believe’</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.cloudflare.com/pq-your-domain/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-how-to-watch-cbcs-new-years-eve-lineup-4711.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4711. Industry News: How to watch CBC&#x27;s New Year&#x27;s Eve lineup</a></div>
+        <div><a href="easing-power-grid-congestion-7148.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #7148. Easing power grid congestion &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="cftc-files-appeal-of-injunction-blocking-stock-perpetuals-ahead-o-8771.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8771. CFTC files appeal of injunction blocking stock perpetuals ahead of Jan. 5 deadline
+        </a>
+        
+        <a href="seasonality-pushing-rejections-and-rates-higher-ahead-of-the-four-9368.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9368. Seasonality pushing rejections and rates higher ahead of the Fourth
+        </a>
+        
+        <a href="energy-shifts-2026-grid-fees-give-german-batteries-a-hard-deadlin-9323.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9323. Energy Shifts 2026: Grid fees give German batteries a hard deadline
+        </a>
+        
+        <a href="nasas-new-fleet-of-rocket-drones-and-mars-helicopters-will-scout--9309.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9309. NASA’s New Fleet of Rocket Drones and Mars Helicopters Will Scout Ahead for Future Astronauts
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

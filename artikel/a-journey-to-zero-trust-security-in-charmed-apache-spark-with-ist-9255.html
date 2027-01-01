@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A journey to zero-trust security in Charmed Apache Spark with Istio</title>
+    <meta name="description" content="Zero-trust security is essential for big data environments to safeguard sensitive datasets from unauthorized access and prevent lateral movement across dis">
+    <meta name="keywords" content="journey, zero, trust, security, charmed, apache">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/a-journey-to-zero-trust-security-in-charmed-apache-spark-with-ist-9255.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="A journey to zero-trust security in Charmed Apache Spark with Istio">
+    <meta property="og:description" content="Zero-trust security is essential for big data environments to safeguard sensitive datasets from unauthorized access and prevent lateral movement across dis">
+    <meta property="og:image" content="https://ubuntu.com/wp-content/uploads/9058/charmed-apache-spark-blog-banner-scaled.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/a-journey-to-zero-trust-security-in-charmed-apache-spark-with-ist-9255.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:51+07:00">
+    <meta name="pubdate" content="2026-12-10T16:49:45+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A journey to zero-trust security in Charmed Apache Spark with Istio", "image": ["https://ubuntu.com/wp-content/uploads/9058/charmed-apache-spark-blog-banner-scaled.jpg"], "datePublished": "2026-12-10T16:49:45+07:00", "dateModified": "2027-01-01T21:47:51+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/a-journey-to-zero-trust-security-in-charmed-apache-spark-with-ist-9255.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "A journey to zero-trust security in Charmed Apache Spark with Istio", "item": "https://slametalbarkah.github.io/highvolume/artikel/a-journey-to-zero-trust-security-in-charmed-apache-spark-with-ist-9255.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding A journey to zero-trust security in Charmed Apache Spark with Istio?", "acceptedAnswer": {"@type": "Answer", "text": "Zero-trust security is essential for big data environments to safeguard sensitive datasets from unauthorized access and prevent lateral movement across distributed nodes. Applying zero-trust security to big data processing, however, presents some distinct challenges. Kubernetes administrators often "}}, {"@type": "Question", "name": "What are the key details about A journey to zero-trust security in Charmed Apache Spark with Istio?", "acceptedAnswer": {"@type": "Answer", "text": "In this article, we will explore how to secure Charmed Apache Spark charms and workloads on Kubernetes using Istio ambient mesh. Readers will learn how to achieve robust zero-trust security across dynamic Spark pods without the memory and CPU overhead of sidecar proxies."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T16:49:45+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:51+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="A journey to zero-trust security in Charmed Apache Spark with Istio">
+    <meta name="twitter:description" content="Zero-trust security is essential for big data environments to safeguard sensitive datasets from unauthorized access and prevent lateral movement across dis">
+    <meta name="twitter:image" content="https://ubuntu.com/wp-content/uploads/9058/charmed-apache-spark-blog-banner-scaled.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A journey to zero-trust security in Charmed Apache Spark with Istio</h1>
+        <div class="meta-line">🌐 Source: <strong>Ubuntu</strong> &bull; 📅 <time datetime="2026-12-10T16:49:45+07:00">10 Dec 2026, 16:49 (22 days ago)</time> &bull; ⏱️ 7 min read (1425 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=A journey to zero-trust security in Charmed Apache Spark with Istio%20https://slametalbarkah.github.io/highvolume/artikel/a-journey-to-zero-trust-security-in-charmed-apache-spark-with-ist-9255.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=A journey to zero-trust security in Charmed Apache Spark with Istio&url=https://slametalbarkah.github.io/highvolume/artikel/a-journey-to-zero-trust-security-in-charmed-apache-spark-with-ist-9255.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Zero-trust security is essential for big data environments to safeguard sensitive datasets from unauthorized access and prevent lateral movement across distributed nodes.</li><li style='margin-bottom:6px;'>In this article, we will explore how to secure Charmed Apache Spark charms and workloads on Kubernetes using Istio ambient mesh.</li><li style='margin-bottom:6px;'>Sources indicate that in Juju documentation’s own words, Juju is an open source orchestration engine for software operators that enables the deployment, integration, and lifecycle management of applications in the cloud using special software operators called ‘charms’.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9255"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9255"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9255"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="A journey to zero-trust security in Charmed Apache Spark with Istio" loading="lazy" src="https://ubuntu.com/wp-content/uploads/9058/charmed-apache-spark-blog-banner-scaled.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9255">Zero-trust security is essential for big data environments to safeguard sensitive datasets from unauthorized access and prevent lateral movement across distributed nodes. Applying zero-trust security to big data processing, however, presents some distinct challenges. Kubernetes administrators often want predictable and static network boundaries, whereas distributed processing frameworks like Apache Spark on Kubernetes run their workloads in dynamically created, ephemeral pods that constantly exchange data and work together. Because Spark creates and terminates these pods itself, administrators can’t know in advance which pods will need to talk to each other. Zero trust only works if every connection is verified, including the short-lived ones. Therefore, the  secure end-to-end communication between the pods is no longer a nice-to-have but an essential feature in a zero-trust solution.</p>
+<p>In this article, we will explore how to secure Charmed Apache Spark charms and workloads on Kubernetes using Istio ambient mesh. Readers will learn how to achieve robust zero-trust security across dynamic Spark pods without the memory and CPU overhead of sidecar proxies.</p>
+<p>Sources indicate that in Juju documentation’s own words, Juju is an open source orchestration engine for software operators that enables the deployment, integration, and lifecycle management of applications in the cloud using special software operators called ‘charms’. The Charmed Apache Spark solution contains a set of these charms, OCI images and snaps that enable running Apache Spark seamlessly and securely in Kubernetes.</p>
+<p>According to recent reports, running Apache Spark in Kubernetes requires one to create sufficiently privileged service accounts to run Spark jobs, manually configure the various Spark properties to connect to the object storage, observability, authentication, authorization, etc. Charmed Apache Spark provides a way to automate all of these such that the users can focus more on writing better Spark applications than on the underlying setup.</p>
+<p>To be specific, the Charmed Apache Spark solution contains the following components:.</p>
+<p>Each of the different charms in the Charmed Apache Spark solution has its own distinct purposes. The Spark History Server charm enables the consumers to monitor the Spark applications once they have completed. The Spark Integration Hub facilitates supplying the various Apache Spark properties to the jobs, by itself integrating with the object storage and observability. Finally, Charmed Apache Kyuubi gives users a JDBC endpoint for running SQL queries on Spark. You can read more about Charmed Spark on the official Charmed Apache Spark documentation.</p>
+<p>With the components running as charms in their pods, we had the following objectives to make our solution zero-trust:.</p>
+<p>It has been revealed that addressing all of these converged to implementing the service mesh in our solution. A service mesh is a dedicated infrastructure layer for handling secure, reliable service-to-service communication within a microservices architecture. To meet our zero-trust requirements, we selected Istio as our service mesh solution. We chose Istio for its rich feature set in traffic management, robust zero-trust security capabilities, and seamless native integration with Kubernetes. Istio is also the service mesh we use in Canonical’s Charmed Service Mesh solution.</p>
+<p>Sources indicate that securing the charms and the Apache Spark workloads with Istio service mesh solved both the TLS encryption of traffic between the pods and the secure access to pods only via a set of allowed pods and services. You can read more about Istio service mesh here.</p>
+<p>Once we decided on the Istio service mesh, we had to choose between the traditional Istio sidecar mode versus the newly introduced ambient mode.</p>
+<p>According to recent reports, in Istio sidecar mode, every pod that is to be meshed will be injected with a sidecar proxy container, which intercepts all traffic going in and out of the pod. However, as the Charmed Apache Spark solution deploys quite a number of charms (and therefore has many running pods), the creation of one sidecar container per pod quickly becomes unnecessarily heavy.</p>
+<p>Recent findings suggest that in the ambient mode however, the pods do not have a sidecar attached to them. Instead, there’s a per-node zero-trust tunnel (ztunnel) intercepting traffic at layer-4 and additionally waypoint proxies per namespace that intercept the traffic at layer-7. This means that the existing pods can instantly be added to the mesh with minimal configuration, and a single proxy can be plugged in to intercept traffic for multiple pods in the cluster. Canonical’s Charmed Service Mesh is also based on the Istio ambient mode. With all these reasons, we chose to go along with the ambient mode.</p>
+<p>Securing the solution with Istio service mesh means implementing Istio in two distinct planes:.</p>
+<p>The first network boundary we want to set is to add the charmed application pods to the Istio service mesh, such that incoming connections to those pods are denied by default. After that, the charmed application pods are selectively allowed to be accessed from specific identities with the help of granular authorization policies. Such examples include allowing Prometheus to scrape metrics from the charmed applications, allowing Ingress to initiate HTTP connection to the web server exposed by the Spark History Server charm, etc.</p>
+<p id="sec-mid-9255">According to recent reports, in order to add charmed applications to Istio service mesh, the recommended way is to integrate the charms with the Istio Beacon charm, which then attaches Istio service mesh labels to the charmed application’s StatefulSet. As a result, all pods belonging to that charmed application are automatically added to the service mesh. The relation with Istio Beacon also lets us specify which ports of the application’s pods each related application can reach, and through which relation endpoints. This is what enforces the granular authorization policies.</p>
+<p>Recent findings suggest that as Apache Spark jobs run in dynamically created driver and executor pods, separate from the charmed application pods, they need to be added to the service mesh separately. Since Apache Spark creates and terminates these pods itself, the Istio labels and custom authorization policies have to be added as the pods are created, and cleaned up when the pods terminate.</p>
+<p>In a recent development, in Charmed Apache Spark, the Spark Integration Hub charm creates these labels and the authorization policy resources. Since it already watches the Kubernetes service accounts and injects Apache Spark properties into them, it also injects custom labels as part of the Apache Spark properties and custom authorization policies along with those same service accounts. For automatic cleanup, the lifecycle of those resources is tied to the lifecycle of the service accounts themselves, so deleting a service account cascades all the way to the deletion of those resources.</p>
+<p>The entire solution is deployable with Terraform, provided you have an active Juju controller in your machine.</p>
+<p>If you haven’t installed Juju yet, or haven’t yet bootstrapped a Juju controller, follow along this guide to have it installed.</p>
+<p>Once you have a working Juju controller, follow these instructions to install the Charmed Apache Spark solution in Istio ambient mesh mode:.</p>
+<p>(note: You can either use AWS S3 for object storage and get URL, access key and secret key from AWS S3, or use this guide to generate access key and secret key to use microceph locally as object storage.).</p>
+<p>In a recent development, the deployment takes about ten minutes to settle. Once the command returns, make sure the deployment was successful by ensuring the output looks similar to the following:.</p>
+<p>It has been revealed that congratulations! You now have a fully working Charmed Apache Spark with the Istio ambient mesh enabled, fully integrated with the Canonical Observability Stack for monitoring. You can view the various charms deployed as part of the solution across various namespaces with juju status commands as follows:.</p>
+<p>Install the spark-client snap and provision a service account to run Spark jobs:.</p>
+<p>Now use this newly created Spark service account to submit a simple Spark job that calculates the value of Pi:.</p>
+<p>When the spark-client.spark-submit command returns, you can verify that the Spark job ran successfully by ensuring that the output is similar to the following lines:.</p>
+<p>You can also verify that the Spark workload pods and the charmed application pods are in Istio service mesh by listing the pods that have the Istio labels with the following  command:.</p>
+<p>You’ll see an output similar to the following, listing all the pods that are in ambient mesh. Note that the charm pods, as well as the Spark workload pods are in the service mesh.</p>
+<p id="sec-end-9255">Follow this guide for more details and guidance on deploying Charmed Apache Spark alongside Istio service mesh. Furthermore, follow the official Charmed Apache Spark documentation for more guidance on monitoring the setup, using the setup with GPU, advanced scheduling, streaming and many more features.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="troomi-wireless-military-grade-security-for-kids-zero-grade-secur-3893.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Troomi Wireless: &quot;Military-Grade Security&quot; for Kids, Zero-Grade Security in Practice</a></li><li><a href="industry-news-security-teams-need-ai-tools-but-dont-trust-them-ye-7029.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Security teams need AI tools — but don’t trust them yet</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://ubuntu.com//blog/zero-trust-security-in-charmed-apache-spark-with-istio" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="how-chinas-wto-membership-changed-global-trade-forever-4359.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #4359. How China&#x27;s WTO membership changed global trade forever</a></div>
+        <div><a href="ofcom-not-shying-away-from-fight-with-tech-firms-on-under-16s-soc-4146.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #4146. Ofcom not &#x27;shying away from fight&#x27; with tech firms on u &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-security-teams-need-ai-tools-but-dont-trust-them-ye-7029.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7029. Industry News: Security teams need AI tools — but don’t trust them yet
+        </a>
+        
+        <a href="troomi-wireless-military-grade-security-for-kids-zero-grade-secur-3893.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3893. Troomi Wireless: "Military-Grade Security" for Kids, Zero-Grade Security in Practice
+        </a>
+        
+        <a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters
+        </a>
+        
+        <a href="breaking-the-ai-debate-in-rail-is-changing-trust-matters-more-tha-9450.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9450. Breaking: The AI debate in rail is changing: ‘Trust matters more than technology’
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

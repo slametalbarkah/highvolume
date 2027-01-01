@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Better HTTP/1 connection reuse</title>
+    <meta name="description" content="Nicholas Husin and Damien Neil 14 October 2026. Take a look at the following function:. It sends a GET request to url and returns the HTTP status code. Usi">
+    <meta name="keywords" content="better, http, connection, reuse">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/better-http1-connection-reuse-9147.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Better HTTP/1 connection reuse">
+    <meta property="og:description" content="Nicholas Husin and Damien Neil 14 October 2026. Take a look at the following function:. It sends a GET request to url and returns the HTTP status code. Usi">
+    <meta property="og:image" content="https://go.dev/doc/gopher/gopher5logo.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/better-http1-connection-reuse-9147.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:46:20+07:00">
+    <meta name="pubdate" content="2026-10-14T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Better HTTP/1 connection reuse", "image": ["https://go.dev/doc/gopher/gopher5logo.jpg"], "datePublished": "2026-10-14T07:00:00+07:00", "dateModified": "2027-01-01T21:46:20+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/better-http1-connection-reuse-9147.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Better HTTP/1 connection reuse", "item": "https://slametalbarkah.github.io/highvolume/artikel/better-http1-connection-reuse-9147.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Better HTTP/1 connection reuse?", "acceptedAnswer": {"@type": "Answer", "text": "It sends a GET request to url and returns the HTTP status code."}}, {"@type": "Question", "name": "What are the key details about Better HTTP/1 connection reuse?", "acceptedAnswer": {"@type": "Answer", "text": "Using HTTP/1 (GODEBUG=http2client=0), calling this function 100 times against\nindex.golang.org takes ~710 milliseconds on Go 1.26\non my machine. On Go 1.27, the same program takes ~150 milliseconds."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-10-14T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:46:20+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Better HTTP/1 connection reuse">
+    <meta name="twitter:description" content="Nicholas Husin and Damien Neil 14 October 2026. Take a look at the following function:. It sends a GET request to url and returns the HTTP status code. Usi">
+    <meta name="twitter:image" content="https://go.dev/doc/gopher/gopher5logo.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Better HTTP/1 connection reuse</h1>
+        <div class="meta-line">🌐 Source: <strong>Go</strong> &bull; 📅 <time datetime="2026-10-14T07:00:00+07:00">14 Oct 2026, 07:00 (79 days ago)</time> &bull; ⏱️ 5 min read (1015 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Better HTTP/1 connection reuse%20https://slametalbarkah.github.io/highvolume/artikel/better-http1-connection-reuse-9147.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Better HTTP/1 connection reuse&url=https://slametalbarkah.github.io/highvolume/artikel/better-http1-connection-reuse-9147.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Nicholas Husin and Damien Neil
+      14 October 2026.</li><li style='margin-bottom:6px;'>It sends a GET request to url and returns the HTTP status code.</li><li style='margin-bottom:6px;'>Using HTTP/1 (GODEBUG=http2client=0), calling this function 100 times against
+index.golang.org takes ~710 milliseconds on Go 1.26
+on my machine.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9147"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9147"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9147"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Better HTTP/1 connection reuse" loading="lazy" src="https://go.dev/doc/gopher/gopher5logo.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9147">Nicholas Husin and Damien Neil
+      14 October 2026.</p>
+<p>Take a look at the following function:.</p>
+<p>It sends a GET request to url and returns the HTTP status code.</p>
+<p>Using HTTP/1 (GODEBUG=http2client=0), calling this function 100 times against
+index.golang.org takes ~710 milliseconds on Go 1.26
+on my machine. On Go 1.27, the same program takes ~150 milliseconds.</p>
+<p>That is almost 5 times faster! How is such a drastic performance difference
+possible?</p>
+<p>To understand the difference, consider what happens on the network when we make
+an HTTP request.</p>
+<p>According to recent reports, go’s net/http package supports HTTP/1.0, HTTP/1.1, and
+HTTP/2. All three run over TCP, and usually over TLS when talking to HTTPS
+endpoints. Making a request over a fresh connection looks something like this:.</p>
+<p>These round trips (plus some CPU time spent on TLS handshakes) add up quickly. In cross-region communications, one-way latencies often reach or exceed the 50
+ms (100 ms RTT) shown in the diagram above. Compared to the 300 ms spent just
+setting up the connection, the HTTP request itself can be cheap to serve, taking
+only a little over 1 RTT when bandwidth is plentiful or the HTTP response is
+small.</p>
+<p>Sources indicate that even in more favorable conditions, opening a latest connection can still be
+expensive. Our opening benchmark queries
+index.golang.org, which is distributed worldwide and
+supports TLS 1.3. This means that latency is relatively low, and the TLS
+handshake can actually finish in just 1 RTT. Even so, the performance difference
+is still very noticeable.</p>
+<p>According to recent reports, to avoid paying this setup cost on every request, HTTP clients and servers try
+to reuse existing connections across multiple requests when possible. The
+mechanics of this differ based on the HTTP version:.</p>
+<p>Sources indicate that in HTTP/1 (both HTTP/1.0 and HTTP/1.1), multiple requests and responses on the
+same connection are sent sequentially on the wire. If two GET requests are
+sent to index.golang.org over the same TCP
+connection, the responses arrive as a single stream of bytes:.</p>
+<p>According to recent reports, as shown in the diagram, net/http.Get reads and parses
+the status line and headers from the byte stream to populate
+net/http.Response, then returns immediately. The
+response body remains unread on the connection and is consumed only as the
+caller reads from net/http.Response.Body.</p>
+<p>Because responses are sent back-to-back on the same stream,
+net/http can only find the start of the next response after
+the current response body has been read to the very end (as determined by the
+Content-Length or Transfer-Encoding header).</p>
+<p id="sec-mid-9147">Now look back at our example program, where we never read resp.Body:.</p>
+<p>Sources indicate that through Go 1.26, when resp.Body.Close is called, net/http
+sees that there is still an unread response body. Realizing that it cannot reuse
+the connection, it abandons the existing connection and creates fresh connections
+for its next requests, causing it to repeatedly incur the cost of establishing
+new connections.</p>
+<p>(HTTP/2 does not have this problem. Because it multiplexes streams of frames
+over a single connection rather than sending responses strictly back-to-back, an
+unread response body on one stream does not block other requests from sharing
+the connection.).</p>
+<p>This subtlety of HTTP/1 connection reuse can cause silent performance
+degradation in seemingly innocuous code.</p>
+<p>Industry observers note that as in our opening example, a client might only care about an API response’s
+status code. However, the API endpoint it is talking to might send bodies that
+provide more detailed but ultimately unused information, such as {"success": true, "message": "update processed"}. This will unfortunately cause connection
+reuse to fail.</p>
+<p>Even programs that do read the response body can run into this issue if they
+stop just short of the end of the body. For example,
+encoding/json.Decoder stops reading as soon as
+it sees the closing } of a JSON object. If a server sends a JSON response
+terminated with a newline, decoding the JSON object will leave the newline still
+unread. The connection cannot be reused for a new request until that newline is
+consumed. Thus, a healthy connection might end up being abandoned, even though
+it was only a single byte away from being reusable.</p>
+<p>Sources indicate that the unread body problem has been a long-standing sharp edge. Over the years,
+many Go developers came up with their own workarounds. Most commonly, this is
+done by draining the response body prior to closing it:.</p>
+<p>While this works for small responses, if the unread body is large, establishing
+a fresh TCP connection can be faster than downloading and discarding the rest of
+the body. A better approach is to cap the number of bytes we are willing to
+drain:.</p>
+<p>However, a server might send a response body that trickles in slowly, so we also
+need to cap the time we spend draining:.</p>
+<p>Recent findings suggest that of course, we also do not want to block for up to 50 milliseconds when closing a
+response body. Instead, we can drain the body asynchronously in the background
+and let it race against subsequent requests:.</p>
+<p>Sources indicate that as we can see, draining response bodies safely is surprisingly tricky and
+cumbersome. Worse, as the practice of draining response bodies spread, some
+nuances were often lost. This has led to misunderstandings such as attempting to
+drain response bodies for HTTP/2 connections, when doing so is unnecessary.</p>
+<p>Starting in Go 1.27, net/http.Transport
+automatically does everything we have implemented in the code above: it will
+asynchronously drain an unread HTTP/1 response body for up to 50 ms or 256 KB. It also implements additional optimizations; for example, when a response
+contains the Connection: close header, draining the body is guaranteed to be
+wasted work, and it therefore skips doing so. Note that this behavior might
+evolve in future versions of Go, as other possible enhancements become apparent.</p>
+<p>As a general best practice, we now recommend that users simply close their HTTP
+bodies once they no longer need them, like in our original example:.</p>
+<p id="sec-end-9147">According to recent reports, go is all about simplicity. Let your code stay clean and simple, and let
+net/http deal with the complexities on your behalf.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">There&#x27;s a better way to test your home network than running Speedtest</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://go.dev/blog/http-connection-reuse" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-interactive-refactoring-in-gopls-9142.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9142. Latest Update: Interactive refactoring in gopls</a></div>
+        <div><a href="tufazip-learning-to-compress-a-billion-bytes-of-wikipedia-3967.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #3967. tufazip: Learning to Compress a Billion Bytes of Wikipe &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="brazil-reviving-a-historic-connection-makes-progress-as-more-conc-9446.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9446. Brazil: Reviving a historic connection makes progress, as more concession opportunities emerge
+        </a>
+        
+        <a href="mongodb-90-on-gen2-better-price-performance-and-up-to-334x-more-t-9353.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9353. MongoDB 9.0 on Gen2: Better Price-Performance and Up to 3.34x More Throughput
+        </a>
+        
+        <a href="tech-report-grafana-assistants-new-built-in-skills-reduce-the-con-9214.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9214. Tech Report: Grafana Assistant's new built-in skills: reduce the context switching to better fit how you work
+        </a>
+        
+        <a href="breaking-oblivious-http-ohttp-raising-the-bar-for-privacy-at-meta-9044.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9044. Breaking: Oblivious HTTP (OHTTP): Raising the Bar for Privacy at Meta
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

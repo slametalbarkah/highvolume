@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditing AI-Assisted EV Lease Decisions with MongoDB</title>
+    <meta name="description" content="In the past few years, leasing has become the main way dealers sell electric vehicles. Cox Automotive data show the EV lease share rising from about 15% in">
+    <meta name="keywords" content="auditing, assisted, lease, decisions, mongodb">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/auditing-ai-assisted-ev-lease-decisions-with-mongodb-9345.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Auditing AI-Assisted EV Lease Decisions with MongoDB">
+    <meta property="og:description" content="In the past few years, leasing has become the main way dealers sell electric vehicles. Cox Automotive data show the EV lease share rising from about 15% in">
+    <meta property="og:image" content="https://images.contentstack.io/v3/assets/blt7151619cb9560896/blt063e1284a6dbb496/6b1beb725124db7d6783b4e7/Auditing_AI-Assisted_EV_Lease_Decisions_Blog_Meta.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/auditing-ai-assisted-ev-lease-decisions-with-mongodb-9345.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:59+07:00">
+    <meta name="pubdate" content="2026-12-14T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Auditing AI-Assisted EV Lease Decisions with MongoDB", "image": ["https://images.contentstack.io/v3/assets/blt7151619cb9560896/blt063e1284a6dbb496/6b1beb725124db7d6783b4e7/Auditing_AI-Assisted_EV_Lease_Decisions_Blog_Meta.png"], "datePublished": "2026-12-14T07:00:00+07:00", "dateModified": "2027-01-01T21:47:59+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/auditing-ai-assisted-ev-lease-decisions-with-mongodb-9345.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/highvolume/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Auditing AI-Assisted EV Lease Decisions with MongoDB", "item": "https://slametalbarkah.github.io/highvolume/artikel/auditing-ai-assisted-ev-lease-decisions-with-mongodb-9345.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Auditing AI-Assisted EV Lease Decisions with MongoDB?", "acceptedAnswer": {"@type": "Answer", "text": "In the past few years, leasing has become the main way dealers sell electric vehicles. Cox Automotive data show the EV lease share rising from about 15% in 2022 to 67% by March 2025, well above the roughly 25% typical for the industry. Edmunds recorded lease penetration between 67% and 74% of dealer"}}, {"@type": "Question", "name": "What are the key details about Auditing AI-Assisted EV Lease Decisions with MongoDB?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, those leases are now coming due. About 123,000 leased EVs and plug-in hybrids were projected to return in 2025, 329,000 in 2026, and 650,000 in 2027. Trade reports put 2026 EV lease returns above 300,000 and place residuals 10 to 15 points below the assumptions made when the"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-14T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:59+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Auditing AI-Assisted EV Lease Decisions with MongoDB">
+    <meta name="twitter:description" content="In the past few years, leasing has become the main way dealers sell electric vehicles. Cox Automotive data show the EV lease share rising from about 15% in">
+    <meta name="twitter:image" content="https://images.contentstack.io/v3/assets/blt7151619cb9560896/blt063e1284a6dbb496/6b1beb725124db7d6783b4e7/Auditing_AI-Assisted_EV_Lease_Decisions_Blog_Meta.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Auditing AI-Assisted EV Lease Decisions with MongoDB</h1>
+        <div class="meta-line">🌐 Source: <strong>Mongodb</strong> &bull; 📅 <time datetime="2026-12-14T07:00:00+07:00">14 Dec 2026, 07:00 (18 days ago)</time> &bull; ⏱️ 9 min read (1836 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Auditing AI-Assisted EV Lease Decisions with MongoDB%20https://slametalbarkah.github.io/highvolume/artikel/auditing-ai-assisted-ev-lease-decisions-with-mongodb-9345.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Auditing AI-Assisted EV Lease Decisions with MongoDB&url=https://slametalbarkah.github.io/highvolume/artikel/auditing-ai-assisted-ev-lease-decisions-with-mongodb-9345.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In the past few years, leasing has become the main way dealers sell electric vehicles.</li><li style='margin-bottom:6px;'>In a recent development, those leases are now coming due.</li><li style='margin-bottom:6px;'>Industry observers note that every one of those contracts carries two risks: whether the customer pays every month, and whether the vehicle is worth the stated amount at turn-in.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9345"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9345"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9345"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Auditing AI-Assisted EV Lease Decisions with MongoDB" loading="lazy" src="https://images.contentstack.io/v3/assets/blt7151619cb9560896/blt063e1284a6dbb496/6b1beb725124db7d6783b4e7/Auditing_AI-Assisted_EV_Lease_Decisions_Blog_Meta.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9345">In the past few years, leasing has become the main way dealers sell electric vehicles. Cox Automotive data show the EV lease share rising from about 15% in 2022 to 67% by March 2025, well above the roughly 25% typical for the industry. Edmunds recorded lease penetration between 67% and 74% of dealership EV transactions in every month of 2025 through September, more than double the 30% it considers balanced. The main reason behind this increase in the United States was the federal $7,500 EV credit, which lessors passed through as lower monthly payments until it ended in the fall of 2025.</p>
+<p>In a recent development, those leases are now coming due. About 123,000 leased EVs and plug-in hybrids were projected to return in 2025, 329,000 in 2026, and 650,000 in 2027. Trade reports put 2026 EV lease returns above 300,000 and place residuals 10 to 15 points below the assumptions made when the leases were written.</p>
+<p>Industry observers note that every one of those contracts carries two risks: whether the customer pays every month, and whether the vehicle is worth the stated amount at turn-in. The returns wave exposes the second, since residuals were set when used-EV values were typically higher. The first risk is changing too. Automated decisioning now carries more of the credit work, with machine learning models and AI agents reading documents and summarizing applicants, so more credit decisions rest on probabilistic models that are hard to explain after the fact.</p>
+<p>In a recent development, both risks come back to the lender after the fact. An examiner may ask why a small contractor was declined for a pickup truck lease 14 months ago, and a CFO may ask why reserves on 2024 EV leases look light. Each answer must rest on what the lender knew and assumed at the time. Can the lender show what it knew, what it assumed, and what produced each outcome? This article describes a solution built on MongoDB that helps answer that question while making use of the decision engines and servicing platforms a lender already runs.</p>
+<p>AI agents are now prevalent in underwriting practices. Researchers have already built systems that split a credit decision across specialized LLM agents, and the same agents write the explanations behind each decision. Research on LendingClub loans shows that those explanations can drift from what the credit model actually weighed, which is why its authors recommend pairing LLMs with formal methods such as SHAP (SHapley Additive exPlanations). Each step an agent takes therefore needs a record. Fairness problems can also hide in the steps between input and outcome. A study of LLM hiring committees found that final hire rates can look balanced while the agents treat candidates unequally along the way, for example by growing suspicious of career gaps. A 2024 legal paper argues that the law should require lenders to make a reasonable search for less discriminatory alternatives to their models. That search means re-running past applications under candidate models, which works only if the original inputs and features were kept.</p>
+<p>Lease and loan platforms already store the outcome, score, and reason codes. A rules engine is repeatable: the same application run through the same rule version returns the same answer, so an examiner's question can be settled by running it again. An LLM agent that reads a pay stub or summarizes a bank statement can word its answer differently on a second run, and the model behind it may have been updated since. Take the pickup truck lease declined example: The stored outcome and reason codes are retrievable, but what the agents read and which model version answered usually sit in logs or nowhere. A decision document that keeps those steps next to the inputs, the derived features such as payment- to- income ratio, the policy version, and a hash of the whole trace supplies the evidence that the lender can use in such situations.</p>
+<p>Figure 1. One decision document per application serves audit requests and model replay.</p>
+<p>Listing 1 below shows what that document could look like for the declined pickup lease inside MongoDB, with example values of the inputs, the derived features, each agent step with the documents it retrieved, the policy and model versions, the reason codes, and a trace hash.</p>
+<p>It has been revealed that listing 1. Decision document for a declined pickup truck lease (illustrative values).</p>
+<p>Recent findings suggest that stored traces also let a risk team test what a different model would have decided. Before adopting a challenger model, or when a regulator asks for evidence of a search for less discriminatory alternatives, the team can easily replay last year's applications under the candidate, for example, a model that leans less on credit score. The replay will show which decisions flip and how approval rates shift across customer segments, so the team sees where the challenger helps and where it hurts a segment, and the examiner gets a record of the alternatives tested. An aggregation pipeline inside MongoDB can produce that comparison without exporting data to a separate analytics system, and a fresh fraud vendor or document-check agent adds fields to the same document without a schema migration.</p>
+<p>Listing 2 uses MongoDB Aggregation Framework to replay the stored applications under the challenger model's weights inside the database and counts, for each state, how many decisions keep or change their outcome.</p>
+<p>Listing 2. Replay of stored applications under a challenger scorecard.</p>
+<p id="sec-mid-9345">It has been revealed that A lessor sets each residual from the residual table in force when the contract is written, the published schedule of expected end-of-term values. A 36-month lease on an electric crossover written in early 2024 might carry a 55% residual from that quarter's table. Today the same vehicle may show 38,000 miles against a 30,000- mile allowance and 88% battery health, and used EV values have fallen since the table was published, so the 55% is probably too high.</p>
+<p>Each lease document can hold the assumption snapshot it was written under, meaning the residual table version and date, and can take in current vehicle data such as odometer and battery readings. Where customer consent and regulation allow, and where an automaker's connected vehicle platform collects those readings, the portfolio team can re-estimate every contract and roll the results up by residual table version, vehicle model, and maturity month. If most of the gap sits in the 2024 Q1 table on one crossover model maturing in the next nine months, a manager can raise reserves or plan remarketing for that group before the vehicles reach the auction lane.</p>
+<p>To re-mark a lease is to recalculate what the vehicle will be worth at turn-in using today's information instead of the assumption made at signing. The calculation starts from the original residual and subtracts three things: a market adjustment for the drop in used EV values, a deduction for miles driven beyond the lease allowance, and a deduction for battery health below 90%. For the crossover above, the original 55% falls by 12 points for the market, 1.2 points for 8,000 extra miles, and 0.6 points for a battery at 88%, which leaves 41.2%. The lease document stores the result in a residualRemark field, along with the inputs and adjustments that produced it, the formula version, and the date, so the same re-mark can be reproduced later and compared with the next one.</p>
+<p>In a recent development, figure 2. Lease documents and vehicle data feed a MongoDB pipeline that re-marks each residual and totals the shortfall.</p>
+<p>Listing 3 assumes a re-mark job has written a revised residual onto each lease from the vehicle data. The pipeline then ranks residual table version and vehicle model combinations by gap for contracts maturing in the next 12 months.</p>
+<p>Sources indicate that listing 3. Residual gap by assumption table version and vehicle model.</p>
+<p>A decision trace and a lease record differ in shape from one product to the next: a consumer lease, a fleet lease, and a commercial line of credit each carry different fields. A document model can store all of them in one collection, so a newly introduced product or data source adds fields without a schema redesign job. The application, its agent steps, and its audit events also travel together, which lets an examiner file be assembled with a single query.</p>
+<p>The Aggregation Framework runs the replay and the residual roll-up where the data lives, and Change Streams push each fresh decision or re-mark to servicing, reporting, and reserve systems as it happens. MongoDB Vector Search can be enabled to support the retrieval step inside agent traces, such as finding the policy paragraph or a similar past case that an agent consulted, and keeps those results next to the operational record. Client-Side Field-Level Encryption (CS-FLE) and role-based access controls protect sensitive fields such as income and vehicle location, and replica sets and sharding handle the volume and availability a lending platform needs.</p>
+<p>According to recent reports, A stored trace records what the lender knew and did at decision time: the application inputs, the model and policy versions, the agent steps, and the outcome. Judging whether the model was right stays with the lender's model validation, fair lending testing, and model risk teams, and the trace gives them the full record to test against. These practices match the documentation, validation, and ongoing monitoring expectations in the agencies' revised model risk management guidance, SR 26-2. Validators can see the inputs, model and policy versions, and outcome behind each decision, and can test a challenger scorecard against the same applications. The guidance covers statistical models such as the scorecard and leaves generative and agentic AI to each bank's own governance, which the stored agent steps also serve.</p>
+<p>Credit risk and residual risk both share one requirement: the lender must be able to show, long after the fact, what it knew and what it assumed. A decision document in MongoDB can easily hold the full trace of each AI-assisted decision, and a lease document that holds the residual assumption it was written under, give risk, finance, and compliance teams that evidence from a single source.</p>
+<p>With the trace stored on every decision and the assumption stored on every lease, the examiner’s question about the contractor’s pickup lease starts from a single query in MongoDB, and the CFO’s question about old EV reserves starts from an aggregation pipeline. The existing systems of record and decision engines stay as they are, and the MongoDB layer sits beside them as a shared operational data layer. EV leases are the natural place to start, since the returns wave is arriving now: a lender can store the trace on latest decisions, snapshot the residual assumption on each lease, and run the first replay and roll-up on that book before the next batch of leases comes due.</p>
+<p>Visit our Industry Solutions blog to see how organizations across financial services, automotive, and other industries are building with MongoDB.</p>
+<p id="sec-end-9345">Sources indicate that not registered yet? Try MongoDB Atlas for free today.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="running-shared-mcp-memory-for-coding-agents-on-kubernetes-statele-9264.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, lease coordination, and guardrails</a></li><li><a href="breaking-do-man-united-really-need-a-transfer-revamp-the-major-de-8012.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Do Man United really need a transfer revamp? The major decisions facing Mauricio Pochettino</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.mongodb.com/company/blog/innovation/auditing-ai-assisted-ev-lease-decisions" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="is-this-a-pigeon-300-3993.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #3993. Is this a pigeon? (×300)</a></div>
+        <div><a href="tech-report-beyond-text-editing-source-code-algebra-for-coding-ag-9319.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9319. Tech Report: Beyond Text Editing: Source Code Algebra f &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="biologically-oriented-approaches-to-orthodontic-relapse-pharmacol-9387.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9387. Biologically oriented approaches to orthodontic relapse: pharmacological, biomaterial, and laser-assisted interventions
+        </a>
+        
+        <a href="kovaicos-document360-cuts-database-write-latency-by-54-with-mongo-9366.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9366. Kovai.co’s Document360 Cuts Database Write Latency by 54% with MongoDB 9.0
+        </a>
+        
+        <a href="mongodb-90-on-gen2-better-price-performance-and-up-to-334x-more-t-9353.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9353. MongoDB 9.0 on Gen2: Better Price-Performance and Up to 3.34x More Throughput
+        </a>
+        
+        <a href="automating-encryption-at-rest-with-canonicals-charmed-mongodb-9348.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9348. Automating encryption at rest with Canonical’s Charmed MongoDB
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

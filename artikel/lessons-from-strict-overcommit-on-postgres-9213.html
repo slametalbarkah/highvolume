@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lessons From Strict Overcommit on Postgres</title>
+    <meta name="description" content="We run ClickHouse Managed Postgres with strict memory overcommit (vm.overcommit_memory=2). When an allocation would take the VM over its commit limit, Linu">
+    <meta name="keywords" content="lessons, strict, overcommit, postgres">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/lessons-from-strict-overcommit-on-postgres-9213.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Lessons From Strict Overcommit on Postgres">
+    <meta property="og:description" content="We run ClickHouse Managed Postgres with strict memory overcommit (vm.overcommit_memory=2). When an allocation would take the VM over its commit limit, Linu">
+    <meta property="og:image" content="https://clickhouse.com/_next/image?url=%2Fuploads%2FLessons_From_Strict_Overcommit_on_Postgres_c8ad6a7b02.png&w=1200&h=630&q=75">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/lessons-from-strict-overcommit-on-postgres-9213.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-01T21:47:48+07:00">
+    <meta name="pubdate" content="2026-12-22T23:34:02+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Lessons From Strict Overcommit on Postgres", "image": ["https://clickhouse.com/_next/image?url=%2Fuploads%2FLessons_From_Strict_Overcommit_on_Postgres_c8ad6a7b02.png&w=1200&h=630&q=75"], "datePublished": "2026-12-22T23:34:02+07:00", "dateModified": "2027-01-01T21:47:48+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/lessons-from-strict-overcommit-on-postgres-9213.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Lessons From Strict Overcommit on Postgres", "item": "https://slametalbarkah.github.io/highvolume/artikel/lessons-from-strict-overcommit-on-postgres-9213.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Lessons From Strict Overcommit on Postgres?", "acceptedAnswer": {"@type": "Answer", "text": "We run ClickHouse Managed Postgres with strict memory overcommit (vm.overcommit_memory=2). When an allocation would take the VM over its commit limit, Linux can refuse it up front. In Why strict memory overcommit matters for Postgres, we explain why we chose this setting and how we tested it. With s"}}, {"@type": "Question", "name": "What are the key details about Lessons From Strict Overcommit on Postgres?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, the catch is that every program on the VM shares that limit. Even with plenty of RAM free, Linux can refuse to start a fresh process. We’ve run into a couple of interesting problems as a result."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-22T23:34:02+07:00">
+    <meta property="article:modified_time" content="2027-01-01T21:47:48+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Lessons From Strict Overcommit on Postgres">
+    <meta name="twitter:description" content="We run ClickHouse Managed Postgres with strict memory overcommit (vm.overcommit_memory=2). When an allocation would take the VM over its commit limit, Linu">
+    <meta name="twitter:image" content="https://clickhouse.com/_next/image?url=%2Fuploads%2FLessons_From_Strict_Overcommit_on_Postgres_c8ad6a7b02.png&w=1200&h=630&q=75">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Lessons From Strict Overcommit on Postgres</h1>
+        <div class="meta-line">🌐 Source: <strong>Clickhouse</strong> &bull; 📅 <time datetime="2026-12-22T23:34:02+07:00">22 Dec 2026, 23:34 (9 days ago)</time> &bull; ⏱️ 5 min read (941 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Lessons From Strict Overcommit on Postgres%20https://slametalbarkah.github.io/highvolume/artikel/lessons-from-strict-overcommit-on-postgres-9213.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Lessons From Strict Overcommit on Postgres&url=https://slametalbarkah.github.io/highvolume/artikel/lessons-from-strict-overcommit-on-postgres-9213.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>We run ClickHouse Managed Postgres with strict memory overcommit (vm.overcommit_memory=2).</li><li style='margin-bottom:6px;'>In a recent development, the catch is that every program on the VM shares that limit.</li><li style='margin-bottom:6px;'>In a recent development, in October, we noticed a couple of our smaller Postgres VMs had stopped reporting metrics while the larger ones were fine.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-9213"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-9213"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-9213"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Lessons From Strict Overcommit on Postgres" loading="lazy" src="https://clickhouse.com/_next/image?url=%2Fuploads%2FLessons_From_Strict_Overcommit_on_Postgres_c8ad6a7b02.png&amp;w=1200&amp;h=630&amp;q=75" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-9213">We run ClickHouse Managed Postgres with strict memory overcommit (vm.overcommit_memory=2). When an allocation would take the VM over its commit limit, Linux can refuse it up front. In Why strict memory overcommit matters for Postgres, we explain why we chose this setting and how we tested it. With strict overcommit, only the query that asked for too much memory failed. Under the default policy, Linux killed a backend and every client lost its connection.</p>
+<p>In a recent development, the catch is that every program on the VM shares that limit. Even with plenty of RAM free, Linux can refuse to start a fresh process. We’ve run into a couple of interesting problems as a result.</p>
+<p>In a recent development, in October, we noticed a couple of our smaller Postgres VMs had stopped reporting metrics while the larger ones were fine. Our collector runs every 15 seconds. On one VM it had been running for 15 minutes without opening a socket.</p>
+<p>Looking at the kernel logs, we saw that Linux had refused a 920 MB allocation from the pg_stat_ch exporter and another 128 KiB from Ruby. The memory pressure was temporary, but somehow a single failed allocation had stopped metrics collection altogether.</p>
+<p>We isolated the issue to Ruby on our smaller VMs running Ubuntu 26.04.</p>
+<p>Moving from Ubuntu 22.04 to 26.04 also took us from Ruby 3.0.2 to 3.3.8. To see how much memory Ruby itself needed at startup, we ran this on both images:.</p>
+<p>Both used about 11 MB of RAM, to see where the extra virtual memory was from:.</p>
+<p>Ruby 3.3.8 asked for 384 MiB in a single mmap. Linux charged the full amount against the commit limit because the mapping was private and writable.</p>
+<p>With the help of the Ubicloud team, we started looking into ways to reduce Ruby’s memory footprint.</p>
+<p>We first tried limiting the number of memory arenas glibc could create by setting MALLOC_ARENA_MAX to 2 and then 1. Neither made a difference. Switching to jemalloc actually increased virtual memory usage from 464 MiB to 480 MiB. We then spent some time tuning Ruby’s garbage collector and managed to go from 463.83 MiB to 463.84 MiB.</p>
+<p>According to recent reports, while trying to reduce Ruby’s memory footprint, we also managed to reproduce the hang locally. It matched a known bug in Ruby’s out-of-memory handler, which could cause Ruby to loop indefinitely after a failed allocation. The fix hadn’t made it into Ruby 3.3.8, so we wondered if upgrading Ruby would solve both problems.</p>
+<p>Running the same strace command on Ruby 4.0.7 gave us our answer. The bug had been fixed, but the 384 MiB allocation was still there.</p>
+<p>Looking at Ruby’s shape.c, we found this comment just below the 384 MiB allocation.</p>
+<p id="sec-mid-9213">According to recent reports, so we wrote a launcher that capped Ruby’s address space at 256 MiB during startup. That forced the allocation to fail. Ruby skipped the cache, and we restored the original limit before our script ran.</p>
+<p>It has been revealed that we configured systemd to run the collector every 15 seconds, but hadn’t accounted for a run that never finished. Adding a 60-second startup timeout allowed subsequent scrapes to continue.</p>
+<p>With both changes in place, the affected VMs were reporting metrics again without any memory issues.</p>
+<p>Sources indicate that we also proposed adding an environment variable so we could tell Ruby to skip the cache. Six weeks later, Ruby merged the change.</p>
+<p>Industry observers note that in December, we added pg_tokenizer to shared_preload_libraries on a 7.5 GiB VM running one of our internal databases. Within seconds of restarting Postgres, upcoming connections started failing.</p>
+<p>According to recent reports, on that VM, committed memory had jumped from 1.9 GiB to the 6.5 GiB limit in seconds. The kernel log indicated Linux refusing to commit another 276 MiB for a single fork.</p>
+<p>Recent findings suggest that by default, pg_tokenizer loads the llmlingua2 tokenizer and the Jieba dictionary once at startup. Together, they can take up hundreds of megabytes in the parent Postgres process. When Postgres forks a process for a new connection, parent and child share those pages until one writes to them. Linux has to budget for those copies on every fork.</p>
+<p>In a recent development, even with 4.5 GiB free, SSH and sudo were failing. We relaxed overcommit long enough to restart Postgres, then moved to a 16 GB VM with pg_tokenizer and strict overcommit enabled.</p>
+<p>For pg_tokenizer, we recommend choosing a higher-memory VM and test it at peak connection count, including idle sessions.</p>
+<p>Sources indicate that if you rarely use llmlingua2, leave pg_tokenizer loaded and skip preloading the model. Run this once, then restart Postgres.</p>
+<p>Recent findings suggest that connections that never use the model save memory. On the others, the first query that uses it takes longer.</p>
+<p>Recent findings suggest that we still run strict overcommit on both of these setups. What we underestimated was how much the software running alongside Postgres could influence the memory budget, even when its actual memory usage appeared negligible.</p>
+<p>According to recent reports, what’s far more common is a query consuming considerably more memory than you’d expect. And that’s where strict overcommit continues to make a lot of sense. In most cases, Postgres can abort the query that requested too much memory and carry on serving everyone else. Recovering from the kernel killing one of its backends is a much more expensive affair, as every other connection to the database is affected.</p>
+<p id="sec-end-9213">It has been revealed that interested in seeing how ClickHouse Managed Postgres works on your data? Get started with ClickHouse Cloud in minutes and receive $300 in free credits.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="china-calls-for-strict-controls-on-ai-to-curb-extreme-risks-in-ne-7557.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">China calls for strict controls on AI to curb &#x27;extreme risks&#x27; in new draft law</a></li><li><a href="ive-been-editing-your-sex-diaries-for-three-years-and-learned-two-5837.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I’ve been editing your sex diaries for three years — and learned two eye-opening lessons</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://clickhouse.com/blog/lessons-from-strict-overcommit-on-postgres" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="copilot-customers-must-sign-in-to-its-fresh-app-by-dec-31-or-else-6128.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #6128. Copilot customers must sign in to its fresh app by Dec.</a></div>
+        <div><a href="brook-to-come-out-of-retirement-to-face-eubank-in-manchester-6460.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #6460. Brook to come out of retirement to face Eubank in Manch &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="how-spoton-moved-restaurant-reporting-from-postgres-to-clickhouse-9249.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9249. How SpotOn moved restaurant reporting from Postgres to ClickHouse Cloud for sub-second load times
+        </a>
+        
+        <a href="sterling-labs-gives-anyone-a-hedge-funds-toolkit-with-clickhouse--9245.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9245. Sterling Labs gives anyone a hedge fund’s toolkit with ClickHouse Cloud and Managed Postgres
+        </a>
+        
+        <a href="introducing-jolt-for-postgres-managed-disks-9235.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9235. Introducing Jolt for Postgres Managed Disks
+        </a>
+        
+        <a href="tech-report-open-sourcing-infire-lessons-from-building-an-inferen-9101.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9101. Tech Report: Open-sourcing Infire: Lessons from building an inference engine in Rust
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="smallest-unprovable-generalized-collatz-conjecture-9452.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9452. Smallest unprovable generalized Collatz conjecture?</a></li><li style="margin-bottom:5px;"><a href="lebanon-indicates-24-soldiers-security-personnel-wounded-by-prote-9475.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #9475. Lebanon indicates 24 soldiers, security personnel, wounded by protesters</a></li><li style="margin-bottom:5px;"><a href="latest-update-maresca-backs-foden-to-play-key-role-despite-reduce-8562.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8562. Latest Update: Maresca backs Foden to play key role despite reduced game time</a></li><li style="margin-bottom:5px;"><a href="sandisk-or-micron-heres-the-stock-i-think-is-better-protected-if--8742.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8742. Sandisk or Micron: Here&#x27;s the Stock I Think Is Better Protected If Memory Prices Fall</a></li><li style="margin-bottom:5px;"><a href="your-playstation-5-can-play-playstation-3-games-but-sony-just-won-8093.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8093. Your PlayStation 5 can play PlayStation 3 games, but Sony just won&#x27;t allow it</a></li><li style="margin-bottom:5px;"><a href="latest-update-prime-videos-8-part-sci-fi-masterpiece-is-like-if-d-8324.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8324. Latest Update: Prime Video&#x27;s 8-Part Sci-Fi Masterpiece Is Like If Denis Villeneuve &amp; Ridley Scott Made A TV Show</a></li><li style="margin-bottom:5px;"><a href="breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8095. Breaking: 5 Google Maps features I wish I’d set up sooner</a></li><li style="margin-bottom:5px;"><a href="theres-a-better-way-to-test-your-home-network-than-running-speedt-8094.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8094. There&#x27;s a better way to test your home network than running Speedtest</a></li><li style="margin-bottom:5px;"><a href="the-feature-that-helped-tornado-cash-users-beat-us-sanctions-now--8691.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8691. The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money</a></li><li style="margin-bottom:5px;"><a href="these-coal-plants-were-slated-to-die-now-theyre-the-winter-blacko-8196.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8196. These Coal Plants Were Slated To Die. Now They&#x27;re The Winter Blackout Plan In Five States</a></li><li style="margin-bottom:5px;"><a href="deepinder-goyals-lat-aerospace-tests-blown-wing-aircraft-that-tak-8498.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8498. Deepinder Goyal’s LAT Aerospace tests ‘blown wing’ aircraft that takes off in under 10 metres</a></li><li style="margin-bottom:5px;"><a href="latest-update-up-teen-escapes-alleged-gang-rape-in-tamil-nadu-ide-8567.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #8567. Latest Update: UP teen escapes alleged gang rape in Tamil Nadu, identifies 2 accused through pics</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
