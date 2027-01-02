@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</title>
+    <meta name="description" content="In a recent development, I’ve been working on a small Go project that uses LLM APIs. To my great surprise, the compiled binary was over 100 MB! It turned o">
+    <meta name="keywords" content="anthropic, openai, sdks, blew, binary, size">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/breaking-the-anthropic-and-openai-sdks-blew-up-my-go-binary-size--11059.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB">
+    <meta property="og:description" content="In a recent development, I’ve been working on a small Go project that uses LLM APIs. To my great surprise, the compiled binary was over 100 MB! It turned o">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/breaking-the-anthropic-and-openai-sdks-blew-up-my-go-binary-size--11059.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T07:01:55+07:00">
+    <meta name="pubdate" content="2026-12-15T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-15T07:00:00+07:00", "dateModified": "2027-01-02T07:01:55+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/breaking-the-anthropic-and-openai-sdks-blew-up-my-go-binary-size--11059.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/highvolume/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB", "item": "https://slametalbarkah.github.io/highvolume/artikel/breaking-the-anthropic-and-openai-sdks-blew-up-my-go-binary-size--11059.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, I’ve been working on a small Go project that uses LLM APIs. To my great surprise, the compiled binary was over 100 MB! It turned out that 75 MB of that was due to the Anthropic and OpenAI SDKs. In this post, besides ranting briefly about the state of software engineering, I’"}}, {"@type": "Question", "name": "What are the key details about Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB?", "acceptedAnswer": {"@type": "Answer", "text": "First, the rant. Once I discovered that the Anthropic and OpenAI SDKs were the culprits, I looked at their respective codebases. Did you know that the Anthropic SDK requires 2 GB to build? In fact there are so many files at the root it takes me an entire minute to scroll to the README on GitHub. The"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2026-12-15T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T07:01:55+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB">
+    <meta name="twitter:description" content="In a recent development, I’ve been working on a small Go project that uses LLM APIs. To my great surprise, the compiled binary was over 100 MB! It turned o">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB</h1>
+        <div class="meta-line">🌐 Source: <strong>Jo3-l</strong> &bull; 📅 <time datetime="2026-12-15T07:00:00+07:00">15 Dec 2026, 07:00 (18 days ago)</time> &bull; ⏱️ 5 min read (962 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB%20https://slametalbarkah.github.io/highvolume/artikel/breaking-the-anthropic-and-openai-sdks-blew-up-my-go-binary-size--11059.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB&url=https://slametalbarkah.github.io/highvolume/artikel/breaking-the-anthropic-and-openai-sdks-blew-up-my-go-binary-size--11059.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, I’ve been working on a small Go project that uses LLM APIs.</li><li style='margin-bottom:6px;'>Once I discovered that the Anthropic and OpenAI SDKs were the culprits, I looked at their respective codebases.</li><li style='margin-bottom:6px;'>Sources indicate that now let me be a little more fair here.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11059"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11059"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11059"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Breaking: The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11059">In a recent development, I’ve been working on a small Go project that uses LLM APIs. To my great surprise, the compiled binary was over 100 MB! It turned out that 75 MB of that was due to the Anthropic and OpenAI SDKs. In this post, besides ranting briefly about the state of software engineering, I’ll explain why Go’s dead-code elimination did not help in this situation.</p>
+<p>First, the rant. Once I discovered that the Anthropic and OpenAI SDKs were the culprits, I looked at their respective codebases. Did you know that the Anthropic SDK requires 2 GB to build? In fact there are so many files at the root it takes me an entire minute to scroll to the README on GitHub. The story is similar for the OpenAI SDK.</p>
+<p>Sources indicate that now let me be a little more fair here. First, my project only uses very basic LLM API calls: I don’t need streaming, dreams, or anything nontrivial really. If one needs the full power of these APIs, I’m sure these SDKs pull their weight more. In addition, large parts of both these libraries are automatically generated from API specifications. Nonetheless, with the resources that Anthropic and OpenAI have, they can absolutely do better. Go SDKs for other comparable APIs, such as AWS, are also fairly large but do not pull in nearly as much as Anthropic or OpenAI for basic functionality.</p>
+<p>It has been revealed that right, onto some technical discussion. One might wonder why Go’s dead code elimination does not help. After all, even if the Anthropic and OpenAI SDKs contain hundreds of thousands of lines of code, most of that code should not be reachable when we only use the SDKs to make a simple LLM call. Here the root cause of the concern is twofold: a longstanding limitation of the Go linker makes things considerably worse, but I believe the choices made by the respective SDKs also play a significant role.</p>
+<p>Industry observers note that the key limitation of Go’s dead code elimination relevant here is that using runtime reflection anywhere within a project inhibits DCE analysis. Go’s reflection package provides a way to query a method by name on a runtime value via reflect.Value.MethodByName. Thus, if one calls rv.MethodByName("Foo"), the method Foo on rv’s type cannot be safely DCE’d. When the argument to MethodByName is not statically known, the Go linker therefore conservatively disables DCE for all exported methods globally. This limitation is doubtless unfortunate, but well-known and documented on MethodByName.</p>
+<p>My project did not use the reflect package directly. However, it included a static website component using Go’s standard HTML templating library, html/template. This package allows for writing templates that access fields and methods on arbitrary Go data passed in as context, and to do so it uses runtime reflection heavily in the implementation. Since I use values of type openai.Client and anthropic.Client elsewhere in my codebase, and various service types are accessible from those Client types, my final binary ultimately linked in ~500 OpenAI and Anthropic service methods in (while actually only calling one).</p>
+<p id="sec-mid-11059">Industry observers note that after temporarily removing html/template, the Anthropic SDK contributes 8 MB (down from 25) and the OpenAI SDK 25 (down from 51). That is a pleasant improveemtn, but 12 MB and 29 MB are still significant. The remaining issue is, I believe, entirely due to the choices made in the Anthropic and OpenAI codebases. Let us focus on the OpenAI SDK. Some of the API response types are union types, in the sense that their structure can match one of several variants based on a discriminator tag. For instance, here is the first example I see in search:.</p>
+<p>Industry observers note that to allow marshaling and unmarshaling this structure correctly at runtime, the SDK chooses to record the discriminator and variants at runtime in an initialization function. (For those not familiar with Go, func init is a magic function that is always run at package initialization.).</p>
+<p>Thus even if one never uses AudioVoiceNewParams, say, it is still referenced at runtime!</p>
+<p>A perhaps natural response after reading the above discussion is to blame the problem on Go’s linker limitation and on the API generators that the Anthropic and OpenAI SDKs use. I do not agree–though certainly I accept that Anthropic and OpenAI are not completely to blame–for two main reasons.</p>
+<p>It has been revealed that first, as an end user of these SDKs, this situation is not acceptable regardless of the underlying cause. I do not expect to pull in every service type in the Anthropic and OpenAI SDKs and compile 300k lines of code if I simply wish to make a basic LLM call. Even if Go linker limitations and API code generators are ultimately to blame, Anthropic and OpenAI have a duty of care to work around well-known issues and ensure that their packages work as expected.</p>
+<p>Second, OpenAI and Anthropic possess an army of immensely intelligent, untiring alien coders who ought to be able to easily fix such obvious issues. (In fact, after pointing Opus 5.5 at the second glitch relating to init functions, it proposed a reasonable fix nearly immediately.) LLMs can be used not only to write more code, but also to write higher quality, performant, and user-friendly code. It is disappointing that we do not see more of the latter, especially from the frontier labs.</p>
+<p id="sec-end-11059">Edit: I posted this to HN where it got some attention. Several commenters suggested to just make HTTP calls directly. Indeed, once I discovered the issue I replaced the use of SDKs in the project with direct HTTP calls and my build became snappy once more. I still firmly believe that Anthropic and OpenAI must make their SDKs less chonky beasts.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="openai-anthropic-google-meta-and-other-ai-companies-will-be-regul-7577.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under Upcoming York&#x27;s RAISE Act, which goes into effect Jan. 1</a></li><li><a href="openai-lost-more-money-in-3-months-than-anthropic-has-in-its-hist-5713.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://jo3-l.dev/posts/chonky-sdk/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="breaking-chinas-economy-highlights-continued-weakness-in-november-9835.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9835. Breaking: China&#x27;s economy highlights continued weakness</a></div>
+        <div><a href="very-random-trumps-truth-social-venture-is-merging-with-a-nuclear-9638.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9638. &#x27;Very random&#x27;: Trump&#x27;s Truth Social venture is merging  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="openai-anthropic-google-meta-and-other-ai-companies-will-be-regul-7577.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7577. OpenAI, Anthropic, Google, Meta and other AI companies will be regulated under Upcoming York's RAISE Act, which goes into effect Jan. 1
+        </a>
+        
+        <a href="openai-lost-more-money-in-3-months-than-anthropic-has-in-its-hist-5713.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5713. OpenAI Lost More Money in 3 Months Than Anthropic Has in Its History
+        </a>
+        
+        <a href="latest-update-all-about-how-anthropics-privacy-controversy-sent-a-10928.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10928. Latest Update: All about how Anthropic’s privacy controversy sent $ANT down by over 7%
+        </a>
+        
+        <a href="breaking-sheffield-wednesday-1-huddersfield-town-1-another-binary-10737.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10737. Breaking: Sheffield Wednesday 1 Huddersfield Town 1: Another binary scoreline as Yorkshire rivals cannot be separated again
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters</a></li><li style="margin-bottom:5px;"><a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10580. Explosions Rock Tehran &amp; Other Iranian Cities As US, Israel Launch Major Strikes</a></li><li style="margin-bottom:5px;"><a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab</a></li><li style="margin-bottom:5px;"><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li style="margin-bottom:5px;"><a href="retiring-gop-governor-warns-party-against-passing-wrong-anti-tran-10448.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10448. Retiring GOP Governor Warns Party Against Passing ‘Wrong’ Anti-Trans Bills</a></li><li style="margin-bottom:5px;"><a href="jalen-hurts-spending-more-time-around-eagles-after-blood-thinners-10428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10428. Jalen Hurts spending more time around Eagles after blood thinners drama</a></li><li style="margin-bottom:5px;"><a href="latest-update-is-costco-a-buy-below-1100-10949.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10949. Latest Update: Is Costco a Buy Below $1,100?</a></li><li style="margin-bottom:5px;"><a href="invesco-qqqs-unluckiest-buyers-waited-almost-15-years-to-break-ev-10948.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10948. Invesco QQQ&#x27;s Unluckiest Buyers Waited Almost 15 Years to Break Even. Here&#x27;s What $100 a Month Starting the Same Day Is Worth Now.</a></li><li style="margin-bottom:5px;"><a href="breaking-leeds-united-boss-daniel-farke-delivers-dominic-calvert--10727.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10727. Breaking: Leeds United boss Daniel Farke delivers Dominic Calvert-Lewin assessment after exploits against Everton</a></li><li style="margin-bottom:5px;"><a href="lakers-legend-fuels-scary-rumors-amid-350m-contract-uncertainty-10430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10430. Lakers legend fuels ‘scary’ rumors amid $350M contract uncertainty</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-10-greatest-middle-earth-villains-that-arent-sa-10652.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10652. Latest Update: The 10 Greatest Middle-earth Villains That Aren&#x27;t Sauron</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

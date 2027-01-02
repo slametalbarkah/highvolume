@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>String operations are evil (2025)</title>
+    <meta name="description" content="Have you ever seen a CSV parser that's a bit optimistic? Or perhaps a junior developer following an old SQL tutorial:. Or a seemingly innocent shell script">
+    <meta name="keywords" content="string, operations, evil">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/string-operations-are-evil-2025-11041.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="String operations are evil (2025)">
+    <meta property="og:description" content="Have you ever seen a CSV parser that's a bit optimistic? Or perhaps a junior developer following an old SQL tutorial:. Or a seemingly innocent shell script">
+    <meta property="og:image" content="https://boppreh.com/preview.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/string-operations-are-evil-2025-11041.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T07:01:53+07:00">
+    <meta name="pubdate" content="2025-07-17T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "String operations are evil (2025)", "image": ["https://boppreh.com/preview.png"], "datePublished": "2025-07-17T07:00:00+07:00", "dateModified": "2027-01-02T07:01:53+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/string-operations-are-evil-2025-11041.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "String operations are evil (2025)", "item": "https://slametalbarkah.github.io/highvolume/artikel/string-operations-are-evil-2025-11041.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding String operations are evil (2025)?", "acceptedAnswer": {"@type": "Answer", "text": "Or perhaps a junior developer following an old SQL tutorial:."}}, {"@type": "Question", "name": "What are the key details about String operations are evil (2025)?", "acceptedAnswer": {"@type": "Answer", "text": "Or a seemingly innocent shell script that destroys your backup if you have a file named --delete:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2025-07-17T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T07:01:53+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="String operations are evil (2025)">
+    <meta name="twitter:description" content="Have you ever seen a CSV parser that's a bit optimistic? Or perhaps a junior developer following an old SQL tutorial:. Or a seemingly innocent shell script">
+    <meta name="twitter:image" content="https://boppreh.com/preview.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>String operations are evil (2025)</h1>
+        <div class="meta-line">🌐 Source: <strong>Boppreh</strong> &bull; 📅 <time datetime="2025-07-17T07:00:00+07:00">17 Jul 2025, 07:00 (534 days ago)</time> &bull; ⏱️ 6 min read (1171 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=String operations are evil (2025)%20https://slametalbarkah.github.io/highvolume/artikel/string-operations-are-evil-2025-11041.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=String operations are evil (2025)&url=https://slametalbarkah.github.io/highvolume/artikel/string-operations-are-evil-2025-11041.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Have you ever seen a CSV parser that's a bit optimistic?</li><li style='margin-bottom:6px;'>Or perhaps a junior developer following an old SQL tutorial:.</li><li style='margin-bottom:6px;'>Or a seemingly innocent shell script that destroys your backup if you have a file named --delete:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11041"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11041"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11041"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="String operations are evil (2025)" loading="lazy" src="https://boppreh.com/preview.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11041">Have you ever seen a CSV parser that's a bit optimistic?</p>
+<p>Or perhaps a junior developer following an old SQL tutorial:.</p>
+<p>Or a seemingly innocent shell script that destroys your backup if you have a file named --delete:.</p>
+<p>Or a hacker getting into private files:.</p>
+<p>Or a user causing havoc by naming themselves:.</p>
+<p>OWASP lists dozens of vulnerability categories under the umbrella term “injection”, with tens of thousands of CVEs. And those are just the security problems, not counting the plain bugs that corrupt data, frustrate customers, waste developer time, and generally make things miserable.</p>
+<p>We learned to work around the most glaring issues, until it seemed normal. I want you to break the cycle.</p>
+<p>Recent findings suggest that the problem begins with string manipulation looking easy. Compare the methods on a Python string:.</p>
+<p>With the methods on another key immutable datatype, the tuple:.</p>
+<p>Worse yet, strings have regular expressions, an immensely powerful tool. In theory it could work just as well for any sequence type:.</p>
+<p>We just never bothered, because we've sold our souls to strings and it's easy to go with the flow. The username goes in the URL path. An empty option means that the default should be used. File paths are printed to stdout, one per line.</p>
+<p>It has been revealed that this embedding of values and choices, using the string as a communication channel, is a type of in-band signaling. You can do it with other data structures too, but strings are particularly susceptible. They whisper to you: easy to input! Human readable! Keep the same type declaration!</p>
+<p>In a recent development, the whispers make good points. How bad could it be?</p>
+<p>Let's take a concrete example: file paths.</p>
+<p>Sources indicate that that's a simple, straightforward string. What happens when you concatenate?</p>
+<p>It has been revealed that that's a lot of meanings for a simple +! Unless you tightly control the operands, concatenating to a path is a gamble.</p>
+<p>Back in 2015, Steam was bitten by this operation in their Linux uninstall script:.</p>
+<p>They hoped to concatenate $STEAMROOT (directory) + / (separator) + * (wildcard). However, a bug caused $STEAMROOT to be empty. So they got rm -rf /*, reinterpreting the separator as "root". And because of the wildcard, the root-preserving protections didn't trigger. It deleted all user files.</p>
+<p>If the path were an array of names, instead of slash-separated, the empty path segment would have been an error.</p>
+<p>According to recent reports, okay, but that's only one string operation. Surely there are useful ones that won't damn my soul? How about splitting?</p>
+<p id="sec-mid-11041">Okay, let's try just testing the extension:.</p>
+<p>According to recent reports, that looks like it's validating the file. But is it really? Well, the path might not even exist, or be a directory. It might not actually be JSON. If it is a valid JSON file, it's also a valid .yaml or .txt file, but the extension doesn't say that. And because extensions are short and not namespaced, it might be something completely unrelated that just picked the same 2-4 letters. What have we actually learned from it?</p>
+<p>Let's not go into indexing characters ("character" can mean many things, are you sure you know what you're getting back?).</p>
+<p>Recent findings suggest that meanwhile, paths are littered with arbitrary limitations. Like \n randomly breaking Linux scripts, and con being a forbidden name on Windows (with any extension or casing!). Actually, you can't even put an ISO 8601 timestamp in a Windows file name because : is also forbidden. Good luck naming your log files. Or reliably copying between case-sensitive and case-insensitive filesystems.</p>
+<p>It has been revealed that you might be okay with all that if you're using a terminal and entering literal paths everywhere. But how can you build a reliable automated system on top of this mess? And that's just paths. You'll likely interact with URLs, usernames, emails, shell arguments, stdout from other tools... Can you smell the sulfur already?</p>
+<p>Recent findings suggest that but at least strings are human readable, right? Well, sort of. I think "being able to visually compare them" is a pretty vital requirement for readability. But here are different strings that could point to the same file in a hypothetical machine:.</p>
+<p>And conversely you can have visually identical paths that point to different files, because of...</p>
+<p>The Unicode standard is a miracle. It supports 175 scripts and an astounding amount of cultural complexity mixed with unavoidable technical compromises.</p>
+<p>If comparing things by eye is key to you, Unicode text is not the right medium. Here's a sample of the features you'll be fighting against:.</p>
+<p>Industry observers note that again, I'm not knocking the Unicode folks. They're doing a terrific job given the circumstances. But if you were reinventing filesystems today, would you really use this accursed thing to uniquely identify files? And then join them with separators? Might as well arrange the fifteen "/" confusables into a big pentagram.</p>
+<p>Industry observers note that at this point there's always grumbling about how it's the programmer's fault for not properly escaping values or having insufficient adversarial tests. But consider this:.</p>
+<p>In a recent development, I hope I have convinced you that strings can curse your project. But they shouldn't be avoided everywhere. You can't send chat messages without strings, or represent your name. That's fine. Like Pandora's box, the evil remains contained as long as you don't open the lid.</p>
+<p>My rule of thumb is that there are only three good string operations: encoding, decoding, and rendering (preferably to a bounded area). If you have JSON or another textual data format, treat it as opaque bytes. Any other operation from a "string" package or method is a code smell, from character counting to regex matching.</p>
+<p>If you are forced to manipulate a string for compatibility reasons, like URLs, try to parse it into a better data structure as early as possible, and otherwise operate on it infrequently and with paranoia.</p>
+<p>If you're designing a fresh system interface, strive to always use robust structures. Arrays instead of comma-separated lists. IDs and metadata instead of document titles that become load-bearing. Tagged unions instead of checking contents. Library calls instead of brittle shell invocations. Structured logging.</p>
+<p>And on the dark days when you're tempted to be clever, succumbing to the whispers, stop and go pay your respects at the shrine of Log4Shell:.</p>
+<p>Recent findings suggest that apache gave Log4Shell a CVSS severity rating of 10, the highest available score. The exploit was simple to execute and is estimated to have had the potential to affect hundreds of millions of devices.</p>
+<p>According to Wiz and EY, the vulnerability affected 93% of enterprise cloud environments.</p>
+<p>Cybersecurity tech giant Tenable remarked the exploit was "the single biggest, most critical vulnerability ever," Ars Technica called it "arguably the most severe vulnerability ever" and The Washington Post said that descriptions by security professionals "border on the apocalyptic.".</p>
+<p id="sec-end-11041">Please, be kind to your colleagues and your future self by not opening the damned box again.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="queens-domain-devs-agreed-on-no-sequels-but-want-to-make-a-reside-6130.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Queen&#x27;s Domain devs agreed on no sequels, but want to make a Resident Evil-style game next</a></li><li><a href="resident-evil-requiem-is-still-a-winner-of-2026-in-my-eyes-and-it-10693.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Resident Evil Requiem is still a winner of 2026 in my eyes, and it doesn&#x27;t need physical trophies to prove it</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://boppreh.com/strings" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="the-grug-brained-ai-developer-an-llm-appendix-2025-11051.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #11051. The Grug Brained AI-Developer: An LLM appendix (2025)</a></div>
+        <div><a href="latest-update-guide-our-most-anticipated-nintendo-switch-1-2-game-10703.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #10703. Latest Update: Guide: Our Most Anticipated Nintendo Swi &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="23-security-personnel-martyred-45-terrorists-killed-in-kp-balochi-10798.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10798. 23 security personnel martyred, 45 terrorists killed in KP, Balochistan operations: ISPR
+        </a>
+        
+        <a href="resident-evil-requiem-is-still-a-winner-of-2026-in-my-eyes-and-it-10693.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10693. Resident Evil Requiem is still a winner of 2026 in my eyes, and it doesn't need physical trophies to prove it
+        </a>
+        
+        <a href="pushing-50-voyager-1-returns-to-science-operations-10201.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10201. Pushing 50, Voyager 1 returns to science operations
+        </a>
+        
+        <a href="kuwaits-zain-group-rolls-out-syria-operations-with-800m-investmen-8630.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8630. Kuwait’s Zain Group rolls out Syria operations with $800m investment plan
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters</a></li><li style="margin-bottom:5px;"><a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10580. Explosions Rock Tehran &amp; Other Iranian Cities As US, Israel Launch Major Strikes</a></li><li style="margin-bottom:5px;"><a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab</a></li><li style="margin-bottom:5px;"><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li style="margin-bottom:5px;"><a href="retiring-gop-governor-warns-party-against-passing-wrong-anti-tran-10448.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10448. Retiring GOP Governor Warns Party Against Passing ‘Wrong’ Anti-Trans Bills</a></li><li style="margin-bottom:5px;"><a href="jalen-hurts-spending-more-time-around-eagles-after-blood-thinners-10428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10428. Jalen Hurts spending more time around Eagles after blood thinners drama</a></li><li style="margin-bottom:5px;"><a href="latest-update-is-costco-a-buy-below-1100-10949.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10949. Latest Update: Is Costco a Buy Below $1,100?</a></li><li style="margin-bottom:5px;"><a href="invesco-qqqs-unluckiest-buyers-waited-almost-15-years-to-break-ev-10948.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10948. Invesco QQQ&#x27;s Unluckiest Buyers Waited Almost 15 Years to Break Even. Here&#x27;s What $100 a Month Starting the Same Day Is Worth Now.</a></li><li style="margin-bottom:5px;"><a href="breaking-leeds-united-boss-daniel-farke-delivers-dominic-calvert--10727.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10727. Breaking: Leeds United boss Daniel Farke delivers Dominic Calvert-Lewin assessment after exploits against Everton</a></li><li style="margin-bottom:5px;"><a href="lakers-legend-fuels-scary-rumors-amid-350m-contract-uncertainty-10430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10430. Lakers legend fuels ‘scary’ rumors amid $350M contract uncertainty</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-10-greatest-middle-earth-villains-that-arent-sa-10652.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10652. Latest Update: The 10 Greatest Middle-earth Villains That Aren&#x27;t Sauron</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

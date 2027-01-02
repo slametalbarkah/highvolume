@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agents Don’t Hallucinate</title>
+    <meta name="description" content="“LLMs are bad at X” is a pretty common trope I see very often when it comes to people talking about what LLMs can do. I personally have adopted the view of">
+    <meta name="keywords" content="agents, hallucinate">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/agents-dont-hallucinate-11030.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Agents Don’t Hallucinate">
+    <meta property="og:description" content="“LLMs are bad at X” is a pretty common trope I see very often when it comes to people talking about what LLMs can do. I personally have adopted the view of">
+    <meta property="og:image" content="https://lucumr.pocoo.org/social/2027-01-01-agents-dont-hallucinate-social.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/agents-dont-hallucinate-11030.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T07:00:51+07:00">
+    <meta name="pubdate" content="2027-01-01T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Agents Don’t Hallucinate", "image": ["https://lucumr.pocoo.org/social/2027-01-01-agents-dont-hallucinate-social.png"], "datePublished": "2027-01-01T07:00:00+07:00", "dateModified": "2027-01-02T07:00:51+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/agents-dont-hallucinate-11030.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Agents Don’t Hallucinate", "item": "https://slametalbarkah.github.io/highvolume/artikel/agents-dont-hallucinate-11030.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Agents Don’t Hallucinate?", "acceptedAnswer": {"@type": "Answer", "text": "“LLMs are bad at X” is a pretty common trope I see very often when it comes to\npeople talking about what LLMs can do. I personally have adopted the view of\n“LLMs are good at everything that lends itself to in-context learning”, which\nturns out to be a ton."}}, {"@type": "Question", "name": "What are the key details about Agents Don’t Hallucinate?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that in-context learning is the ability of a model to adapt its behavior based on\ninformation in its current input. This can either come from the initial prompt\nor as a result of tool calls in the conversation history. In practice, it means\nthat on current-generation models, "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-01T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T07:00:51+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Agents Don’t Hallucinate">
+    <meta name="twitter:description" content="“LLMs are bad at X” is a pretty common trope I see very often when it comes to people talking about what LLMs can do. I personally have adopted the view of">
+    <meta name="twitter:image" content="https://lucumr.pocoo.org/social/2027-01-01-agents-dont-hallucinate-social.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Agents Don’t Hallucinate</h1>
+        <div class="meta-line">🌐 Source: <strong>Pocoo</strong> &bull; 📅 <time datetime="2027-01-01T07:00:00+07:00">01 Jan 2027, 07:00 (1 day ago)</time> &bull; ⏱️ 8 min read (1621 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Agents Don’t Hallucinate%20https://slametalbarkah.github.io/highvolume/artikel/agents-dont-hallucinate-11030.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Agents Don’t Hallucinate&url=https://slametalbarkah.github.io/highvolume/artikel/agents-dont-hallucinate-11030.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>“LLMs are bad at X” is a pretty common trope I see very often when it comes to
+people talking about what LLMs can do.</li><li style='margin-bottom:6px;'>Recent findings suggest that in-context learning is the ability of a model to adapt its behavior based on
+information in its current input.</li><li style='margin-bottom:6px;'>You can, for instance, create a novel programming language that compiles to native
+code and only present an LLM with a compiler and ask it to create the
+documentation for that language from the compiler alone.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11030"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11030"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11030"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Agents Don’t Hallucinate" loading="lazy" src="https://lucumr.pocoo.org/social/2027-01-01-agents-dont-hallucinate-social.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11030">“LLMs are bad at X” is a pretty common trope I see very often when it comes to
+people talking about what LLMs can do. I personally have adopted the view of
+“LLMs are good at everything that lends itself to in-context learning”, which
+turns out to be a ton.</p>
+<p>Recent findings suggest that in-context learning is the ability of a model to adapt its behavior based on
+information in its current input. This can either come from the initial prompt
+or as a result of tool calls in the conversation history. In practice, it means
+that on current-generation models, a ton of problems can be solved with
+in-context learning even if they are completely unknown to the LLM.</p>
+<p>You can, for instance, create a novel programming language that compiles to native
+code and only present an LLM with a compiler and ask it to create the
+documentation for that language from the compiler alone. You can then either
+continue that conversation or prime it from that created documentation alone and
+you can have an agent program in it.</p>
+<p>This is a generally very reproducible situation that you can try yourself. Have
+one agent and one model create your favorite language as per your specification
+and then pass that binary compiler to another model.</p>
+<p>It has been revealed that it roughly goes like this: the model starts with the binary and will try to run
+it with --help to see what it has to work with. It then dumps the strings and
+symbols from the compiler and its runtime library if there is one.</p>
+<p>This gives away quite a bit; in particular, this will reveal keywords and error
+messages. In the case of a recent try I did, it also found the source of the
+standard library embedded in the binary. From the error messages alone it
+picked up that the language has operations with handlers, which it took for
+algebraic effects, and something called a “callback binding”.</p>
+<p>From there, it starts guessing. Its first hello world compiled right away
+because it had just read the standard library. The callback binding was harder. It tried let x &lt;- f();, let x = &lt;- f(); and let (x) = f(); and the compiler
+rejected all of them. So it wrote a script that tried tokens in different
+positions and grouped the errors. One stood out: let fn (. A few programs
+later it had let fn(x: i64) -&gt; i64 = f(3);, which is exactly what the language
+wants.</p>
+<p>Once it has something working, the model writes itself a script and runs tons of
+batches of tiny programs to answer questions about what works and doesn’t work. It immediately tried to figure out arithmetic, if integer overflows wrap, if
+recursive calls of local functions are possible and more.</p>
+<p>Recent findings suggest that unsurprisingly, not everything it writes compiles or runs, but the mistakes tend
+to be recoverable. Every error it encountered, it utilized to narrow down the
+search. This indicates in-context learning at work: the model knows a lot about
+languages already and it uses that for the guesses, but the answers to those
+guesses narrow down further tries and also supply it with truly novel
+information it has never seen before that it can use going forward.</p>
+<p>After about five minutes of trial and error the model knows enough to write an
+example program and preliminary documentation.</p>
+<p>To give you an idea of what the model was up against, this is a small program
+that reveals off some of the more unusual parts of the language:.</p>
+<p>This language obviously borrows from many languages but crucially it does not
+map cleanly onto any one in particular. For example, functions only exist as
+let name = fn(...) -&gt; T { ... };, sum types name their fields but are
+constructed and matched positionally and concurrency is structured through
+scope, spawn and await. There is only a while loop, generics are
+quite simplistic and there is the concept of “operations” which are functions
+that are dynamically injected into scopes. And there is special syntax for
+passing a function body as callable argument to another function (with_book).</p>
+<p>You can see an example run of this here. The model was not used to create the
+language in the first place.</p>
+<p>The session, from a binary to documentation.</p>
+<p>The session viewer needs JavaScript.</p>
+<p>The whole session with Claude Opus 5.6 in pi. Open a phase to see its tool calls, a call to see the reasoning before it, the exact command and its output. Very long outputs are shortened.</p>
+<p>In a second session I asked it to write programs in the language from that
+documentation, and to fix the documentation where it turned out to be wrong:.</p>
+<p>The follow-up, from documentation to programs.</p>
+<p>The session viewer needs JavaScript.</p>
+<p id="sec-mid-11030">A latest session with Claude Opus 5.6 that starts from the LANGUAGE.md the first one wrote.</p>
+<p>So how good are the results? Every complete program in the documentation
+compiles and runs but the initial documentation from the reverse engineering
+came out somewhat imprecise. Some things from the first session were left as
+open questions. Once it started building some example programs against that
+documentation it answered most of them.</p>
+<p>As an example the initial documentation claimed that unit has no literal but
+it eventually figured out that () works too. You can click through the
+annotated sessions above to see the ways this unfolded.</p>
+<p>According to recent reports, crucially you can run the same experiment with DeepSeek V4.1 Flash and you will
+find that it does well too. It takes a very different trajectory but it also
+completes in about the same amount of time with an initial documentation and
+also successfully builds programs with it.</p>
+<p>I mostly want to point out that none of this is surprising and it shouldn’t have
+been surprising for a very long time. What is surprising is how there is still
+such a fundamental miscalculation by many programmers about what LLMs in agent
+harnesses can do because they tend to assume that there is not much of a
+difference in behavior between one-shot attempts and agent loops.</p>
+<p>Sources indicate that in a loop, hallucinations are better thought of as potentially wasted tokens
+while solving a problem, and not an issue that prevents a solution from being
+found. In fact, a whole range of tasks, particularly unknown ones, really
+benefit from the LLM making things up. The wrong callback bindings were
+made up, and ruling them out is how it found the right one. You want an LLM to
+be a bit creative when figuring stuff out and not give up.</p>
+<p>What makes this work is good error messages. Good interpreters, validators for
+strict file formats and increasingly formal verification systems like
+Lean produce enough pushback to even weak models that for a surprisingly
+large corpus of problems getting it wrong doesn’t matter much. Even if the LLM
+were to make stuff up, within a few iterations of tool calls it has usually
+resolved that problem. What survives is what nothing pushed back on, like the
+claim about unit. It took one program that tested it to fix it.</p>
+<p>This also means that you can end up in situations where it’s better to be less
+descriptive and rely on the error messages from bad tool calls. Errors from bad
+tool calls are a great way to put progressive disclosure of capabilities into
+agents without having to waste tokens upfront describing every possible
+scenario, even if those might not matter at all for some tasks.</p>
+<p>At this point I think it’s crucial for engineers to adjust their priors
+accordingly when it comes to what these machines are capable of. “LLMs can’t do
+that” is not a default position one should have. There are still plenty of
+things they fail at, but that is something to find out by actively trying and
+not something to assume. When you give an agent the right tools and a way to
+notice that it’s wrong you will find an increasingly shrinking set of problems
+that can’t be solved. And if it failed at something a year ago give it another
+try.</p>
+<p>Sources indicate that this matters beyond your own productivity. The ingenuity of these machines in
+reverse engineering and then using that information in further iterations and
+turns is also why they are so effective at attacking existing systems. They
+don’t just work well understanding Open Source code that is in their training set
+but also proprietary systems that they can only poke at from the outside, even
+without source access as demonstrated in the example above.</p>
+<p>If you want to have your favorite agent and model play around with it, the toy
+language is on GitHub and there is also documentation for
+it. But please don’t use it for anything.</p>
+<p>According to recent reports, postscriptum: keen readers will have noticed that the strings in the binary
+included the source of the standard library, doc strings and all which helps the
+agent tremendously. I chose this trajectory for the blog post because it’s
+nicer to read. I also ran the same experiment with a compiler that hides all of
+that and it succeeds as well but takes a bit longer but equally successful.</p>
+<p>From a binary to documentation, the hard way.</p>
+<p>The session viewer needs JavaScript.</p>
+<p>The same prompt with Claude Opus 5.6, but the source of the standard library in the compiler is encoded and has no doc strings.</p>
+<p>The follow-up, from documentation to programs.</p>
+<p>The session viewer needs JavaScript.</p>
+<p>A fresh session that starts from the LANGUAGE.md of the one above.</p>
+<p id="sec-end-11030">This entry was tagged
+    
+      ai, 
+      engineering and 
+      thoughts
+
+copy as / view markdown.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li><a href="car-buyers-deploy-ai-agents-to-out-negotiate-car-dealerships-cutt-7867.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Car buyers deploy AI agents to out-negotiate car dealerships, cutting potential upsells and revenue — dealers fight back with bot-detection software</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="starknet-rallies-by-41-after-announcing-pivot-away-from-ethereum--7432.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #7432. Starknet rallies by 41% after announcing pivot away fro</a></div>
+        <div><a href="dbblue-phase-1-released-a-postgresql-based-database-server-for-bu-10975.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #10975. DBblue Phase 1 Released - A PostgreSQL-Based Database S &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them
+        </a>
+        
+        <a href="tech-report-nirvanas-krist-novoselic-speaks-out-against-socialism-10664.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10664. Tech Report: Nirvana’s Krist Novoselic speaks out against socialism: “They just don’t remember the Soviet Union”
+        </a>
+        
+        <a href="agentic-resource-discovery-10-and-banyan-connecting-agents-to-the-10560.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10560. Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data
+        </a>
+        
+        <a href="ive-had-breast-cancer-three-times-and-im-haunted-by-the-role-my-d-10426.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10426. I've had breast cancer THREE times... and I'm haunted by the role my drinking played. So many don't want to hear the truth but this is how little alcohol it takes to raise your risk - and how you can lower it: DR LIZ O'R
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters</a></li><li style="margin-bottom:5px;"><a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10580. Explosions Rock Tehran &amp; Other Iranian Cities As US, Israel Launch Major Strikes</a></li><li style="margin-bottom:5px;"><a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab</a></li><li style="margin-bottom:5px;"><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li style="margin-bottom:5px;"><a href="retiring-gop-governor-warns-party-against-passing-wrong-anti-tran-10448.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10448. Retiring GOP Governor Warns Party Against Passing ‘Wrong’ Anti-Trans Bills</a></li><li style="margin-bottom:5px;"><a href="jalen-hurts-spending-more-time-around-eagles-after-blood-thinners-10428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10428. Jalen Hurts spending more time around Eagles after blood thinners drama</a></li><li style="margin-bottom:5px;"><a href="latest-update-is-costco-a-buy-below-1100-10949.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10949. Latest Update: Is Costco a Buy Below $1,100?</a></li><li style="margin-bottom:5px;"><a href="invesco-qqqs-unluckiest-buyers-waited-almost-15-years-to-break-ev-10948.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10948. Invesco QQQ&#x27;s Unluckiest Buyers Waited Almost 15 Years to Break Even. Here&#x27;s What $100 a Month Starting the Same Day Is Worth Now.</a></li><li style="margin-bottom:5px;"><a href="breaking-leeds-united-boss-daniel-farke-delivers-dominic-calvert--10727.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10727. Breaking: Leeds United boss Daniel Farke delivers Dominic Calvert-Lewin assessment after exploits against Everton</a></li><li style="margin-bottom:5px;"><a href="lakers-legend-fuels-scary-rumors-amid-350m-contract-uncertainty-10430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10430. Lakers legend fuels ‘scary’ rumors amid $350M contract uncertainty</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-10-greatest-middle-earth-villains-that-arent-sa-10652.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10652. Latest Update: The 10 Greatest Middle-earth Villains That Aren&#x27;t Sauron</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

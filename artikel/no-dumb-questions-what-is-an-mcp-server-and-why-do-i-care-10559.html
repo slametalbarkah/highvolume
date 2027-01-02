@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Dumb Questions: What is an MCP server and why do I care?</title>
+    <meta name="description" content="[Ed. note: While we take some time to rest up over the holidays and prepare for next year, we are re-publishing our top ten posts for the year. Please enjo">
+    <meta name="keywords" content="dumb, questions, server, care">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/no-dumb-questions-what-is-an-mcp-server-and-why-do-i-care-10559.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="No Dumb Questions: What is an MCP server and why do I care?">
+    <meta property="og:description" content="[Ed. note: While we take some time to rest up over the holidays and prepare for next year, we are re-publishing our top ten posts for the year. Please enjo">
+    <meta property="og:image" content="https://cdn.stackoverflow.co/images/jo7n4k8s/production/ae8b9dd32c5a368a257db84511bd476977ceea44-12000x6300.jpg?w=1200&h=630&auto=format">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/no-dumb-questions-what-is-an-mcp-server-and-why-do-i-care-10559.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T06:29:39+07:00">
+    <meta name="pubdate" content="2027-01-01T22:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "No Dumb Questions: What is an MCP server and why do I care?", "image": ["https://cdn.stackoverflow.co/images/jo7n4k8s/production/ae8b9dd32c5a368a257db84511bd476977ceea44-12000x6300.jpg?w=1200&h=630&auto=format"], "datePublished": "2027-01-01T22:00:00+07:00", "dateModified": "2027-01-02T06:29:39+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/no-dumb-questions-what-is-an-mcp-server-and-why-do-i-care-10559.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "No Dumb Questions: What is an MCP server and why do I care?", "item": "https://slametalbarkah.github.io/highvolume/artikel/no-dumb-questions-what-is-an-mcp-server-and-why-do-i-care-10559.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding No Dumb Questions: What is an MCP server and why do I care??", "acceptedAnswer": {"@type": "Answer", "text": "[Ed. note: While we take some time to rest up over the holidays and prepare for next year, we are re-publishing our top ten posts for the year. Please enjoy our favorite work this year and we’ll see you in 2027.]."}}, {"@type": "Question", "name": "What are the key details about No Dumb Questions: What is an MCP server and why do I care??", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that welcome to No Dumb Questions, a series of Q&As between Stack Overflow’s least technical writer, Phoebe Sajor, and members of our technical staff, where she asks the simple, basic tech questions that most people are afraid to ask. This first interview is with Ben Marconi,"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-01T22:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T06:29:39+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="No Dumb Questions: What is an MCP server and why do I care?">
+    <meta name="twitter:description" content="[Ed. note: While we take some time to rest up over the holidays and prepare for next year, we are re-publishing our top ten posts for the year. Please enjo">
+    <meta name="twitter:image" content="https://cdn.stackoverflow.co/images/jo7n4k8s/production/ae8b9dd32c5a368a257db84511bd476977ceea44-12000x6300.jpg?w=1200&h=630&auto=format">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>No Dumb Questions: What is an MCP server and why do I care?</h1>
+        <div class="meta-line">🌐 Source: <strong>Stackoverflow</strong> &bull; 📅 <time datetime="2027-01-01T22:00:00+07:00">01 Jan 2027, 22:00 (9 hours ago)</time> &bull; ⏱️ 14 min read (2814 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=No Dumb Questions: What is an MCP server and why do I care?%20https://slametalbarkah.github.io/highvolume/artikel/no-dumb-questions-what-is-an-mcp-server-and-why-do-i-care-10559.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=No Dumb Questions: What is an MCP server and why do I care?&url=https://slametalbarkah.github.io/highvolume/artikel/no-dumb-questions-what-is-an-mcp-server-and-why-do-i-care-10559.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>note: While we take some time to rest up over the holidays and prepare for next year, we are re-publishing our top ten posts for the year.</li><li style='margin-bottom:6px;'>Industry observers note that welcome to No Dumb Questions, a series of Q&As between Stack Overflow’s least technical writer, Phoebe Sajor, and members of our technical staff, where she asks the simple, basic tech questions that most people are afraid to ask.</li><li style='margin-bottom:6px;'>Sources indicate that phoebe Sajor: Hi Ben, thanks so much for joining me.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-10559"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-10559"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-10559"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="No Dumb Questions: What is an MCP server and why do I care?" loading="lazy" src="https://cdn.stackoverflow.co/images/jo7n4k8s/production/ae8b9dd32c5a368a257db84511bd476977ceea44-12000x6300.jpg?w=1200&amp;h=630&amp;auto=format" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-10559">[Ed. note: While we take some time to rest up over the holidays and prepare for next year, we are re-publishing our top ten posts for the year. Please enjoy our favorite work this year and we’ll see you in 2027.].</p>
+<p>Industry observers note that welcome to No Dumb Questions, a series of Q&amp;As between Stack Overflow’s least technical writer, Phoebe Sajor, and members of our technical staff, where she asks the simple, basic tech questions that most people are afraid to ask. This first interview is with Ben Marconi, Stack Overflow’s Director of Ecosystem Strategy, whose work on the Solutions Engineering team has been integral to the implementation of features like MCP into Stack Internal.</p>
+<p>Sources indicate that phoebe Sajor: Hi Ben, thanks so much for joining me. I think the first question I definitely need to ask is what is an MCP server?</p>
+<p>Ben Marconi: Yeah, that's a good question. I think a lot of people in the market—even those who use these tools—are asking, “What is this upcoming thing and is it going to stick around forever?”.</p>
+<p>Sources indicate that MCP is just an acronym that stands for Model Context Protocol. So, think of a protocol as a standard. This was something that came from Anthropic, I think it was November or December of 2024. It's worth calling out because it's not been around forever, right? This is a relatively newly introduced development and the idea is that it lets LLMs connect securely to other external data sources. So, think of it as a standardized bridge that connects new cutting-edge AI functionality to all the other stuff—all the other tools that exist in the software world. And by standardizing with a protocol, we can more efficiently build connectors to and from these new AI systems.</p>
+<p>In a recent development, PS: When you talk about it as a connector, is the reason that we need it because we're starting to build these agentic workflows that are needing to connect multiple things? I also don't really know what an API is, but does it, for instance, connect to some sort of API or some sort of database? Is it allowing these tools that usually live in the chat bot box to connect to those kinds of things?</p>
+<p>BM: I know there's like an alphabet soup with all the acronyms here, but for a long time up until like November of this last year when the MCP standard was released by Anthropic, almost all the connections that were made from software products to other tools. So now we're connecting them to these agents or these AI tools, but any real connection between two products or two platforms was with an API—which is also an acronym that stands for Application Programming Interface. You can think of it basically as the window into the kitchen between the restaurant and the kitchen. And so you can pass information through the window in the form of code so that it can be structured and repeated over and over and over again to have two systems configured to talk to each other.</p>
+<p>But it's a good question because the problem is that let's say we’ve got software product A, we've got software product B and software product C, right? These products are from different companies in this example, and they probably all have their own APIs. They all have an application programming interface that allows a person to interact with that system's data through a programming language. The problem is each of those three APIs in this example are probably all configured to work a little bit differently.</p>
+<p>And so let's say we want to connect product A, product B, and product C all to a fourth tool that sits up above them, and I want to plumb all of them into one location. Historically that's been totally possible but the gap or the challenge is that it sometimes takes a lot of custom configuration to understand product A's API, product B's API, product C’s API. So when you're building these large interconnected systems it starts to get pretty difficult and complex. You have to understand how each of these programming interfaces work and how to write the code to structure those communications back and forth.</p>
+<p>Sources indicate that so, Anthropic came out with a reasonably elegant solution to that and mentioned, "Hey, everyone's got their own APIs. They've got their own kind of access tools. We're going to build a tool that sits right above that." We'll still use all those programming interfaces, but this sits a layer above and it standardizes so that when that information flows up to the consolidated tool—in this case like a large language model or an AI tool—the AI model or agent effectively knows exactly what's going to show up.” It knows the structure of the data. It understands the fields, etc. And that allows us to connect things way more rapidly and easily than we've ever been able to in the past.</p>
+<p>PS: That actually made me understand what the context part of Model Context Protocol means. I'm actually learning so much. I love that. Okay, so you talked about these connectors, this configuration that allows APIs to build into this tool. Are there other things that people have tried? I know there's Agent2Agent and some other acronyms like we remarked. What’s special about MCP? Why is it the industry has started to push more towards MCP? Is it just because Anthropic made it? Is it because it's open source? What is the push towards MCP that's making it so exciting?</p>
+<p>BM: I think everything that you stated is partially true. Anthropic has obviously been a thought leader in the AI and agentic AI space with their Claude models and Claude code. It makes sense that Anthropic wanted to develop a protocol or a standard to allow better system connectivity because it also allows companies or even end users to connect their data to a model like Claude. So there's value for the LLM builders out there in this as well. But the big picture answer is that we're evolving into a world where far more data is being passed from system to system. We transitioned from more of an API-based connection world where you had to do more work and more custom configuration to connect tool A to tool B. Now we're connecting lots of tools, maybe not together to each other, but we're connecting them up to the LLM or to the agent layer.</p>
+<p>You referred to another thing which is called A2A—Agent2Agent protocol—which is something that came out of Google's labs. What you see now is all of a sudden the number of systems that have to talk to each other are just ballooning. That number is growing in size, right? So if you say, "Hey Ben, can you build a connector to make tool one talk to tool two?" It's like, well, in theory, there's really only one stream of conversations that have to happen through the code. But if I'm connecting ten tools to one agent that becomes a lot more work. And what if there's ten agents or what if there's 10,000 agents out there? So the world effectively needs a more efficient means of supplying context, which you called out: the C in the MCP acronym, supplying that context to the agent layer and potentially even allowing those agents to share information with each other so that we can then offload some of the work that human knowledge workers would have to do to make more custom configuration in the past. I think the whole idea is that it's a more scalable future for using these upcoming tools.</p>
+<p id="sec-mid-10559">PS: That word, “context,” why is that so notable to agents? Why is it important that these agents have that data or connection to APIs or are able to pull something from Stack Internal in the first place? Why can't the agents just live in their own box and not do any connecting?</p>
+<p>BM: We have an interesting perspective here at Stack Overflow because we have certainly been a significant part of optimizing the large language models and the agents that are built on top of them so they perform great through partnerships with the frontier labs. And even though that work has been super rewarding for the organization and for those models, the reality is that agents don't have access to all of your private internal data to be smart enough realistically to get the work done that's required to help an employee be as productive as they can be. That's improved markedly over the last few years in terms of what the LM can do out of the box. But the context piece, especially secure access to enterprise context, is super important because the bottom line is the large language models and agents we’ve helped build just don't have access to my data, my company data, my Gdrive, my M365 data, my email, my notes, things like that. If we can build a secure connection and provide secure context access to enterprise data, we can make our agents way more productive. They can do things that we already do as employees in our secure work environments in our daily workflows. That's the key part of being able to directly supply great, high-quality data to the agents that people are working with through the Stack Internal MCP server. PS: I know one thing that people have been talking about with training data and all of these agents connecting to all of these different systems is security. Where MCP is at now, are there questions about security and privacy? Is that security and privacy built into the protocol itself? What can we expect as MCP continues to grow? Are there going to be more questions about the security of it?</p>
+<p>In a recent development, BM: That's one of the biggest questions right now.A lot of massive companies have about using MCP and allowing the connectivity across systems to explode, right? We use the chain example: your chain's only as strong as its weakest link. From an enterprise security perspective, if you have all these systems talking to one another and there's a data breach or there's PII—personal identifiable information—contained in one of these agents…if that's able to perpetuate across the system with communication structured around the Model Context Protocol or the A2A framework, that causes big, big problems for a tech giant. So the answer is yes. There are big concerns over whether or not we can allow adoption of all of these newly introduced agents connecting to all the software and all the data that lives below them. Can we let that happen?</p>
+<p>PS: What is special about Stack Internal’s MCP server? I've heard the word “bidirectional” getting thrown around and knowledge ingestion…all this stuff that's happening with our latest update to the enterprise tool. Basically, I would like to know what it means.</p>
+<p>Industry observers note that BM: There are a lot of MCP servers that exist out there in the world. I do want to be clear that it's very possible for even companies that are customers of ours to build their own MCP servers and build that on top of the API that we talked about earlier in this conversation. But as a firm, we have produced our own MCP server that our customers can leverage. Why we would say, “Hey Customer A, you should try our MCP server,” is that within Stack Internal’s data repository, you've got all these questions, all these answers and there's a lot of community engagement with that data, right? Owners who have used the platform for years, who have upvoted content, downvoted content, added comments to clarify or update packages as they change, things of that sort. So our MCP server when it accesses the data—when we pull the context from Stack Internal into a tool like Cursor or GitHub Copilot—our search functionality that's built into the MCP server is optimized to consider all of the heuristics that make one piece of data great.</p>
+<p>In a recent development, an example that's actually quite hard to figure out is…let's say you've got content that's got tons of engagement, lots of upvotes, right? But it's super old. Is that more or less reliable than something that's pretty new, but maybe has less engagement? How do you relatively weight how to perform a great search? How do you retrieve that context and keep it accurate? Because we built it and we're experts in dealing with our own data as a company, you're going to get great search search performance when you retrieve.</p>
+<p>Sources indicate that our MCP server also does the exact opposite of what I just described. Some MCP servers do this out there in the world but most of them today don't as of February 2026. One of the things that we feel strongly about here at Stack is that it's really notable to keep these knowledge bases evergreen. Retrieval and pulling context from the underlying data and supplying it to the LM is very common, but knowledge bases need to have updated content to be healthy. Our MCP server writes back to the database, Stack Internal, to make sure that that content is always being kept up to date. So, if a user is engaging with a coding agent or working in the IDE with a tool like GitHub Copilot, for example, and they come to a great solution and they want to push that back to the database so that's stored and that knowledge can be reused, they can use the MCP server to post directly back to the underlying database—Stack Internal—where that information lives. They never have to leave the interface they're working in. This consolidates the entire user experience into one place. It lets them get the best of both worlds: accessing and writing back. They never have to context switch. It keeps them in flow more effectively.</p>
+<p>PS: If I, for instance, as the Worst Coder in the World, wanted to connect our Stack Internal instance to some dumb, funny robot that I'm making on the side, how would I do it?</p>
+<p>BM: It's not very difficult. The only real requirement is that you're connecting our MCP server to a tool that is MCP compatible. Realistically, most AI platforms and agents today are MCP equipped, for obvious reasons you probably see after having had this conversation. It's a big value add to those tools to be able to grab data from different resources. On our side, we’ve configured what we would call a “one-click install” from a landing page, where you can connect to some of the most common tools that developers are using. You can literally click one button that you can access from our MCP site.</p>
+<p>Otherwise, the setup is super simple. It basically requires a few lines of code. We would give a user a JSON packet and they could install the MCP server and access the data once they login using that OAuth2 login flow we discussed earlier.</p>
+<p>PS: If you were to make a cool agent for yourself using our MCP server, what would be one that you would create?</p>
+<p>Sources indicate that BM: That's a super good question. There's lots of focus on automation right now and so I would be interested in connecting together a few of my own internal data sources, maybe my own Slack messages and my own G Drive documents, for example, and then posting them as an article within Stack Internal. Then everything's consolidated in one place. And although it's not a custom build that I've created using the MCP server, I do have it hooked up to Cursor, which is where I do a lot of my coding experimentation, UI mockups, and things and it's super awesome. I actually use the write back functionality as much as I use the read functionality because I don't want to have to type updates in documentation and then share them. I don't want to use the word lazy but…maybe we’ll say as a busy person, a lot of times that upgrade piece doesn't happen. I think that's true of busy people across all organizations. If you've got thousands of employees who are all doing less documentation than they should be because they just don't have the time—and frankly, it's not the most fun activity—then using the MCP server to have an agent write documentation or a readme file and posting it back to your Stack Internal repository is a huge game changer and I use it probably every day.</p>
+<p>Industry observers note that PS: Hey. In an agentic world, we're all lazy, busy people.</p>
+<p id="sec-end-10559">BM: That's right. We're more productive while being even lazier than before. Something like that.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="fedora-community-blog-fedoras-forgejo-mcp-server-is-now-generally-11116.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Fedora Community Blog: Fedora’s Forgejo MCP server is now generally available</a></li><li><a href="the-8-worst-horror-movies-with-too-many-dumb-jump-scares-10678.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">The 8 Worst Horror Movies With Too Many Dumb Jump Scares</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://stackoverflow.blog/2027/01/01/no-dumb-questions-mcp/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-milestone-cancer-vaccine-hints-at-what-comes-next-10567.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #10567. Tech Report: Milestone Cancer Vaccine Hints at What Com</a></div>
+        <div><a href="rosala-donates-her-lux-tour-ballet-shoes-for-charity-more-uplifti-10301.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #10301. Rosalía Donates Her LUX Tour Ballet Shoes for Charity &amp; &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="fedora-community-blog-fedoras-forgejo-mcp-server-is-now-generally-11116.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11116. Fedora Community Blog: Fedora’s Forgejo MCP server is now generally available
+        </a>
+        
+        <a href="breaking-ty-10-an-extremely-fast-python-type-checker-and-language-11058.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11058. Breaking: ty 1.0: an extremely fast Python type checker and language server
+        </a>
+        
+        <a href="dbblue-phase-1-released-a-postgresql-based-database-server-for-bu-10975.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10975. DBblue Phase 1 Released - A PostgreSQL-Based Database Server for Business Applications
+        </a>
+        
+        <a href="howard-cabinet-minister-minchin-questions-911-pentagon-terror-att-10755.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10755. Howard cabinet minister Minchin questions 9/11 Pentagon terror attack
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters</a></li><li style="margin-bottom:5px;"><a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10580. Explosions Rock Tehran &amp; Other Iranian Cities As US, Israel Launch Major Strikes</a></li><li style="margin-bottom:5px;"><a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab</a></li><li style="margin-bottom:5px;"><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li style="margin-bottom:5px;"><a href="retiring-gop-governor-warns-party-against-passing-wrong-anti-tran-10448.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10448. Retiring GOP Governor Warns Party Against Passing ‘Wrong’ Anti-Trans Bills</a></li><li style="margin-bottom:5px;"><a href="jalen-hurts-spending-more-time-around-eagles-after-blood-thinners-10428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10428. Jalen Hurts spending more time around Eagles after blood thinners drama</a></li><li style="margin-bottom:5px;"><a href="latest-update-is-costco-a-buy-below-1100-10949.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10949. Latest Update: Is Costco a Buy Below $1,100?</a></li><li style="margin-bottom:5px;"><a href="invesco-qqqs-unluckiest-buyers-waited-almost-15-years-to-break-ev-10948.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10948. Invesco QQQ&#x27;s Unluckiest Buyers Waited Almost 15 Years to Break Even. Here&#x27;s What $100 a Month Starting the Same Day Is Worth Now.</a></li><li style="margin-bottom:5px;"><a href="breaking-leeds-united-boss-daniel-farke-delivers-dominic-calvert--10727.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10727. Breaking: Leeds United boss Daniel Farke delivers Dominic Calvert-Lewin assessment after exploits against Everton</a></li><li style="margin-bottom:5px;"><a href="lakers-legend-fuels-scary-rumors-amid-350m-contract-uncertainty-10430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10430. Lakers legend fuels ‘scary’ rumors amid $350M contract uncertainty</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-10-greatest-middle-earth-villains-that-arent-sa-10652.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10652. Latest Update: The 10 Greatest Middle-earth Villains That Aren&#x27;t Sauron</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

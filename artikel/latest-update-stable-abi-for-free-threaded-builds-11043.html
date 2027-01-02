@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Stable ABI for Free-Threaded Builds</title>
+    <meta name="description" content="It has been revealed that as the CPython deputy developer in residence, I spend a lot of time doing small, unglamorous tasks, so that more of the fun stuff">
+    <meta name="keywords" content="stable, free, threaded, builds">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/latest-update-stable-abi-for-free-threaded-builds-11043.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Latest Update: Stable ABI for Free-Threaded Builds">
+    <meta property="og:description" content="It has been revealed that as the CPython deputy developer in residence, I spend a lot of time doing small, unglamorous tasks, so that more of the fun stuff">
+    <meta property="og:image" content="https://blog.python.org/og/abi3t.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/latest-update-stable-abi-for-free-threaded-builds-11043.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T07:01:54+07:00">
+    <meta name="pubdate" content="2026-12-14T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Stable ABI for Free-Threaded Builds", "image": ["https://blog.python.org/og/abi3t.png"], "datePublished": "2026-12-14T07:00:00+07:00", "dateModified": "2027-01-02T07:01:54+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-stable-abi-for-free-threaded-builds-11043.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Stable ABI for Free-Threaded Builds", "item": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-stable-abi-for-free-threaded-builds-11043.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Stable ABI for Free-Threaded Builds?", "acceptedAnswer": {"@type": "Answer", "text": "It has been revealed that as the CPython deputy developer in residence, I spend a lot of time doing small, unglamorous tasks, so that more of the fun stuff is left to volunteers. But, sometimes the Steering Council assigns me to a bigger task. In 2025 and 2026, the major task was abi3t: Stable ABI f"}}, {"@type": "Question", "name": "What are the key details about Latest Update: Stable ABI for Free-Threaded Builds?", "acceptedAnswer": {"@type": "Answer", "text": "Everything about the feature is documented in PEP 803, but there’s a catch: the PEP assumes knowledge of Python’s C API, so it isn’t accessible to many Python programmers. If that’s you, and you’d like to know what’s going on, read on! If you already know the difference between an API and an ABI, sk"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-14T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T07:01:54+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Stable ABI for Free-Threaded Builds">
+    <meta name="twitter:description" content="It has been revealed that as the CPython deputy developer in residence, I spend a lot of time doing small, unglamorous tasks, so that more of the fun stuff">
+    <meta name="twitter:image" content="https://blog.python.org/og/abi3t.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Stable ABI for Free-Threaded Builds</h1>
+        <div class="meta-line">🌐 Source: <strong>Python</strong> &bull; 📅 <time datetime="2026-12-14T07:00:00+07:00">14 Dec 2026, 07:00 (19 days ago)</time> &bull; ⏱️ 12 min read (2366 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Stable ABI for Free-Threaded Builds%20https://slametalbarkah.github.io/highvolume/artikel/latest-update-stable-abi-for-free-threaded-builds-11043.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Stable ABI for Free-Threaded Builds&url=https://slametalbarkah.github.io/highvolume/artikel/latest-update-stable-abi-for-free-threaded-builds-11043.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that as the CPython deputy developer in residence, I spend a lot of time doing small, unglamorous tasks, so that more of the fun stuff is left to volunteers.</li><li style='margin-bottom:6px;'>Everything about the feature is documented in PEP 803, but there’s a catch: the PEP assumes knowledge of Python’s C API, so it isn’t accessible to many Python programmers.</li><li style='margin-bottom:6px;'>Let’s start with a term that most programmers are familiar with: API, or application programming interface.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11043"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11043"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11043"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Stable ABI for Free-Threaded Builds" loading="lazy" src="https://blog.python.org/og/abi3t.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11043">It has been revealed that as the CPython deputy developer in residence, I spend a lot of time doing small, unglamorous tasks, so that more of the fun stuff is left to volunteers. But, sometimes the Steering Council assigns me to a bigger task. In 2025 and 2026, the major task was abi3t: Stable ABI for Free-Threaded Builds.</p>
+<p>Everything about the feature is documented in PEP 803, but there’s a catch: the PEP assumes knowledge of Python’s C API, so it isn’t accessible to many Python programmers. If that’s you, and you’d like to know what’s going on, read on! If you already know the difference between an API and an ABI, skip ahead to the Python-specific section.</p>
+<p>Let’s start with a term that most programmers are familiar with: API, or application programming interface.</p>
+<p>It has been revealed that python APIs are the modules, classes, functions and so on that a library (including Python’s standard library and builtins) provides for its people to call. It covers the public “surface” of a library: module structure, names, attributes, function signatures, but also usage requirements, visible functionality and backwards compatibility policies. For example, Python’s APIs include a math module with a cos function, which you can call with one numeric argument, and get its cosine back as a float. Since it’s an interface, the API doesn’t cover the library’s internal details. As an API user, you don’t need to care how a cosine is calculated, or exactly how long it will take.</p>
+<p>Python has a backwards-compatibility policy, PEP 387, which applies to “all public APIs”. Once you write a program using those APIs (and only those APIs, as documented), it should continue working in future versions of Python. If it does not, Python has “broken its API”. That’s bad, but sometimes unfortunately necessary. The PEP specifies when breakage is allowed.</p>
+<p>Change one letter in API and you get a related term: ABI, the application binary interface. This is also an interface, but where API is about the source code you write, the ABI is about the program that actually runs.</p>
+<p>Sources indicate that part of what makes these terms confusing is that in Python, there’s not much difference. Say you define a class like this:.</p>
+<p>It has been revealed that internally, each Point object you create will store an attribute dictionary with x and y entries1. All attribute access goes through this dict. You can freely add additional attributes or delete the existing ones. You can store any type of object, not just numbers. Of course, some of that will probably make other code misbehave—but when wielded responsibly, this kind of flexibility is very powerful.</p>
+<p>It’s also a major reason why Python programs tend to be slow.</p>
+<p>It has been revealed that things are very different for compiled languages. A program written in C or Rust will not look up functions by name. Instead, it is compiled and linked before it runs. Its internal function and variable names get replaced by offsets (or direct memory addresses), and the names are thrown away2. So, if a C++ program defines a Point class with x and y coordinates, the compiler might translate that to a 16-byte chunk of memory, and keep track of its internal structure:.</p>
+<p>It has been revealed that accesses to x get translated to accessing the first half of this chunk, and accesses to will y read/write the second half. Compared to name-based lookup, this is some orders of magnitude faster, but it comes at the cost of flexibility. Any code that uses this class will be compiled the same way. If you decide that 8 bytes don’t give you enough precision, or that this wastes too much memory and you want 4-byte values instead, any code that uses this class will need to be recompiled with the updated class definition:.</p>
+<p>If the Point class definition lives in a reusable library, you can’t simply update that one library on a system: you need to recompile and reinstall everything that uses Point.</p>
+<p>Such a change does not break the API: any source code that used Point.y can stay the same.3
+What’s broken is the ABI: the interface between compiled programs.</p>
+<p>Sources indicate that changing a field size, rearranging fields, or changing the meaning of the bits will break ABI. So will adding a field at the end. An array (equivalent of Python’s tuple or list) puts objects next to each other, and for loops expect to find the next objects at a fixed offset from the previous one:.</p>
+<p>The ABI can also be broken by changing a function’s signature or name4. However, changing a function’s implementation—how it does its thing—generally doesn’t break the ABI. So, if you want an ABI that won’t break, a good rule of thumb is to not expose any raw memory layouts, and instead wrap all operations on your objects in functions that only use such layouts internally.</p>
+<p>CPython can load compiled, or native, extensions, which can interact with Python code using the Python/C API, or just “C API”, so called because it’s described in terms of (and was originally designed for) the C language. Necessarily, CPython also provides a corresponding ABI.</p>
+<p>It has been revealed that native extensions are often built for speed. To be fast, they need to be rather tightly coupled to some internal details of the interpreter, like memory offsets—the kind of details that CPython often needs to change for improvements and speedups. To allow such improvements, CPython’s public ABI can (and usually does) break with every 3.x.0 release. An extension compiled for Python 3.14.4 will be compatible with 3.14.8 or 3.14.2, but must be recompiled from source for Python 3.15.</p>
+<p>For one, Python consumers commonly don’t have a C compiler installed, so most extension authors need to compile, test and distribute their library for every feature version of Python (and every platform5) they support. That can be a lot of files: for example, the Markupsafe 3.0.4 release contains 150 separate wheels. (20 platforms times 9 CPython versions, minus some unsupported combinations.).</p>
+<p>Of course, we have access to reliable automation, sponsored storage &amp; transfer (thanks to AWS, Fastly, and the other logos in PyPI’s footer), and subsidized compute for compiling (thanks to GitHub &amp;c.). As an extension author, you can set up cibuildwheel and watch it make, test and upload your 150 artefacts.</p>
+<p>The second disadvantage is, admittedly, a rather niche one: it’s hard to add a new platform to the ecosystem. For example, many libraries on PyPI aren’t built for the Raspberry Pi. This prompted the piwheels project, which takes every native library on PyPI, compiles it for Raspberry Pi OS, and makes it available. Less popular platforms … need to come with a C compiler installed.6.</p>
+<p>Sources indicate that the final disadvantage I’ll talk about is most relevant to the CPython core team. When a latest CPython release is prepared, there’s a point in time—the first beta—when its ABI is finalized. That’s when native extensions can start building and releasing artefacts for the new Python. It’s also about two months until the final release, when the fancy logo is revealed, fanfares sound, and ideally, everyone’s ready to switch. That gives maintainers a two month window to prepare a new release. Or less, if they depend on another native extension and need to wait until that is ready.</p>
+<p>As it turns out, volunteer maintainers don’t like getting a two-month deadline every year.</p>
+<p>Recent findings suggest that extensions that don’t need top performance are hurt most. When you’re exposing a C++ or Rust library to Python, you need to use the C API for “glue code”, and often you can tolerate a few extra CPU instructions per call.</p>
+<p>It has been revealed that for cases where the performance hit is acceptable, CPython provides a Stable ABI: a subset of the interface that’s promised to not break. An extension compiled for Stable ABI of Python 3.12 will work with 3.13, 3.14, 3.15, and any later version—with no upper limit, until CPython devs break this promise.</p>
+<p>To compile for Stable ABI, an extension must only use APIs for which CPython can promise long-term stability. There’s a significant list of those. Over the years, we refined rules about what can and can’t get added, but we also learned that some of the APIs that have been sitting on the list for over a decade are problematic. Sometimes, keeping things stable blocks improvements to CPython.</p>
+<p>The worst one of these is the PyObject structure.</p>
+<p id="sec-mid-11043">The PyObject structure defines the memory layout of the Python object header. It has two pieces of data that every object needs: its reference count and type. Any additional data—a tuple’s items, a float’s value, a GUI window’s background colour—is stored after the header:.</p>
+<p>I’ll talk about 64-bit (8-byte) platforms for simplicity; some ABI variants use different sizes.</p>
+<p>The reference count is the number of “things that need the object”. Whenever a new reference is made—for example, an object is stored in a variable or a list—either CPython or an extension adds one to an 8-byte number at an 8-byte offset from where the object starts in memory. When a reference is released, one gets subtracted from that number, and when it drops to zero, the object is no longer needed, and CPython will destroy it and recycle its memory.</p>
+<p>According to recent reports, the PyObject layout is essentially unchanged since 1990. When the Stable ABI was defined in 2009, it seemed safe to bet that it wouldn’t need to change until Python 4.0 (which was then expected to come after 3.9, if not sooner).</p>
+<p>According to recent reports, that bet didn’t pay off. In 2022, Python 3.12 introduced immortal objects, a major scalability improvement which would ideally require a single additional bit of information in every Python object. However, there’s no bit available, and the memory layout is fixed, so PEP 683 needed to get somewhat creative. The resulting implementation is somewhat fragile (we’re still finding related bugs), but it works.</p>
+<p>Then in 2023, Sam Gross introduced free threading, a feature I assume you’ve heard of.</p>
+<p>Recent findings suggest that free-threaded CPython needed an overhaul of reference counting; adjusting a refcount was not enough. The PyObject structure needed to change, which means the Stable ABI would break.</p>
+<p>There are a few other ways in which free-threading’s changes PyObject would breaks Stable ABI extensions:.</p>
+<p>PyObject was Stable ABI’s biggest wart. We knew that for some time, even before free threading. The good news is that other known warts aren’t nearly this big: once we deal with PyObject, we can bet that the rest of the Stable ABI can stay stable for another decade or two.8.</p>
+<p>This where PEP 803 comes in. In Python 3.15, instead of a Stable ABI, we now have two Stable ABIs9.</p>
+<p>The existing one, now officially named abi3 after its wheel/filename tag, works as before—except its promise now only applies to non-free-threading builds of CPython (which might eventually be discontinued even before Python 4.0). That means we technically broke the promise. Sorry for that!</p>
+<p>It has been revealed that the new one, named abi3t in the fine tradition of stamping free-threading builds with a -t, doesn’t include the PyObject memory layout (and a few more related items). This makes it compatible with both free-threading and non-free-threading builds, so wheels built for it use a combined abi3.abi3t tag. The downside of abi3t is that existing extensions need source code changes if they want to target it—and the changes can be significant, especially for libraries that define extension classes.</p>
+<p>For many extensions, those changes are too much work for the benefit. That’s fine: they can still use the CPython’s general (non-Stable) public ABI. To support free-threading Python, they need to compile twice per Python version (see the aforementioned Markupsafe 3.0.4 for an example). Or they can continue to only support non-free-threading builds, like PySide6.</p>
+<p>For more details and context, see Nathan Goldbaum’s blog, What Every Python Developer Should Know About the CPython ABI. And for technical information, read PEP 803. Hopefully, you’ll now be able to follow it!</p>
+<p>Python 3.15’s abi3t is the first iteration. “Stable” doesn’t mean “fixed”: Python 3.16 can expand it with latest APIs for extensions to use. Hopefully, this will make the trade-offs tip in Stable ABI’s favour for more and more extensions, and (more importantly) extension generators and frameworks, like Cython or nanobind.</p>
+<p>I’d like to thank Nathan Goldbaum for checking ecosystem compatibility and porting several libraries to abi3t; Steve Dower for competing ideas; Paul Moore and Ralf Gommers for evaluating the packaging aspects; Victor Stinner for paving the way to a Stable ABI; Guido for campaigning against the confusing term “Limited API”; and all others who joined the long PEP discussions.</p>
+<p>I’d also like to thank Bloomberg Engineering for sponsoring my role as Deputy Core Developer in Residence at the Python Software Foundation.</p>
+<p>Unless the __init__ call didn’t happen yet. Or was skipped entirely. ↩.</p>
+<p>They typically get saved in separate debug information, in case you later need to know the original name for a given memory address. You need an external debugger to interpret that information. ↩.</p>
+<p>Recent findings suggest that if Python defined Point, then PEP 387 (the backwards compatibility policy) would not apply. ↩.</p>
+<p>Unlike with data structures, functions names aren’t always compiled away; the linker can look them up by name. ↩.</p>
+<p>Platform ABIs are different. 32-bit and 64-bit platforms use different amounts of memory for a basic “number”. Binary formats or the way functions are called differ between Linux, Windows and macOS. And so on. ↩.</p>
+<p>In a recent development, and a Rust compiler. And a Fortran compiler. And so on. ↩.</p>
+<p>Recent findings suggest that unfortunately, PEP 697’s API was designed for specialized use cases, not for everything an extension does, so some improvements in this area are still necessary. Its advantage is that it’s been implemented since Python 3.12, so many extensions can switch to it immediately. ↩.</p>
+<p>Or at least, it shouldn’t need abrupt changes. At least according to my crystal ball. ↩.</p>
+<p id="sec-end-11043">Two for each platform, so technically there’s an unlimited number of them, with 42 being officially supported. ↩.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="modder-builds-real-life-kfc-console-by-jamming-gaming-pc-and-frie-10151.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Modder builds real-life KFC Console by jamming gaming PC and fried chicken inside a 7.5L air fryer</a></li><li><a href="google-deepmind-builds-latest-machine-learning-models-it-says-cou-6186.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Google DeepMind builds latest machine learning models it says could help grid operators relieve power congestion</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://blog.python.org/2026/12/abi3t/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="ecb-selects-design-for-newly-introduced-euro-banknotes-11153.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #11153. ECB selects design for newly introduced euro banknotes</a></div>
+        <div><a href="auditing-ai-assisted-ev-lease-decisions-with-mongodb-9345.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9345. Auditing AI-Assisted EV Lease Decisions with MongoDB &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-global-polio-eradication-initiative-applauds-who-african-11140.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11140. Breaking: Global polio eradication initiative applauds WHO African region for wild polio-free certification
+        </a>
+        
+        <a href="free-education-needs-shared-funding-tighter-oversight-and-a-rethi-10828.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10828. Free education needs shared funding, tighter oversight and a rethink on spending student aid
+        </a>
+        
+        <a href="three-stable-kernels-for-wednesday-10557.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10557. Three stable kernels for Wednesday
+        </a>
+        
+        <a href="industry-news-how-to-watch-the-traitors-uk-season-5-for-free-from-10535.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10535. Industry News: How to watch 'The Traitors U.K.' season 5 for FREE from anywhere
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters</a></li><li style="margin-bottom:5px;"><a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10580. Explosions Rock Tehran &amp; Other Iranian Cities As US, Israel Launch Major Strikes</a></li><li style="margin-bottom:5px;"><a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab</a></li><li style="margin-bottom:5px;"><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li style="margin-bottom:5px;"><a href="retiring-gop-governor-warns-party-against-passing-wrong-anti-tran-10448.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10448. Retiring GOP Governor Warns Party Against Passing ‘Wrong’ Anti-Trans Bills</a></li><li style="margin-bottom:5px;"><a href="jalen-hurts-spending-more-time-around-eagles-after-blood-thinners-10428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10428. Jalen Hurts spending more time around Eagles after blood thinners drama</a></li><li style="margin-bottom:5px;"><a href="latest-update-is-costco-a-buy-below-1100-10949.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10949. Latest Update: Is Costco a Buy Below $1,100?</a></li><li style="margin-bottom:5px;"><a href="invesco-qqqs-unluckiest-buyers-waited-almost-15-years-to-break-ev-10948.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10948. Invesco QQQ&#x27;s Unluckiest Buyers Waited Almost 15 Years to Break Even. Here&#x27;s What $100 a Month Starting the Same Day Is Worth Now.</a></li><li style="margin-bottom:5px;"><a href="breaking-leeds-united-boss-daniel-farke-delivers-dominic-calvert--10727.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10727. Breaking: Leeds United boss Daniel Farke delivers Dominic Calvert-Lewin assessment after exploits against Everton</a></li><li style="margin-bottom:5px;"><a href="lakers-legend-fuels-scary-rumors-amid-350m-contract-uncertainty-10430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10430. Lakers legend fuels ‘scary’ rumors amid $350M contract uncertainty</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-10-greatest-middle-earth-villains-that-arent-sa-10652.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10652. Latest Update: The 10 Greatest Middle-earth Villains That Aren&#x27;t Sauron</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator for my flaky sensors</title>
+    <meta name="description" content="Few things in my smart home annoy me more than a Zigbee sensor that drops off once a week. Everything appears fine during the day; then some sensors disapp">
+    <meta name="keywords" content="turned, zigbee, router, stopped, blaming, coordinator">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/i-turned-a-5-esp32-c6-into-a-zigbee-router-and-stopped-blaming-th-10512.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator for my flaky sensors">
+    <meta property="og:description" content="Few things in my smart home annoy me more than a Zigbee sensor that drops off once a week. Everything appears fine during the day; then some sensors disapp">
+    <meta property="og:image" content="https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/12/esp32-c6-as-zigbee-router-9f448a4650eb257b54d99bbd829d640e.jpg?w=1600&h=900&fit=crop">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/i-turned-a-5-esp32-c6-into-a-zigbee-router-and-stopped-blaming-th-10512.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T06:29:31+07:00">
+    <meta name="pubdate" content="2027-01-02T03:30:22+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator for my flaky sensors", "image": ["https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/12/esp32-c6-as-zigbee-router-9f448a4650eb257b54d99bbd829d640e.jpg?w=1600&h=900&fit=crop"], "datePublished": "2027-01-02T03:30:22+07:00", "dateModified": "2027-01-02T06:29:31+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/i-turned-a-5-esp32-c6-into-a-zigbee-router-and-stopped-blaming-th-10512.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator for my flaky sensors", "item": "https://slametalbarkah.github.io/highvolume/artikel/i-turned-a-5-esp32-c6-into-a-zigbee-router-and-stopped-blaming-th-10512.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator ?", "acceptedAnswer": {"@type": "Answer", "text": "Few things in my smart home annoy me more than a Zigbee sensor that drops off once a week. Everything appears fine during the day; then some sensors disappear at dinner, and the automation that counts on them just sits there. I’d blame the coordinator every single time, restart things, re-pair the s"}}, {"@type": "Question", "name": "What are the key details about I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator ?", "acceptedAnswer": {"@type": "Answer", "text": "But after a couple of rounds, I realized that a coordinator can’t fix a weak link at the other end of the house. Those sensors needed a closer neighbor, plugged into power, to pass their messages along. So I flashed a $5 ESP32-C6 with ESPHome and turned it into a Zigbee router. It’s a small job as l"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-02T03:30:22+07:00">
+    <meta property="article:modified_time" content="2027-01-02T06:29:31+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator for my flaky sensors">
+    <meta name="twitter:description" content="Few things in my smart home annoy me more than a Zigbee sensor that drops off once a week. Everything appears fine during the day; then some sensors disapp">
+    <meta name="twitter:image" content="https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/12/esp32-c6-as-zigbee-router-9f448a4650eb257b54d99bbd829d640e.jpg?w=1600&h=900&fit=crop">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator for my flaky sensors</h1>
+        <div class="meta-line">🌐 Source: <strong>Xda-developers</strong> &bull; 📅 <time datetime="2027-01-02T03:30:22+07:00">02 Jan 2027, 03:30 (4 hours ago)</time> &bull; ⏱️ 4 min read (862 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator for my flaky sensors%20https://slametalbarkah.github.io/highvolume/artikel/i-turned-a-5-esp32-c6-into-a-zigbee-router-and-stopped-blaming-th-10512.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator for my flaky sensors&url=https://slametalbarkah.github.io/highvolume/artikel/i-turned-a-5-esp32-c6-into-a-zigbee-router-and-stopped-blaming-th-10512.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Few things in my smart home annoy me more than a Zigbee sensor that drops off once a week.</li><li style='margin-bottom:6px;'>But after a couple of rounds, I realized that a coordinator can’t fix a weak link at the other end of the house.</li><li style='margin-bottom:6px;'>Industry observers note that not every Zigbee device or sensor pulls its weight in the mesh.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-10512"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-10512"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-10512"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="I turned a $5 ESP32-C6 into a Zigbee router and stopped blaming the coordinator for my flaky sensors" loading="lazy" src="https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/12/esp32-c6-as-zigbee-router-9f448a4650eb257b54d99bbd829d640e.jpg?w=1600&amp;h=900&amp;fit=crop" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-10512">Few things in my smart home annoy me more than a Zigbee sensor that drops off once a week. Everything appears fine during the day; then some sensors disappear at dinner, and the automation that counts on them just sits there. I’d blame the coordinator every single time, restart things, re-pair the sensor, and cross my fingers.</p>
+<p>But after a couple of rounds, I realized that a coordinator can’t fix a weak link at the other end of the house. Those sensors needed a closer neighbor, plugged into power, to pass their messages along. So I flashed a $5 ESP32-C6 with ESPHome and turned it into a Zigbee router. It’s a small job as long as you know where it falls short.</p>
+<p>Industry observers note that not every Zigbee device or sensor pulls its weight in the mesh. Battery-powered end devices typically talk to one parent and sleep most of the time. They don’t relay a thing to anyone else. Routers stay awake and pass the traffic along, and are usually things plugged into the wall, like smart plugs.</p>
+<p>You can own a score of Zigbee devices and still have a thin mesh, especially when most of them run on batteries. A sensor behind a few walls might struggle to reach a parent that’s far off, and restarting the coordinator won’t bring it any closer.</p>
+<p>My troublemaker was a smart bulb in the living room, which was two walls away from the coordinator in my bedroom. Before buying anything, I pulled up the network map in Zigbee2MQTT to look for weak links and devices without a router nearby. I also had to rule out interference caused by USB 3.0 drives, ports, and cables. They can emit radio noise in the 2.4GHz band that Zigbee uses. My sensors still dropped off, so I added a Zigbee router.</p>
+<p>According to recent reports, the $5 ESP32-C6 packs an 802.15.4 radio along with Wi-Fi and Bluetooth, so it speaks Thread and Zigbee. Seeed Studio’s tiny XIAO ESP32-C6 mini costs about $5 and is enough for this job. So I picked that to build a Zigbee router.</p>
+<p>The software side is easy since ESPHome has a native Zigbee component. I don’t need to pull in an external library to build the firmware. My colleague, Joe Rice-Jones, used it to build a Zigbee end device. And for a router, I only need to add a single line: router: true. Its only job as a router is to stretch your mesh.</p>
+<p>In a recent development, using the C6 this way makes sense if you have a spare board and a USB charger lying around. Otherwise, you can buy a smart plug which can do the same relaying.</p>
+<p id="sec-mid-10512">Apart from an ESP32-C6 board, you’ll need a USB cable that can carry data, a USB power supply, ESPHome 2026.5 or newer, and a Zigbee network running on ZHA or Zigbee2MQTT (at least 2.8.0) helps. Here’s the YAML config for the C6:.</p>
+<p>esphome:name: c6-zigbee-routerfriendly_name: C6 Zigbee Routeresp32:board: seeed_xiao_esp32c6variant: esp32c6framework: type: esp-idflogger:zigbee:id: zbrouter: truepower_source: MAINS_SINGLE_PHASEon_join: then: - logger.log: "Joined the Zigbee network"binary_sensor:- platform: gpio id: boot_button pin: number: GPIO9 mode: input: true pullup: true inverted: true on_click: min_length: 5s max_length: 15s then: - zigbee.factory_reset.</p>
+<p>According to recent reports, this config leaves out the Wi-Fi, AP, and OTA blocks on purpose. ESPHome’s documentation warns that Wi-Fi station mode on a Zigbee router leads to an unstable network. That means every revision goes over USB instead of OTA. I can live with that for a box that only relays messages.</p>
+<p>Next, I turned on the Permit Join in Zigbee2MQTT and powered up the freshly flashed board close to the coordinator. Once it joined Zigbee2MQTT, I moved it about halfway to the bunch of problematic sensors.</p>
+<p>Recent findings suggest that setting up the new Zigbee router was relatively smooth, but my devices took their time switching. They stuck to their old parent node until the link failed. I gave the mesh nearly a day and watched for stragglers on the network map. I re-paired them near the C6 and kept an eye on them using the network map. In my case, I had to re-pair one of the temperature sensors near the C6, and it worked fine after that.</p>
+<p>The C6 has a catch, though. ESPHome claims that the ESP32-H2 seems to work more reliably than a Zigbee router. Some C6 boards only work next to the coordinator. If I need another router, I might try an H2. Also, the router needs continuous power from a USB power supply. A TV’s USB port or a PC that shuts off won’t cut it.</p>
+<p>Adding the ESP32-C6 as a Zigbee router gave a closer path to the sensors sitting on the other side of the house. I didn’t have to buy a newly introduced coordinator or sensor, or even a long extension cable. A spare C6 is a cheap, quick way to tackle Zigbee sensors that drop off randomly. That’s one of the reasons the ESP32-C6 is my go-to board for smart home projects.</p>
+<p id="sec-end-10512">The next time any sensor goes suspiciously quiet, I plan to open the Zigbee2MQTT network map before blaming the coordinator.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-update-the-ethernet-cable-that-came-with-your-router-might-8114.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: The Ethernet cable that came with your router might be the last one you&#x27;ll ever need</a></li><li><a href="show-hn-router-an-ios-appblock-that-requires-an-intention-to-open-9460.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Show HN: Router, An iOS appblock that requires an intention to open apps</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.xda-developers.com/turned-esp32-c6-into-zigbee-router-and-stopped-blaming-the-coordinator-for-flaky-sensors/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="why-an-old-ethereum-deposit-file-could-cost-a-newly-introduced-va-10919.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #10919. Why an old Ethereum deposit file could cost a newly int</a></div>
+        <div><a href="windows-can-use-one-of-linuxs-best-file-systems-with-a-free-drive-10505.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #10505. Windows can use one of Linux&#x27;s best file systems with a &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="max-verstappen-reveals-what-stopped-him-from-f1-exit-in-2026-10654.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10654. Max Verstappen reveals what stopped him from F1 exit in 2026
+        </a>
+        
+        <a href="i-turned-off-windows-reserved-storage-on-a-256gb-laptop-then-let--10530.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10530. I turned off Windows' reserved storage on a 256GB laptop, then let the next big update install
+        </a>
+        
+        <a href="how-i-turned-a-dusty-old-radio-into-a-247-music-station-10526.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10526. How I turned a dusty old radio into a 24/7 music station
+        </a>
+        
+        <a href="the-best-thing-i-added-to-my-desk-this-year-was-a-cheap-second-mo-10495.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10495. The best thing I added to my desk this year was a cheap second monitor turned on its side
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters</a></li><li style="margin-bottom:5px;"><a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10580. Explosions Rock Tehran &amp; Other Iranian Cities As US, Israel Launch Major Strikes</a></li><li style="margin-bottom:5px;"><a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab</a></li><li style="margin-bottom:5px;"><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li style="margin-bottom:5px;"><a href="retiring-gop-governor-warns-party-against-passing-wrong-anti-tran-10448.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10448. Retiring GOP Governor Warns Party Against Passing ‘Wrong’ Anti-Trans Bills</a></li><li style="margin-bottom:5px;"><a href="jalen-hurts-spending-more-time-around-eagles-after-blood-thinners-10428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10428. Jalen Hurts spending more time around Eagles after blood thinners drama</a></li><li style="margin-bottom:5px;"><a href="latest-update-is-costco-a-buy-below-1100-10949.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10949. Latest Update: Is Costco a Buy Below $1,100?</a></li><li style="margin-bottom:5px;"><a href="invesco-qqqs-unluckiest-buyers-waited-almost-15-years-to-break-ev-10948.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10948. Invesco QQQ&#x27;s Unluckiest Buyers Waited Almost 15 Years to Break Even. Here&#x27;s What $100 a Month Starting the Same Day Is Worth Now.</a></li><li style="margin-bottom:5px;"><a href="breaking-leeds-united-boss-daniel-farke-delivers-dominic-calvert--10727.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10727. Breaking: Leeds United boss Daniel Farke delivers Dominic Calvert-Lewin assessment after exploits against Everton</a></li><li style="margin-bottom:5px;"><a href="lakers-legend-fuels-scary-rumors-amid-350m-contract-uncertainty-10430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10430. Lakers legend fuels ‘scary’ rumors amid $350M contract uncertainty</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-10-greatest-middle-earth-villains-that-arent-sa-10652.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10652. Latest Update: The 10 Greatest Middle-earth Villains That Aren&#x27;t Sauron</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

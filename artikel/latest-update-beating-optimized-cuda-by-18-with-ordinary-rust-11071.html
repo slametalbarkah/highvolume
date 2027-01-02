@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latest Update: Beating optimized CUDA by 18% with ordinary Rust</title>
+    <meta name="description" content="In a recent development, at VectorWare, we are building the first GPU-native software organization. For the past year we have been building the infrastruct">
+    <meta name="keywords" content="beating, optimized, cuda, ordinary, rust">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/latest-update-beating-optimized-cuda-by-18-with-ordinary-rust-11071.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Latest Update: Beating optimized CUDA by 18% with ordinary Rust">
+    <meta property="og:description" content="In a recent development, at VectorWare, we are building the first GPU-native software organization. For the past year we have been building the infrastruct">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/latest-update-beating-optimized-cuda-by-18-with-ordinary-rust-11071.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T07:01:56+07:00">
+    <meta name="pubdate" content="2026-12-23T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Latest Update: Beating optimized CUDA by 18% with ordinary Rust", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-12-23T07:00:00+07:00", "dateModified": "2027-01-02T07:01:56+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-beating-optimized-cuda-by-18-with-ordinary-rust-11071.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Latest Update: Beating optimized CUDA by 18% with ordinary Rust", "item": "https://slametalbarkah.github.io/highvolume/artikel/latest-update-beating-optimized-cuda-by-18-with-ordinary-rust-11071.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Latest Update: Beating optimized CUDA by 18% with ordinary Rust?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, at VectorWare, we are building the first\nGPU-native software organization. For the past year\nwe have been building the infrastructure that makes this possible. We are excited to start\nsharing more of that work and the results we are seeing."}}, {"@type": "Question", "name": "What are the key details about Latest Update: Beating optimized CUDA by 18% with ordinary Rust?", "acceptedAnswer": {"@type": "Answer", "text": "The advice for making a program fast on a modern CPU is well known:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-23T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T07:01:56+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Latest Update: Beating optimized CUDA by 18% with ordinary Rust">
+    <meta name="twitter:description" content="In a recent development, at VectorWare, we are building the first GPU-native software organization. For the past year we have been building the infrastruct">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Latest Update: Beating optimized CUDA by 18% with ordinary Rust</h1>
+        <div class="meta-line">🌐 Source: <strong>Vectorware</strong> &bull; 📅 <time datetime="2026-12-23T07:00:00+07:00">23 Dec 2026, 07:00 (10 days ago)</time> &bull; ⏱️ 9 min read (1827 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Latest Update: Beating optimized CUDA by 18% with ordinary Rust%20https://slametalbarkah.github.io/highvolume/artikel/latest-update-beating-optimized-cuda-by-18-with-ordinary-rust-11071.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Latest Update: Beating optimized CUDA by 18% with ordinary Rust&url=https://slametalbarkah.github.io/highvolume/artikel/latest-update-beating-optimized-cuda-by-18-with-ordinary-rust-11071.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, at VectorWare, we are building the first
+GPU-native software organization.</li><li style='margin-bottom:6px;'>The advice for making a program fast on a modern CPU is well known:.</li><li style='margin-bottom:6px;'>Rust's ecosystem in particular makes this advice easier to follow.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11071"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11071"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11071"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Latest Update: Beating optimized CUDA by 18% with ordinary Rust" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11071">In a recent development, at VectorWare, we are building the first
+GPU-native software organization. For the past year
+we have been building the infrastructure that makes this possible. We are excited to start
+sharing more of that work and the results we are seeing.</p>
+<p>The advice for making a program fast on a modern CPU is well known:.</p>
+<p>Rust's ecosystem in particular makes this advice easier to follow. With
+Rayon, spreading a loop across every core is often a
+one-word change from iter() to par_iter(). Portable
+SIMD and crates such as
+wide and pulp provide
+vector types that behave like ordinary numbers and compile to each CPU's SIMD instructions. APIs like std::thread::scope let
+threads borrow data without copying it and crates like
+Crossbeam provide lock-free data structures
+that keep threads from waiting on each other.</p>
+<p>According to recent reports, most importantly, Rust catches data races at compile time. Rust programmers can add threads
+without fear of the subtle bugs
+that make concurrency so hard to get right in other languages. As a result, a large amount
+of Rust code already follows best performance practices.</p>
+<p>In a recent development, fast GPU code has traditionally looked very different. A GPU program consists of one or more
+kernels that the CPU debuts
+across thousands of GPU threads. To make a kernel fast, the programmer manages on-chip shared
+memory by hand, arranges
+for neighboring threads to read neighboring memory, and tunes the kernel for each GPU
+generation. Kernels are usually written in CUDA,
+Triton, or a similar language and kept separate from the CPU code that launches them.</p>
+<p>As a result, making code fast on the CPU does little to make it fast on the GPU. A library
+tuned for the CPU is usually rewritten from scratch for the GPU.</p>
+<p>Recent findings suggest that our work changes that. We have brought Rust's standard library,
+async/await, threads, and
+SIMD to the GPU. Each std::thread runs on a
+warp and each SIMD lane maps to one of
+the warp's lanes. This mapping gives each piece of advice for the CPU a GPU equivalent:.</p>
+<p>With VectorWare, making code fast on the CPU also helps make it fast on the GPU.</p>
+<p>We have previously shown that Rust code for the CPU runs on the GPU
+without changes. Because so much Rust code already follows best performance practices, much
+of it also runs fast on the GPU without changes.</p>
+<p>For example, the following Mandelbrot
+program splits the image's rows between as many threads as
+std::thread::available_parallelism
+reports and computes 32 pixels at once with portable SIMD:.</p>
+<p>On an NVIDIA DGX Spark,
+this program runs about 10 times faster on the GPU than on the CPU.</p>
+<p>Sources indicate that some unmodified Rust programs run slower on the GPU than on the CPU. Sometimes the reason is
+the nature of their work, such as a program without enough independent work to keep a GPU
+busy. Other times the reason is a simple artifact of the Rust ecosystem.</p>
+<p>Recent findings suggest that as an example, BLAKE3 is a popular cryptographic
+hash function. Its authors wrote the blake3 crate for
+CPUs with a strong focus on performance. With VectorWare, the unmodified crate builds for
+the GPU, runs, and produces the same hashes as on the CPU. Unfortunately, it runs slower on
+the GPU than on the CPU.</p>
+<p>One reason the blake3 crate is slow on the GPU is that it does not use Rust's
+portable SIMD. Its SIMD code is written
+for specific CPUs, so on other CPUs (and thus GPUs) it does not use SIMD at all. Most Rust
+libraries do the same because portable SIMD is
+still unstable and only available in nightly Rust. We changed blake3 to use portable SIMD, which works on both the CPU and the GPU due to our
+previous work. The change was small and mechanical.</p>
+<p>With this one change, blake3 hashes 76.8 GB/s on the DGX Spark's GPU and 31.3 GB/s on its
+CPU. The GPU is 2.5 times faster.</p>
+<p>Industry observers note that to hash an input on many threads, blake3 splits the input into pieces of a few kilobytes
+and its threads coordinate with each other every time they take a upcoming piece. While that
+coordination costs little on a CPU with tens of threads, the hundreds of threads on the GPU
+spend more of their time coordinating and less of it hashing.</p>
+<p>When threads coordinate too often on a CPU, the usual fix is to give each thread larger
+pieces of work. We used blake3's API to give each thread 2 MiB at a time.</p>
+<p>With both changes, blake3 hashes 95 GB/s on the DGX Spark's GPU and 31.3 GB/s on its
+CPU. The GPU is 3 times faster.</p>
+<p>Larger changes can make blake3 faster still. For example, CPUs and GPUs both read memory
+fastest in runs of neighboring addresses. Our naive portable SIMD code read small pieces
+from many different chunks of the input at once.</p>
+<p>blake3's hand-written CPU code instead reads a longer run of each chunk at once and
+rearranges the data in registers. We changed our portable SIMD code to read memory the same
+way.</p>
+<p>Recent findings suggest that with all three changes together, blake3 hashes 103.3 GB/s on the DGX Spark's GPU. The
+GPU is 3.3 times faster than the CPU.</p>
+<p id="sec-mid-11071">We could continue to tune blake3 and make it faster still on the GPU. AI coding agents are
+especially well suited to this kind of work because they are very good at writing CPU code. With VectorWare, their CPU skills are all they need to program the GPU well.</p>
+<p>Recent findings suggest that because our portable SIMD code is just ordinary Rust, we can also run it on the CPU and
+compare it with blake3's hand-written SIMD code. Although we wrote it for the GPU, our
+code makes blake3 faster on the CPU too. On the DGX Spark's CPU, the portable SIMD code
+from our small changes hashes about 20% faster than blake3's
+NEON code on one core and on 10 cores. On
+all 20 cores, it is 2% faster on a 1 GiB input and 5% faster on an 8 GiB input.</p>
+<p>In other GPU ecosystems, tuning code for the GPU benefits only the GPU. With VectorWare, the
+same tuning can benefit the CPU as well.</p>
+<p>In a recent development, while tweaking blake3 shows that Rust written for the CPU can run faster on the GPU than
+on the CPU, it does not show how Rust compares with code that GPU experts wrote and
+tuned specifically for the GPU. To find out, we chose a workload where such code already
+exists.</p>
+<p>The Smith–Waterman
+algorithm is a classic way
+to compare biological sequences like proteins and DNA. Researchers use it to search large
+databases for sequences similar to one they are studying and a single search can take
+billions of steps.</p>
+<p>In a recent development, smith–Waterman is important enough that NVIDIA added hardware for it. NVIDIA's Hopper GPUs
+introduced DPX
+instructions
+to accelerate dynamic programming. NVIDIA named Smith–Waterman as a target and reported up
+to seven times the speed of the previous GPU generation.</p>
+<p>In a recent development, the fastest GPU implementation we know of is CUDASW++
+4.0. Researchers at Johannes Gutenberg University
+Mainz built it with NVIDIA engineers and described it in a 2024
+paper. It is hand-written CUDA with separate
+code for recent NVIDIA GPU generations.</p>
+<p>It has been revealed that fortunately, the Rust ecosystem already has a fast Smith–Waterman implementation for the
+CPU in the open source hyalite library. With
+VectorWare, we can start from hyalite instead of writing a fresh implementation for the GPU. This ability to reuse existing open source libraries is much better than what exists in
+other GPU ecosystems.</p>
+<p>It has been revealed that hyalite on the CPU is far slower than CUDASW++ on the GPU. With VectorWare, hyalite on
+the GPU is slower still. It runs correctly without changes but has the same SIMD problem as
+blake3.</p>
+<p>To improve performance, we first changed hyalite to use portable SIMD. Next, we
+implemented the search method CUDASW++ uses to compare many sequences at once and keep every
+thread busy. Our changes used only std::thread
+and std::simd and contained no unsafe,
+GPU intrinsics, or other GPU-specific code. We would
+write the same code for a CPU.</p>
+<p>We then benchmarked hyalite against CUDASW++ using the setup from the CUDASW++ paper. We
+used the same datasets and queries and timed only the core search the same way the paper
+does.</p>
+<p>While the paper ran on one GPU of each model, we used dozens of each to further validate our
+results and discount the influence of run-to-run variance and device-specific
+effects.</p>
+<p>With VectorWare, hyalite is faster than CUDASW++ on all five NVIDIA GPU models we tested:.</p>
+<p>It has been revealed that GPU researchers built CUDASW++ with NVIDIA engineers, tuned separate code for each recent
+GPU generation, and used the hardware NVIDIA added for this kind of work. In contrast,
+hyalite contains no GPU-specific code and is written the way we would write Rust for a
+CPU. Yet it beats CUDASW++ on every GPU we tested.</p>
+<p>Recent findings suggest that we are excited by what this means for GPU programming. Fast GPU code has traditionally
+required a specialized language, GPU-specific tuning, and separate code for each GPU
+generation. With VectorWare, ordinary code written for the CPU can beat hand-tuned CUDA on
+the GPU.</p>
+<p>On the B200, H100, and A100 hyalite draws 6 to 14% less power than CUDASW++ while
+running at the same clock speed. Because many datacenters are now limited by power rather
+than by GPU supply, performance per watt is becoming as key as raw performance.</p>
+<p>Furthermore, CUDASW++ has separate code for different GPU generations while hyalite uses
+the same Rust source on all five GPUs and multiple
+CPUs. A single codebase is easier to maintain,
+validate, and improve for both humans and agents.</p>
+<p>Sources indicate that with our changes hyalite still builds for the CPU and all of its tests pass. Although we
+made the changes for the GPU, they also make hyalite more than three times faster on the
+CPU.</p>
+<p>Industry observers note that our portable SIMD changes are small and mechanical but it would be better not to need them
+at all. Until portable SIMD stabilizes and the Rust ecosystem adopts it, we want to
+translate CPU-specific SIMD intrinsics to portable SIMD automatically so that existing code
+needs no changes to be fast.</p>
+<p>It has been revealed that training and inference are the most important GPU workloads today and the same principles
+apply. We will share results for them in future posts.</p>
+<p>As a firm, we understand that not everyone uses Rust. Our future products will support
+multiple programming languages and runtimes. However, we believe Rust is uniquely well
+suited to building high-performance, reliable GPU-native applications.</p>
+<p id="sec-end-11071">While Rust is our focus today, we are watching languages like
+Lean 4 and Rattle with
+intense interest.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="beating-buffet-waste-with-behavioural-science-10595.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Beating Buffet Waste with Behavioural Science</a></li><li><a href="industry-news-ucla-makes-team-history-after-beating-smu-in-sun-bo-6818.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: UCLA Makes Team History After Beating SMU in Sun Bowl</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://vectorware.com/blog/beating-cuda-with-ordinary-rust/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="do-llms-have-favorite-mathematical-techniques-9455.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9455. Do LLMs have favorite mathematical techniques?</a></div>
+        <div><a href="spatio-temporal-variability-and-related-atmospheric-patterns-of-c-9409.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9409. Spatio-temporal variability and related atmospheric pat &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-zig-c-rust-and-go-which-one-for-which-job-11084.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11084. Tech Report: Zig, C, Rust and Go: Which One for Which Job
+        </a>
+        
+        <a href="tech-report-2027-will-be-a-pivotal-year-for-rust-11081.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11081. Tech Report: 2027 will be a pivotal year for Rust
+        </a>
+        
+        <a href="rusts-llm-policy-doesnt-work-11060.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11060. Rust’s LLM policy doesn’t work
+        </a>
+        
+        <a href="tech-report-cargo-portable-cross-compile-portable-rust-binaries-w-11045.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11045. Tech Report: cargo-portable: Cross-compile portable Rust binaries without Docker, gcc, or preinstalled cross-compiler sysroot
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters</a></li><li style="margin-bottom:5px;"><a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10580. Explosions Rock Tehran &amp; Other Iranian Cities As US, Israel Launch Major Strikes</a></li><li style="margin-bottom:5px;"><a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab</a></li><li style="margin-bottom:5px;"><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li style="margin-bottom:5px;"><a href="retiring-gop-governor-warns-party-against-passing-wrong-anti-tran-10448.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10448. Retiring GOP Governor Warns Party Against Passing ‘Wrong’ Anti-Trans Bills</a></li><li style="margin-bottom:5px;"><a href="jalen-hurts-spending-more-time-around-eagles-after-blood-thinners-10428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10428. Jalen Hurts spending more time around Eagles after blood thinners drama</a></li><li style="margin-bottom:5px;"><a href="latest-update-is-costco-a-buy-below-1100-10949.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10949. Latest Update: Is Costco a Buy Below $1,100?</a></li><li style="margin-bottom:5px;"><a href="invesco-qqqs-unluckiest-buyers-waited-almost-15-years-to-break-ev-10948.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10948. Invesco QQQ&#x27;s Unluckiest Buyers Waited Almost 15 Years to Break Even. Here&#x27;s What $100 a Month Starting the Same Day Is Worth Now.</a></li><li style="margin-bottom:5px;"><a href="breaking-leeds-united-boss-daniel-farke-delivers-dominic-calvert--10727.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10727. Breaking: Leeds United boss Daniel Farke delivers Dominic Calvert-Lewin assessment after exploits against Everton</a></li><li style="margin-bottom:5px;"><a href="lakers-legend-fuels-scary-rumors-amid-350m-contract-uncertainty-10430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10430. Lakers legend fuels ‘scary’ rumors amid $350M contract uncertainty</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-10-greatest-middle-earth-villains-that-arent-sa-10652.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10652. Latest Update: The 10 Greatest Middle-earth Villains That Aren&#x27;t Sauron</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

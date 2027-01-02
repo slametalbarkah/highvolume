@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cheerio, _pyio</title>
+    <meta name="description" content="This likely won’t affect you, but just merged in Python 3.16: “gh-163124: Remove the _pyio module”. Sources indicate that PEP 399, “Pure Python/C Accelerat">
+    <meta name="keywords" content="cheerio">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/cheerio-pyio-11054.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Cheerio, _pyio">
+    <meta property="og:description" content="This likely won’t affect you, but just merged in Python 3.16: “gh-163124: Remove the _pyio module”. Sources indicate that PEP 399, “Pure Python/C Accelerat">
+    <meta property="og:image" content="https://hugovk.dev/blog/2026/cheerio-pyio/feature.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/cheerio-pyio-11054.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T07:01:54+07:00">
+    <meta name="pubdate" content="2026-12-10T02:40:23+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Cheerio, _pyio", "image": ["https://hugovk.dev/blog/2026/cheerio-pyio/feature.jpg"], "datePublished": "2026-12-10T02:40:23+07:00", "dateModified": "2027-01-02T07:01:54+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/cheerio-pyio-11054.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Cheerio, _pyio", "item": "https://slametalbarkah.github.io/highvolume/artikel/cheerio-pyio-11054.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Cheerio, _pyio?", "acceptedAnswer": {"@type": "Answer", "text": "This likely won’t affect you, but just merged in Python 3.16:\n“gh-163124: Remove the _pyio module”."}}, {"@type": "Question", "name": "What are the key details about Cheerio, _pyio?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that PEP 399, “Pure Python/C Accelerator Module\nCompatibility Requirements”, says that standard library modules must be implemented in\nPython. Faster C implementations are also allowed, but must be drop-in replacements and\nmust pass the same test suite as the Python one."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-10T02:40:23+07:00">
+    <meta property="article:modified_time" content="2027-01-02T07:01:54+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cheerio, _pyio">
+    <meta name="twitter:description" content="This likely won’t affect you, but just merged in Python 3.16: “gh-163124: Remove the _pyio module”. Sources indicate that PEP 399, “Pure Python/C Accelerat">
+    <meta name="twitter:image" content="https://hugovk.dev/blog/2026/cheerio-pyio/feature.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Cheerio, _pyio</h1>
+        <div class="meta-line">🌐 Source: <strong>Hugovk</strong> &bull; 📅 <time datetime="2026-12-10T02:40:23+07:00">10 Dec 2026, 02:40 (23 days ago)</time> &bull; ⏱️ 2 min read (479 words, 📖 Standard, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Cheerio, _pyio%20https://slametalbarkah.github.io/highvolume/artikel/cheerio-pyio-11054.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Cheerio, _pyio&url=https://slametalbarkah.github.io/highvolume/artikel/cheerio-pyio-11054.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>This likely won’t affect you, but just merged in Python 3.16:
+“gh-163124: Remove the _pyio module”.</li><li style='margin-bottom:6px;'>Sources indicate that PEP 399, “Pure Python/C Accelerator Module
+Compatibility Requirements”, says that standard library modules must be implemented in
+Python.</li><li style='margin-bottom:6px;'>Sources indicate that cody Maloney, one of our
+newest core team members, is doing a
+lot of work to improve I/O in CPython.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11054"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11054"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11054"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Cheerio, _pyio" loading="lazy" src="https://hugovk.dev/blog/2026/cheerio-pyio/feature.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11054">This likely won’t affect you, but just merged in Python 3.16:
+“gh-163124: Remove the _pyio module”.</p>
+<p>Sources indicate that PEP 399, “Pure Python/C Accelerator Module
+Compatibility Requirements”, says that standard library modules must be implemented in
+Python. Faster C implementations are also allowed, but must be drop-in replacements and
+must pass the same test suite as the Python one.</p>
+<p>Sources indicate that cody Maloney, one of our
+newest core team members, is doing a
+lot of work to improve I/O in CPython. In his
+proposal
+to remove _pyio, he wrote:.</p>
+<p>Sources indicate that unfortunately _pyio and _io have distinct algorithms and behavior around major
+cases. _io for instance has a unified buffered C object which is used by the
+various Buffered* classes while _pyio has distinct buffering logic implementations
+in BufferedReader and BufferedWriter.</p>
+<p>Sources indicate that what I would like to do, at least in the short term, is to drop _pyio as it has no
+known owners. That needs a PEP 399 exception: C _io would no longer have a
+pure-Python equivalent in _pyio. This is effectively codifying the current
+maintenance state: It sometimes gets changed with other _io changes but not always.</p>
+<p>It has been revealed that with just one implementation it will be easier to land features such as free-threading
+safety as well as performance improvements. Security changes and long-standing bugs
+take fewer steps to fix.</p>
+<p id="sec-mid-11054">Fortunately, exceptions to PEP 399 are allowed and one
+has been granted
+here.</p>
+<p>I feel it may be time to revisit PEP 399 more broadly. It was written with good
+intentions, but the Python implementations it mandates haven’t seen much use, and its
+rule is already not consistently followed.</p>
+<p>This thread is an example of the first part: approximately nobody is using _pyio. Even PyPy uses its own implementation; the other alternative Python implementations
+that served as motivators for PEP 399 are no longer active.</p>
+<p>Industry observers note that on the other side, we routinely add fresh standard library code with only a C
+implementation. For example, 3.15 added math.integer with only a C implementation. 3.14 added concurrent.interpreters, compression.zstd and string.templatelib. While all of those are in Python, they all also rely on significant amounts of custom
+C code. In fairness, the first two at least would be virtually impossible to implement
+in pure Python, but PEP 399 still requires an exemption. As far as I can tell, none of
+the PEPs adding these modules even discussed PEP 399.</p>
+<p>So maybe we’ll withdraw the PEP. Anyway, _pyio will be gone in
+Python 3.16.0 alpha 3, set for release on
+2026-12-15.</p>
+<p>In a recent development, and you’ll all remember to test out the alpha and make sure nothing breaks? As always,
+let us know if you run into any substantial problems via the
+matter tracker or
+discuss.python.org.</p>
+<p id="sec-end-11054">Header photos: Icy drainpipes
+(CC
+BY-NC-SA 2.0 Hugo
+van
+Kemenade).</p>
+<p style="margin-top: 25px;">
+<a href="https://hugovk.dev/blog/2026/cheerio-pyio/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="dune-part-three-review-stunning-spectacle-shallow-story-6881.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #6881. ‘Dune: Part Three’ Review: Stunning Spectacle, Shallow </a></div>
+        <div><a href="backblaze-customer-found-a-tracking-pixel-that-sent-user-file-nam-8910.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #8910. Backblaze customer found a tracking pixel that sent use &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary
+        </a>
+        
+        <a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters
+        </a>
+        
+        <a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10580. Explosions Rock Tehran & Other Iranian Cities As US, Israel Launch Major Strikes
+        </a>
+        
+        <a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters</a></li><li style="margin-bottom:5px;"><a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10580. Explosions Rock Tehran &amp; Other Iranian Cities As US, Israel Launch Major Strikes</a></li><li style="margin-bottom:5px;"><a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab</a></li><li style="margin-bottom:5px;"><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li style="margin-bottom:5px;"><a href="retiring-gop-governor-warns-party-against-passing-wrong-anti-tran-10448.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10448. Retiring GOP Governor Warns Party Against Passing ‘Wrong’ Anti-Trans Bills</a></li><li style="margin-bottom:5px;"><a href="jalen-hurts-spending-more-time-around-eagles-after-blood-thinners-10428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10428. Jalen Hurts spending more time around Eagles after blood thinners drama</a></li><li style="margin-bottom:5px;"><a href="latest-update-is-costco-a-buy-below-1100-10949.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10949. Latest Update: Is Costco a Buy Below $1,100?</a></li><li style="margin-bottom:5px;"><a href="invesco-qqqs-unluckiest-buyers-waited-almost-15-years-to-break-ev-10948.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10948. Invesco QQQ&#x27;s Unluckiest Buyers Waited Almost 15 Years to Break Even. Here&#x27;s What $100 a Month Starting the Same Day Is Worth Now.</a></li><li style="margin-bottom:5px;"><a href="breaking-leeds-united-boss-daniel-farke-delivers-dominic-calvert--10727.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10727. Breaking: Leeds United boss Daniel Farke delivers Dominic Calvert-Lewin assessment after exploits against Everton</a></li><li style="margin-bottom:5px;"><a href="lakers-legend-fuels-scary-rumors-amid-350m-contract-uncertainty-10430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10430. Lakers legend fuels ‘scary’ rumors amid $350M contract uncertainty</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-10-greatest-middle-earth-villains-that-arent-sa-10652.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10652. Latest Update: The 10 Greatest Middle-earth Villains That Aren&#x27;t Sauron</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

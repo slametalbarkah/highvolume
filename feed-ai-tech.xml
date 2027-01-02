@@ -5,113 +5,113 @@
     <link>https://slametalbarkah.github.io/highvolume/</link>
     <description>Curated English news feed for AI & Tech.</description>
     <language>en-us</language>
-    <lastBuildDate>Fri, 01 Jan 2027 23:09:49 +0700</lastBuildDate>
-    <pubDate>Fri, 01 Jan 2027 23:09:49 +0700</pubDate>
+    <lastBuildDate>Sat, 02 Jan 2027 07:52:26 +0700</lastBuildDate>
+    <pubDate>Sat, 02 Jan 2027 07:52:26 +0700</pubDate>
     
             <item>
-                <title>Breaking: 5 Google Maps features I wish I’d set up sooner</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/breaking-5-google-maps-features-i-wish-id-set-up-sooner-8095.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:30:20 +0700</pubDate>
-                <description>Navigation apps can make your journey smoother when you personalize certain settings that allow for trips with no roadblocks. I like to constantly tweak settings on the app to make my navigation easier, and here are five changes I believe all Google Maps consumers should check ou...</description>
+                <title>Industry News: TTEC Uses AI to Support Agents, Not Replace Them</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html</guid>
+                <pubDate>Sat, 02 Jan 2027 06:24:06 +0700</pubDate>
+                <description>By The Motley Fool Team – Jan 1, 2027 at 6:24PM EST. 10 stocks we like better than TTEC Holdings ›. According to recent reports, on its third quarter of 2026 earnings call, held on Nov. 10, 2026, TTEC Holdings (TTEC +2.27%) announced third quarter revenue of $492 million alongsid...</description>
             </item>
             <item>
-                <title>148,003 Coding Agent Trials Across 29 Harnesses: Same LLM Weights, 39.8-Point Accuracy Swing, and an 11.7x Cost Gap</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-3-7888.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/148003-coding-agent-trials-across-29-harnesses-same-llm-weights-3-7888.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:22:13 +0700</pubDate>
-                <description>Most engineering debates about AI coding assistants still treat the CLI or agent loop as thin plumbing around model weights. Pick the strongest open or frontier checkpoint, point any OpenAI-compatible agent at the endpoint, and you should get roughly the same solve rate. Data fro...</description>
+                <title>Latest Update: Claude Code and Codex notifications on a Mac, and four reasons yours never show up</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/latest-update-claude-code-and-codex-notifications-on-a-mac-and-fo-10179.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/latest-update-claude-code-and-codex-notifications-on-a-mac-and-fo-10179.html</guid>
+                <pubDate>Sat, 02 Jan 2027 06:15:47 +0700</pubDate>
+                <description>Industry observers note that you start an agent, switch to another window, and come back twenty minutes later to find it has been waiting for a yes since the first minute. Both Claude Code and Codex can tap you on the shoulder instead. The setup is short. The trouble is that when...</description>
             </item>
             <item>
-                <title>Industry News: From 9 to 4 seconds: how we reworked LLM fallback</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/industry-news-from-9-to-4-seconds-how-we-reworked-llm-fallback-7898.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/industry-news-from-9-to-4-seconds-how-we-reworked-llm-fallback-7898.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:21:02 +0700</pubDate>
-                <description>Industry observers note that at EasyRoute, we have several routes to AI models. If a route is slow or unavailable, we can try another one, or fall back to another model. Fairly standard stuff, until we ran into a rather odd situation. Imagine we've sent a request. Three seconds l...</description>
+                <title>Can ChatGPT make a phone call in Italy? How we wired a real phone line into a chat</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/can-chatgpt-make-a-phone-call-in-italy-how-we-wired-a-real-phone--10182.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/can-chatgpt-make-a-phone-call-in-italy-how-we-wired-a-real-phone--10182.html</guid>
+                <pubDate>Sat, 02 Jan 2027 06:15:09 +0700</pubDate>
+                <description>According to recent reports, on its own, ChatGPT does not make phone calls. It can write the script for one, but the dialling is still yours. Industry observers note that I run a small company in Modena, Italy, RUDI S.R.L.S., and we built LOCIFRA Call to close that gap. With our ...</description>
             </item>
             <item>
-                <title>I Have 490 Passing Tests. I Still Pay to Test My AI SDK.</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/i-have-490-passing-tests-i-still-pay-to-test-my-ai-sdk-7899.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/i-have-490-passing-tests-i-still-pay-to-test-my-ai-sdk-7899.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:20:56 +0700</pubDate>
-                <description>Whenever I test a newly introduced feature in my Python AI SDK against a real model, I have two other tabs open. Google AI Studio and the OpenAI Platform. I like to keep an eye on how much money I'm spending. I've been doing this for a few weeks now, and the amount of money invol...</description>
+                <title>OpenAI's GPT-6.3 Astra can apparently guess what you're writing simply by listening to the sound of your pen</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/openais-gpt-63-astra-can-apparently-guess-what-youre-writing-simp-10166.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/openais-gpt-63-astra-can-apparently-guess-what-youre-writing-simp-10166.html</guid>
+                <pubDate>Sat, 02 Jan 2027 06:15:00 +0700</pubDate>
+                <description>OpenAI's GPT-6.3 Astra has reportedly identified handwritten words using audio recordings of someone writing, without receiving photographs or other visual information. An independent researcher tested the model's ability to interpret sounds generated when a pen moves across pape...</description>
             </item>
             <item>
-                <title>LibreCodec adds free native Windows support for HEVC and AV1 along with hundreds of video, image, and audio formats — software can also act as a drop-in replacement for community codec packs</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/librecodec-adds-free-native-windows-support-for-hevc-and-av1-alon-7850.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/librecodec-adds-free-native-windows-support-for-hevc-and-av1-alon-7850.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:20:00 +0700</pubDate>
-                <description>Industry observers note that most every Windows user has been in a situation where they needed to open HEVC, HEIC, and AV1 files and had to resort to third-party software. Adding insult to injury, Windows may offer a paid download of the corresponding codecs, thanks to the insane...</description>
+                <title>What If You Could Program How an AI Agent Learns, Reasons, and Plans — Not Just What It Does?</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/what-if-you-could-program-how-an-ai-agent-learns-reasons-and-plan-10192.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/what-if-you-could-program-how-an-ai-agent-learns-reasons-and-plan-10192.html</guid>
+                <pubDate>Sat, 02 Jan 2027 06:11:08 +0700</pubDate>
+                <description>In a recent development, most AI development focuses on programming what an intelligent system should do. But what if we could program the mechanisms through which it learns, reasons, explores, adapts, and makes decisions? That is the direction behind IX-AGI-Lang, an open-source ...</description>
             </item>
             <item>
-                <title>CERT-In may ramp up hiring amid increase in AI-led cyberattacks</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/cert-in-may-ramp-up-hiring-amid-increase-in-ai-led-cyberattacks-7699.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/cert-in-may-ramp-up-hiring-amid-increase-in-ai-led-cyberattacks-7699.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:12:52 +0700</pubDate>
-                <description>Published - January 01, 2027 07:42 pm IST - FRESH DELHI. The government prepares to triple the cyber nodal agency’s workforce from its present strength of around 150 employees, most of whom are directly employed. File. It has been revealed that the Indian Computer Emergency Respo...</description>
+                <title>SoftFormance: 7 Lean Canvas Examples for AI, SaaS and Small Business (2027)</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/softformance-7-lean-canvas-examples-for-ai-saas-and-small-busines-11118.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/softformance-7-lean-canvas-examples-for-ai-saas-and-small-busines-11118.html</guid>
+                <pubDate>Sat, 02 Jan 2027 05:39:00 +0700</pubDate>
+                <description>Industry observers note that A lean canvas is a one-page plan with nine boxes: problem, solution, value, customers, channels, revenue, costs, metrics and your unfair advantage. Below are seven filled-in examples for the kind of products people start in 2027: AI assistants, SaaS, ...</description>
             </item>
             <item>
-                <title>Ask HN: What tools are you using to avoid AI lock in?</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/ask-hn-what-tools-are-you-using-to-avoid-ai-lock-in-7939.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/ask-hn-what-tools-are-you-using-to-avoid-ai-lock-in-7939.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:12:19 +0700</pubDate>
-                <description>It has been revealed that furthermore, there is also a tremendous amount of volatility in the market. More capable models are being introduced every few weeks, there's talk of banning open weight models and then there's the omnipresent specter of a mass wave of bankruptcies if an...</description>
+                <title>SoftFormance: Agile Software Development in 2027: Practices, Ceremonies and AI</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/softformance-agile-software-development-in-2027-practices-ceremon-11119.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/softformance-agile-software-development-in-2027-practices-ceremon-11119.html</guid>
+                <pubDate>Sat, 02 Jan 2027 05:38:00 +0700</pubDate>
+                <description>Agile software development means building in short steps, showing each step to real people and changing the initiative by what you learn. That has not changed. What changed by 2027 is where the time goes: AI writes a lot of the code, so teams spend less time typing and more time ...</description>
             </item>
             <item>
-                <title>UP teacher exam row: Yogi government orders probe into AI claims after 8 days of protests</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/up-teacher-exam-row-yogi-government-orders-probe-into-ai-claims-a-7722.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/up-teacher-exam-row-yogi-government-orders-probe-into-ai-claims-a-7722.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:02:39 +0700</pubDate>
-                <description>After eight days of protests by aspirants who took the Trained Graduate Teacher (TGT) and Post Graduate Teacher (PGT) exams, claiming that artificial intelligence (AI) was used to prepare the question papers, the Uttar Pradesh government has intervened. It has set up a five-membe...</description>
+                <title>Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/anthropic-says-some-claude-user-data-was-unintentionally-sent-to--10099.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/anthropic-says-some-claude-user-data-was-unintentionally-sent-to--10099.html</guid>
+                <pubDate>Sat, 02 Jan 2027 05:36:00 +0700</pubDate>
+                <description>The data includes chat titles, page addresses and device locations. Just days after Anthropic removed device fingerprinting code from Claude apps, the company has revealed another privacy glitch. In a Claude support article, Anthropic stated it "recently discovered" that chat, pr...</description>
             </item>
             <item>
-                <title>Ram Madhav: In 2027, the AI singularity is upon us</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/ram-madhav-in-2027-the-ai-singularity-is-upon-us-7724.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/ram-madhav-in-2027-the-ai-singularity-is-upon-us-7724.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:00:03 +0700</pubDate>
-                <description>Industry observers note that when Christopher Strachey, a computer scientist at the University of Manchester, used his spare time to design a computer programme in 1951 to play the game of checkers on his Ferranti Mark I computer, he did not realise he was unleashing a race to de...</description>
+                <title>DAILY MAIL COMMENT: Curb the dangers of AI-enabled crime</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/daily-mail-comment-curb-the-dangers-of-ai-enabled-crime-10431.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/daily-mail-comment-curb-the-dangers-of-ai-enabled-crime-10431.html</guid>
+                <pubDate>Sat, 02 Jan 2027 05:12:37 +0700</pubDate>
+                <description>Published:  17:12 EST, 1 January 2027   |  Updated:  17:50 EST, 1 January 2027. For many years, tech bosses have had politicians wrapped around their little fingers with claims the ‘march of progress’ is unstoppable and their products are impossible to regulate. The rise of artif...</description>
             </item>
             <item>
-                <title>Startup's free DLSS rival brings AI upscaling and ray reconstruction to Nvidia, AMD, and Intel GPUs — claims up to 30% speed lead over Nvidia, but only at native 4K</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/startups-free-dlss-rival-brings-ai-upscaling-and-ray-reconstructi-7853.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/startups-free-dlss-rival-brings-ai-upscaling-and-ray-reconstructi-7853.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:00:00 +0700</pubDate>
-                <description>According to recent reports, apex Compute, a chip startup, has released AI upscaling and ray reconstruction for its free DLSS alternative, Apex Neural Rendering (ANR). Both features run on Nvidia, AMD, and Intel GPUs, while Nvidia still officially limits DLSS to its own RTX cards...</description>
+                <title>Latest Update: DAILY MAIL COMMENT: Curb the dangers of AI-enabled crime</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/latest-update-daily-mail-comment-curb-the-dangers-of-ai-enabled-c-9914.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/latest-update-daily-mail-comment-curb-the-dangers-of-ai-enabled-c-9914.html</guid>
+                <pubDate>Sat, 02 Jan 2027 05:12:37 +0700</pubDate>
+                <description>Published:  17:12 EST, 1 January 2027   |  Updated:  17:50 EST, 1 January 2027. For many years, tech bosses have had politicians wrapped around their little fingers with claims the ‘march of progress’ is unstoppable and their products are impossible to regulate. The rise of artif...</description>
             </item>
             <item>
-                <title>I swapped all my productivity apps for a single Claude Duet chat; I can see the appeal</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/i-swapped-all-my-productivity-apps-for-a-single-claude-duet-chat--7871.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/i-swapped-all-my-productivity-apps-for-a-single-claude-duet-chat--7871.html</guid>
-                <pubDate>Fri, 01 Jan 2027 20:45:17 +0700</pubDate>
-                <description>Dhruv Bhutani has covered the Android ecosystem since 2010, with a focus on smartphones, connected devices, and home networking. His reporting is informed by hands-on experience reviewing hundreds of smartphones and testing a wide range of smart home and audio products over more ...</description>
+                <title>'AI crimewave' sweeping Britain laid bare by police figures showing huge surge in crimes committed using online digital tools, including scores of suspected child abuse offences</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/ai-crimewave-sweeping-britain-laid-bare-by-police-figures-showing-9925.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/ai-crimewave-sweeping-britain-laid-bare-by-police-figures-showing-9925.html</guid>
+                <pubDate>Sat, 02 Jan 2027 05:00:52 +0700</pubDate>
+                <description>Published:  17:00 EST, 1 January 2027   |  Updated:  17:41 EST, 1 January 2027. An ‘AI crimewave’ sweeping Britain is laid bare today by police figures showing a huge surge in crimes committed using online digital tools. Car theft, blackmail, grooming, stalking and making or poss...</description>
             </item>
             <item>
-                <title>A cheap Google TV Streamer streams games from my PC better than it streams Netflix</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/a-cheap-google-tv-streamer-streams-games-from-my-pc-better-than-i-8101.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/a-cheap-google-tv-streamer-streams-games-from-my-pc-better-than-i-8101.html</guid>
-                <pubDate>Fri, 01 Jan 2027 20:30:22 +0700</pubDate>
-                <description>An Android TV box can do more than stream Netflix. You can set it up to stream your self-hosted media from a NAS, connect external drives with a cheap hub, or sideload a broad range of APKs, from basic customization to productivity projects. The Google TV Streamer is a solid retr...</description>
+                <title>Industry News: I tried Claude's Quick Write; now I want more from Gboard on Android</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/industry-news-i-tried-claudes-quick-write-now-i-want-more-from-gb-10161.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/industry-news-i-tried-claudes-quick-write-now-i-want-more-from-gb-10161.html</guid>
+                <pubDate>Sat, 02 Jan 2027 05:00:17 +0700</pubDate>
+                <description>Industry observers note that I've been writing about Android since 2011, with a focus on device reviews, Samsung and Google Pixel hardware, Google’s apps and services, and Gemini AI. Throughout my writing career, I've reviewed several Android phones and attended major consumer te...</description>
             </item>
             <item>
-                <title>I replaced Claude with Gemini, ChatGPT, and Grok for a month and one was the clear winner</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/i-replaced-claude-with-gemini-chatgpt-and-grok-for-a-month-and-on-8108.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/i-replaced-claude-with-gemini-chatgpt-and-grok-for-a-month-and-on-8108.html</guid>
-                <pubDate>Fri, 01 Jan 2027 20:15:21 +0700</pubDate>
-                <description>Whether I wanted to build an Android app from scratch, brainstorm article ideas, analyze a spreadsheet, or plan a family vacation, Claude was my first stop. Industry observers note that however, my growing frustration with its usage limits finally gave me the push I needed to exp...</description>
+                <title>The Push To Fight Trump's Deportation Of Illegal Aliens Now Includes Anthropic</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/the-push-to-fight-trumps-deportation-of-illegal-aliens-now-includ-10585.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/the-push-to-fight-trumps-deportation-of-illegal-aliens-now-includ-10585.html</guid>
+                <pubDate>Sat, 02 Jan 2027 05:00:00 +0700</pubDate>
+                <description>Conservative investigative journalist Natalie Winters released a report detailing that Anthropic has been working with an anti-deportation immigration nonprofit that has questionable ties to super-lefty foundations. It has been revealed that "The nonprofit, Mobile Pathways, says ...</description>
             </item>
             <item>
-                <title>Ask HN: What career will you switch to when AI replaces developers?</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/ask-hn-what-career-will-you-switch-to-when-ai-replaces-developers-9464.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/ask-hn-what-career-will-you-switch-to-when-ai-replaces-developers-9464.html</guid>
-                <pubDate>Fri, 01 Jan 2027 20:04:49 +0700</pubDate>
-                <description>It has been revealed that 1. If AI can replace developers, it can replace many many other jobs that are primarily knowledge work. =&gt; You can't hide in knowledge work.2. Manual labour is right now a strictly worse option to switch to - being a plumber would be a massive downgrade ...</description>
+                <title>Examples of AI discovering simpler or more elegant proofs of known mathematical results</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/examples-of-ai-discovering-simpler-or-more-elegant-proofs-of-know-11028.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/examples-of-ai-discovering-simpler-or-more-elegant-proofs-of-know-11028.html</guid>
+                <pubDate>Sat, 02 Jan 2027 04:38:11 +0700</pubDate>
+                <description>Are there documented examples in which artificial intelligence has independently discovered a proof of a previously established mathematical result using a genuinely novel approach that is shorter, simpler, or more elegant than existing proofs? I am particularly interested in cas...</description>
             </item>
             <item>
-                <title>Enthusiast mods $310 auction-junk RTX 2080 Ti to have more VRAM than an RTX 5080 and as many CUDA cores as an RTX 5060 Ti — 22GB GPU still games like an RTX 5060, outguns RTX 5080 memory for larger AI models</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/enthusiast-mods-310-auction-junk-rtx-2080-ti-to-have-more-vram-th-7863.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/enthusiast-mods-310-auction-junk-rtx-2080-ti-to-have-more-vram-th-7863.html</guid>
-                <pubDate>Fri, 01 Jan 2027 20:00:00 +0700</pubDate>
-                <description>A hardware enthusiast’s heavily modded GeForce RTX 2080 Ti, one of the best graphics cards back in 2018, now has more memory than the GeForce RTX 5080 (22GB versus 16GB) thanks to a hardware mod, and thanks to the latest mods, the owner has also enabled the full TU102 silicon to ...</description>
+                <title>I moved my Google Keep notes to Notion, and here's what broke</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/i-moved-my-google-keep-notes-to-notion-and-heres-what-broke-10502.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/i-moved-my-google-keep-notes-to-notion-and-heres-what-broke-10502.html</guid>
+                <pubDate>Sat, 02 Jan 2027 04:31:20 +0700</pubDate>
+                <description>Vishwamoorthy's interest in tech started early, as a school student, watching Pixel 2 XL camera review videos and being awestruck by what a phone camera with excellent software could do. That curiosity stuck with him: since 2022, he's published over 1,500 articles covering smartp...</description>
             </item>
 </channel>
 </rss>

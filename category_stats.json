@@ -1,29 +1,29 @@
 {
-  "generated_at": "2027-01-01T23:09:49+07:00",
-  "total_articles": 5617,
+  "generated_at": "2027-01-02T07:52:26+07:00",
+  "total_articles": 5588,
   "by_category": {
-    "General": 4221,
-    "Business & Policy": 447,
-    "AI & Tech": 607,
+    "General": 4205,
+    "AI & Tech": 610,
+    "Business & Policy": 428,
     "Gadgets": 168,
-    "EV & Auto": 109,
-    "Hardware & Chips": 65
+    "Hardware & Chips": 67,
+    "EV & Auto": 110
   },
   "top_sources": {
-    "Co": 647,
-    "Dailymail": 222,
-    "CNBC": 162,
-    "Abcnews": 140,
-    "Cbc": 108,
-    "WIRED": 102,
-    "Com": 98,
-    "Livemint": 94,
-    "Ars Technica": 91,
-    "Thehindu": 86,
-    "Cbsnews": 85,
-    "Latimes": 77,
-    "Dw": 74,
-    "TechCrunch": 74,
-    "Net": 55
+    "Co": 604,
+    "Dailymail": 213,
+    "CNBC": 159,
+    "Abcnews": 116,
+    "Cbc": 103,
+    "WIRED": 100,
+    "Com": 94,
+    "Ars Technica": 94,
+    "Livemint": 78,
+    "Thehindu": 76,
+    "Latimes": 76,
+    "TechCrunch": 76,
+    "Cbsnews": 75,
+    "Dw": 65,
+    "Net": 62
   }
 }

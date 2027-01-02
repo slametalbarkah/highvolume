@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I moved Home Assistant from Docker to HAOS, and the apps alone were worth the upgrade</title>
+    <meta name="description" content="Between its automation tools, voice assistant capabilities, and seemingly infinite integrations, Home Assistant gives you plenty of options to customize yo">
+    <meta name="keywords" content="moved, home, assistant, docker, haos, apps">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/i-moved-home-assistant-from-docker-to-haos-and-the-apps-alone-wer-10491.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="I moved Home Assistant from Docker to HAOS, and the apps alone were worth the upgrade">
+    <meta property="og:description" content="Between its automation tools, voice assistant capabilities, and seemingly infinite integrations, Home Assistant gives you plenty of options to customize yo">
+    <meta property="og:image" content="https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/09/termux-home-assistant-7.jpg?w=1600&h=900&fit=crop">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/i-moved-home-assistant-from-docker-to-haos-and-the-apps-alone-wer-10491.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T06:29:28+07:00">
+    <meta name="pubdate" content="2027-01-02T05:00:22+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "I moved Home Assistant from Docker to HAOS, and the apps alone were worth the upgrade", "image": ["https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/09/termux-home-assistant-7.jpg?w=1600&h=900&fit=crop"], "datePublished": "2027-01-02T05:00:22+07:00", "dateModified": "2027-01-02T06:29:28+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/i-moved-home-assistant-from-docker-to-haos-and-the-apps-alone-wer-10491.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "I moved Home Assistant from Docker to HAOS, and the apps alone were worth the upgrade", "item": "https://slametalbarkah.github.io/highvolume/artikel/i-moved-home-assistant-from-docker-to-haos-and-the-apps-alone-wer-10491.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding I moved Home Assistant from Docker to HAOS, and the apps alone were worth the up?", "acceptedAnswer": {"@type": "Answer", "text": "Between its automation tools, voice assistant capabilities, and seemingly infinite integrations, Home Assistant gives you plenty of options to customize your smart home. And this extends to the Home Assistant server itself, as you can choose between HAOS and Container editions to better suit your ti"}}, {"@type": "Question", "name": "What are the key details about I moved Home Assistant from Docker to HAOS, and the apps alone were worth the up?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that I used to rely on a Docker-based Home Assistant instance for the longest time, as its lightweight design made more sense for my outdated rig. But as my collection of third-party apps started to grow, it became tiresome to control everything separately. So, I decided to m"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-02T05:00:22+07:00">
+    <meta property="article:modified_time" content="2027-01-02T06:29:28+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="I moved Home Assistant from Docker to HAOS, and the apps alone were worth the upgrade">
+    <meta name="twitter:description" content="Between its automation tools, voice assistant capabilities, and seemingly infinite integrations, Home Assistant gives you plenty of options to customize yo">
+    <meta name="twitter:image" content="https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/09/termux-home-assistant-7.jpg?w=1600&h=900&fit=crop">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>I moved Home Assistant from Docker to HAOS, and the apps alone were worth the upgrade</h1>
+        <div class="meta-line">🌐 Source: <strong>Xda-developers</strong> &bull; 📅 <time datetime="2027-01-02T05:00:22+07:00">02 Jan 2027, 05:00 (2 hours ago)</time> &bull; ⏱️ 5 min read (938 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=I moved Home Assistant from Docker to HAOS, and the apps alone were worth the upgrade%20https://slametalbarkah.github.io/highvolume/artikel/i-moved-home-assistant-from-docker-to-haos-and-the-apps-alone-wer-10491.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=I moved Home Assistant from Docker to HAOS, and the apps alone were worth the upgrade&url=https://slametalbarkah.github.io/highvolume/artikel/i-moved-home-assistant-from-docker-to-haos-and-the-apps-alone-wer-10491.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Between its automation tools, voice assistant capabilities, and seemingly infinite integrations, Home Assistant gives you plenty of options to customize your smart home.</li><li style='margin-bottom:6px;'>Industry observers note that I used to rely on a Docker-based Home Assistant instance for the longest time, as its lightweight design made more sense for my outdated rig.</li><li style='margin-bottom:6px;'>Ask any home labber about their preferred self-hosting tools, and container runtimes like Docker are bound to pop up in the conversation.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-10491"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-10491"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-10491"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="I moved Home Assistant from Docker to HAOS, and the apps alone were worth the upgrade" loading="lazy" src="https://static0.xdaimages.com/wordpress/wp-content/uploads/wm/2026/09/termux-home-assistant-7.jpg?w=1600&amp;h=900&amp;fit=crop" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-10491">Between its automation tools, voice assistant capabilities, and seemingly infinite integrations, Home Assistant gives you plenty of options to customize your smart home. And this extends to the Home Assistant server itself, as you can choose between HAOS and Container editions to better suit your tinkering needs.</p>
+<p>Industry observers note that I used to rely on a Docker-based Home Assistant instance for the longest time, as its lightweight design made more sense for my outdated rig. But as my collection of third-party apps started to grow, it became tiresome to control everything separately. So, I decided to move to Home Assistant’s OS variant a few years ago, and it turned out to be just the quality-of-life upgrade I needed for my smart home management tasks.</p>
+<p>Ask any home labber about their preferred self-hosting tools, and container runtimes like Docker are bound to pop up in the conversation. Sure, containers may not have the same isolation provisions as their virtual machine counterparts, but they don’t need to emulate the hardware, kernel, and different OS aspects. Instead, they can use the underlying OS’ kernel to work their magic, thereby requiring significantly fewer resources to run.</p>
+<p>As the proud owner of a home lab where containers outnumber VMs, I have to admit that certain services are better run as containerized environments than in a dedicated bare-metal/virtualized setup. However, Home Assistant isn’t one of them, especially once you go too deep into the smart home rabbit hole and need to manage multiple companion services.</p>
+<p>Although the Container instance of Home Assistant supports plenty of first- and third-party Marketplace integrations, only the OS flavor lets me deploy apps directly on the smart home platform. And let me tell you, the App Store baked into HAOS has too many services that are borderline essential for my tinkering needs,.</p>
+<p>ESPHome, for example, is my go-to utility for turning my microcontroller army into formidable smart gadgets that could give paid devices a run for their money. Likewise, Mosquitto acts as the MQTT broker and facilitates message exchange between publisher devices and their client counterparts, while Node-RED’s canvas-like UI makes it better than Home Assistant’s trigger-action rules for creating automation workflows involving multiple devices. Then there’s Studio Code Server, which is perfect for editing Home Assistant configs.</p>
+<p>Recent findings suggest that I also use the Zigbee2MQTT, Matter Server, and OpenThread Border Router apps to add devices compatible with typical IoT protocols to my HASS hub. And although I’ve since moved to separate Speech-to-Text and Text-to-Speech pipelines running on an old GPU, I used the Whisper and Piper apps to add these facilities to my voice assistant hub back in the day.</p>
+<p id="sec-mid-10491">Unlike Home Assistant OS, the Container variant of the smart home platform doesn’t support custom app deployments. Now, I could technically deploy almost all these services as extra containers alongside my Docker-based Home Assistant server. And when it comes to editing my smart home configs, I could either use VS Code and SSH into Home Assistant or use Docker commands and good ol’ text editors to tweak the configuration.yaml parameters on the host.</p>
+<p>However, managing everything as separate apps would be a royal pain. Even with handy control panels like Arcane and Portainer, troubleshooting a faulty service would be quite tedious, and I’d also have to put in extra effort connecting fresh apps with my Home Assistant instance instead of just clicking the install button and tweaking a setting or two on the HASS web UI. And that’s before I talk about updating all the containers ….</p>
+<p>When it comes to Home Assistant OS, updating firmware and app images is as simple as heading to the Settings menu and choosing the services from the Updates tab. Heck, I can even switch between the main and beta releases of Home Assistant using a simple toggle. But if I were to stick to the Container variant of HASS, I’d have to install the updates manually.</p>
+<p>In a recent development, the entire procedure of removing the old container, grabbing a fresh image, and using it to spin up a newly introduced instance – one that can read the files from the older container – is already annoying as it is, and I’d have to repeat it for every app in my smart home arsenal. Sure, Home Assistant Container has backup provisions for saving the configs, integrations, and automations. But I’d have to configure backups for the rest of the apps; otherwise, I wouldn’t be able to restore them to their former glory if things went south during the container patch process.</p>
+<p>Compare that to the backup functionality on HAOS, which saves everything from configs to apps, and you can see why I recommend using it over its Container counterpart.</p>
+<p>Recent findings suggest that although the containerized version of HASS is more resource-efficient, its lack of QoL features makes it hard to recommend it to anyone looking to dive into the smart home rabbit hole. Sure, it’s good for extremely low-power devices that can’t handle anything more than a few containers and if you’re not all that interested in experimenting with the advanced (and low-key wacky) features of Home Assistant, you can get by with a Container instance.</p>
+<p id="sec-end-10491">According to recent reports, that mentioned, the HAOS variant is far easier to maintain, and you don’t even need a bare-metal setup to drive this beast of a smart home platform. I’ve got mine set up as a VM on an extremely outdated first-gen Ryzen system, and it’s chugging along just fine with 6GB of RAM, even though I’ve armed it with multiple apps, integrations, automations, and devices.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-softformance-34-apps-made-with-python-in-2027-and-4-t-11121.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: SoftFormance: 34 Apps Made With Python in 2027, and 4 That Moved On</a></li><li><a href="breaking-13-tigers-rescued-from-illegal-captivity-moved-to-newly--5571.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: 13 tigers rescued from illegal captivity moved to newly introduced home in Vietnam</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.xda-developers.com/i-moved-home-assistant-from-docker-to-haos-and-the-apps-alone-were-worth-the-upgrade/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-heartless-council-orders-son-to-rip-down-timber-hom-9973.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9973. Industry News: Heartless council orders son to rip down</a></div>
+        <div><a href="10-upcoming-movies-to-watch-this-weekend-on-netflix-prime-video-a-10286.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #10286. 10 Upcoming Movies to Watch This Weekend on Netflix, Pr &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-softformance-34-apps-made-with-python-in-2027-and-4-t-11121.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11121. Tech Report: SoftFormance: 34 Apps Made With Python in 2027, and 4 That Moved On
+        </a>
+        
+        <a href="industry-news-quote-of-the-day-by-boston-dynamics-founder-marc-ra-10170.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10170. Industry News: Quote of the day by Boston Dynamics founder Marc Raibert: "As challenging as the woods were, working inside of a home or in an office is really harder"
+        </a>
+        
+        <a href="rokus-home-screen-is-recommending-fox-apps-following-acquisition-8881.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8881. Roku's home screen is recommending Fox apps following acquisition
+        </a>
+        
+        <a href="breaking-4-things-i-wish-i-had-never-bothered-automating-in-home--6958.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6958. Breaking: 4 things I wish I had never bothered automating in Home Assistant
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters</a></li><li style="margin-bottom:5px;"><a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10580. Explosions Rock Tehran &amp; Other Iranian Cities As US, Israel Launch Major Strikes</a></li><li style="margin-bottom:5px;"><a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab</a></li><li style="margin-bottom:5px;"><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li style="margin-bottom:5px;"><a href="retiring-gop-governor-warns-party-against-passing-wrong-anti-tran-10448.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10448. Retiring GOP Governor Warns Party Against Passing ‘Wrong’ Anti-Trans Bills</a></li><li style="margin-bottom:5px;"><a href="jalen-hurts-spending-more-time-around-eagles-after-blood-thinners-10428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10428. Jalen Hurts spending more time around Eagles after blood thinners drama</a></li><li style="margin-bottom:5px;"><a href="latest-update-is-costco-a-buy-below-1100-10949.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10949. Latest Update: Is Costco a Buy Below $1,100?</a></li><li style="margin-bottom:5px;"><a href="invesco-qqqs-unluckiest-buyers-waited-almost-15-years-to-break-ev-10948.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10948. Invesco QQQ&#x27;s Unluckiest Buyers Waited Almost 15 Years to Break Even. Here&#x27;s What $100 a Month Starting the Same Day Is Worth Now.</a></li><li style="margin-bottom:5px;"><a href="breaking-leeds-united-boss-daniel-farke-delivers-dominic-calvert--10727.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10727. Breaking: Leeds United boss Daniel Farke delivers Dominic Calvert-Lewin assessment after exploits against Everton</a></li><li style="margin-bottom:5px;"><a href="lakers-legend-fuels-scary-rumors-amid-350m-contract-uncertainty-10430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10430. Lakers legend fuels ‘scary’ rumors amid $350M contract uncertainty</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-10-greatest-middle-earth-villains-that-arent-sa-10652.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10652. Latest Update: The 10 Greatest Middle-earth Villains That Aren&#x27;t Sauron</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

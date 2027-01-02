@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs</title>
+    <meta name="description" content="One look-alike letter in a username is all it could take for an attacker to hijack MongoDB Ops Manager. The database firm has disclosed a flaw that could a">
+    <meta name="keywords" content="mongodb, christmas, gift, critical, account, takeover">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/mongodbs-christmas-gift-two-critical-account-takeover-flaws-amids-10555.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs">
+    <meta property="og:description" content="One look-alike letter in a username is all it could take for an attacker to hijack MongoDB Ops Manager. The database firm has disclosed a flaw that could a">
+    <meta property="og:image" content="https://www.csoonline.com/wp-content/uploads/2026/04/4155680-0-59164700-1775651083-shutterstock_2270845563.jpg?quality=50&strip=all&w=1024">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/mongodbs-christmas-gift-two-critical-account-takeover-flaws-amids-10555.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T06:29:36+07:00">
+    <meta name="pubdate" content="2026-12-25T08:55:31+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs", "image": ["https://www.csoonline.com/wp-content/uploads/2026/04/4155680-0-59164700-1775651083-shutterstock_2270845563.jpg?quality=50&strip=all&w=1024"], "datePublished": "2026-12-25T08:55:31+07:00", "dateModified": "2027-01-02T06:29:36+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/mongodbs-christmas-gift-two-critical-account-takeover-flaws-amids-10555.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs", "item": "https://slametalbarkah.github.io/highvolume/artikel/mongodbs-christmas-gift-two-critical-account-takeover-flaws-amids-10555.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of C?", "acceptedAnswer": {"@type": "Answer", "text": "One look-alike letter in a username is all it could take for an attacker to hijack MongoDB Ops Manager."}}, {"@type": "Question", "name": "What are the key details about MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of C?", "acceptedAnswer": {"@type": "Answer", "text": "The database firm has disclosed a flaw that could allow an attacker without a login to register a username that differs from a legitimate user’s by a single Unicode character, receive a reset token, and change the target’s password, even that of the Global Owner, the most privileged account on the c"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-25T08:55:31+07:00">
+    <meta property="article:modified_time" content="2027-01-02T06:29:36+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs">
+    <meta name="twitter:description" content="One look-alike letter in a username is all it could take for an attacker to hijack MongoDB Ops Manager. The database firm has disclosed a flaw that could a">
+    <meta name="twitter:image" content="https://www.csoonline.com/wp-content/uploads/2026/04/4155680-0-59164700-1775651083-shutterstock_2270845563.jpg?quality=50&strip=all&w=1024">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs</h1>
+        <div class="meta-line">🌐 Source: <strong>Csoonline</strong> &bull; 📅 <time datetime="2026-12-25T08:55:31+07:00">25 Dec 2026, 08:55 (7 days ago)</time> &bull; ⏱️ 5 min read (1068 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs%20https://slametalbarkah.github.io/highvolume/artikel/mongodbs-christmas-gift-two-critical-account-takeover-flaws-amids-10555.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs&url=https://slametalbarkah.github.io/highvolume/artikel/mongodbs-christmas-gift-two-critical-account-takeover-flaws-amids-10555.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>One look-alike letter in a username is all it could take for an attacker to hijack MongoDB Ops Manager.</li><li style='margin-bottom:6px;'>The database firm has disclosed a flaw that could allow an attacker without a login to register a username that differs from a legitimate user’s by a single Unicode character, receive a reset token, and change the target’s password, even that of the Global Owner, the most privileged account on the console.</li><li style='margin-bottom:6px;'>A successful exploit could grant threat actors full administrative control to read and alter data across the console, while locking out the real user.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-10555"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-10555"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-10555"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="MongoDB’s Christmas gift: Two Critical account takeover flaws amidst a herd of CVEs" loading="lazy" src="https://www.csoonline.com/wp-content/uploads/2026/04/4155680-0-59164700-1775651083-shutterstock_2270845563.jpg?quality=50&amp;strip=all&amp;w=1024" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-10555">One look-alike letter in a username is all it could take for an attacker to hijack MongoDB Ops Manager.</p>
+<p>The database firm has disclosed a flaw that could allow an attacker without a login to register a username that differs from a legitimate user’s by a single Unicode character, receive a reset token, and change the target’s password, even that of the Global Owner, the most privileged account on the console.</p>
+<p>A successful exploit could grant threat actors full administrative control to read and alter data across the console, while locking out the real user.</p>
+<p>Recent findings suggest that tracked as CVE-2026-155101, the flaw impacts installations where fresh customers can self-register, which MongoDB states is the default setting. The vulnerability is rated Critical, scored 9.8 on CVSS 3.1 and 9.3 on CVSS 4.0, because it could enable an attack that works over the network, with no privileges or user interaction required.</p>
+<p>Recent findings suggest that version 9.0.0 before 9.0.3 and version 8.0.0 before 8.0.29 are affected. MongoDB has fixed the flaw, and admins are advised to revision to 9.0.3 or 8.0.29.</p>
+<p>The vulnerability is among 10 revealed by MongoDB this week, two of which are rated Critical.</p>
+<p>Industry observers note that “A stranger with no login can reset the boss’s password in MongoDB Ops Manager,” said Frank Dickson of Dickson Research. “That is very concerning on any day. On Christmas Eve, with half the security team on the road, it is pretty Grinchy.”.</p>
+<p>Enterprises run the Ops Manager software on their own systems to monitor and back up their MongoDB servers. Admins can schedule snapshots and point-in-time recovery to protect against data loss.</p>
+<p>In a recent development, CVE-2026-155101 is a case-fold twin exploit that requires an “i” or an “s” in the username, according to a publicly-available proof of concept (PoC). “One is enough, anywhere in the name, including the domain if the username is an email address,” the PoC explains.</p>
+<p>In the attack chain, the threat actor registers the twin, changes its email address to a mailbox they control, then requests and completes a reset with the twin’s token and the real user’s name.</p>
+<p>In a recent development, the lookalike username is built with characters that Ops Manager can mistake for the owner’s, Dickson explained, and the software confuses the two names and lets that reset change the real owner’s password. “It is a locksmith who mixes up two similar names, re-keys the wrong house, and hands the stranger the key,” he said.</p>
+<p>Recent findings suggest that those who cannot patch today should turn off self-registration and take the console off the internet, Dickson advised. However, he emphasized: “That buys time; it does not fix the flaws.”.</p>
+<p>That means admins should also check the audit log for password resets that nobody requested, and new accounts whose names mimic existing ones, he remarked; they should also root out accounts left without a local password after a login migration.</p>
+<p>“Include the test and disaster recovery consoles, because those are the ones people forget,” Dickson added.</p>
+<p id="sec-mid-10555">MongoDB also disclosed several other CVEs this week, including CVE-2026-159120, rated 9.4 on CVSS 3.1 and 9.2 on CVSS 4.0. It also involves account takeover in Ops Manager. The firm describes it as a flaw in password reset handling in the login service that can expose a valid password reset credential.</p>
+<p>Sources indicate that the vulnerability impacts user accounts that have no local password stored. This can occur after an instance moves from external authentication such as Lightweight Directory Access Protocol (LDAP) or Security Assertion Markup Language (SAML) to local authentication. Attackers could create a password and gain access to the account with all of that user’s privileges.</p>
+<p>Dickson noted: “A routine migration may have left that door open long ago.”.</p>
+<p>The flaw affects version 7.0.0 prior to 7.0.23 and version 8.0.0 prior to 8.0.25.</p>
+<p>Two other Ops Manager flaws in the batch are rated High in severity. They impact MongoDB Ops Manager, version 7.0.0 prior to 7.0.23 and version 8.0.0 prior to 8.0.25.</p>
+<p>It has been revealed that the 8.7 rated CVE-2026-159031 involves memory exhaustion due to an unbounded Prometheus label from the Digest auth header. An unauthenticated party with network access to the Ops Manager application server can make its memory use grow until restart. “This may slow the server down or make the UI and API unavailable to all consumers,” MongoDB explains.</p>
+<p>In a recent development, meanwhile, the 8.6-rated CVE-2026-159121 exposes sensitive information in the MongoDB Ops Manager’s audit log that could allow a user who holds a global read-only or other limited global role to obtain password reset credentials for other local accounts, including global owners. “This can result in privilege escalation to full administrative control of the Ops Manager installation,” MongoDB claims.</p>
+<p>Recent findings suggest that dickson noted that MongoDB also disclosed five flaws rated 8 or higher on December 8. Four of them need no login, and all four can knock a database offline. “An outage is bad,” he said. “A stolen administrator account is very bad.”.</p>
+<p>MongoDB needs to be held to a higher standard, and its communication needs some work, Dickson pointed out. The company shipped the fix for the first flaw on December 3, but only disclosed it on December 22. Its vulnerability record then listed the fixed versions as vulnerable until a correction on December 23.</p>
+<p>According to recent reports, “Why did customers wait 19 days to learn how serious that update was?” Dickson asked. “How many of them skipped it?”.</p>
+<p>Any firm running an outdated version of MongoDB Ops Manager should patch before the holiday, Dickson advised, as the two critical flaws can allow an outsider with no login to take over accounts on the console that controls its databases. “Whoever owns that console can own the data and the backups from one place.”.</p>
+<p>In a recent development, he noted that no exploitation has been publicly reported as of December 24. However, “in the post AI era, that fact is hardly reassuring,” he mentioned. “Attackers read advisories too, and they know who is out of the office.”.</p>
+<p>Sources indicate that mongoDB is finding and fixing flaws at a rapid rate, which is good news, but the harder problem is keeping up with patching. The company disclosed 40 MongoDB Server vulnerabilities on December 8 alone.</p>
+<p id="sec-end-10555">“Few customers can absorb that and then do it again two weeks later,” Dickson said.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="christmas-transformed-as-organ-transplant-becomes-gift-of-life-fo-7288.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Christmas transformed as organ transplant becomes &#x27;gift of life&#x27; for father</a></li><li><a href="tech-report-cert-in-flags-critical-adobe-photoshop-flaws-and-wind-8468.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: CERT-In flags critical Adobe Photoshop flaws and Windows security bug, warns of data theft and hacker attacks</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.csoonline.com/article/4265188/mongodbs-christmas-gift-two-critical-account-takeover-flaws-amidst-a-herd-of-cves.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="as-amazon-towers-over-retail-media-walmart-is-closing-in-with-a-b-9436.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9436. As Amazon towers over retail media, Walmart is closing </a></div>
+        <div><a href="tech-ceos-top-interview-tip-be-ready-to-explain-how-you-caught-ai-6544.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #6544. Tech CEO’s top interview tip: Be ready to explain how y &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ubiquiti-patches-critical-flaws-in-its-unifi-routers-firewalls-an-10541.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10541. Ubiquiti patches critical flaws in its UniFi routers, firewalls, and gateways
+        </a>
+        
+        <a href="tech-report-cert-in-flags-critical-adobe-photoshop-flaws-and-wind-8468.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8468. Tech Report: CERT-In flags critical Adobe Photoshop flaws and Windows security bug, warns of data theft and hacker attacks
+        </a>
+        
+        <a href="christmas-transformed-as-organ-transplant-becomes-gift-of-life-fo-7288.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7288. Christmas transformed as organ transplant becomes 'gift of life' for father
+        </a>
+        
+        <a href="breaking-chinese-rights-lawyer-freed-after-detention-amid-christm-11173.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11173. Breaking: Chinese rights lawyer freed after detention amid Christmas church restrictions
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="industry-news-celebration-and-fear-collide-on-cubas-revolutionary-11166.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11166. Industry News: Celebration and fear collide on Cuba’s revolutionary anniversary</a></li><li style="margin-bottom:5px;"><a href="andrew-scotts-near-perfect-r-rated-movie-officially-expands-in-th-10649.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10649. Andrew Scott’s Near-Perfect R-Rated Movie Officially Expands in Theaters</a></li><li style="margin-bottom:5px;"><a href="explosions-rock-tehran-other-iranian-cities-as-us-israel-launch-m-10580.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10580. Explosions Rock Tehran &amp; Other Iranian Cities As US, Israel Launch Major Strikes</a></li><li style="margin-bottom:5px;"><a href="kristaps-porzingis-fires-back-at-warriors-gms-high-and-dry-jab-10422.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10422. Kristaps Porzingis fires back at Warriors GM’s ‘high and dry’ jab</a></li><li style="margin-bottom:5px;"><a href="industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10947. Industry News: TTEC Uses AI to Support Agents, Not Replace Them</a></li><li style="margin-bottom:5px;"><a href="retiring-gop-governor-warns-party-against-passing-wrong-anti-tran-10448.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10448. Retiring GOP Governor Warns Party Against Passing ‘Wrong’ Anti-Trans Bills</a></li><li style="margin-bottom:5px;"><a href="jalen-hurts-spending-more-time-around-eagles-after-blood-thinners-10428.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10428. Jalen Hurts spending more time around Eagles after blood thinners drama</a></li><li style="margin-bottom:5px;"><a href="latest-update-is-costco-a-buy-below-1100-10949.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10949. Latest Update: Is Costco a Buy Below $1,100?</a></li><li style="margin-bottom:5px;"><a href="invesco-qqqs-unluckiest-buyers-waited-almost-15-years-to-break-ev-10948.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10948. Invesco QQQ&#x27;s Unluckiest Buyers Waited Almost 15 Years to Break Even. Here&#x27;s What $100 a Month Starting the Same Day Is Worth Now.</a></li><li style="margin-bottom:5px;"><a href="breaking-leeds-united-boss-daniel-farke-delivers-dominic-calvert--10727.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10727. Breaking: Leeds United boss Daniel Farke delivers Dominic Calvert-Lewin assessment after exploits against Everton</a></li><li style="margin-bottom:5px;"><a href="lakers-legend-fuels-scary-rumors-amid-350m-contract-uncertainty-10430.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10430. Lakers legend fuels ‘scary’ rumors amid $350M contract uncertainty</a></li><li style="margin-bottom:5px;"><a href="latest-update-the-10-greatest-middle-earth-villains-that-arent-sa-10652.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #10652. Latest Update: The 10 Greatest Middle-earth Villains That Aren&#x27;t Sauron</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
