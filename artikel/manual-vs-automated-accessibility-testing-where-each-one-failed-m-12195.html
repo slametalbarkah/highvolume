@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Vs. Automated Accessibility Testing: Where Each One Failed Me</title>
+    <meta name="description" content="Mythili is a Community Contributor at TestMu AI with 3+ years of experience in software testing and marketing. She holds certifications in Automation Testi">
+    <meta name="keywords" content="manual, automated, accessibility, testing, where, each">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/manual-vs-automated-accessibility-testing-where-each-one-failed-m-12195.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Manual Vs. Automated Accessibility Testing: Where Each One Failed Me">
+    <meta property="og:description" content="Mythili is a Community Contributor at TestMu AI with 3+ years of experience in software testing and marketing. She holds certifications in Automation Testi">
+    <meta property="og:image" content="https://files.smashing.media/articles/manual-vs-automated-accessibility-testing/manual-vs-automated-accessibility-testing.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/manual-vs-automated-accessibility-testing-where-each-one-failed-m-12195.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:47:42+07:00">
+    <meta name="pubdate" content="2026-12-29T17:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Manual Vs. Automated Accessibility Testing: Where Each One Failed Me", "image": ["https://files.smashing.media/articles/manual-vs-automated-accessibility-testing/manual-vs-automated-accessibility-testing.jpg"], "datePublished": "2026-12-29T17:00:00+07:00", "dateModified": "2027-01-02T11:47:42+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/manual-vs-automated-accessibility-testing-where-each-one-failed-m-12195.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Manual Vs. Automated Accessibility Testing: Where Each One Failed Me", "item": "https://slametalbarkah.github.io/highvolume/artikel/manual-vs-automated-accessibility-testing-where-each-one-failed-m-12195.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Manual Vs. Automated Accessibility Testing: Where Each One Failed Me?", "acceptedAnswer": {"@type": "Answer", "text": "Mythili is a Community Contributor at TestMu AI with 3+ years of experience in software testing and marketing. She holds certifications in Automation Testing, …\nMore about\nMythili ↬."}}, {"@type": "Question", "name": "What are the key details about Manual Vs. Automated Accessibility Testing: Where Each One Failed Me?", "acceptedAnswer": {"@type": "Answer", "text": "This article has been kindly supported by our dear friends at TestMu AI, who help teams automate, scale, and ship quality software faster, end to end. Thank you!"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-29T17:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:47:42+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Manual Vs. Automated Accessibility Testing: Where Each One Failed Me">
+    <meta name="twitter:description" content="Mythili is a Community Contributor at TestMu AI with 3+ years of experience in software testing and marketing. She holds certifications in Automation Testi">
+    <meta name="twitter:image" content="https://files.smashing.media/articles/manual-vs-automated-accessibility-testing/manual-vs-automated-accessibility-testing.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Manual Vs. Automated Accessibility Testing: Where Each One Failed Me</h1>
+        <div class="meta-line">🌐 Source: <strong>Smashingmagazine</strong> &bull; 📅 <time datetime="2026-12-29T17:00:00+07:00">29 Dec 2026, 17:00 (3 days ago)</time> &bull; ⏱️ 5 min read (1001 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Manual Vs. Automated Accessibility Testing: Where Each One Failed Me%20https://slametalbarkah.github.io/highvolume/artikel/manual-vs-automated-accessibility-testing-where-each-one-failed-m-12195.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Manual Vs. Automated Accessibility Testing: Where Each One Failed Me&url=https://slametalbarkah.github.io/highvolume/artikel/manual-vs-automated-accessibility-testing-where-each-one-failed-m-12195.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Mythili is a Community Contributor at TestMu AI with 3+ years of experience in software testing and marketing.</li><li style='margin-bottom:6px;'>Weekly tips on front-end & UX.Trusted by 182,000+ folks.</li><li style='margin-bottom:6px;'>This article has been kindly supported by our dear friends at TestMu AI, who help teams automate, scale, and ship quality software faster, end to end.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12195"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12195"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12195"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Manual Vs. Automated Accessibility Testing: Where Each One Failed Me" loading="lazy" src="https://files.smashing.media/articles/manual-vs-automated-accessibility-testing/manual-vs-automated-accessibility-testing.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12195">Mythili is a Community Contributor at TestMu AI with 3+ years of experience in software testing and marketing. She holds certifications in Automation Testing, …
+More about
+Mythili ↬.</p>
+<p>Weekly tips on front-end &amp; UX.Trusted by 182,000+ folks.</p>
+<p>This article has been kindly supported by our dear friends at TestMu AI, who help teams automate, scale, and ship quality software faster, end to end. Thank you!</p>
+<p>Accessibility testing is the process of checking a digital platform, such as a mobile application, website, or other digital content, against recognized accessibility standards. Its purpose is to verify that people with visual, hearing, motor, or cognitive disabilities can access, navigate, and interact with the content without unnecessary barriers.</p>
+<p>Teams generally rely on two approaches to get there: manual testing and automated testing, each of which catches different problems. This article explores what each method can do, where each one falls short, and why using both together provides a more complete accessibility testing.</p>
+<p>Sources indicate that manual accessibility testing is a hands-on process in which testers, usually accessibility specialists, designers, or QA engineers, evaluate websites, web applications, mobile applications, or other digital products to identify accessibility barriers that automated tools might overlook. The tester’s job is to recreate the browsing experience of a person with a disability. Drawing on knowledge of accessible design, testers bring a layer of expert human judgment to aspects of accessibility that automated tests cannot fully capture.</p>
+<p>The goal of manual testing is precise: to check whether real-world users with disabilities can use the application with ease and to suggest changes where needed.</p>
+<p>According to recent reports, when comparing manual and automated accessibility testing, automated tools often seem like the obvious choice because they can scan applications rapidly and process large numbers of pages with minimal effort. After all, automated testing of all kinds already plays a role in modern development workflows.</p>
+<p>But Automated Accessibility Testing also has its limits.</p>
+<p>It has been revealed that not all accessibility issues can be identified through automation alone. Some accessibility requirements depend on human judgment, particularly when evaluating a page’s context, the flow of a user journey, or the overall user experience.</p>
+<p>While an automated tool can verify that a required accessibility element is present, it cannot determine whether the content is clear, navigation is intuitive, or a person using assistive technology can complete a task without difficulty.</p>
+<p>Manual testing fills that gap, and here is where it makes the biggest difference.</p>
+<p id="sec-mid-12195">Manual accessibility testing identifies many problems that automated tools cannot detect, but it also has practical limitations. Because the process depends on human reviewers evaluating pages individually, teams must account for the time, cost, and effort required to complete a thorough accessibility review.</p>
+<p>Sources indicate that automated accessibility testing is the process of using software tools to scan websites, applications, or other digital products for accessibility concerns. These tools compare the content against established accessibility standards, such as the Web Content Accessibility Guidelines (WCAG), and identify common problems that can be detected programmatically.</p>
+<p>Industry observers note that automated accessibility testing is built for speed, consistency, and scale. They fit naturally into modern development workflows, allowing teams to catch accessibility problems much earlier in the development process.</p>
+<p>Recent findings suggest that automated accessibility testing can identify many standard accessibility challenges in a very short time, but it cannot evaluate every aspect of the user experience. Because these tools rely on predefined rules, they often miss accessibility barriers that require human judgment, real user interaction, or contextual understanding.</p>
+<p>When evaluating the accessibility of a website or application, teams often compare manual and automated accessibility testing to determine which approach best fits their needs. Each method has its own strengths and limitations. The table below provides a side-by-side comparison of their capabilities to help you understand when to use each approach.</p>
+<p>Automated accessibility testing is a crucial part of an accessibility strategy, but it delivers the best results when combined with manual accessibility testing. Manual accessibility testing allows real-world scenario analysis, where a tester works through actual use cases and takes on the role of the user, spotting issues that an automated scan might miss.</p>
+<p>Sources indicate that the real challenge is getting both approaches into a single workflow. Many teams rely on separate tools for automated scanning, manual validation, reporting, and regression testing, which makes accessibility testing harder to manage. Using a platform that supports both automated and manual accessibility testing helps detect challenges earlier and continuously verify accessibility throughout development.</p>
+<p>TestMu AI is one such platform. It is an AI-native, end-to-end cloud testing platform that lets teams run accessibility tests across multiple browsers, devices, and operating systems, ensuring that applications meet standards such as WCAG and remain genuinely usable for people with disabilities.</p>
+<p>Sources indicate that its Accessibility Testing Suite is built for enterprise teams testing accessibility at scale. The suite combines axe-core-powered browser scanning, automated CI/CD integration, scheduled site-wide scans, native mobile app testing, screen reader verification, and an AI-native MCP Server in a single platform, from catching challenges in large interfaces and inconsistent components to running regression checks on every release, to moving past one-time audits toward continuous monitoring.</p>
+<p>The suite includes the following notable capabilities:.</p>
+<p>It has been revealed that prioritizing accessibility creates value for everyone involved: people with disabilities, people without disabilities, the business behind the product, and the wider community that ends up using it. Testing sits at the center of that outcome, since achieving real accessibility without a solid testing process is nearly impossible.</p>
+<p id="sec-end-12195">It has been revealed that manual and automated testing together deliver lasting compliance with standards like WCAG, opening a site to more consumers, lowering legal risk, and building brand trust along the way. When testing becomes part of the regular development cycle, these gains hold up well beyond the first audit. Most importantly, a clear testing process provides teams with a dependable way to handle what would otherwise be a complex task, so accessibility grows naturally alongside the product.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="inside-the-christian-horner-to-ferrari-saga-why-lewis-hamilton-is-10410.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Inside the Christian Horner to Ferrari saga: Why Lewis Hamilton is actually open to the idea, where sources are telling me talks are at and the one man who could scupper the deal, writes JONATHAN McEVOY</a></li><li><a href="3-us-regional-jets-flew-53-times-each-in-a-single-week-we-tracked-9381.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">3 US Regional Jets Flew 53 Times Each In A Single Week: We Tracked Where They Went</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://smashingmagazine.com/2026/12/manual-vs-automated-accessibility-testing/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="why-et-might-use-galactic-stellar-beacons-to-attract-attention-9312.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9312. Why E.T. Might Use Galactic Stellar Beacons To Attract </a></div>
+        <div><a href="the-worst-hacks-of-2026-11976.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #11976. The Worst Hacks of 2026 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ai-sped-up-the-build-how-can-accessibility-testing-keep-up-12255.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12255. AI Sped Up The Build: How Can Accessibility Testing Keep Up?
+        </a>
+        
+        <a href="latest-update-only-one-woman-of-color-directed-three-of-the-top-1-10655.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10655. Latest Update: Only One Woman of Color Directed Three of the Top 100 Movies Each Year in the Last Two Decades: Nia DaCosta
+        </a>
+        
+        <a href="inside-the-christian-horner-to-ferrari-saga-why-lewis-hamilton-is-10410.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10410. Inside the Christian Horner to Ferrari saga: Why Lewis Hamilton is actually open to the idea, where sources are telling me talks are at and the one man who could scupper the deal, writes JONATHAN McEVOY
+        </a>
+        
+        <a href="3-us-regional-jets-flew-53-times-each-in-a-single-week-we-tracked-9381.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9381. 3 US Regional Jets Flew 53 Times Each In A Single Week: We Tracked Where They Went
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-mojtaba-khamenei-irans-supreme-leader-who-has-ruled-from-12413.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12413. Breaking: Mojtaba Khamenei: Iran&#x27;s supreme leader who has ruled from the shadows</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-12416.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12416. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="industry-news-rex-linn-spills-beans-about-his-wedding-looks-with--12394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12394. Industry News: Rex Linn spills beans about his wedding looks with fiancee Reba McEntire</a></li><li style="margin-bottom:5px;"><a href="2027-market-outlook-sahis-gaurav-arora-on-top-investment-themes-h-12378.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12378. 2027 Market Outlook: SAHI’s Gaurav Arora on top investment themes, hidden opportunities and sectors to watch on D-Street</a></li><li style="margin-bottom:5px;"><a href="breaking-we-officially-ranked-the-8-best-thrillers-of-the-2000s-12327.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12327. Breaking: We Officially Ranked the 8 Best Thrillers of the 2000s</a></li><li style="margin-bottom:5px;"><a href="harlan-coben-meets-rear-window-in-netflixs-new-6-episode-psycholo-12325.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12325. Harlan Coben Meets ‘Rear Window’ in Netflix’s New 6-Episode Psychological Thriller</a></li><li style="margin-bottom:5px;"><a href="3-things-to-know-about-ur-energys-q3-12485.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12485. 3 Things to Know About Ur-Energy&#x27;s Q3</a></li><li style="margin-bottom:5px;"><a href="latest-update-israeli-pm-eisenkot-warns-iran-offensive-could-be-p-11848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11848. Latest Update: Israeli PM Eisenkot warns Iran offensive could be prolonged: ‘The time has come’</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-simpsons-delivered-a-perfect-parody-of-m-night--12329.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12329. Industry News: ‘The Simpsons’ Delivered a Perfect Parody of M. Night Shyamalan’s 2024 Thriller</a></li><li style="margin-bottom:5px;"><a href="newly-introduced-year-travel-disrupted-as-airspace-closures-hit-m-12423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12423. Newly introduced year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="avoid-photos-check-flights-indias-advisory-for-citizens-in-uae-am-12396.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12396. Avoid photos, check flights: India&#x27;s advisory for citizens in UAE amid tensions</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-a-post-becomes-a-get-after-a-302-redirect-but-kee-11495.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11495. Tech Report: Why a POST Becomes a GET After a 302 Redirect but Keeps Its Body After a 307</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

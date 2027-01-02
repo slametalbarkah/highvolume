@@ -5,9 +5,30 @@
     <link>https://slametalbarkah.github.io/highvolume/</link>
     <description>Curated English news feed for Hardware & Chips.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 02 Jan 2027 07:52:26 +0700</lastBuildDate>
-    <pubDate>Sat, 02 Jan 2027 07:52:26 +0700</pubDate>
+    <lastBuildDate>Sat, 02 Jan 2027 13:21:56 +0700</lastBuildDate>
+    <pubDate>Sat, 02 Jan 2027 13:21:56 +0700</pubDate>
     
+            <item>
+                <title>Nvidia Is Down 28% for 2026. Here's What History Says About the Year After a Down Year. (Hint: It's a Smart Time to Buy)</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/nvidia-is-down-28-for-2026-heres-what-history-says-about-the-year-12494.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/nvidia-is-down-28-for-2026-heres-what-history-says-about-the-year-12494.html</guid>
+                <pubDate>Sat, 02 Jan 2027 10:00:02 +0700</pubDate>
+                <description>By Keithen Drury – Jan 1, 2027 at 10:00PM EST. 10 stocks we like better than Nvidia ›. Nvidia (NVDA -1.33%) has had a rough end to 2026. For the first nine months of the year, Nvidia was up about 30%, but after some major problems came to light, the stock tumbled 28% this year. I...</description>
+            </item>
+            <item>
+                <title>My Steam Deck doubles as the admin terminal for my homelab, and it's better at it than my laptop</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/my-steam-deck-doubles-as-the-admin-terminal-for-my-homelab-and-it-12036.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/my-steam-deck-doubles-as-the-admin-terminal-for-my-homelab-and-it-12036.html</guid>
+                <pubDate>Sat, 02 Jan 2027 08:00:22 +0700</pubDate>
+                <description>It has been revealed that it's no secret I love my Steam Deck. It's been the device I've done most of my gaming on since I got an LCD model shortly after launch. Normally it lives docked under my TV, but I've also been exploring what else I can do with it. It's taught me about us...</description>
+            </item>
+            <item>
+                <title>Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/replacing-faster-whisper-with-parakeet-tdt-06b-on-cpu-068x-to-008-11529.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/replacing-faster-whisper-with-parakeet-tdt-06b-on-cpu-068x-to-008-11529.html</guid>
+                <pubDate>Sat, 02 Jan 2027 07:00:00 +0700</pubDate>
+                <description>While building a local-first Windows 11 desktop call assistant, I needed real-time English speech-to-text running on a normal laptop CPU alongside Zoom or Teams. The first version used faster-whisper (small.en, int8) plus a separate ONNX audio classifier for filler words (uh, um)...</description>
+            </item>
             <item>
                 <title>Prediction: Nvidia Will Cut Forward Guidance Within the First Few Months of 2027</title>
                 <link>https://slametalbarkah.github.io/highvolume/artikel/prediction-nvidia-will-cut-forward-guidance-within-the-first-few--10954.html</link>
@@ -91,27 +112,6 @@
                 <guid>https://slametalbarkah.github.io/highvolume/artikel/us-intel-officials-reveal-details-about-cuba-drone-program-9722.html</guid>
                 <pubDate>Fri, 01 Jan 2027 23:03:00 +0700</pubDate>
                 <description>In a recent development, washington — Top U.S. intelligence officials told lawmakers that Cuba has been "moving forward rapidly" to develop its drone capabilities, saying Havana "remains an adversary with an ability to threaten US interests.". In a letter to the top Republicans a...</description>
-            </item>
-            <item>
-                <title>Breaking: US intel agencies brief Congress but provide no evidence Cuba was planning an imminent drone attack</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/breaking-us-intel-agencies-brief-congress-but-provide-no-evidence-9673.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/breaking-us-intel-agencies-brief-congress-but-provide-no-evidence-9673.html</guid>
-                <pubDate>Fri, 01 Jan 2027 22:32:32 +0700</pubDate>
-                <description>United States intelligence agencies have told Congress that Cuba has been developing drones with more urgency over the past year to protect against potential U.S. military action. WASHINGTON -- United States intelligence agencies on Friday told Congress that Cuba has been develop...</description>
-            </item>
-            <item>
-                <title>Modder builds real-life KFC Console by jamming gaming PC and fried chicken inside a 7.5L air fryer</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/modder-builds-real-life-kfc-console-by-jamming-gaming-pc-and-frie-10151.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/modder-builds-real-life-kfc-console-by-jamming-gaming-pc-and-frie-10151.html</guid>
-                <pubDate>Fri, 01 Jan 2027 22:24:15 +0700</pubDate>
-                <description>An air fryer has been transformed into a KFC Console-a-like gaming PC by one of our favorite crazed modders. Frustrated by the quiet abandonment of the Cooler Master KFC Console, TrashBench took one of the trendy tiny ovens and ripped out “everything here that does actually warm ...</description>
-            </item>
-            <item>
-                <title>Open-source driver supports using Nvidia and AMD GPUs with Apple M4</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/open-source-driver-supports-using-nvidia-and-amd-gpus-with-apple--10153.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/open-source-driver-supports-using-nvidia-and-amd-gpus-with-apple--10153.html</guid>
-                <pubDate>Fri, 01 Jan 2027 21:40:00 +0700</pubDate>
-                <description>A sleek and affordable Apple MacBook Air M4 has been accelerated to compete with heavyweights like the M5 Ultra Mac Studio and M4 Max Mac Studio. All that was needed was a USB4/Thunderbolt eGPU (and supporting hardware) and Jeff Geerling’s Windfall, which is a modern Metal AMD/Nv...</description>
             </item>
 </channel>
 </rss>

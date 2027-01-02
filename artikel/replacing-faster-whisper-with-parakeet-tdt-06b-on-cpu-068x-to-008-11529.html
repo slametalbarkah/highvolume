@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)</title>
+    <meta name="description" content="While building a local-first Windows 11 desktop call assistant, I needed real-time English speech-to-text running on a normal laptop CPU alongside Zoom or ">
+    <meta name="keywords" content="replacing, faster, whisper, parakeet">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/replacing-faster-whisper-with-parakeet-tdt-06b-on-cpu-068x-to-008-11529.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)">
+    <meta property="og:description" content="While building a local-first Windows 11 desktop call assistant, I needed real-time English speech-to-text running on a normal laptop CPU alongside Zoom or ">
+    <meta property="og:image" content="https://framehold.app/og-image.png">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/replacing-faster-whisper-with-parakeet-tdt-06b-on-cpu-068x-to-008-11529.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:38:35+07:00">
+    <meta name="pubdate" content="2027-01-02T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)", "image": ["https://framehold.app/og-image.png"], "datePublished": "2027-01-02T07:00:00+07:00", "dateModified": "2027-01-02T11:38:35+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/replacing-faster-whisper-with-parakeet-tdt-06b-on-cpu-068x-to-008-11529.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "Hardware & Chips", "item": "https://slametalbarkah.github.io/highvolume/category-hardware-chips.html"}, {"@type": "ListItem", "position": 3, "name": "Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)", "item": "https://slametalbarkah.github.io/highvolume/artikel/replacing-faster-whisper-with-parakeet-tdt-06b-on-cpu-068x-to-008-11529.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)?", "acceptedAnswer": {"@type": "Answer", "text": "While building a local-first Windows 11 desktop call assistant, I needed real-time English speech-to-text running on a normal laptop CPU alongside Zoom or Teams."}}, {"@type": "Question", "name": "What are the key details about Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)?", "acceptedAnswer": {"@type": "Answer", "text": "The first version used faster-whisper (small.en, int8) plus a separate ONNX audio classifier for filler words (uh, um). Whisper cleans up transcripts by default and drops vocal disfluencies. Running two models in parallel on the same audio stream worked, but it used too much RAM, required merging ti"}}]}</script>
+    <meta property="article:section" content="Hardware &amp; Chips">
+    <meta property="article:published_time" content="2027-01-02T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:38:35+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)">
+    <meta name="twitter:description" content="While building a local-first Windows 11 desktop call assistant, I needed real-time English speech-to-text running on a normal laptop CPU alongside Zoom or ">
+    <meta name="twitter:image" content="https://framehold.app/og-image.png">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-hardware-chips.html" class="cat-badge">Hardware & Chips</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)</h1>
+        <div class="meta-line">🌐 Source: <strong>Framehold</strong> &bull; 📅 <time datetime="2027-01-02T07:00:00+07:00">02 Jan 2027, 07:00 (6 hours ago)</time> &bull; ⏱️ 2 min read (466 words, 📖 Standard, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)%20https://slametalbarkah.github.io/highvolume/artikel/replacing-faster-whisper-with-parakeet-tdt-06b-on-cpu-068x-to-008-11529.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)&url=https://slametalbarkah.github.io/highvolume/artikel/replacing-faster-whisper-with-parakeet-tdt-06b-on-cpu-068x-to-008-11529.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>While building a local-first Windows 11 desktop call assistant, I needed real-time English speech-to-text running on a normal laptop CPU alongside Zoom or Teams.</li><li style='margin-bottom:6px;'>The first version used faster-whisper (small.en, int8) plus a separate ONNX audio classifier for filler words (uh, um).</li><li style='margin-bottom:6px;'>Switching to NVIDIA's parakeet-tdt-0.6b-v2 (int8 ONNX via onnx-asr, weights from istupakov/parakeet-tdt-0.6b-v2-onnx) cut p95 CPU RTF to 0.08x, dropped overall WER from 11.20% to 7.86%, and let me delete the second model completely.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11529"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11529"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11529"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Replacing Faster-Whisper with Parakeet TDT 0.6B on CPU (0.68x to 0.08x p95 RTF)" loading="lazy" src="https://framehold.app/og-image.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11529">While building a local-first Windows 11 desktop call assistant, I needed real-time English speech-to-text running on a normal laptop CPU alongside Zoom or Teams.</p>
+<p>The first version used faster-whisper (small.en, int8) plus a separate ONNX audio classifier for filler words (uh, um). Whisper cleans up transcripts by default and drops vocal disfluencies. Running two models in parallel on the same audio stream worked, but it used too much RAM, required merging timestamps after the fact, and pushed p95 CPU real-time factor (RTF) to 0.68x.</p>
+<p>Switching to NVIDIA's parakeet-tdt-0.6b-v2 (int8 ONNX via onnx-asr, weights from istupakov/parakeet-tdt-0.6b-v2-onnx) cut p95 CPU RTF to 0.08x, dropped overall WER from 11.20% to 7.86%, and let me delete the second model completely.</p>
+<p>All benchmarks ran CPU-only on a Windows 11 laptop (Intel Core Ultra 7 155H, 16 GB RAM, Python 3.14, onnx-asr 0.13.0, onnxruntime 1.24.4, CPUExecutionProvider, intra_op=4, inter_op=1).</p>
+<p>The test set was 45 clips (505.2 s total, 16 kHz mono float32 PCM, 1,170 reference words across 40 speech clips and 5 silence/noise clips) covering clean speech, synthetic Bluetooth HFP 8 kHz degraded audio, EdAcc non-native accents, AMI far-field meeting audio, Earnings-22 financial jargon, and a 90.9 s continuous monologue.</p>
+<p id="sec-mid-11529">I picked English-only v2 over multilingual v3 (25 European languages). On messy English audio, v2 beat v3 (11.92% vs 14.13% WER), ran faster (0.050x vs 0.066x median RTF), and shipped with a smaller decoder (9.27 MiB vs 22.45 MiB) and vocabulary (1,024 vs 8,192 tokens).</p>
+<p>Because Whisper strips filler words, v1 had to run a custom 3-class (none, uh, um) DistilHuBERT FP16 ONNX model trained on the AMI Meeting Corpus in a parallel thread, then interleave those timestamps back into the transcript.</p>
+<p>Parakeet transcribes literally enough that uh and um stay in the raw text. On our stammer test clip, Parakeet produced "Uh, well, um, I mean, so." and caught both uh (160 ms) and um (960 ms), while the dedicated DistilHuBERT model missed uh.</p>
+<p>Replacing neural filler inference with a deterministic token allowlist (uh/uhh, um/umm/uhm, er/erm, while excluding ah, hmm, and mm-hmm) let me remove filler-fp16.onnx, faster-whisper, ctranslate2, and onnxruntime-directml. The uncompressed Python runtime dropped from 423.2 MB to 313.1 MB (-110.1 MB), and the full Windows NSIS installer dropped from 606.1 MB to 596.8 MB.</p>
+<p>Since a standalone filler detector without full ASR is still useful for podcast and video editing, I open-sourced the Apache-2.0 ONNX weights free to download and use on Hugging Face, including the v3 DistilHuBERT model (FrameHold/filler-3class-v3-onnx) and a newer 192 MB FP16 WavLM-Base+ V4 model that runs around 22-28x real-time on CPU (FrameHold/filler-3class-v4-wavlm-onnx), along with a free client-side WASM tool (uhmark) that exports timeline markers for DaVinci Resolve, Audacity, and Reaper.</p>
+<p id="sec-end-11529">This is the local audio pipeline running inside FrameHold, a local-first Windows 11 call HUD (architecture and data-flow breakdown at framehold.app/trust).</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="i-put-linux-on-an-old-laptop-that-cant-run-windows-11-and-its-fas-8100.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">I put Linux on an old laptop that can’t run Windows 11, and it’s faster than the day I bought it</a></li><li><a href="breaking-nsa-urges-faster-cryptography-upgrades-but-how-are-major-7429.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: NSA urges faster cryptography upgrades, but how are major crypto networks responding?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://framehold.app/notes/parakeet-cpu-asr/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="this-fortnight-in-plasma-many-performance-and-ui-improvements-12576.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #12576. This Fortnight in Plasma: Many Performance and UI Impro</a></div>
+        <div><a href="quordle-hints-and-answers-for-saturday-january-2-game-1804-11526.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #11526. Quordle hints and answers for Saturday, January 2 (game &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="faster-ci-with-orchestrated-pytest-workers-12563.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12563. Faster CI with Orchestrated Pytest Workers
+        </a>
+        
+        <a href="tokenizers-v100-faster-correct-everywhere-12226.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12226. tokenizers v1.0.0: Faster. Correct. Everywhere.
+        </a>
+        
+        <a href="up-to-45x-faster-lfm3-on-laptops-and-phones-with-dflash2-drafters-12181.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12181. Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters
+        </a>
+        
+        <a href="to-do-is-the-last-microsoft-app-ill-rely-on-and-im-replacing-it-w-10540.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10540. To Do is the last Microsoft app I'll rely on, and I'm replacing it with open-source
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-mojtaba-khamenei-irans-supreme-leader-who-has-ruled-from-12413.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12413. Breaking: Mojtaba Khamenei: Iran&#x27;s supreme leader who has ruled from the shadows</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-12416.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12416. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="industry-news-rex-linn-spills-beans-about-his-wedding-looks-with--12394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12394. Industry News: Rex Linn spills beans about his wedding looks with fiancee Reba McEntire</a></li><li style="margin-bottom:5px;"><a href="2027-market-outlook-sahis-gaurav-arora-on-top-investment-themes-h-12378.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12378. 2027 Market Outlook: SAHI’s Gaurav Arora on top investment themes, hidden opportunities and sectors to watch on D-Street</a></li><li style="margin-bottom:5px;"><a href="breaking-we-officially-ranked-the-8-best-thrillers-of-the-2000s-12327.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12327. Breaking: We Officially Ranked the 8 Best Thrillers of the 2000s</a></li><li style="margin-bottom:5px;"><a href="harlan-coben-meets-rear-window-in-netflixs-new-6-episode-psycholo-12325.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12325. Harlan Coben Meets ‘Rear Window’ in Netflix’s New 6-Episode Psychological Thriller</a></li><li style="margin-bottom:5px;"><a href="3-things-to-know-about-ur-energys-q3-12485.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12485. 3 Things to Know About Ur-Energy&#x27;s Q3</a></li><li style="margin-bottom:5px;"><a href="latest-update-israeli-pm-eisenkot-warns-iran-offensive-could-be-p-11848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11848. Latest Update: Israeli PM Eisenkot warns Iran offensive could be prolonged: ‘The time has come’</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-simpsons-delivered-a-perfect-parody-of-m-night--12329.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12329. Industry News: ‘The Simpsons’ Delivered a Perfect Parody of M. Night Shyamalan’s 2024 Thriller</a></li><li style="margin-bottom:5px;"><a href="newly-introduced-year-travel-disrupted-as-airspace-closures-hit-m-12423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12423. Newly introduced year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="avoid-photos-check-flights-indias-advisory-for-citizens-in-uae-am-12396.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12396. Avoid photos, check flights: India&#x27;s advisory for citizens in UAE amid tensions</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-a-post-becomes-a-get-after-a-302-redirect-but-kee-11495.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11495. Tech Report: Why a POST Becomes a GET After a 302 Redirect but Keeps Its Body After a 307</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

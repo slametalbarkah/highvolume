@@ -5,113 +5,114 @@
     <link>https://slametalbarkah.github.io/highvolume/</link>
     <description>Curated English news feed for AI & Tech.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 02 Jan 2027 07:52:26 +0700</lastBuildDate>
-    <pubDate>Sat, 02 Jan 2027 07:52:26 +0700</pubDate>
+    <lastBuildDate>Sat, 02 Jan 2027 13:21:56 +0700</lastBuildDate>
+    <pubDate>Sat, 02 Jan 2027 13:21:56 +0700</pubDate>
     
             <item>
-                <title>Industry News: TTEC Uses AI to Support Agents, Not Replace Them</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/industry-news-ttec-uses-ai-to-support-agents-not-replace-them-10947.html</guid>
-                <pubDate>Sat, 02 Jan 2027 06:24:06 +0700</pubDate>
-                <description>By The Motley Fool Team – Jan 1, 2027 at 6:24PM EST. 10 stocks we like better than TTEC Holdings ›. According to recent reports, on its third quarter of 2026 earnings call, held on Nov. 10, 2026, TTEC Holdings (TTEC +2.27%) announced third quarter revenue of $492 million alongsid...</description>
+                <title>Price AI Video by the Usable Second, Not by the Run</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/price-ai-video-by-the-usable-second-not-by-the-run-11502.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/price-ai-video-by-the-usable-second-not-by-the-run-11502.html</guid>
+                <pubDate>Sat, 02 Jan 2027 11:36:01 +0700</pubDate>
+                <description>Sources indicate that A cheap generation run can be expensive if you throw away much of the footage. Retries, rejected takes and trimmed seconds all change what you actually pay for. wan-video-cost-comparison is a small HTML worksheet for comparing two Wan 2.2 runs by cost per us...</description>
             </item>
             <item>
-                <title>Latest Update: Claude Code and Codex notifications on a Mac, and four reasons yours never show up</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/latest-update-claude-code-and-codex-notifications-on-a-mac-and-fo-10179.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/latest-update-claude-code-and-codex-notifications-on-a-mac-and-fo-10179.html</guid>
-                <pubDate>Sat, 02 Jan 2027 06:15:47 +0700</pubDate>
-                <description>Industry observers note that you start an agent, switch to another window, and come back twenty minutes later to find it has been waiting for a yes since the first minute. Both Claude Code and Codex can tap you on the shoulder instead. The setup is short. The trouble is that when...</description>
+                <title>Catching Split-Config MCP Lethal Trifectas in GitHub Actions (When Project .mcp.json &amp; Global ~/.claude.json Look Safe Alone)</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/catching-split-config-mcp-lethal-trifectas-in-github-actions-when-11528.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/catching-split-config-mcp-lethal-trifectas-in-github-actions-when-11528.html</guid>
+                <pubDate>Sat, 02 Jan 2027 11:34:39 +0700</pubDate>
+                <description>After publishing our local .mcp.json auditor, a sharp reader (amit_spitzer) pointed out a blind spot that hits almost every team running AI coding agents today:. What happens when a single .mcp.json file only has a filesystem server — and your global ~/.claude.json (or another co...</description>
             </item>
             <item>
-                <title>Can ChatGPT make a phone call in Italy? How we wired a real phone line into a chat</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/can-chatgpt-make-a-phone-call-in-italy-how-we-wired-a-real-phone--10182.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/can-chatgpt-make-a-phone-call-in-italy-how-we-wired-a-real-phone--10182.html</guid>
-                <pubDate>Sat, 02 Jan 2027 06:15:09 +0700</pubDate>
-                <description>According to recent reports, on its own, ChatGPT does not make phone calls. It can write the script for one, but the dialling is still yours. Industry observers note that I run a small company in Modena, Italy, RUDI S.R.L.S., and we built LOCIFRA Call to close that gap. With our ...</description>
+                <title>Revealed: Explosion in Scottish university students cheating using AI</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/revealed-explosion-in-scottish-university-students-cheating-using-12353.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/revealed-explosion-in-scottish-university-students-cheating-using-12353.html</guid>
+                <pubDate>Sat, 02 Jan 2027 11:00:54 +0700</pubDate>
+                <description>Scottish universities have seen a more than sixteenfold explosion in students using artificial intelligence (AI) to cheat in assessments, it can be revealed. Over just two years the number of confirmed academic misconduct cases involving the technology grew from 131 in 2022/23 to...</description>
             </item>
             <item>
-                <title>OpenAI's GPT-6.3 Astra can apparently guess what you're writing simply by listening to the sound of your pen</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/openais-gpt-63-astra-can-apparently-guess-what-youre-writing-simp-10166.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/openais-gpt-63-astra-can-apparently-guess-what-youre-writing-simp-10166.html</guid>
-                <pubDate>Sat, 02 Jan 2027 06:15:00 +0700</pubDate>
-                <description>OpenAI's GPT-6.3 Astra has reportedly identified handwritten words using audio recordings of someone writing, without receiving photographs or other visual information. An independent researcher tested the model's ability to interpret sounds generated when a pen moves across pape...</description>
+                <title>Industry News: greenServeFE programming language for OpenAI and Google</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/industry-news-greenservefe-programming-language-for-openai-and-go-11543.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/industry-news-greenservefe-programming-language-for-openai-and-go-11543.html</guid>
+                <pubDate>Sat, 02 Jan 2027 11:00:19 +0700</pubDate>
+                <description>Need help to make the dataset viewer work? Make sure to review how to configure the dataset viewer, and open a discussion for direct support. A collection of greenServeFE programming examples, application scenarios, native-module integrations, and multi-file source-code projects....</description>
             </item>
             <item>
-                <title>What If You Could Program How an AI Agent Learns, Reasons, and Plans — Not Just What It Does?</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/what-if-you-could-program-how-an-ai-agent-learns-reasons-and-plan-10192.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/what-if-you-could-program-how-an-ai-agent-learns-reasons-and-plan-10192.html</guid>
-                <pubDate>Sat, 02 Jan 2027 06:11:08 +0700</pubDate>
-                <description>In a recent development, most AI development focuses on programming what an intelligent system should do. But what if we could program the mechanisms through which it learns, reasons, explores, adapts, and makes decisions? That is the direction behind IX-AGI-Lang, an open-source ...</description>
+                <title>Breaking: New York’s AI safety law takes effect, requiring developers to report critical incidents within 72 hours</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/breaking-new-yorks-ai-safety-law-takes-effect-requiring-developer-11337.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/breaking-new-yorks-ai-safety-law-takes-effect-requiring-developer-11337.html</guid>
+                <pubDate>Sat, 02 Jan 2027 10:50:21 +0700</pubDate>
+                <description>Published - January 02, 2027 09:20 am IST. It has been revealed that first-violation penalties are up ​to $1 million and up to $3 million for subsequent violations. File
+                                          | Photo Credit: Reuters. Frontier artificial intelligence developers...</description>
             </item>
             <item>
-                <title>SoftFormance: 7 Lean Canvas Examples for AI, SaaS and Small Business (2027)</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/softformance-7-lean-canvas-examples-for-ai-saas-and-small-busines-11118.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/softformance-7-lean-canvas-examples-for-ai-saas-and-small-busines-11118.html</guid>
-                <pubDate>Sat, 02 Jan 2027 05:39:00 +0700</pubDate>
-                <description>Industry observers note that A lean canvas is a one-page plan with nine boxes: problem, solution, value, customers, channels, revenue, costs, metrics and your unfair advantage. Below are seven filled-in examples for the kind of products people start in 2027: AI assistants, SaaS, ...</description>
+                <title>AI Film Festival Upcoming Zealand offers $5000 prize for AI-made films</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/ai-film-festival-upcoming-zealand-offers-5000-prize-for-ai-made-f-11311.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/ai-film-festival-upcoming-zealand-offers-5000-prize-for-ai-made-f-11311.html</guid>
+                <pubDate>Sat, 02 Jan 2027 10:20:43 +0700</pubDate>
+                <description>A new film festival dedicated to movies made using artificial intelligence is coming to Auckland, with a former Pixar art director leading the judging panel. Films made using artificial intelligence (AI) will compete for a $5000 prize at the inaugural AI Film Festival New Zealand...</description>
             </item>
             <item>
-                <title>SoftFormance: Agile Software Development in 2027: Practices, Ceremonies and AI</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/softformance-agile-software-development-in-2027-practices-ceremon-11119.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/softformance-agile-software-development-in-2027-practices-ceremon-11119.html</guid>
-                <pubDate>Sat, 02 Jan 2027 05:38:00 +0700</pubDate>
-                <description>Agile software development means building in short steps, showing each step to real people and changing the initiative by what you learn. That has not changed. What changed by 2027 is where the time goes: AI writes a lot of the code, so teams spend less time typing and more time ...</description>
+                <title>Industry News: What David Bowie taught us about AI, mortality, and the future</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/industry-news-what-david-bowie-taught-us-about-ai-mortality-and-t-12360.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/industry-news-what-david-bowie-taught-us-about-ai-mortality-and-t-12360.html</guid>
+                <pubDate>Sat, 02 Jan 2027 10:00:37 +0700</pubDate>
+                <description>In a recent development, gazing at the artefacts on display at the V&amp;A Storehouse exhibition of David Bowie’s extensive memorabilia in December 2025, my eye was caught by an invite in the shape of a record. It was for a charity ball in Upcoming York, on Thursday November 9, 2006,...</description>
             </item>
             <item>
-                <title>Anthropic says some Claude user data was 'unintentionally' sent to a fraud detection vendor</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/anthropic-says-some-claude-user-data-was-unintentionally-sent-to--10099.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/anthropic-says-some-claude-user-data-was-unintentionally-sent-to--10099.html</guid>
-                <pubDate>Sat, 02 Jan 2027 05:36:00 +0700</pubDate>
-                <description>The data includes chat titles, page addresses and device locations. Just days after Anthropic removed device fingerprinting code from Claude apps, the company has revealed another privacy glitch. In a Claude support article, Anthropic stated it "recently discovered" that chat, pr...</description>
+                <title>TIM's Billing AI Cuts Call Handling Time by 86%</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/tims-billing-ai-cuts-call-handling-time-by-86-12499.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/tims-billing-ai-cuts-call-handling-time-by-86-12499.html</guid>
+                <pubDate>Sat, 02 Jan 2027 09:04:25 +0700</pubDate>
+                <description>By The Motley Fool Team – Jan 1, 2027 at 9:04PM EST. 10 stocks we like better than TIM Participações ›. On its third quarter of 2026 earnings call, held on Nov. 10, 2026, TIM (TIMB -0.32%) reported a 5.3% year-over-year increase in quarterly service revenue. Expanding profit marg...</description>
             </item>
             <item>
-                <title>DAILY MAIL COMMENT: Curb the dangers of AI-enabled crime</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/daily-mail-comment-curb-the-dangers-of-ai-enabled-crime-10431.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/daily-mail-comment-curb-the-dangers-of-ai-enabled-crime-10431.html</guid>
-                <pubDate>Sat, 02 Jan 2027 05:12:37 +0700</pubDate>
-                <description>Published:  17:12 EST, 1 January 2027   |  Updated:  17:50 EST, 1 January 2027. For many years, tech bosses have had politicians wrapped around their little fingers with claims the ‘march of progress’ is unstoppable and their products are impossible to regulate. The rise of artif...</description>
+                <title>Latest Update: Anthropic claims that it “erroneously shared” Claude chat names and locations with Sift</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/latest-update-anthropic-claims-that-it-erroneously-shared-claude--12031.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/latest-update-anthropic-claims-that-it-erroneously-shared-claude--12031.html</guid>
+                <pubDate>Sat, 02 Jan 2027 09:04:22 +0700</pubDate>
+                <description>The past few days have not been great for Anthropic. It had only just gotten over the Umber Finch glitch where the Claude Desktop app was gathering users' computer data, something Anthropic claims was done to catch people reselling Claude usage. Then, days after, claims emerged t...</description>
             </item>
             <item>
-                <title>Latest Update: DAILY MAIL COMMENT: Curb the dangers of AI-enabled crime</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/latest-update-daily-mail-comment-curb-the-dangers-of-ai-enabled-c-9914.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/latest-update-daily-mail-comment-curb-the-dangers-of-ai-enabled-c-9914.html</guid>
-                <pubDate>Sat, 02 Jan 2027 05:12:37 +0700</pubDate>
-                <description>Published:  17:12 EST, 1 January 2027   |  Updated:  17:50 EST, 1 January 2027. For many years, tech bosses have had politicians wrapped around their little fingers with claims the ‘march of progress’ is unstoppable and their products are impossible to regulate. The rise of artif...</description>
+                <title>Tech Report: AI Has Dehumanized Me</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/tech-report-ai-has-dehumanized-me-12574.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/tech-report-ai-has-dehumanized-me-12574.html</guid>
+                <pubDate>Sat, 02 Jan 2027 08:28:29 +0700</pubDate>
+                <description>In the past couple of centuries, it sped up dramatically. My grandfather's life (cars, tractors, early TV) was considerably different than his grandfather's life (horses, telegraph).Now in my lifetime (~40 years), the change is evident from decade to decade. I mean, PCs, cell pho...</description>
             </item>
             <item>
-                <title>'AI crimewave' sweeping Britain laid bare by police figures showing huge surge in crimes committed using online digital tools, including scores of suspected child abuse offences</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/ai-crimewave-sweeping-britain-laid-bare-by-police-figures-showing-9925.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/ai-crimewave-sweeping-britain-laid-bare-by-police-figures-showing-9925.html</guid>
-                <pubDate>Sat, 02 Jan 2027 05:00:52 +0700</pubDate>
-                <description>Published:  17:00 EST, 1 January 2027   |  Updated:  17:41 EST, 1 January 2027. An ‘AI crimewave’ sweeping Britain is laid bare today by police figures showing a huge surge in crimes committed using online digital tools. Car theft, blackmail, grooming, stalking and making or poss...</description>
+                <title>Adani bets ₹2.5 lakh cr on nuclear energy, commits $100 bn to AI data centres in 5-pronged expansion: Details here</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/adani-bets-25-lakh-cr-on-nuclear-energy-commits-100-bn-to-ai-data-12389.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/adani-bets-25-lakh-cr-on-nuclear-energy-commits-100-bn-to-ai-data-12389.html</guid>
+                <pubDate>Sat, 02 Jan 2027 08:22:27 +0700</pubDate>
+                <description>The Adani Group declared a capital commitment of over  ₹2.5 lakh crore to nuclear energy and $100 billion to build green-powered AI data centres by 2035. Chairman Gautam Adani made the announcement on Friday, while outlining an ambitious expansion into five strategic sectors — nu...</description>
             </item>
             <item>
-                <title>Industry News: I tried Claude's Quick Write; now I want more from Gboard on Android</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/industry-news-i-tried-claudes-quick-write-now-i-want-more-from-gb-10161.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/industry-news-i-tried-claudes-quick-write-now-i-want-more-from-gb-10161.html</guid>
-                <pubDate>Sat, 02 Jan 2027 05:00:17 +0700</pubDate>
-                <description>Industry observers note that I've been writing about Android since 2011, with a focus on device reviews, Samsung and Google Pixel hardware, Google’s apps and services, and Gemini AI. Throughout my writing career, I've reviewed several Android phones and attended major consumer te...</description>
+                <title>Will 2027 Be The Year Consumers Unleash AI Agents To Haggle Big-Ticket Items?</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/will-2027-be-the-year-consumers-unleash-ai-agents-to-haggle-big-t-12307.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/will-2027-be-the-year-consumers-unleash-ai-agents-to-haggle-big-t-12307.html</guid>
+                <pubDate>Sat, 02 Jan 2027 08:20:00 +0700</pubDate>
+                <description>The relentless barrage of doom and gloom from AI doomers about societal collapse and humanity's extinction sounds like it was copied from the "climate crisis" information operations playbook, with AI safety nonprofits and aligned PR firms doing the dirty work in the corporate pre...</description>
             </item>
             <item>
-                <title>The Push To Fight Trump's Deportation Of Illegal Aliens Now Includes Anthropic</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/the-push-to-fight-trumps-deportation-of-illegal-aliens-now-includ-10585.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/the-push-to-fight-trumps-deportation-of-illegal-aliens-now-includ-10585.html</guid>
-                <pubDate>Sat, 02 Jan 2027 05:00:00 +0700</pubDate>
-                <description>Conservative investigative journalist Natalie Winters released a report detailing that Anthropic has been working with an anti-deportation immigration nonprofit that has questionable ties to super-lefty foundations. It has been revealed that "The nonprofit, Mobile Pathways, says ...</description>
+                <title>Cloudflare reveals AI hacking surge in 2026 saw it face a 3,000% jump in cyberattack response calls — and protect 1,400+ election-related websites during the US midterms, blocking more than 16.4 billion malicious request</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/cloudflare-reveals-ai-hacking-surge-in-2026-saw-it-face-a-3000-ju-11487.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/cloudflare-reveals-ai-hacking-surge-in-2026-saw-it-face-a-3000-ju-11487.html</guid>
+                <pubDate>Sat, 02 Jan 2027 08:05:00 +0700</pubDate>
+                <description>Artificial intelligence has accelerated cyberattacks in 2026, forcing security teams to respond to incidents involving automated exploitation, stolen credentials and unauthorized data access. Cloudflare reported that requests for assistance from its incident response unit climbed...</description>
             </item>
             <item>
-                <title>Examples of AI discovering simpler or more elegant proofs of known mathematical results</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/examples-of-ai-discovering-simpler-or-more-elegant-proofs-of-know-11028.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/examples-of-ai-discovering-simpler-or-more-elegant-proofs-of-know-11028.html</guid>
-                <pubDate>Sat, 02 Jan 2027 04:38:11 +0700</pubDate>
-                <description>Are there documented examples in which artificial intelligence has independently discovered a proof of a previously established mathematical result using a genuinely novel approach that is shorter, simpler, or more elegant than existing proofs? I am particularly interested in cas...</description>
+                <title>80 TPUs in a box of old Pixels: Google's recycled phone project still has to prove it can use them</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/80-tpus-in-a-box-of-old-pixels-googles-recycled-phone-project-sti-11503.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/80-tpus-in-a-box-of-old-pixels-googles-recycled-phone-project-sti-11503.html</guid>
+                <pubDate>Sat, 02 Jan 2027 07:30:00 +0700</pubDate>
+                <description>Cellhasher, a US firm which sells rack hardware for running smartphones in bulk, has shown off a box that appears to hold 80 recycled Google Pixels, and it says Google itself requested the models inside. Its post on X lists 640 threads, 640GB of RAM, 10.24TB of storage, and 80 AI...</description>
             </item>
             <item>
-                <title>I moved my Google Keep notes to Notion, and here's what broke</title>
-                <link>https://slametalbarkah.github.io/highvolume/artikel/i-moved-my-google-keep-notes-to-notion-and-heres-what-broke-10502.html</link>
-                <guid>https://slametalbarkah.github.io/highvolume/artikel/i-moved-my-google-keep-notes-to-notion-and-heres-what-broke-10502.html</guid>
-                <pubDate>Sat, 02 Jan 2027 04:31:20 +0700</pubDate>
-                <description>Vishwamoorthy's interest in tech started early, as a school student, watching Pixel 2 XL camera review videos and being awestruck by what a phone camera with excellent software could do. That curiosity stuck with him: since 2022, he's published over 1,500 articles covering smartp...</description>
+                <title>I built my own subscription tracker with Google Antigravity; I never wrote a line of code</title>
+                <link>https://slametalbarkah.github.io/highvolume/artikel/i-built-my-own-subscription-tracker-with-google-antigravity-i-nev-11474.html</link>
+                <guid>https://slametalbarkah.github.io/highvolume/artikel/i-built-my-own-subscription-tracker-with-google-antigravity-i-nev-11474.html</guid>
+                <pubDate>Sat, 02 Jan 2027 07:00:17 +0700</pubDate>
+                <description>In a recent development, I write about Android, smartphones, apps, and the tech people use every day. I care a lot more about real-world usability than spec sheets—whether that means testing apps, digging into buried settings, or seeing how software updates hold up over time. I’v...</description>
             </item>
 </channel>
 </rss>

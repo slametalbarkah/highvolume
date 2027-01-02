@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migrate MariaDB databases and customers between servers</title>
+    <meta name="description" content="Moving databases between two AlmaLinux servers looks easy until the first site comes up with &quot;Access denied for user&quot;. The tables are there, the data is th">
+    <meta name="keywords" content="migrate, mariadb, databases, customers, between, servers">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/migrate-mariadb-databases-and-customers-between-servers-11531.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Migrate MariaDB databases and customers between servers">
+    <meta property="og:description" content="Moving databases between two AlmaLinux servers looks easy until the first site comes up with &quot;Access denied for user&quot;. The tables are there, the data is th">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv0x4424151a0brkm9tu5.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/migrate-mariadb-databases-and-customers-between-servers-11531.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T11:38:35+07:00">
+    <meta name="pubdate" content="2027-01-02T11:34:31+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Migrate MariaDB databases and customers between servers", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv0x4424151a0brkm9tu5.jpg"], "datePublished": "2027-01-02T11:34:31+07:00", "dateModified": "2027-01-02T11:38:35+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/migrate-mariadb-databases-and-customers-between-servers-11531.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Migrate MariaDB databases and customers between servers", "item": "https://slametalbarkah.github.io/highvolume/artikel/migrate-mariadb-databases-and-customers-between-servers-11531.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Migrate MariaDB databases and customers between servers?", "acceptedAnswer": {"@type": "Answer", "text": "Moving databases between two AlmaLinux servers looks easy until the first site comes up with \"Access denied for user\". The tables are there, the data is there, but the user is missing, the password hash did not come across, or the grants point at the wrong host. This guide shows the full job: schema"}}, {"@type": "Question", "name": "What are the key details about Migrate MariaDB databases and customers between servers?", "acceptedAnswer": {"@type": "Answer", "text": "A database migration is four separate things, and people usually only do the first one:."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-02T11:34:31+07:00">
+    <meta property="article:modified_time" content="2027-01-02T11:38:35+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Migrate MariaDB databases and customers between servers">
+    <meta name="twitter:description" content="Moving databases between two AlmaLinux servers looks easy until the first site comes up with &quot;Access denied for user&quot;. The tables are there, the data is th">
+    <meta name="twitter:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv0x4424151a0brkm9tu5.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Migrate MariaDB databases and customers between servers</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 <time datetime="2027-01-02T11:34:31+07:00">02 Jan 2027, 11:34 (1 hour ago)</time> &bull; ⏱️ 4 min read (754 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Migrate MariaDB databases and customers between servers%20https://slametalbarkah.github.io/highvolume/artikel/migrate-mariadb-databases-and-customers-between-servers-11531.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Migrate MariaDB databases and customers between servers&url=https://slametalbarkah.github.io/highvolume/artikel/migrate-mariadb-databases-and-customers-between-servers-11531.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Moving databases between two AlmaLinux servers looks easy until the first site comes up with "Access denied for user".</li><li style='margin-bottom:6px;'>A database migration is four separate things, and people usually only do the first one:.</li><li style='margin-bottom:6px;'>Miss item 3 or 4 and every app config file on the server becomes wrong at the same minute.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-11531"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-11531"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-11531"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Migrate MariaDB databases and customers between servers" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fv0x4424151a0brkm9tu5.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-11531">Moving databases between two AlmaLinux servers looks easy until the first site comes up with "Access denied for user". The tables are there, the data is there, but the user is missing, the password hash did not come across, or the grants point at the wrong host. This guide shows the full job: schemas, data, customers, password hashes and privileges, in an order that works on any AlmaLinux or CloudLinux 8 or 9 server with MariaDB.</p>
+<p>A database migration is four separate things, and people usually only do the first one:.</p>
+<p>Miss item 3 or 4 and every app config file on the server becomes wrong at the same minute.</p>
+<p>Start on the old server. Check the version first, because you can move data forward across versions but not backward:.</p>
+<p>Write down the list. Then run the same version check on the upcoming server. If the old server runs MariaDB 10.5 and the new one 10.11, you are fine. The other way round, strategy to install the matching MariaDB release on the new server before you start.</p>
+<p>One rule that saves hours: never copy the mysql system database as files or as a dump between different MariaDB releases. Since MariaDB 10.4 the privileges live in mysql.global_priv, with mysql.user kept as a view on top of it, so a raw copy of the old privilege tables can break the upcoming server's own account handling. Export users with SQL statements instead, as shown below. The release notes and upgrade notes in the MariaDB documentation are the place to check what changed between your two versions.</p>
+<p>It has been revealed that use mysqldump per database, not one giant file. Per-database files let you restore one site without touching the others:.</p>
+<p>According to recent reports, check the size of the dumps against the data directory before you trust them. A 12 KB file for a 2 GB shop means the dump failed.</p>
+<p>According to recent reports, this is the part that keeps privileges. SHOW CREATE USER prints the account with its authentication plugin and its password hash; SHOW GRANTS prints the privileges. Loop over every account you want to keep:.</p>
+<p>Read the file before you use it. Three things to look for:.</p>
+<p id="sec-mid-11531">The file contains password hashes. Treat it like a password file: move it over SSH, restore it, then delete it.</p>
+<p>Order matters a little. Create the databases and data first, then the users and grants, so no grant refers to a database that does not exist yet:.</p>
+<p>If a CREATE USER fails because the account already exists, drop it or edit the statement — do not skip the matching GRANT lines.</p>
+<p>Compare, do not hope. On both servers:.</p>
+<p>According to recent reports, table_rows is an estimate for InnoDB, so use SELECT COUNT(*) on the few tables you care about most (orders, consumers, posts). Then test a real login from the application host:.</p>
+<p>Also check views and routines: a DEFINER that names a user you did not migrate makes a view fail only when something queries it, which may be days later.</p>
+<p>Do the rest of the move in the same session — files, mail, cron and DNS. Our checklist of what to verify before moving hosting accounts to a new panel covers the non-database parts, and the walkthrough on moving a single website between AlmaLinux servers without downtime reveals how to sequence the cutover so visitors do not see errors.</p>
+<p>For a busy database, the last dump should happen after writes stop. A practical sequence:.</p>
+<p>Recent findings suggest that keep the dumps and the grants file until you are sure. A migration without a tested rollback is a gamble, and AlmaLinux release and upgrade notes are worth a look on almalinux.org if you are also changing the OS major version at the same time.</p>
+<p>In a recent development, in Fleatly this is not a manual job. Transfers move hosting accounts in from full account backups (cpmove archives) and bring the databases with their users and passwords, plus files, mail, DNS and cron — so the application config files keep working. Day to day, the admin Databases page lists the MariaDB databases and users of every account, lets you set privileges, and opens phpMyAdmin without a password, and the same actions exist in the API. Fleatly runs on AlmaLinux and CloudLinux 8 and 9; there is a 15-day free trial per server if you want to try a transfer onto a spare box — see how to install Fleatly.</p>
+<p id="sec-end-11531">Originally published on fleatly.com.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="latest-d0wnp0ur-exploit-kit-targets-ios-27-customers-through-hack-11476.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest d0wnp0ur Exploit Kit Targets iOS 27 Customers Through Hacked Websites Without User Interaction</a></li><li><a href="softformance-how-to-get-your-first-10-saas-customers-without-ads--11120.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">SoftFormance: How to Get Your First 10 SaaS Customers Without Ads in 2027</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/fleatly/migrate-mariadb-databases-and-users-between-servers-3egf" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="catching-split-config-mcp-lethal-trifectas-in-github-actions-when-11528.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #11528. Catching Split-Config MCP Lethal Trifectas in GitHub Ac</a></div>
+        <div><a href="ios-27-basically-turns-your-iphone-and-airpods-into-an-apple-watc-11456.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #11456. iOS 27 basically turns your iPhone and AirPods into an  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="six-killed-20-injured-in-clashes-between-awami-league-activists-s-12400.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12400. Six killed, 20 injured in clashes between Awami League activists, security forces in Bangladesh
+        </a>
+        
+        <a href="breaking-coinbase-coin-puts-christmas-exploit-loss-at-875-million-11549.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11549. Breaking: Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Notes Customers Lost Nothing
+        </a>
+        
+        <a href="breaking-symantec-uncovers-mooncrack-a-credential-stealing-campai-11532.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11532. Breaking: Symantec Uncovers Mooncrack, a Credential-Stealing Campaign against LiteLLM Gateways and MCP Servers
+        </a>
+        
+        <a href="latest-d0wnp0ur-exploit-kit-targets-ios-27-customers-through-hack-11476.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11476. Latest d0wnp0ur Exploit Kit Targets iOS 27 Customers Through Hacked Websites Without User Interaction
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-mojtaba-khamenei-irans-supreme-leader-who-has-ruled-from-12413.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12413. Breaking: Mojtaba Khamenei: Iran&#x27;s supreme leader who has ruled from the shadows</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-12416.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12416. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="industry-news-rex-linn-spills-beans-about-his-wedding-looks-with--12394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12394. Industry News: Rex Linn spills beans about his wedding looks with fiancee Reba McEntire</a></li><li style="margin-bottom:5px;"><a href="2027-market-outlook-sahis-gaurav-arora-on-top-investment-themes-h-12378.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12378. 2027 Market Outlook: SAHI’s Gaurav Arora on top investment themes, hidden opportunities and sectors to watch on D-Street</a></li><li style="margin-bottom:5px;"><a href="breaking-we-officially-ranked-the-8-best-thrillers-of-the-2000s-12327.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12327. Breaking: We Officially Ranked the 8 Best Thrillers of the 2000s</a></li><li style="margin-bottom:5px;"><a href="harlan-coben-meets-rear-window-in-netflixs-new-6-episode-psycholo-12325.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12325. Harlan Coben Meets ‘Rear Window’ in Netflix’s New 6-Episode Psychological Thriller</a></li><li style="margin-bottom:5px;"><a href="3-things-to-know-about-ur-energys-q3-12485.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12485. 3 Things to Know About Ur-Energy&#x27;s Q3</a></li><li style="margin-bottom:5px;"><a href="latest-update-israeli-pm-eisenkot-warns-iran-offensive-could-be-p-11848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11848. Latest Update: Israeli PM Eisenkot warns Iran offensive could be prolonged: ‘The time has come’</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-simpsons-delivered-a-perfect-parody-of-m-night--12329.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12329. Industry News: ‘The Simpsons’ Delivered a Perfect Parody of M. Night Shyamalan’s 2024 Thriller</a></li><li style="margin-bottom:5px;"><a href="newly-introduced-year-travel-disrupted-as-airspace-closures-hit-m-12423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12423. Newly introduced year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="avoid-photos-check-flights-indias-advisory-for-citizens-in-uae-am-12396.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12396. Avoid photos, check flights: India&#x27;s advisory for citizens in UAE amid tensions</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-a-post-becomes-a-get-after-a-302-redirect-but-kee-11495.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11495. Tech Report: Why a POST Becomes a GET After a 302 Redirect but Keeps Its Body After a 307</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

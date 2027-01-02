@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)</title>
+    <meta name="description" content="Recent findings suggest that uniqToken is a Python tokenizer research toolkit with a bundled Rust extension. It supports training Unigram and BPE vocabular">
+    <meta name="keywords" content="show, uniqtoken, python, rust, tokenizer, toolkit">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/show-hn-uniqtoken-python-and-rust-tokenizer-toolkit-unigram-bpe-s-12585.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)">
+    <meta property="og:description" content="Recent findings suggest that uniqToken is a Python tokenizer research toolkit with a bundled Rust extension. It supports training Unigram and BPE vocabular">
+    <meta property="og:image" content="https://opengraph.githubassets.com/86c16a3428e34e3349b2b0b8266f1455a9f4dcc9dfb8186704aa0490faa5dca0/umran666/UniqToken">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/show-hn-uniqtoken-python-and-rust-tokenizer-toolkit-unigram-bpe-s-12585.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T12:20:43+07:00">
+    <meta name="pubdate" content="2027-01-02T10:17:21+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)", "image": ["https://opengraph.githubassets.com/86c16a3428e34e3349b2b0b8266f1455a9f4dcc9dfb8186704aa0490faa5dca0/umran666/UniqToken"], "datePublished": "2027-01-02T10:17:21+07:00", "dateModified": "2027-01-02T12:20:43+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/show-hn-uniqtoken-python-and-rust-tokenizer-toolkit-unigram-bpe-s-12585.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)", "item": "https://slametalbarkah.github.io/highvolume/artikel/show-hn-uniqtoken-python-and-rust-tokenizer-toolkit-unigram-bpe-s-12585.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)?", "acceptedAnswer": {"@type": "Answer", "text": "Recent findings suggest that uniqToken is a Python tokenizer research toolkit with a bundled Rust extension. It supports training Unigram and BPE vocabularies, importing existing tokenizer formats, and tracing token spans back to input text. It is intended for experiments with vocabulary constructio"}}, {"@type": "Question", "name": "What are the key details about Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that the current published release is v1.0.0: GitHub release, PyPI package, and release contents and limitations. The main branch includes subsequent development and research diagnostics; installing v1.0.0 does not include those later changes."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-02T10:17:21+07:00">
+    <meta property="article:modified_time" content="2027-01-02T12:20:43+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)">
+    <meta name="twitter:description" content="Recent findings suggest that uniqToken is a Python tokenizer research toolkit with a bundled Rust extension. It supports training Unigram and BPE vocabular">
+    <meta name="twitter:image" content="https://opengraph.githubassets.com/86c16a3428e34e3349b2b0b8266f1455a9f4dcc9dfb8186704aa0490faa5dca0/umran666/UniqToken">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 <time datetime="2027-01-02T10:17:21+07:00">02 Jan 2027, 10:17 (3 hours ago)</time> &bull; ⏱️ 5 min read (978 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)%20https://slametalbarkah.github.io/highvolume/artikel/show-hn-uniqtoken-python-and-rust-tokenizer-toolkit-unigram-bpe-s-12585.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)&url=https://slametalbarkah.github.io/highvolume/artikel/show-hn-uniqtoken-python-and-rust-tokenizer-toolkit-unigram-bpe-s-12585.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that uniqToken is a Python tokenizer research toolkit with a bundled Rust extension.</li><li style='margin-bottom:6px;'>Industry observers note that the current published release is v1.0.0: GitHub release, PyPI package, and release contents and limitations.</li><li style='margin-bottom:6px;'>The configured Python CI matrix covers 3.11, 3.12, 3.13, and 3.14.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12585"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12585"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12585"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Show HN: UniqToken – Python and Rust Tokenizer Toolkit (Unigram, BPE, SuperBPE)" loading="lazy" src="https://opengraph.githubassets.com/86c16a3428e34e3349b2b0b8266f1455a9f4dcc9dfb8186704aa0490faa5dca0/umran666/UniqToken" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12585">Recent findings suggest that uniqToken is a Python tokenizer research toolkit with a bundled Rust extension. It supports training Unigram and BPE vocabularies, importing existing tokenizer formats, and tracing token spans back to input text. It is intended for experiments with vocabulary construction, multilingual text, and model integration; a newly trained vocabulary requires a language model trained or adapted for its token IDs.</p>
+<p>Industry observers note that the current published release is v1.0.0: GitHub release, PyPI package, and release contents and limitations. The main branch includes subsequent development and research diagnostics; installing v1.0.0 does not include those later changes.</p>
+<p>Requires Python 3.11 or later. The configured Python CI matrix covers 3.11, 3.12, 3.13, and 3.14.</p>
+<p>The single distribution installs both uniqtoken (the public Python API) and uniqtoken_core (the native extension). Do not install a separate package named uniqtoken.</p>
+<p>Industry observers note that the base dependency is regex. Published wheels bundle the native extension; a source installation requires a stable Rust toolchain and a platform linker. The build backend is Maturin.</p>
+<p>Optional extras include huggingface for the Hugging Face adapter, chat for Jinja2 chat templates, progress for progress displays, torch for tensor output, and tiktoken for reference comparisons. For example:.</p>
+<p>This small corpus demonstrates the API; it does not produce a production-quality vocabulary.</p>
+<p>It has been revealed that the example's ASCII input survives the default normalization unchanged. For other inputs, decoded text reflects the configured normalization and special-token policy; raw byte preservation is not the default contract.</p>
+<p>Using the saved_model directory created above:.</p>
+<p>The decode command prints hello world. python -m uniqtoken.cli is an alternative entry point. CLI training accepts UTF-8 corpus files through --corpus, trains Unigram by default, and can add SuperBPE merges with --superbpe-merges; BPE training is available through the Python API.</p>
+<p>In a recent development, training classes are also available through uniqtoken.train. Compatibility loaders return wrappers that reject vocabulary mutation; use the training surface to create or extend vocabularies. Preserving imported IDs alone does not guarantee identical segmentation for every model.</p>
+<p>For BPE, using corpus and text from the quick start:.</p>
+<p>In a recent development, see the compatibility exceptions and differential tests for tested formats and known divergences. SentencePiece imports respect the model's dummy-prefix flag; unsupported normalization details can still affect parity. Non-ByteLevel Hugging Face BPE imports retain vocabulary/merge data with warnings rather than promising complete tokenizer equivalence.</p>
+<p>The bundled PyO3 extension provides prefix-trie lookup, Viterbi segmentation, forward/backward expectations, n-gram mining, normalization, pre-tokenization, and Rayon batch execution. Supported paths dispatch automatically to Rust; unavailable operations or unsupported configurations use Python implementations.</p>
+<p>Sources indicate that there is no general backend= or algorithm= selector on CustomTokenizer.train_from_corpus. Choose Unigram or BPE through their respective training APIs. FFBS sampling and nonzero merge dropout use Python paths. Experimental FastMergeEngine work on main is outside the v1.0.0 release; see the merge-engine design.</p>
+<p id="sec-mid-12585">Throughput depends on the model, input, build, batching, cache state, and thread count. Cross-tokenizer comparisons should use normalized input bytes per second; token throughput is comparable only when the implementations emit the same token stream.</p>
+<p>The retained post-release native performance study compares UniqToken implementations, not competing tokenizer libraries. Across 45 natural-script/vocabulary segmentation cells, the combined decoder (9e84dc2) measured 2.45-9.13x median paired speedups over its internal baseline (658033b). Full-batch results had 22 repeatable gains and 26 inconclusive/mixed cells, with no repeatable degradation.</p>
+<p>Recent findings suggest that that study used fixed local fixtures on Windows x86-64 (Intel Family 6, Model 154; 16 logical CPUs), Python 3.10.11, Rust 1.98.0, release optimization level 3, LTO, one codegen unit, and one Rayon worker. It used two independent worker rounds with eleven paired repetitions per round; allocation instrumentation was disabled for primary timings. The report and metrics retain methods, per-cell uncertainty, and exact build identities.</p>
+<p>Recent findings suggest that these are segmentation measurements at the named post-release revisions, not v1.0.0 end-to-end speedups or evidence of superiority over SentencePiece/tiktoken. Separate vocabulary-scaling diagnostics measured faster SentencePiece training at every completed shared budget in that bounded corpus/configuration; they do not establish encoding-throughput rankings. Benchmark the intended workload before choosing an implementation.</p>
+<p>Engineering functionality and scientific evidence have different scopes:.</p>
+<p>Sources indicate that in Phase B, UT-SuperBPE's 16K byte-matched result was a candidate for confirmation. SentencePiece Unigram had the lowest FLOP-matched bits per byte (BPB) at all three screened vocabulary sizes. The small model, one seed, and limited training exposure prevent general conclusions about multilingual LM efficiency or normally trained models. BPB comes from validation negative log-likelihood and normalized UTF-8 bytes, not vocabulary size alone.</p>
+<p>Sources indicate that the held-out FLORES-200 devtest set remained unopened. A frozen protocol and implemented runner do not authorize a Phase C launch.</p>
+<p>The project makes no universal token-efficiency, language-quality, or API-cost reduction claim.</p>
+<p>It has been revealed that A source checkout requires Python 3.11+, a stable Rust toolchain, and a working platform linker. The following installs the checked-out branch, which can differ from the published release.</p>
+<p>Activate the environment with source .venv/bin/activate on POSIX shells or .\.venv\Scripts\Activate.ps1 in PowerShell, then run:.</p>
+<p>Sources indicate that the editable install builds the native extension through Maturin. For a distributable wheel:.</p>
+<p>The CI workflow configures a 12-cell matrix across Ubuntu, macOS, Windows, and Python 3.11-3.14, plus Rust checks, native-wheel verification, source-distribution builds, and tag-triggered PyPI publishing. Push triggers are restricted to the branch/tag patterns in the workflow; pull requests target main or master. This describes the configuration, not a claim that every current check is green.</p>
+<p>Generated builds, local caches, and publish-dist/ are ignored. Preserved research/release artifacts are intentional repository contents.</p>
+<p>It has been revealed that read CONTRIBUTING.md and use the concern tracker for current work; ROADMAP.md provides architecture and historical context. Keep PRs focused, add tests appropriate to behavioral changes, and report actual validation results and skips.</p>
+<p id="sec-end-12585">Recent findings suggest that research changes must preserve frozen protocols, manifests, receipts, and held-out protections. Routine development does not authorize new research runs or test-set access.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="tech-report-show-hn-jolt-porting-the-intellij-platform-to-rust-9461.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Tech Report: Show HN: Jolt – Porting the IntelliJ Platform to Rust</a></li><li><a href="show-hn-erebusid-zero-knowledge-identity-protocol-in-rust-and-cir-7498.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Show HN: ErebusID – Zero-knowledge identity protocol in Rust and Circom</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://github.com/umran666/UniqToken" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="a-ridiculous-weather-related-bug-helped-define-the-combat-in-mewg-11595.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #11595. A Ridiculous Weather-Related Bug Helped Define the Comb</a></div>
+        <div><a href="3-things-investors-should-know-about-nerdys-q3-12493.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #12493. 3 Things Investors Should Know About Nerdy&#x27;s Q3 &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-show-hn-jolt-porting-the-intellij-platform-to-rust-9461.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #9461. Tech Report: Show HN: Jolt – Porting the IntelliJ Platform to Rust
+        </a>
+        
+        <a href="breaking-show-hn-i-made-an-application-development-framework-for--7505.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7505. Breaking: Show HN: I Made an Application Development Framework for Rust
+        </a>
+        
+        <a href="show-hn-erebusid-zero-knowledge-identity-protocol-in-rust-and-cir-7498.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7498. Show HN: ErebusID – Zero-knowledge identity protocol in Rust and Circom
+        </a>
+        
+        <a href="tech-report-show-hn-vision-x-12587.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12587. Tech Report: Show HN: Vision X
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-mojtaba-khamenei-irans-supreme-leader-who-has-ruled-from-12413.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12413. Breaking: Mojtaba Khamenei: Iran&#x27;s supreme leader who has ruled from the shadows</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-12416.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12416. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="industry-news-rex-linn-spills-beans-about-his-wedding-looks-with--12394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12394. Industry News: Rex Linn spills beans about his wedding looks with fiancee Reba McEntire</a></li><li style="margin-bottom:5px;"><a href="2027-market-outlook-sahis-gaurav-arora-on-top-investment-themes-h-12378.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12378. 2027 Market Outlook: SAHI’s Gaurav Arora on top investment themes, hidden opportunities and sectors to watch on D-Street</a></li><li style="margin-bottom:5px;"><a href="breaking-we-officially-ranked-the-8-best-thrillers-of-the-2000s-12327.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12327. Breaking: We Officially Ranked the 8 Best Thrillers of the 2000s</a></li><li style="margin-bottom:5px;"><a href="harlan-coben-meets-rear-window-in-netflixs-new-6-episode-psycholo-12325.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12325. Harlan Coben Meets ‘Rear Window’ in Netflix’s New 6-Episode Psychological Thriller</a></li><li style="margin-bottom:5px;"><a href="3-things-to-know-about-ur-energys-q3-12485.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12485. 3 Things to Know About Ur-Energy&#x27;s Q3</a></li><li style="margin-bottom:5px;"><a href="latest-update-israeli-pm-eisenkot-warns-iran-offensive-could-be-p-11848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11848. Latest Update: Israeli PM Eisenkot warns Iran offensive could be prolonged: ‘The time has come’</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-simpsons-delivered-a-perfect-parody-of-m-night--12329.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12329. Industry News: ‘The Simpsons’ Delivered a Perfect Parody of M. Night Shyamalan’s 2024 Thriller</a></li><li style="margin-bottom:5px;"><a href="newly-introduced-year-travel-disrupted-as-airspace-closures-hit-m-12423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12423. Newly introduced year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="avoid-photos-check-flights-indias-advisory-for-citizens-in-uae-am-12396.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12396. Avoid photos, check flights: India&#x27;s advisory for citizens in UAE amid tensions</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-a-post-becomes-a-get-after-a-302-redirect-but-kee-11495.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11495. Tech Report: Why a POST Becomes a GET After a 302 Redirect but Keeps Its Body After a 307</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

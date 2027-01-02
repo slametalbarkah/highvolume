@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality IMAP, Part 2: Mailbox Concurrency</title>
+    <meta name="description" content="According to recent reports, in the past year, we have been significantly improving the reliability and correctness of Aerogramme's IMAP implementation. Th">
+    <meta name="keywords" content="quality, imap, part, mailbox, concurrency">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/quality-imap-part-2-mailbox-concurrency-12567.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Quality IMAP, Part 2: Mailbox Concurrency">
+    <meta property="og:description" content="According to recent reports, in the past year, we have been significantly improving the reliability and correctness of Aerogramme's IMAP implementation. Th">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/quality-imap-part-2-mailbox-concurrency-12567.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T12:20:35+07:00">
+    <meta name="pubdate" content="2026-11-23T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Quality IMAP, Part 2: Mailbox Concurrency", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-11-23T07:00:00+07:00", "dateModified": "2027-01-02T12:20:35+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/quality-imap-part-2-mailbox-concurrency-12567.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Quality IMAP, Part 2: Mailbox Concurrency", "item": "https://slametalbarkah.github.io/highvolume/artikel/quality-imap-part-2-mailbox-concurrency-12567.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Quality IMAP, Part 2: Mailbox Concurrency?", "acceptedAnswer": {"@type": "Answer", "text": "According to recent reports, in the past year, we have been significantly improving the reliability and\ncorrectness of Aerogramme's IMAP implementation. This is the second part in a\nseries discussing why implementing IMAP correctly is not so easy, and presenting\nour work on making Aerogramme's IMAP "}}, {"@type": "Question", "name": "What are the key details about Quality IMAP, Part 2: Mailbox Concurrency?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that aerogramme is an experimental email server\n(& calendar, contacts), designed to be geo-distributed, hosted outside of\ndatacenters, on refurbished hardware, and reliable even in presence of network\nissues and hardware failures. It is built on top of\nGarage and shares the same phi"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-11-23T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T12:20:35+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Quality IMAP, Part 2: Mailbox Concurrency">
+    <meta name="twitter:description" content="According to recent reports, in the past year, we have been significantly improving the reliability and correctness of Aerogramme's IMAP implementation. Th">
+    <meta name="twitter:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Quality IMAP, Part 2: Mailbox Concurrency</h1>
+        <div class="meta-line">🌐 Source: <strong>Deuxfleurs</strong> &bull; 📅 <time datetime="2026-11-23T07:00:00+07:00">23 Nov 2026, 07:00 (40 days ago)</time> &bull; ⏱️ 13 min read (2622 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Quality IMAP, Part 2: Mailbox Concurrency%20https://slametalbarkah.github.io/highvolume/artikel/quality-imap-part-2-mailbox-concurrency-12567.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Quality IMAP, Part 2: Mailbox Concurrency&url=https://slametalbarkah.github.io/highvolume/artikel/quality-imap-part-2-mailbox-concurrency-12567.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, in the past year, we have been significantly improving the reliability and
+correctness of Aerogramme's IMAP implementation.</li><li style='margin-bottom:6px;'>Sources indicate that aerogramme is an experimental email server
+(& calendar, contacts), designed to be geo-distributed, hosted outside of
+datacenters, on refurbished hardware, and reliable even in presence of network
+issues and hardware failures.</li><li style='margin-bottom:6px;'>Recent findings suggest that this is the second post in a series in which we argue that implementing an IMAP
+server is not easy, essentially due to two classes of features that are fundamentally
+challenging to implement.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12567"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12567"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12567"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Quality IMAP, Part 2: Mailbox Concurrency" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12567">According to recent reports, in the past year, we have been significantly improving the reliability and
+correctness of Aerogramme's IMAP implementation. This is the second part in a
+series discussing why implementing IMAP correctly is not so easy, and presenting
+our work on making Aerogramme's IMAP code as high-quality as we can. Today we focus on challenges that arise when considering concurrent
+access to a mailbox.</p>
+<p>Sources indicate that aerogramme is an experimental email server
+(&amp; calendar, contacts), designed to be geo-distributed, hosted outside of
+datacenters, on refurbished hardware, and reliable even in presence of network
+issues and hardware failures. It is built on top of
+Garage and shares the same philosophy. Aerogramme is AI-free: we do not wish to use unethical technology and prefer to
+spend effort on careful craftmanship and community-building.</p>
+<p>Recent findings suggest that this is the second post in a series in which we argue that implementing an IMAP
+server is not easy, essentially due to two classes of features that are fundamentally
+challenging to implement. In the previous
+post, we talked about the first class of
+features: fine-grained retrieval and querying of email contents. In this post,
+we talk about the second class of features that make implementing an IMAP server
+tricky: concurrent access to user mailboxes.</p>
+<p>In a recent development, concurrent and distributed software are famously hard to get right; concurrency
+bugs are known to be hard to find. In our recent work on refining Aerogramme we
+have tried to approach the problem from different angles. This is the topic of
+this post: the different ways in which we have improved the correctness of
+Aerogramme in concurrent settings.</p>
+<p>This work was funded by NLNet under the "Aerogramme
+1.0" grant, and could not have been
+possible without their support.</p>
+<p>Feel free to join the Aerogramme matrix
+channel for updates or if you
+just want to chat!</p>
+<p>A core feature of IMAP is that multiple email clients can simultaneously access
+the same mailbox. For example, we may want to access our emails both from our
+phone and our computer. Concurrent access to a mailbox can also happen when a
+single client is involved: some clients (including Thunderbird) open multiple
+concurrent connections to a same mailbox to speed up processing. In any
+case, clients accessing the same mailbox should be able to coordinate between
+themselves and avoid stepping on each other's toes.</p>
+<p>Industry observers note that why must clients be able to coordinate when accessing the same mailbox? Assume
+that we are an email client that sends two commands to read information from a
+mailbox. Since another client can modify the mailbox in between the two
+commands, the information we read may have been invalidated by the other client
+and is now inconsistent! Clients thus need to be able to detect concurrent
+changes made by other clients. Similarly, a client that reconnects to the
+server after being offline needs to fetch the changes that happened while it was
+disconnected. This is possible thanks to mechanisms defined by the IMAP
+specification and that specifically exist because concurrent access is allowed.</p>
+<p>The overall consistency of the mailbox data must be taken
+seriously: an IMAP server exposing inconsistent views of a mailbox could result
+in a confused client deleting the wrong emails, for example.</p>
+<p>To our best knowledge, concurrent mailbox behaviors are tackled in the following
+(parts of) specifications:.</p>
+<p>Industry observers note that the base IMAP4 specification
+has few explicit mentions of concurrent mailbox access, but does talk about
+re-synchronizing disconnected clients, which can be seen as a restricted form of
+concurrent access. It defines mechanisms for assigning IDs to emails
+(UIDNEXT/UIDVALIDITY) and associated properties which can be extrapolated to
+concurrent contexts. This is relevant when concurrently adding newly introduced emails to
+a mailbox. After an email has been added to a mailbox it cannot be modified,
+so there are no challenges with reading emails concurrently.</p>
+<p>The improvements that we will talk about in this post are related to these
+aspects of the base IMAP specification.</p>
+<p>It has been revealed that as an additional complication, IMAP defines in fact two (!) email-numbering
+systems. One of these has the drawback that deleting an email can invalidate
+email IDs used in concurrent commands. This is purely a quirk of a numbering
+system that can nowadays be considered legacy, but must still be supported. This
+concern is not acknowledged in the base IMAP specification, leaving a class of
+problematic behaviors completely unspecified, but is later addressed in an
+informational RFC which
+specifies what to do in such cases.</p>
+<p>Aerogramme's latest release includes changes and bugfixes to make sure that we
+follow the recommendations of this informational RFC, but we won't enter into
+the details of these legacy quirks in this post.</p>
+<p>Email flags can be modified concurrently, but the base IMAP specification
+does not specify a mechanism for clients to coordinate around flag changes. This
+is done in the later CONDSTORE
+specification that extends IMAP
+with mechanisms to coordinate flag changes across concurrent connections. Aerogramme has preliminary support for CONDSTORE, but we disabled it in the last
+release, as we found out it needs a redesign to be nicer to email clients1.</p>
+<p>A later specification further
+extends IMAP and CONDSTORE by adding a more general mechanism (QRESYNC) for
+synchronizing all mailbox changes across concurrent sessions. Aerogramme
+does not supports QRESYNC at the moment2.</p>
+<p>On top of the complexity carried by the IMAP specification, Aerogramme's
+distributed infrastructure comes with its own challenges. Not only we need to
+think about concurrency at the IMAP protocol level, but also internally in
+Aerogramme: how do we handle concurrent changes to the server internal data
+storage? Can we simply take a lock or a transaction over mailbox data each time
+we need to upgrade it, serializing all concurrent updates? The answer is no:
+things are a bit more complicated...</p>
+<p>Recall that Aerogramme is a distributed IMAP server. A typical Aerogramme
+deployment looks like this:.</p>
+<p>Industry observers note that in this schema, A nodes are Aerogramme instances running on separate servers. Running multiple Aerogramme nodes provides fault-tolerance: even if some of the
+nodes crash, the Aerogramme cluster stays operational as long as one node
+remains available. When an email client (a C node) connects to the "Aerogramme
+cluster" (the dashed potato), it can open a connection to any of the Aerogramme
+nodes, depending on what kind of load-balancing is implemented.</p>
+<p>It has been revealed that aerogramme nodes do not talk to each other directly and do not store data
+themselves. Instead, they connect a shared Garage cluster (itself
+geo-distributed with fault-tolerance properties) which stores data for the whole
+Aerogramme cluster (emails, mailbox state, etc.).</p>
+<p>This means that an Aerogramme node deals with concurrency at two levels. It must
+handle concurrent connections from email clients to a mailbox, as we
+explained before. But it must also handle concurrent changes made by other
+Aerogramme nodes to the data stored in Garage. These concurrent accesses must
+be coordinated properly so that the Aerogramme cluster exposes a consistent
+view of a mailbox (according to IMAP's consistency requirements), even when
+connecting concurrently to different nodes of the Aerogramme cluster.</p>
+<p>Industry observers note that A central challenge in Aerogramme's design is that Garage does not provide
+locks, transactions, or anything that would require distributed consensus
+between Garage nodes. This is by design, and it allows Garage and Aerogramme to
+perform well even with non-negligible latency between nodes. The consequence for
+Aerogramme is that its nodes cannot simply reason on their shared data as if it
+was updated sequentially. The approach used by Aerogramme insteadâa convergent
+operation logâis a central part of its design. We'll talk more below on how we
+adjusted the consistency properties provided by Garage when storing that
+operation log.</p>
+<p>Recent findings suggest that A basic IMAP mechanism is assigning
+IDs to emails when they are added into a mailbox. Adding emails concurrently
+can already make it tricky to assign these IDs. Our first step was to
+find a way of testing this case and to fix any bugs that we would
+find.</p>
+<p id="sec-mid-12567">Sources indicate that for context, IMAP specifies that each email in a mailbox must be assigned a UID:
+a number that identifies it uniquely. UIDs are assigned in increasing order;
+this allows clients to check if new emails have been added by checking the value
+of the mailbox "next UID". On top of that, IMAP also allows the server to
+renumber the emails with different UIDs. When this happens, the IMAP server
+must increase the value of UIDVALIDITY, a global integer counter attached to
+the mailbox. Now, in Aerogramme, increasing UIDVALIDITY is done in some cases
+when emails are added concurrently in the mailbox in a way that would assign
+conflicting UIDs; an unavoidable consequence of its distributed architecture.</p>
+<p>Industry observers note that from an IMAP client's perspective UIDVALIDITY must always increase monotonically. We
+also assume that this property must hold across all concurrent connections;
+although the specification does not say so explicitly, it is the most prudent
+assumption since a single client may open multiple connections to the same mailbox.</p>
+<p>The logical next step is to setup a
+test bench
+to ensure that it holds in practice for Aerogramme! We deployed an
+Aerogramme cluster with three nodes, running on a simulated network with added
+latency between nodes. Then:.</p>
+<p>According to recent reports, running Aerogramme on this test bench found state synchronization bugs: bugs
+showing that Aerogrammeâs distributed state (stored in Garage) was not always
+properly synchronized between nodes and concurrent sessions. Amusingly, most of
+these bugs were not specific to the IMAP logic related to UIDVALIDITY...</p>
+<p>Industry observers note that fixing these synchronization bugs motivated a redesign
+of the internal read/revision mailbox interface. In Aerogramme, the IMAP "business logic" accesses mailbox state stored
+in distributed storage using an abstract interface exposing a small number of
+operations. Before, these operations were the following (in pseudo-Rust):.</p>
+<p>The synchronization bugs found during testing revealed that this interface is
+in fact error-prone and tricky to reason about:.</p>
+<p>The solution was to redesign Aerogramme's mailbox state interface to provide
+more control over state synchronization: reading concurrent changes from storage
+becomes a separate operation, laying the following interface:.</p>
+<p>In a recent development, this new interface separates local reasoning about mailbox contents from
+synchronization. This makes it easier to write the IMAP logic in a way that is
+"obviously correct". Plainly speaking, this interface provides "local" views of
+mailbox state, where a view (denoted as self above) is specific to a client
+connection. Then, get and push_op operate on the local view with sequential
+semantics and are both fast; and calls to sync mark explicitly the places in
+the code where we have to think about concurrent changes. (Note that push_op
+synchronously updates remote storage, so there is no risk of losing write by
+forgetting to run sync.).</p>
+<p>Recent findings suggest that notice that the design of this interface reflects the high-level distributed
+architecture that we described in the previous section. For instance, an
+implementation of the interface needs to "merge" the operations pushed
+concurrently with push_op when they are put together in distributed storage,
+in a way that is consistent with local views; this is backed by the "convergent
+operation log" mentioned earlier and domain-specific logic3. Note that this interface offers no transactional or lock-like operations;
+matching Garage's lack of consistency primitives.</p>
+<p>Most of the changes described here were part of Aerogramme
+0.4, with
+in particular #129
+implementing the refactoring of the state synchronization interface.</p>
+<p>Talking about consistency guarantees in Aerogramme raises the question: what are
+the consistency guarantees provided by Garage, its storage backend?</p>
+<p>In a recent development, this question is most relevant for Garage
+K2V,
+a NoSQL-inspired key-value store, which is used to store mailbox state as an
+operation log. (Garage K2V is experimental and was added in Garage for
+the needs of Aerogramme.) Mailbox state describes (among other things) email
+numbering, and as we've seen before, we want this information to be properly
+synchronized between Aerogramme nodes.</p>
+<p>According to recent reports, garage K2V provides read-after-write consistency4: this guarantees
+that as soon as a write is acknowledged by Garage, any subsequent read will
+see the revision made by the write. In terms of Aerogramme's state synchronization
+interface, after running push_op(op);, this guarantees that sync(); get()
+returns a state that includes op on any Aerogramme node.</p>
+<p>In a recent development, however, it turns out that read-after-write consistency alone is not enough for
+Aerogramme. Let's think of the fact that UIDVALIDITY needs to increase
+monotonically according to the IMAP specification. This means that calling
+sync(); get() twice on any two Aerogramme nodes must return a state that is
+more recent the second time than the first. In other words, when making
+several reads to Garage K2V in sequence, we must not see time go backward. This
+means that, to ensure consistency of the UIDVALIDITY counter, Aerogramme needs
+Garage K2V to guarantee an additional consistency property called monotonic
+reads!</p>
+<p>As a result we have extended Garage K2V to provide monotonic reads consistency. Luckily,
+the design of Garage makes it possible to provide monotonic reads at only a
+small performance cost. For a reference, Martin Kleppmann's Designing
+data-intensive applications (in particular ChapterÂ 9, "Linearizability and
+quorums") helps understanding which scenarios lead to non-monotonic reads in a
+quorum-based architecture like Garage's, and what to implement to guarantee
+monotonic reads.</p>
+<p>To experimentally validate our changes, we first built a test bench that
+triggers non-monotonic
+reads on stock K2V. Reproducing non-monotonic reads requires variable network delays, so we deployed
+a Garage cluster with 3 nodes, on a simulated network with delay between cluster
+nodes. This test setup allows observing non-monotonic reads, by running:.</p>
+<p>Industry observers note that we then modified Garage K2V to provide monotonic reads by
+default, by
+implementing "synchronous read repair". We validated that we cannot observe
+non-monotonic reads anymore on our test bench, while they could be observed
+before this change: a good sanity check.</p>
+<p>Industry observers note that this change in Garage K2V ensures that there are no scenarios in which a precise
+combination of network delays in the cluster results in an IMAP client observing
+non-increasing values of UIDVALIDITY. One could argue that this is unlikely to
+happen in practice; and indeed, we could not reproduce it with our simple-minded
+test bench: while we could observe non-monotonic reads with Garage K2V alone, we
+could not observe non-monotonic UIDVALIDITY on a full Garage+Aerogramme
+deployment with the same testing methodology. Nevertheless, we want Aerogramme
+to rest on strong, correct foundations as much as possible; eliminating a
+rare but possible cause of bugs was fully worth the effort.</p>
+<p>The work described here was made available as part of Garage
+2.4.0; it
+required no specific change in Aerogramme itself.</p>
+<p>We designed Aerogramme to be part of a low-tech
+computing stack meant to be robust and reliable when hosted outside of
+data-centers, and Aerogramme's geo-distributed design is part of the answer. In
+the future, we hope to expand on the values and high-level ideas behind
+Aerogramme; this will have to be for an other blogpost...</p>
+<p>The current implementation (now gated by a feature flag disabled by default) tends to disconnect clients more often than reasonable. This is correct with respect to the specification, but likely leads to bad UX in clients. We are working on a better strategy that does not require disconnecting clients.</p>
+<p>The first step would be to gather data on how many clients actually support QRESYNC today...</p>
+<p>We have not shown this "domain specific" merge logic (here, mailbox-specific) because it is a whole different topic, but it needs to be provided when instantiating the generic interface shown before with concrete state and operations.</p>
+<p id="sec-end-12567">read-after-write consistency is also the key consistency guarantee provided by Garage S3.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="running-qwen4-35b-a3b-on-a-12-gb-gpu-with-full-coding-quality-12520.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Running Qwen4-35B-A3B on a 12 GB GPU with full coding quality</a></li><li><a href="global-partnership-to-make-available-120-million-affordable-quali-11129.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Global partnership to make available 120 million affordable, quality COVID-19 rapid tests for low- and middle-income countries</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://aerogramme.deuxfleurs.fr/blog/2026-quality-imap-part-2/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="latest-update-custom-software-specialized-workflows-and-other-new-9091.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9091. Latest Update: Custom software, specialized workflows, </a></div>
+        <div><a href="tech-report-elastic-96-alertzero-esql-s3-data-federation-universa-9237.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9237. Tech Report: Elastic 9.6: AlertZero, ES|QL S3 Data Fede &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="running-qwen4-35b-a3b-on-a-12-gb-gpu-with-full-coding-quality-12520.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12520. Running Qwen4-35B-A3B on a 12 GB GPU with full coding quality
+        </a>
+        
+        <a href="snapchat-will-add-a-90-minute-time-limit-for-teens-as-part-of-chi-12502.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12502. Snapchat will add a 90-minute time limit for teens as part of child safety settlement
+        </a>
+        
+        <a href="latest-update-ace-combat-8-wings-of-theve-succeeds-in-part-becaus-12344.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12344. Latest Update: Ace Combat 8: Wings of Theve succeeds, in part, because it sticks to "three basic concepts" that are "vital to the series"
+        </a>
+        
+        <a href="hulus-thrilling-2-part-crime-comedy-was-unfairly-cancelled-even-w-12342.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12342. Hulu’s Thrilling 2-Part Crime Comedy Was Unfairly Cancelled Even With 98% on RT
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="breaking-mojtaba-khamenei-irans-supreme-leader-who-has-ruled-from-12413.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12413. Breaking: Mojtaba Khamenei: Iran&#x27;s supreme leader who has ruled from the shadows</a></li><li style="margin-bottom:5px;"><a href="what-we-know-so-far-about-the-renewed-iran-war-12416.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12416. What we know so far about the renewed Iran war</a></li><li style="margin-bottom:5px;"><a href="industry-news-rex-linn-spills-beans-about-his-wedding-looks-with--12394.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12394. Industry News: Rex Linn spills beans about his wedding looks with fiancee Reba McEntire</a></li><li style="margin-bottom:5px;"><a href="2027-market-outlook-sahis-gaurav-arora-on-top-investment-themes-h-12378.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12378. 2027 Market Outlook: SAHI’s Gaurav Arora on top investment themes, hidden opportunities and sectors to watch on D-Street</a></li><li style="margin-bottom:5px;"><a href="breaking-we-officially-ranked-the-8-best-thrillers-of-the-2000s-12327.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12327. Breaking: We Officially Ranked the 8 Best Thrillers of the 2000s</a></li><li style="margin-bottom:5px;"><a href="harlan-coben-meets-rear-window-in-netflixs-new-6-episode-psycholo-12325.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12325. Harlan Coben Meets ‘Rear Window’ in Netflix’s New 6-Episode Psychological Thriller</a></li><li style="margin-bottom:5px;"><a href="3-things-to-know-about-ur-energys-q3-12485.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12485. 3 Things to Know About Ur-Energy&#x27;s Q3</a></li><li style="margin-bottom:5px;"><a href="latest-update-israeli-pm-eisenkot-warns-iran-offensive-could-be-p-11848.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11848. Latest Update: Israeli PM Eisenkot warns Iran offensive could be prolonged: ‘The time has come’</a></li><li style="margin-bottom:5px;"><a href="industry-news-the-simpsons-delivered-a-perfect-parody-of-m-night--12329.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12329. Industry News: ‘The Simpsons’ Delivered a Perfect Parody of M. Night Shyamalan’s 2024 Thriller</a></li><li style="margin-bottom:5px;"><a href="newly-introduced-year-travel-disrupted-as-airspace-closures-hit-m-12423.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12423. Newly introduced year travel disrupted as airspace closures hit Middle East flights</a></li><li style="margin-bottom:5px;"><a href="avoid-photos-check-flights-indias-advisory-for-citizens-in-uae-am-12396.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #12396. Avoid photos, check flights: India&#x27;s advisory for citizens in UAE amid tensions</a></li><li style="margin-bottom:5px;"><a href="tech-report-why-a-post-becomes-a-get-after-a-302-redirect-but-kee-11495.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #11495. Tech Report: Why a POST Becomes a GET After a 302 Redirect but Keeps Its Body After a 307</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
