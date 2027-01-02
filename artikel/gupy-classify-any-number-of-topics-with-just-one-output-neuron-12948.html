@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUPY: Classify Any Number of Topics with Just One Output Neuron</title>
+    <meta name="description" content="Tuna, salmon, or both? “Both” gets its own slice. Gupy is a small Python library for finding several topics in one piece of text. It calls each label a coi">
+    <meta name="keywords" content="gupy, classify, number, topics, just, output">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/gupy-classify-any-number-of-topics-with-just-one-output-neuron-12948.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="GUPY: Classify Any Number of Topics with Just One Output Neuron">
+    <meta property="og:description" content="Tuna, salmon, or both? “Both” gets its own slice. Gupy is a small Python library for finding several topics in one piece of text. It calls each label a coi">
+    <meta property="og:image" content="https://opengraph.githubassets.com/e36f811d64c507b069b5ccd7eeefd82ade2e63bf613d5eed1690c9a123ae7ed5/ghetea-patrick/gupy">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/gupy-classify-any-number-of-topics-with-just-one-output-neuron-12948.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T19:57:28+07:00">
+    <meta name="pubdate" content="2027-01-02T19:28:20+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "GUPY: Classify Any Number of Topics with Just One Output Neuron", "image": ["https://opengraph.githubassets.com/e36f811d64c507b069b5ccd7eeefd82ade2e63bf613d5eed1690c9a123ae7ed5/ghetea-patrick/gupy"], "datePublished": "2027-01-02T19:28:20+07:00", "dateModified": "2027-01-02T19:57:28+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/gupy-classify-any-number-of-topics-with-just-one-output-neuron-12948.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "GUPY: Classify Any Number of Topics with Just One Output Neuron", "item": "https://slametalbarkah.github.io/highvolume/artikel/gupy-classify-any-number-of-topics-with-just-one-output-neuron-12948.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding GUPY: Classify Any Number of Topics with Just One Output Neuron?", "acceptedAnswer": {"@type": "Answer", "text": "Gupy is a small Python library for finding several topics in one piece of text. It calls each label a coin and gives every combination of coins a slice of a disk. A character-level PyTorch model reads your prompt and predicts one angle. The slice it lands in gives you the whole combination."}}, {"@type": "Question", "name": "What are the key details about GUPY: Classify Any Number of Topics with Just One Output Neuron?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, all nine models come trained and ready to use. Pick one, give it a sentence and get a tuple back. If you have your own menu in mind, you can build a disk from scratch, too."}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-02T19:28:20+07:00">
+    <meta property="article:modified_time" content="2027-01-02T19:57:28+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="GUPY: Classify Any Number of Topics with Just One Output Neuron">
+    <meta name="twitter:description" content="Tuna, salmon, or both? “Both” gets its own slice. Gupy is a small Python library for finding several topics in one piece of text. It calls each label a coi">
+    <meta name="twitter:image" content="https://opengraph.githubassets.com/e36f811d64c507b069b5ccd7eeefd82ade2e63bf613d5eed1690c9a123ae7ed5/ghetea-patrick/gupy">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>GUPY: Classify Any Number of Topics with Just One Output Neuron</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 <time datetime="2027-01-02T19:28:20+07:00">02 Jan 2027, 19:28 (1 hour ago)</time> &bull; ⏱️ 10 min read (1922 words, 📚 Deep Dive, 🟢 Easy)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=GUPY: Classify Any Number of Topics with Just One Output Neuron%20https://slametalbarkah.github.io/highvolume/artikel/gupy-classify-any-number-of-topics-with-just-one-output-neuron-12948.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=GUPY: Classify Any Number of Topics with Just One Output Neuron&url=https://slametalbarkah.github.io/highvolume/artikel/gupy-classify-any-number-of-topics-with-just-one-output-neuron-12948.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Gupy is a small Python library for finding several topics in one piece of text.</li><li style='margin-bottom:6px;'>In a recent development, all nine models come trained and ready to use.</li><li style='margin-bottom:6px;'>Want to keep up with the latest changes, release notes, news, or updates across my projects?</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12948"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12948"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12948"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="GUPY: Classify Any Number of Topics with Just One Output Neuron" loading="lazy" src="https://opengraph.githubassets.com/e36f811d64c507b069b5ccd7eeefd82ade2e63bf613d5eed1690c9a123ae7ed5/ghetea-patrick/gupy" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12948">Tuna, salmon, or both? “Both” gets its own slice.</p>
+<p>Gupy is a small Python library for finding several topics in one piece of text. It calls each label a coin and gives every combination of coins a slice of a disk. A character-level PyTorch model reads your prompt and predicts one angle. The slice it lands in gives you the whole combination.</p>
+<p>In a recent development, all nine models come trained and ready to use. Pick one, give it a sentence and get a tuple back. If you have your own menu in mind, you can build a disk from scratch, too.</p>
+<p>Want to keep up with the latest changes, release notes, news, or updates across my projects? Visit wowland.org, where I list all my projects and keep you up to date with what I'm working on.</p>
+<p>According to recent reports, now on PyPI! You no longer need to clone the repository, sacrifice a weekend, and manually summon the source code. Just install it:.</p>
+<p>Then import it in Python using the module name, minus the wowland- prefix:.</p>
+<p>Recent findings suggest that remember: wowland-gupy is the package name; gupy is the import name. Two names, one project. Don't overthink it. Python already does enough of that.</p>
+<p>Get started · Meet the nine · Build your own disk · Use a JSON file · Training results · Three runs in the terminal · A little geometry · Reference · Good to know.</p>
+<p>Open a terminal in the folder containing gupy.py, guru.py and dojo.py. Use Python 3.12 or newer and install the two dependencies in the same environment.</p>
+<p>It has been revealed that open Python in that folder. Let’s order something.</p>
+<p>According to recent reports, where did the check go? Gin knows about salmon, tuna, shrimp and eel. The bill is none of those. The empty tuple is a perfectly good answer.</p>
+<p>You can also ask for the angle behind a prediction.</p>
+<p>Industry observers note that two angles in the same sector give you the same order. We’ll come back to the angle over coffee.</p>
+<p>Industry observers note that keep each model’s folder beside gupy.py. Calling Gin() loads Gin/Gin.gupy for you. Gupy also calls Normie’s chatbot() during both training and prediction, so you can hand it the original text.</p>
+<p>Each model has four coins and sixteen possible answers. The snippets use prompts from the included datasets. Follow a model’s examples link to see all 64.</p>
+<p>Tokyo  ·  shibuya · asakusa · ueno · shinjuku  ·  Examples.</p>
+<p>It has been revealed that use Kin to turn a Tokyo itinerary into a set of neighborhood filters. Handy when somebody sends you a paragraph and the map would really prefer two pins.</p>
+<p>It has been revealed that ueno came first in the sentence. Shibuya comes first on Kin’s disk. Keep the original text if you also need the order of the stops.</p>
+<p>Osaka  ·  castle · aquarium · market · tower  ·  Examples.</p>
+<p>According to recent reports, wakin picks out Osaka sights. Use the result to pull up the right cards in a day planner, even when lunch gets as much attention as the sightseeing.</p>
+<p>Industry observers note that that’s one card for the castle and one for the market. Lunch is between you and the market.</p>
+<p>Subway help  ·  ticket · route · transfer · exit  ·  Examples.</p>
+<p>It has been revealed that ryukin sorts questions at a subway help desk. One person can need both the route map and the instructions for changing trains.</p>
+<p>Your app can open both guides. It still needs a transit map to tell anyone which train to catch.</p>
+<p>Hotel requests  ·  towels · wifi · luggage · breakfast  ·  Examples.</p>
+<p>Yamabuki picks up the separate requests in a guest’s message. Use it at the front desk to find the relevant hotel information in one pass.</p>
+<p>Bring up the luggage policy alongside the breakfast hours. Nobody has to ask twice.</p>
+<p>Convenience store lists  ·  onigiri · bento · water · umbrella  ·  Examples.</p>
+<p>In a recent development, tancho turns a quick message into a shopping list. It’s a good fit for a convenience store search box, especially when the weather has just changed.</p>
+<p>Recent findings suggest that “Boxed lunch” goes on the list as bento. The umbrella gets to keep its name.</p>
+<p>Sushi orders  ·  salmon · tuna · shrimp · eel  ·  Examples.</p>
+<p>Industry observers note that gin picks out the kinds of sushi in an order. Use it to narrow down a menu or tag a message for the kitchen.</p>
+<p>Industry observers note that two tuna rolls still give you one tuna coin. Keep the quantities on the ticket.</p>
+<p>Cafe orders  ·  matcha · coffee · milk · ice  ·  Examples.</p>
+<p>Recent findings suggest that kohaku picks out drinks and extras for a cafe menu. Sometimes the most useful words in an order are the ones the customer left out.</p>
+<p>Three coins from three words. Nobody had to say “coffee” or “milk.”.</p>
+<p>Meal ingredients  ·  rice · egg · chicken · onion  ·  Examples.</p>
+<p>According to recent reports, demekin turns a meal idea into ingredients for a recipe filter. It knows four staples, which happen to come together rather nicely in a bowl of oyakodon.</p>
+<p>All four coins in one bowl. You’ll still want the recipe for quantities and seasoning.</p>
+<p>Summer festivals  ·  fireworks · games · music · food  ·  Examples.</p>
+<p>Ponyo picks out the parts of a festival someone wants to see, hear, play or eat. Use it to filter an evening program.</p>
+<p id="sec-mid-12948">Show the food stalls and the fireworks schedule. Preferably in that order.</p>
+<p>Remember Kohaku’s iced latte? Suppose your stand sells exactly one thing, and it’s coffee. Now the only questions are “Milk?” and “Ice?” Two coins will do nicely.</p>
+<p>Read the arrows from the model’s point of view. &lt;&lt; brings something in. &gt;&gt; writes something out. Both return the same model.</p>
+<p>The first line with &lt;&lt; sets the coins and their order. The second adds examples. The first &gt;&gt; trains the model and saves the best weights to coffee.gupy. You can use the trained model immediately. This time an iced latte needs just ("milk", "ice"). The coffee goes without saying.</p>
+<p>To pick up the same model tomorrow, load its checkpoint.</p>
+<p>Keep the comma in ("milk",). Without it, Python sees a string. Python has fairly strong opinions about what makes a tuple.</p>
+<p>Recent findings suggest that for a longer menu, put the examples in a file. Here’s the coffee stand again. Save this as coffee.json in UTF-8.</p>
+<p>Each row pairs a combination with one prompt or a list of prompts. Use [] for the empty combination. You can repeat a combination across rows.</p>
+<p>According to recent reports, want to try a different training setup with Gin’s examples? Give your experiment its own filename so the original stays where it is.</p>
+<p>It has been revealed that the nine training scripts use the same arrows. They look for the dataset beside the script and write back to the preset’s own .gupy file. Run one when you want to retrain that model.</p>
+<p>Each model trained on 64 distinct prompts, four for each of its sixteen sectors. That’s 576 ASCII prompts across the nine datasets, including examples for “none of the above.”.</p>
+<p>Here are the saved losses from those runs. Lower means the model landed closer to the centers it was aiming for. Read across a row to follow one model from its first checkpoint to its best one.</p>
+<p>A dash means there’s no separate checkpoint at epoch 198. Kin, Ryukin and Ponyo had already found their best weights by then. The 396 epochs in the terminal are an upper limit. Gupy can stop early once the loss settles down, and it keeps the weights from the best epoch.</p>
+<p>These numbers measure the fit on the training prompts. Check the sector count alongside the prompt count. Sixty-four ways to order tuna still cover just one sector.</p>
+<p>Recent findings suggest that the Dataset bar compares distinct normalized prompts with the recommended count. Go past the recommendation and the bar grows to fit. The Training bar follows the epochs.</p>
+<p>◆ Complete  ·  ◇ Still to go  ·  ◈ Checkpoint saved.</p>
+<p>The sign beside each loss compares it with the previous epoch. A (-) means it fell, a (+) means it rose. The first epoch and unchanged losses have no sign. The log keeps the epochs between checkpoints, too.</p>
+<p>Ponyo got there in two saves. The fireworks were apparently on a schedule.</p>
+<p>Every model uses the same folder layout. Here’s where Gin keeps things.</p>
+<p>In a recent development, back at the coffee stand, each extra can be in or out. With $n$ coins, that gives us $N$ combinations. Split one turn into $N$ equal slices and call the width of a slice $\Delta$.</p>
+<p>$$
+N = 2^n
+\qquad\qquad
+\Delta = \frac{360^\circ}{N}
+$$.</p>
+<p>According to recent reports, with milk and ice we get four slices of $90^\circ$ each. Gupy starts with the empty combination, then works through combinations by size, following the original coin order within each size.</p>
+<p>The little hat in $\hat{\phi}$ marks the angle the model picked. The bar in $\bar{\phi}$ marks the middle of a slice.</p>
+<p>During training we aim for the middle of the right slice. That gives us the most room on either side.</p>
+<p>$$
+\bar{\phi}(k) = \left(k+\frac{1}{2}\right)\Delta
+$$.</p>
+<p>It has been revealed that the network reads the characters and produces one number, $t$, in turns. Gupy wraps it around the disk and converts it to degrees. Divide by the slice width and round down to find the sector.</p>
+<p>$$
+\hat{\phi}=360^\circ,(t\bmod 1)
+\qquad\qquad
+\hat{k}=\left\lfloor\frac{\hat{\phi}}{\Delta}\right\rfloor
+$$.</p>
+<p>A prediction of $300^\circ$ lands in sector 3. So does $315^\circ$. Both orders get milk and ice. Only one prediction hits the middle.</p>
+<p>It has been revealed that A boundary belongs to the slice that starts there. At exactly $90^\circ$, you get milk.</p>
+<p>It has been revealed that imagine two marks at $359^\circ$ and $1^\circ$. They’re two degrees apart. Going the other way takes $358^\circ$, which is a bit of a walk for a cup of coffee.</p>
+<p>For prompt $i$, call the middle of its target slice $\bar{\phi}_i = \bar{\phi}(k_i)$. Subtract that from the prediction $\hat{\phi}_i$ and take the short way around. The sign tells us which way we missed.</p>
+<p>$$
+d_i = \bigl((\hat{\phi}_i-\bar{\phi}_i+180^\circ)\bmod 360^\circ\bigr)-180^\circ
+$$.</p>
+<p>Divide by half a turn, square the result and take the average over the $B$ prompts in the batch.</p>
+<p>$$
+\mathcal{L} = \frac{1}{B}\sum_{i=1}^{B}\left(\frac{d_i}{180^\circ}\right)^2
+$$.</p>
+<p>In a recent development, for that $300^\circ$ prediction, the target was $315^\circ$. The miss is $-15^\circ$, so this order contributes $(-15/180)^2=1/144$ before averaging. Right drink, a little off-center. That’s how a model can get the combination right and still have a little loss left.</p>
+<p>Gupy measures the same loss across the full training set after each epoch. That’s the number you see in the log. The angle itself tells you where the prediction landed. It doesn’t tell you how confident the model is.</p>
+<p>File operations accept strings and pathlib.Path objects. Both .gupy and .gupy.tmp work for complete checkpoints.</p>
+<p>Recent findings suggest that the outer container keeps the input order. Inside each result, coins follow disk order. Asking for “ice and milk” can give you ("milk", "ice").</p>
+<p>According to recent reports, run python Gin/Gin.py --help for the command guide. All nine scripts accept the same options.</p>
+<p>Industry observers note that set NO_COLOR to turn off ANSI styling. Redirected output gets a static summary.</p>
+<p id="sec-end-12948">In a recent development, and give “Just the check, please” a place on the disk. Someone always asks.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="industry-news-jamie-miller-scores-first-uk-number-one-single-of-2-10405.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Industry News: Jamie Miller scores first UK number one single of 2027 with ‘Babydoll’</a></li><li><a href="former-number-one-starting-quest-for-career-grand-slam-in-brisban-9937.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Former number one starting quest for career grand slam in Brisbane</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://github.com/ghetea-patrick/gupy" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-fresh-snow-and-ice-warnings-issued-across-uk-by-met-12686.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #12686. Industry News: Fresh snow and ice warnings issued acros</a></div>
+        <div><a href="gurugram-couple-quit-corporate-lives-after-layoffs-build-organic--13405.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #13405. Gurugram couple quit corporate lives after layoffs, bui &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="one-company-says-congress-just-gave-it-a-green-light-for-deep-sea-13771.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13771. One company says Congress just gave it a green light for deep-sea mining
+        </a>
+        
+        <a href="ai-can-predict-your-risk-of-death-from-just-one-photo-of-your-fac-12296.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12296. AI can predict your risk of death from just one photo of your face
+        </a>
+        
+        <a href="blocking-just-one-protein-supercharges-the-immune-system-against--12288.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12288. Blocking just one protein supercharges the immune system against cancer
+        </a>
+        
+        <a href="how-to-quit-vaping-in-just-one-hour-addiction-expert-susan-hepbur-11894.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11894. How to quit vaping in just one hour: Addiction expert SUSAN HEPBURN has helped more than 10,000 people stop. Here she reveals the simple routine that could help you kick the habit too
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-trump-calculated-it-was-time-to-launch-strikes-against-iran-a-13919.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13919. How Trump calculated it was time to launch strikes against Iran again</a></li><li style="margin-bottom:5px;"><a href="only-about-1-in-8-families-has-claimed-their-kids-free-spacex-sha-13698.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13698. Only About 1 in 8 Families Has Claimed Their Kids&#x27; Free SpaceX Shares. Here&#x27;s What 2 Shares Could Be Worth in 18 Years.</a></li><li style="margin-bottom:5px;"><a href="oil-prices-expected-to-surge-further-after-latest-strikes-on-iran-13579.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13579. Oil prices expected to surge further after latest strikes on Iran</a></li><li style="margin-bottom:5px;"><a href="harrowing-dispatch-audio-reveals-details-of-how-mom-2-young-daugh-13043.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13043. Harrowing dispatch audio reveals details of how mom, 2 young daughters were killed in Massachusetts home</a></li><li style="margin-bottom:5px;"><a href="tech-report-brighton-v-man-united-live-nervy-visitors-seek-respon-13005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13005. Tech Report: Brighton v Man United LIVE: Nervy visitors seek response after nightmare start in Premier League</a></li><li style="margin-bottom:5px;"><a href="industry-news-will-trent-season-4-recap-what-to-remember-before-a-13274.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13274. Industry News: &#x27;Will Trent&#x27; Season 4 Recap: What to Remember Before ABC&#x27;s Crime Procedural Returns for Season 5</a></li><li style="margin-bottom:5px;"><a href="subaru-wilderness-models-are-about-to-enter-uncharted-territory-t-13225.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13225. Subaru Wilderness Models Are About To Enter Uncharted Territory: This Is When It Happens</a></li><li style="margin-bottom:5px;"><a href="air-travel-chaos-spreads-in-middle-east-after-renewed-us-iran-hos-13584.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13584. Air travel chaos spreads in Middle East after renewed US-Iran hostilities</a></li><li style="margin-bottom:5px;"><a href="mcdonalds-japan-reveals-fukubukuro-lucky-bag-for-2027-with-mercha-13581.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13581. McDonald’s Japan reveals fukubukuro lucky bag for 2027, with merchandise you can’t get anywhere else</a></li><li style="margin-bottom:5px;"><a href="the-biggest-ethernet-challenge-in-most-homes-isnt-pulling-cables--13101.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13101. The biggest Ethernet challenge in most homes isn’t pulling cables, it’s admitting that you probably don’t need to</a></li><li style="margin-bottom:5px;"><a href="netflix-deserves-credit-for-saving-foxs-canceled-fantasy-obsessio-13290.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13290. Netflix Deserves Credit For Saving Fox&#x27;s Canceled Fantasy Obsession</a></li><li style="margin-bottom:5px;"><a href="disneys-forgotten-362m-follow-up-to-a-decades-old-classic-is-stil-13285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13285. Disney&#x27;s Forgotten $362M Follow-Up To A Decades-Old Classic Is Still One Of Its Best Legacy Sequels</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

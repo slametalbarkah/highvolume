@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D printing: How we print our own server parts</title>
+    <meta name="description" content="Sources indicate that what exactly do we print? And does it make sense? The short answer: thousands of components for our servers, and yes, it’s worth it. ">
+    <meta name="keywords" content="printing, print, server, parts">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/3d-printing-how-we-print-our-own-server-parts-12934.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="3D printing: How we print our own server parts">
+    <meta property="og:description" content="Sources indicate that what exactly do we print? And does it make sense? The short answer: thousands of components for our servers, and yes, it’s worth it. ">
+    <meta property="og:image" content="https://cdn.hetzner.com/blog/Hero_3_D_Print_Hetzner_Blog_c99bf30297.webp">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/3d-printing-how-we-print-our-own-server-parts-12934.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T19:57:20+07:00">
+    <meta name="pubdate" content="2026-06-09T07:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "3D printing: How we print our own server parts", "image": ["https://cdn.hetzner.com/blog/Hero_3_D_Print_Hetzner_Blog_c99bf30297.webp"], "datePublished": "2026-06-09T07:00:00+07:00", "dateModified": "2027-01-02T19:57:20+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/3d-printing-how-we-print-our-own-server-parts-12934.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "3D printing: How we print our own server parts", "item": "https://slametalbarkah.github.io/highvolume/artikel/3d-printing-how-we-print-our-own-server-parts-12934.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding 3D printing: How we print our own server parts?", "acceptedAnswer": {"@type": "Answer", "text": "Sources indicate that what exactly do we print? And does it make sense? The short answer: thousands of components for our servers, and yes, it’s worth it. The long answer is:."}}, {"@type": "Question", "name": "What are the key details about 3D printing: How we print our own server parts?", "acceptedAnswer": {"@type": "Answer", "text": "Industry observers note that when building and operating our data centers, we place a high priority on efficiency—especially when it comes to cooling. Our servers run around the clock and constantly generate heat that needs to be dissipated. We rely on what is likely the most environmentally friendl"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-06-09T07:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T19:57:20+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="3D printing: How we print our own server parts">
+    <meta name="twitter:description" content="Sources indicate that what exactly do we print? And does it make sense? The short answer: thousands of components for our servers, and yes, it’s worth it. ">
+    <meta name="twitter:image" content="https://cdn.hetzner.com/blog/Hero_3_D_Print_Hetzner_Blog_c99bf30297.webp">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>3D printing: How we print our own server parts</h1>
+        <div class="meta-line">🌐 Source: <strong>Hetzner</strong> &bull; 📅 <time datetime="2026-06-09T07:00:00+07:00">09 Jun 2026, 07:00 (207 days ago)</time> &bull; ⏱️ 5 min read (1066 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=3D printing: How we print our own server parts%20https://slametalbarkah.github.io/highvolume/artikel/3d-printing-how-we-print-our-own-server-parts-12934.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=3D printing: How we print our own server parts&url=https://slametalbarkah.github.io/highvolume/artikel/3d-printing-how-we-print-our-own-server-parts-12934.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that what exactly do we print?</li><li style='margin-bottom:6px;'>Industry observers note that when building and operating our data centers, we place a high priority on efficiency—especially when it comes to cooling.</li><li style='margin-bottom:6px;'>This is exactly where 3D printing comes in.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12934"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12934"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12934"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="3D printing: How we print our own server parts" loading="lazy" src="https://cdn.hetzner.com/blog/Hero_3_D_Print_Hetzner_Blog_c99bf30297.webp" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12934">Sources indicate that what exactly do we print? And does it make sense? The short answer: thousands of components for our servers, and yes, it’s worth it. The long answer is:.</p>
+<p>Industry observers note that when building and operating our data centers, we place a high priority on efficiency—especially when it comes to cooling. Our servers run around the clock and constantly generate heat that needs to be dissipated. We rely on what is likely the most environmentally friendly option: fresh air. It flows through the systems, absorbs the heat from the components, and circulates it out in a targeted manner. To ensure this process runs cleanly and efficiently, we need effective air ducts. And since we build many of our servers ourselves, we require custom-made solutions for this.</p>
+<p>This is exactly where 3D printing comes in. It produces precision-fit parts that meet our strict requirements. And not just for airflow through the air ducts—we need other custom components to secure cables and install hard drives. We develop, design, and print the small parts ourselves instead of ordering them through a long and expensive process—it’s simply more efficient. This eliminates long transport routes and supply chains—so we also help the environment.</p>
+<p>The 3D printing department launched in mid-2025 at our hardware manufacturing facility in Gunzenhausen. Our 3D production team works together with our main production facility in Falkenstein, where we build our dedicated servers, which we then ship to our locations in Germany and Finland. The print farm is thus located right at the source.</p>
+<p>But how does an idea turn into a finished component?</p>
+<p>According to recent reports, first, we check whether a part is even suitable for 3D printing. So far, this has included over 20 different air ducts and many other small parts. They’re ideal because they don’t have to withstand extreme mechanical stress, have simple geometric shapes, and are only exposed to temperatures of up to 80°C.</p>
+<p>Once we decide we want to produce a component ourselves, we move on to modeling and thus to development. To do this, the team creates a virtual model in our CAD software. CAD stands for “Computer-Aided Design” and describes a common category of software used to create and edit 3D models. The practical advantage of this is that we can see right on the screen, to scale, whether everything fits together.</p>
+<p>Then we print a prototype and test it in a real server. If something isn’t right, we correct the model and print it again. Once the component fits, we move on to product development. If the team there gives the thumbs up, series production begins.</p>
+<p>Sources indicate that the creative team in the 3D printing department is constantly testing and experimenting with fresh components. The need for customized solutions is as great as the variety of our servers.</p>
+<p>In a recent development, mass production? How is that supposed to work? By building several hundred servers every day, we must need just as many parts printed, right? Exactly. That’s why we need brackets and air ducts on this scale—and we need them every day.</p>
+<p id="sec-mid-12934">At first, we only had a handful of printers at our disposal. That has since grown into a full-fledged print farm with more than 40 machines. But we’re certain it won’t stop at 40.</p>
+<p>Sources indicate that if you're wondering about the tiles on the wall: Our print facility is located in a former butcher shop that used to be part of a supermarket. Why build a fresh building when we can use existing spaces creatively and sustainably?</p>
+<p>According to recent reports, to keep up with the enormous volume of orders, the machines run an average of 20 hours a day, seven days a week—sometimes even up to 24 hours. The output is impressive: We produce 1,000 air ducts per week. To do this, we use about half a ton of filament per month. Filament is the plastic thread that the printer melts and applies layer by layer. For the material, we rely on PETG, a robust plastic that can withstand enough heat. Since the servers are in operation 24/7, the interior can get very hot.</p>
+<p>We chose a Czech FDM printer, the Prusa XL. FDM stands for Fused Deposition Modeling and describes exactly the principle mentioned above: The printer heats the filament and extrudes it layer by layer through a fine nozzle until the part is complete. On the Prusa XL, this nozzle is just 0.4 mm wide.</p>
+<p>Each printer has two print heads, each with a filament spool. When one spool is empty, the second print head seamlessly takes over, so that, in the best-case scenario, you don’t have to change spools or intervene in any other way. Each printer uses about two spools per week, or roughly four kilograms.</p>
+<p>To prevent the machines from interfering with each other due to vibrations, each printer sits on its own table.</p>
+<p>Industry observers note that the 360 x 360 x 360 mm build volume offers plenty of space. This allows us to print air ducts in one piece without having to assemble individual parts. A typical duct, for example, measures 150 x 100 x 96 mm. Since we utilize the entire build volume, we print four to six air ducts simultaneously, depending on their dimensions.</p>
+<p>It has been revealed that another practical feature is that we can fine-tune many settings: from nozzle and heated bed temperatures to layer height and print speed. It took us a while to find the ideal settings for our parts, but it was well worth the effort.</p>
+<p>Recent findings suggest that if it doesn’t fit, we make it fit—even if it has to come straight from the 3D printer. This saves us time and money and makes us less dependent on supply chains. Plus, we can produce parts that might not even be available for purchase.</p>
+<p>The future potential is huge: The question is no longer whether 3D printing works, but how we can make our components even more robust and our processes even more stable. What’s particularly exciting for us is seeing which materials, print profiles, and automation options will make its use even more efficient in the future. Maybe one day we’ll even print larger server components in one piece—who knows.</p>
+<p id="sec-end-12934">The fact is: 3D printing is no longer an experiment at Hetzner but an integral part of our production.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="what-i-own-we-sold-two-flats-to-buy-our-525000-essex-four-bed-12712.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">What I Own: We sold two flats to buy our £525,000 Essex four-bed</a></li><li><a href="rammux-why-we-wrote-our-own-tcp-multiplexer-11048.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">rammux: Why We Wrote Our Own TCP Multiplexer</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.hetzner.com/blog/3-d-printing-how-we-print-our-own-server-parts/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="tech-report-query-fan-out-what-it-is-and-how-it-affects-ai-visibi-11013.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #11013. Tech Report: Query Fan-Out: What It Is and How It Affec</a></div>
+        <div><a href="steven-spielberg-on-his-faith-in-alien-life-the-future-of-the-mov-11395.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #11395. Steven Spielberg on his faith in alien life, the future &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="what-i-own-we-sold-two-flats-to-buy-our-525000-essex-four-bed-12712.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12712. What I Own: We sold two flats to buy our £525,000 Essex four-bed
+        </a>
+        
+        <a href="rammux-why-we-wrote-our-own-tcp-multiplexer-11048.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11048. rammux: Why We Wrote Our Own TCP Multiplexer
+        </a>
+        
+        <a href="ask-hn-print-magazines-worth-supporting-13914.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13914. Ask HN: Print magazines worth supporting?
+        </a>
+        
+        <a href="one-of-the-most-intricate-planetary-missions-ever-stung-by-its-ow-13860.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13860. One of the most intricate planetary missions ever stung by its own complexity
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-trump-calculated-it-was-time-to-launch-strikes-against-iran-a-13919.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13919. How Trump calculated it was time to launch strikes against Iran again</a></li><li style="margin-bottom:5px;"><a href="only-about-1-in-8-families-has-claimed-their-kids-free-spacex-sha-13698.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13698. Only About 1 in 8 Families Has Claimed Their Kids&#x27; Free SpaceX Shares. Here&#x27;s What 2 Shares Could Be Worth in 18 Years.</a></li><li style="margin-bottom:5px;"><a href="oil-prices-expected-to-surge-further-after-latest-strikes-on-iran-13579.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13579. Oil prices expected to surge further after latest strikes on Iran</a></li><li style="margin-bottom:5px;"><a href="harrowing-dispatch-audio-reveals-details-of-how-mom-2-young-daugh-13043.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13043. Harrowing dispatch audio reveals details of how mom, 2 young daughters were killed in Massachusetts home</a></li><li style="margin-bottom:5px;"><a href="tech-report-brighton-v-man-united-live-nervy-visitors-seek-respon-13005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13005. Tech Report: Brighton v Man United LIVE: Nervy visitors seek response after nightmare start in Premier League</a></li><li style="margin-bottom:5px;"><a href="industry-news-will-trent-season-4-recap-what-to-remember-before-a-13274.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13274. Industry News: &#x27;Will Trent&#x27; Season 4 Recap: What to Remember Before ABC&#x27;s Crime Procedural Returns for Season 5</a></li><li style="margin-bottom:5px;"><a href="subaru-wilderness-models-are-about-to-enter-uncharted-territory-t-13225.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13225. Subaru Wilderness Models Are About To Enter Uncharted Territory: This Is When It Happens</a></li><li style="margin-bottom:5px;"><a href="air-travel-chaos-spreads-in-middle-east-after-renewed-us-iran-hos-13584.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13584. Air travel chaos spreads in Middle East after renewed US-Iran hostilities</a></li><li style="margin-bottom:5px;"><a href="mcdonalds-japan-reveals-fukubukuro-lucky-bag-for-2027-with-mercha-13581.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13581. McDonald’s Japan reveals fukubukuro lucky bag for 2027, with merchandise you can’t get anywhere else</a></li><li style="margin-bottom:5px;"><a href="the-biggest-ethernet-challenge-in-most-homes-isnt-pulling-cables--13101.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13101. The biggest Ethernet challenge in most homes isn’t pulling cables, it’s admitting that you probably don’t need to</a></li><li style="margin-bottom:5px;"><a href="netflix-deserves-credit-for-saving-foxs-canceled-fantasy-obsessio-13290.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13290. Netflix Deserves Credit For Saving Fox&#x27;s Canceled Fantasy Obsession</a></li><li style="margin-bottom:5px;"><a href="disneys-forgotten-362m-follow-up-to-a-decades-old-classic-is-stil-13285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13285. Disney&#x27;s Forgotten $362M Follow-Up To A Decades-Old Classic Is Still One Of Its Best Legacy Sequels</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

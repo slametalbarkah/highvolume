@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continuously &quot;moving&quot; injections in a concrete manner</title>
+    <meta name="description" content="TL;DR: if $E\subseteq\mathbb R^2$ is a Borel set and $f:E\to \mathbb R^2$ is a Borel injection, then can we always find a Borel map $\Gamma:E\times[0,1]\to">
+    <meta name="keywords" content="continuously, moving, injections, concrete, manner">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/continuously-moving-injections-in-a-concrete-manner-13896.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Continuously &quot;moving&quot; injections in a concrete manner">
+    <meta property="og:description" content="TL;DR: if $E\subseteq\mathbb R^2$ is a Borel set and $f:E\to \mathbb R^2$ is a Borel injection, then can we always find a Borel map $\Gamma:E\times[0,1]\to">
+    <meta property="og:image" content="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/continuously-moving-injections-in-a-concrete-manner-13896.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T20:31:12+07:00">
+    <meta name="pubdate" content="2026-12-30T10:16:52+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Continuously \"moving\" injections in a concrete manner", "image": ["https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff"], "datePublished": "2026-12-30T10:16:52+07:00", "dateModified": "2027-01-02T20:31:12+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/continuously-moving-injections-in-a-concrete-manner-13896.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Continuously \"moving\" injections in a concrete manner", "item": "https://slametalbarkah.github.io/highvolume/artikel/continuously-moving-injections-in-a-concrete-manner-13896.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Continuously \"moving\" injections in a concrete manner?", "acceptedAnswer": {"@type": "Answer", "text": "TL;DR: if $E\\subseteq\\mathbb R^2$ is a Borel set and $f:E\\to \\mathbb R^2$ is a Borel injection, then can we always find a Borel map $\\Gamma:E\\times[0,1]\\to \\mathbb R^2$, continuous in time, such that $\\Gamma(x,0) = x$, $\\Gamma(x,1) = f(x)$, and $\\Gamma(\\cdot,t)$ is injective for every $t\\in (0,1)$? "}}, {"@type": "Question", "name": "What are the key details about Continuously \"moving\" injections in a concrete manner?", "acceptedAnswer": {"@type": "Answer", "text": "Context: A long time ago, I was introduced to the following problem by Thomas Lam: if $E\\subseteq \\mathbb R^2$ is a set and $f:E\\to \\mathbb R^2$ is injective, then we can always find a map $\\Gamma: E\\times [0,1]\\to \\mathbb R^2$ such that $\\Gamma(x,0) = x$, $\\Gamma(x,1) = f(x)$, $\\Gamma(x,\\cdot)$ is "}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2026-12-30T10:16:52+07:00">
+    <meta property="article:modified_time" content="2027-01-02T20:31:12+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Continuously &quot;moving&quot; injections in a concrete manner">
+    <meta name="twitter:description" content="TL;DR: if $E\subseteq\mathbb R^2$ is a Borel set and $f:E\to \mathbb R^2$ is a Borel injection, then can we always find a Borel map $\Gamma:E\times[0,1]\to">
+    <meta name="twitter:image" content="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Continuously "moving" injections in a concrete manner</h1>
+        <div class="meta-line">🌐 Source: <strong>Mathoverflow</strong> &bull; 📅 <time datetime="2026-12-30T10:16:52+07:00">30 Dec 2026, 10:16 (3 days ago)</time> &bull; ⏱️ 5 min read (1014 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Continuously &quot;moving&quot; injections in a concrete manner%20https://slametalbarkah.github.io/highvolume/artikel/continuously-moving-injections-in-a-concrete-manner-13896.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Continuously &quot;moving&quot; injections in a concrete manner&url=https://slametalbarkah.github.io/highvolume/artikel/continuously-moving-injections-in-a-concrete-manner-13896.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>TL;DR: if $E\subseteq\mathbb R^2$ is a Borel set and $f:E\to \mathbb R^2$ is a Borel injection, then can we always find a Borel map $\Gamma:E\times[0,1]\to \mathbb R^2$, continuous in time, such that $\Gamma(x,0) = x$, $\Gamma(x,1) = f(x)$, and $\Gamma(\cdot,t)$ is injective for every $t\in (0,1)$?</li><li style='margin-bottom:6px;'>Context: A long time ago, I was introduced to the following problem by Thomas Lam: if $E\subseteq \mathbb R^2$ is a set and $f:E\to \mathbb R^2$ is injective, then we can always find a map $\Gamma: E\times [0,1]\to \mathbb R^2$ such that $\Gamma(x,0) = x$, $\Gamma(x,1) = f(x)$, $\Gamma(x,\cdot)$ is continuous for each $x\in E$, and $\Gamma(\cdot,t)$ is injective for every $t\in (0,1)$.</li><li style='margin-bottom:6px;'>According to recent reports, there are a few constructions, some more concrete than others.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-13896"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-13896"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-13896"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt='Continuously "moving" injections in a concrete manner' loading="lazy" src="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-13896">TL;DR: if $E\subseteq\mathbb R^2$ is a Borel set and $f:E\to \mathbb R^2$ is a Borel injection, then can we always find a Borel map $\Gamma:E\times[0,1]\to \mathbb R^2$, continuous in time, such that $\Gamma(x,0) = x$, $\Gamma(x,1) = f(x)$, and $\Gamma(\cdot,t)$ is injective for every $t\in (0,1)$? Moreover, if so, what is the minimum number of linear interpolations we need to use in order to achieve such a Borel $\Gamma$ in general?</p>
+<p>Context: A long time ago, I was introduced to the following problem by Thomas Lam: if $E\subseteq \mathbb R^2$ is a set and $f:E\to \mathbb R^2$ is injective, then we can always find a map $\Gamma: E\times [0,1]\to \mathbb R^2$ such that $\Gamma(x,0) = x$, $\Gamma(x,1) = f(x)$, $\Gamma(x,\cdot)$ is continuous for each $x\in E$, and $\Gamma(\cdot,t)$ is injective for every $t\in (0,1)$. In some sense, $\Gamma$ "moves" the points of $E$ to their corresponding points of $f(E)$ continuously without any crossings, and so I'll say that $\Gamma$ is a "continuous motion through injections" from the inclusion map $\Gamma(\cdot,0) = \iota_E:E\to \mathbb R^2$ to $f$. (I'm intentionally not calling it a "homotopy" because that usually implies some joint continuity, and here we are explicitly not assuming continuity of $\Gamma$ in $x$.).</p>
+<p>According to recent reports, there are a few constructions, some more concrete than others. A particularly nice one is as follows, by transfinite induction. We will cook up a map $v:E\to S^1\subseteq\mathbb R^2$ such that the Bézier curve $$\Gamma(x,t) = (1-t)^2x+2t(1-t)v(x)+t^2 f(x) = (1-t)((1-t)x+tv(x))+t((1-t)v(x)+t f(x))$$ does what we want, and we'll do it by transfinite induction. Well-order $E = \{x_\alpha: \alpha&lt;|E|\}$, fix $\alpha &lt; |E|$, and suppose $v(x_\beta)$ has been specified for all $\beta &lt; \alpha$. Then, for $t\in (0,1)$, we'll have $\Gamma(x_\alpha,t) = \Gamma(x_\beta,t)$ iff $$2t(1-t)v(x_\alpha) = 2t(1-t)v(x_\beta) + (1-t)^2(x_\beta-x_\alpha) + t^2(f(x_\beta)-f(x_\alpha)),$$
+so we'll need to choose $v(x_\alpha)$ so that this doesn't happen. $v$ should map into $S^1$, so taking squared norms on both sides yields $$4t^2(1-t)^2 = p(t)$$ where $p$ is a polynomial in $t$ of degree at most $4$. This can't hold identically, since $p(0) = x_\beta-x_\alpha \neq 0$ for every $\beta &lt; \alpha$, so there are at most four problematic $t\in (0,1)$ where we could fail. Each of those collision times then determines exactly one problematic direction $v(x_\alpha)$, so there are at most $4|\alpha| &lt; |S^1|$ problematic directions to choose from at stage $\alpha$. In particular, we may always choose $v(x_\alpha)$ such that the partially-defined $\Gamma$ does what we want on $\{x_\beta: \beta \leq \alpha\}.$ By transfinite induction, we have our desired map $\Gamma$.</p>
+<p>According to recent reports, this $\Gamma$ is nice in some ways and nasty in others. On one hand, we only use two linear interpolations here, so it's pretty simple in time; all the work goes into cooking up this map $v: E\to S^1$. On the other, the map $v$, being constructed by transfinite induction, has no hope of being measurable, for example.</p>
+<p>So we ask the following: if $E\subseteq\mathbb R^2$ is a Borel set and $f:E\to \mathbb R^2$ is a Borel injection, then can we always find a Borel map $\Gamma:E\times[0,1]\to \mathbb R^2$, continuous in time, such that $\Gamma(x,0) = x$, $\Gamma(x,1) = f(x)$, and $\Gamma(\cdot,t)$ is injective for every $t\in (0,1)$? If so, what is the minimum number of linear interpolations required to construct such a $\Gamma$ in general? For instance, can the Bézier curve construction be done in a Borel way, using a Borel map $v: E\to \mathbb R^2$ instead of our transfinite-induction-constructed $v: E\to S^1$? That would give us a minimum of $2$.</p>
+<p>Industry observers note that my friend Edward H pointed out to me that there is an explicit (Borel) construction with $6$ linear interpolations, doing some funny business with Cantor sets. I'll let him explain that one, since this post is getting a bit long.</p>
+<p>Let $X$ be a Borel set, let $f_0,f_1$ be Borel injections $X\to\mathbb{R}^2$, and we say that $f_0\sim_\text{lin}f_1$ if the linear interpolation $f_t:X\to\mathbb{R}^2$ defined for $t\in[0,1]$ and $x\in X$ by
+$$f_t(x)=(1-t)f_0(x)+tf_1(x)$$
+is such that $f_t$ is a Borel injection for every individual $t\in[0,1]$.</p>
+<p>Claim. For every two Borel injections $F_0,F_1:X\to\mathbb{R}^2$, there are Borel injections $f_1,\ldots,f_5:X\to\mathbb{R}^2$ such that
+$$F_0\sim_\text{lin}f_1\sim_\text{lin}f_2\sim_\text{lin}f_3\sim_\text{lin}f_4\sim_\text{lin}f_5\sim_\text{lin}F_1.$$.</p>
+<p>It has been revealed that proof. The strategy is to make $f_1$ map into a Cantor subset of $\mathbb{R}^2$, then $f_2$ map into $\mathbb{R}^1$, and we get a middle state $f_3$ between two one-dimensional embeddings $f_2,f_4$, and from the symmetric middle state reverse all the way back to $F_1$.</p>
+<p id="sec-mid-13896">Note that for any strictly increasing $g,h:\mathbb{R}\to\mathbb{R}$ (therefore Borel), if we define
+$$f_1(x)=(g(F(x)_0),h(F(x)_1)),$$ then always $F\sim_\text{lin}f_1$. We pick such a pair of $g,h$ such that the ranges of $g,h$ respectively are contained within homeomorphic Cantor sets $K,L\subseteq\mathbb{R}$. This is always possible for homeomorphic Cantor sets in $\mathbb{R}$.</p>
+<p>By a Mycielski free-set construction, there is some homeomorphic Cantor set in $\mathbb{R}$ that is linearly independent over $\mathbb{Q}$, and we take two disjoint homeomorphic Cantor subsets $K,L\subseteq\mathbb{R}$ with the property that ${+}:K\times L\to\mathbb{R}$ is injective.</p>
+<p>Now given $f_1$ as such, we let
+$$f_2(x)=(f_1(x)_0+f_1(x)_1,0),$$
+and thus $f_1\sim_\text{lin}f_2$ by the injectivity of $+$ over the range of $f_1$.</p>
+<p>Finally we may assume that the range of $f_2$ lies in $\mathbb{R}\times\{0\}$ and symmetrically the range of $f_4$ lies in $\{0\}\times\mathbb{R}$ and we want to find a common linear interpolation $f_3$ between them. This is done by
+$$f_3(x)=(f_2(x)_0,f_4(x)_1).$$
+$\square$.</p>
+<p>I re-read this proof just now and it occurred to me that 4 linear interpolations suffice.</p>
+<p>Claim'. For every two Borel injections $F_0,F_1:X\to\mathbb{R}^2$, there are Borel injections $f'_1,f'_2,f'_3:X\to\mathbb{R}^2$ such that
+$$F_0\sim_\text{lin}f'_1\sim_\text{lin}f'_2\sim_\text{lin}f'_3\sim_\text{lin}F_1.$$.</p>
+<p>I'll just say what the main idea is and how to modify the previous proof.</p>
+<p>Notice that in the previous proof, to get to the middle state I called $f_2\sim f_3$, the only relevant property of $f_2$ is that its image in $\mathbb{R}^2$ intersects every vertical line at most once. However we already have this property at $f_1$ since it intersects every diagonal $x+y=c$ at most once. Therefore as long as we bookkeep everything correctly, in the previous proof just $f_1,f_5$ admit a common linear interpolation.</p>
+<p>Find the answer to your question by asking.</p>
+<p id="sec-end-13896">See similar questions with these tags.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="breaking-bella-hadids-ex-boyfriend-adan-banuelos-moving-on-after--13487.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Breaking: Bella Hadid&#x27;s ex-boyfriend Adan Banuelos &#x27;moving on&#x27; after split</a></li><li><a href="latest-update-us-intel-officials-say-cuba-is-moving-forward-rapid-9648.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Latest Update: US intel officials say Cuba is &#x27;moving forward rapidly&#x27; with drone capabilities</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://mathoverflow.net/questions/521107/continuously-moving-injections-in-a-concrete-manner" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="ai-allegations-against-award-winning-australian-writer-prompt-mag-9501.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #9501. AI allegations against award-winning Australian writer </a></div>
+        <div><a href="forming-planet-wispit-2b-shows-moderately-eccentric-orbit-9297.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #9297. Forming Planet WISPIT 2b Shows Moderately Eccentric Orb &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-bella-hadids-ex-boyfriend-adan-banuelos-moving-on-after--13487.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13487. Breaking: Bella Hadid's ex-boyfriend Adan Banuelos 'moving on' after split
+        </a>
+        
+        <a href="the-secret-of-tomorrow-moving-beyond-flat-design-to-interactive-e-12221.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12221. The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences
+        </a>
+        
+        <a href="england-to-discuss-moving-root-brook-up-order-11678.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11678. England to discuss moving Root & Brook up order
+        </a>
+        
+        <a href="latest-update-technology-minister-says-alberta-government-moving--11301.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11301. Latest Update: Technology minister says Alberta government 'moving at speed' to strengthen security after cyberattack
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-trump-calculated-it-was-time-to-launch-strikes-against-iran-a-13919.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13919. How Trump calculated it was time to launch strikes against Iran again</a></li><li style="margin-bottom:5px;"><a href="only-about-1-in-8-families-has-claimed-their-kids-free-spacex-sha-13698.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13698. Only About 1 in 8 Families Has Claimed Their Kids&#x27; Free SpaceX Shares. Here&#x27;s What 2 Shares Could Be Worth in 18 Years.</a></li><li style="margin-bottom:5px;"><a href="oil-prices-expected-to-surge-further-after-latest-strikes-on-iran-13579.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13579. Oil prices expected to surge further after latest strikes on Iran</a></li><li style="margin-bottom:5px;"><a href="harrowing-dispatch-audio-reveals-details-of-how-mom-2-young-daugh-13043.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13043. Harrowing dispatch audio reveals details of how mom, 2 young daughters were killed in Massachusetts home</a></li><li style="margin-bottom:5px;"><a href="tech-report-brighton-v-man-united-live-nervy-visitors-seek-respon-13005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13005. Tech Report: Brighton v Man United LIVE: Nervy visitors seek response after nightmare start in Premier League</a></li><li style="margin-bottom:5px;"><a href="industry-news-will-trent-season-4-recap-what-to-remember-before-a-13274.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13274. Industry News: &#x27;Will Trent&#x27; Season 4 Recap: What to Remember Before ABC&#x27;s Crime Procedural Returns for Season 5</a></li><li style="margin-bottom:5px;"><a href="subaru-wilderness-models-are-about-to-enter-uncharted-territory-t-13225.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13225. Subaru Wilderness Models Are About To Enter Uncharted Territory: This Is When It Happens</a></li><li style="margin-bottom:5px;"><a href="air-travel-chaos-spreads-in-middle-east-after-renewed-us-iran-hos-13584.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13584. Air travel chaos spreads in Middle East after renewed US-Iran hostilities</a></li><li style="margin-bottom:5px;"><a href="mcdonalds-japan-reveals-fukubukuro-lucky-bag-for-2027-with-mercha-13581.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13581. McDonald’s Japan reveals fukubukuro lucky bag for 2027, with merchandise you can’t get anywhere else</a></li><li style="margin-bottom:5px;"><a href="the-biggest-ethernet-challenge-in-most-homes-isnt-pulling-cables--13101.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13101. The biggest Ethernet challenge in most homes isn’t pulling cables, it’s admitting that you probably don’t need to</a></li><li style="margin-bottom:5px;"><a href="netflix-deserves-credit-for-saving-foxs-canceled-fantasy-obsessio-13290.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13290. Netflix Deserves Credit For Saving Fox&#x27;s Canceled Fantasy Obsession</a></li><li style="margin-bottom:5px;"><a href="disneys-forgotten-362m-follow-up-to-a-decades-old-classic-is-stil-13285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13285. Disney&#x27;s Forgotten $362M Follow-Up To A Decades-Old Classic Is Still One Of Its Best Legacy Sequels</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

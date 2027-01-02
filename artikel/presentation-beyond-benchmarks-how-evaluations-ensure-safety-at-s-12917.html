@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications</title>
+    <meta name="description" content="InfoQ Homepage Presentations Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications. In a recent development, clara Matos explains h">
+    <meta name="keywords" content="presentation, beyond, benchmarks, evaluations, ensure, safety">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/presentation-beyond-benchmarks-how-evaluations-ensure-safety-at-s-12917.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications">
+    <meta property="og:description" content="InfoQ Homepage Presentations Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications. In a recent development, clara Matos explains h">
+    <meta property="og:image" content="https://res.infoq.com/presentations/llm-evaluations-healthcare-production/en/card_header_image/twitterCard-1795610336235.jpg">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/presentation-beyond-benchmarks-how-evaluations-ensure-safety-at-s-12917.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T19:57:14+07:00">
+    <meta name="pubdate" content="2027-01-01T18:00:00+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications", "image": ["https://res.infoq.com/presentations/llm-evaluations-healthcare-production/en/card_header_image/twitterCard-1795610336235.jpg"], "datePublished": "2027-01-01T18:00:00+07:00", "dateModified": "2027-01-02T19:57:14+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/presentation-beyond-benchmarks-how-evaluations-ensure-safety-at-s-12917.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "AI & Tech", "item": "https://slametalbarkah.github.io/highvolume/category-ai-tech.html"}, {"@type": "ListItem", "position": 3, "name": "Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications", "item": "https://slametalbarkah.github.io/highvolume/artikel/presentation-beyond-benchmarks-how-evaluations-ensure-safety-at-s-12917.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM A?", "acceptedAnswer": {"@type": "Answer", "text": "InfoQ Homepage\nPresentations\nBeyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications."}}, {"@type": "Question", "name": "What are the key details about Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM A?", "acceptedAnswer": {"@type": "Answer", "text": "In a recent development, clara Matos explains how to build a robust, eval-driven lifecycle for LLMs in high-stakes healthcare applications. Drawing from scaling Phoenix, she details how to design representative datasets, align LLM-as-judge prompts with human annotators, enforce custom guardrails, an"}}]}</script>
+    <meta property="article:section" content="AI &amp; Tech">
+    <meta property="article:published_time" content="2027-01-01T18:00:00+07:00">
+    <meta property="article:modified_time" content="2027-01-02T19:57:14+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications">
+    <meta name="twitter:description" content="InfoQ Homepage Presentations Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications. In a recent development, clara Matos explains h">
+    <meta name="twitter:image" content="https://res.infoq.com/presentations/llm-evaluations-healthcare-production/en/card_header_image/twitterCard-1795610336235.jpg">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-ai-tech.html" class="cat-badge">AI & Tech</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoq</strong> &bull; 📅 <time datetime="2027-01-01T18:00:00+07:00">01 Jan 2027, 18:00 (1 day ago)</time> &bull; ⏱️ 22 min read (4462 words, 📚 Deep Dive, 🟡 Moderate)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications%20https://slametalbarkah.github.io/highvolume/artikel/presentation-beyond-benchmarks-how-evaluations-ensure-safety-at-s-12917.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications&url=https://slametalbarkah.github.io/highvolume/artikel/presentation-beyond-benchmarks-how-evaluations-ensure-safety-at-s-12917.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>InfoQ Homepage
+Presentations
+Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications.</li><li style='margin-bottom:6px;'>In a recent development, clara Matos explains how to build a robust, eval-driven lifecycle for LLMs in high-stakes healthcare applications.</li><li style='margin-bottom:6px;'>Clara Matos, Director of Applied AI at Sword Health, builds and scales machine learning systems at the intersection of ML, Product, and Engineering.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12917"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12917"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12917"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Presentation: Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications" loading="lazy" src="https://res.infoq.com/presentations/llm-evaluations-healthcare-production/en/card_header_image/twitterCard-1795610336235.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12917">InfoQ Homepage
+Presentations
+Beyond Benchmarks: How Evaluations Ensure Safety at Scale in LLM Applications.</p>
+<p>In a recent development, clara Matos explains how to build a robust, eval-driven lifecycle for LLMs in high-stakes healthcare applications. Drawing from scaling Phoenix, she details how to design representative datasets, align LLM-as-judge prompts with human annotators, enforce custom guardrails, and close the feedback loop between development and production via canary releases and trace observability.</p>
+<p>Clara Matos, Director of Applied AI at Sword Health, builds and scales machine learning systems at the intersection of ML, Product, and Engineering.</p>
+<p>Sources indicate that software is changing the world. QCon London empowers software development by facilitating the spread of knowledge and innovation in the developer community. A practitioner-driven conference, QCon is designed for technical team leads, architects, engineering directors, and project managers who influence innovation in their teams.</p>
+<p>Presented by: Lee Faus - CEO and Founder at Atomic.dev.</p>
+<p>Recent findings suggest that clara Matos: My name is Clara. Today, I'm going to talk about lessons learned from building with evaluations in healthcare at scale. When developed quite effectively, large language models have the potential to increase access and quality of care. However, their impact depends on ensuring that these models remain safe, reliable, and useful, both before and after they reach owners, and achieving this is accomplished through pre- and post-release evaluations. You might wonder, why is evaluation in healthcare hard? Models need to communicate naturally with members, they need to respect clinical boundaries, and they need to fit within clinicians' workflows. We need evaluations that capture the complexity of care with messy inputs and long-tail problems. In this talk I'll cover how we apply an eval-driven development to Phoenix, our AI care specialist. How we build and validate evaluation datasets before release. How we monitor and guardrail behavior in production. Finally, how we use A/B tests to ensure that new iterations improve not only user experience but also clinical outcomes. This is the outline of the talk. I'll start by giving a brief overview about Phoenix, then I'll cover why is evaluation crucial both before and after release, and then I will cover both pre- and post-release evaluation.</p>
+<p>Phoenix is our AI care specialist, and it is designed to bring clinical expertise into every interaction. It supports users both between and during sessions. It also augments clinicians making sure that care can scale without compromising quality. During a session, Phoenix acts as a true companion. It greets the user, sets expectations, and follows up on previous progress. As exercises unfold, it explains movements, answers questions, and responds to voice commands. The outcome is a smooth interactive experience that mimics one-on-one care. Between sessions, Phoenix continues to play an active role. It combines motion data, member feedback, and clinical insights to keep care personalized and adaptive. Phoenix can recommend program adjustments, detect signs of disengagement, and prompt clinicians to act at the right time. This ensures proactive tailored support, not just reactive care when an issue arises. By working seamlessly alongside clinicians, Phoenix makes care more personal, more effective, and more human. Everything that Phoenix does, what it notes, when it says, and how it says it is validated through evaluations both before and after release. That's what I'm going to cover next.</p>
+<p>Why is evaluation important? The lack of evaluations has been a key challenge when deploying large language models to production. You might wonder, how can we deliver consistently without regressions? This is where evaluating the performance of the models becomes really important. Evaluating the model performance and testing regressions, as you know, is hard, and often slows down development velocity. We need to be able to measure the performance of these models on real scenarios to build confidence as they are deployed at scale. Why is evaluation important? Evaluation is important both before and after release. Before release, evaluation enables controlled repeatable benchmarking of different base models, different model versions, and different system iterations. They also allow us to verify that the model meets the required safety, reliability, and quality. Also, it allows us to detect regressions early and thus avoid them leaking into production. After release, evaluation allows us to verify that the model behaves correctly in the real world, in real conditions that are hard to simulate offline.</p>
+<p>Recent findings suggest that they also allow us to measure the actual impact in patient outcomes and engagement, and not just a proxy of offline metrics. They also allow us to catch drifts over time. Here I'm talking about data, concepts, drift. This is the process that we usually follow, and it splits into two sections. First the development one, which we call pre-release evaluations. Secondly, the red one, which we call production or post-release evaluations. Starting with pre-release evaluations. During development we try to follow an iterative development driven approach. We start by automated evaluation, which includes both verifiable and open-ended evaluations. Verifiable evaluations are things like code-based checks, regex, or rule-based evaluations. On the other hand, open-ended evaluations are usually performed using another model, and this is usually called LLM-as-judge. After automated evaluation is in place, we perform human evaluation. The goal of human evaluation is to confirm overall quality and consistency and help to catch unexpected issues that are not yet covered by the automated evaluation. Finally, on major releases we perform a red teaming round, and this round can either be automated or human-based. The goal is to stress test models and its safeguards. If all checks pass, we release the newly introduced version for evaluation in production.</p>
+<p>Industry observers note that going into a bit of detail regarding pre-release evaluation. We start with verifiable evaluations. These evaluations are evaluations with clear and objective criteria. Their key advantage is of course consistency and scalability. Once implemented, they can handle thousands of evaluations. This is an example of a verifiable evaluation that checks that the model outputs are within a specific number of characters. Then, going into open-ended evaluations. In this case, another model or sometimes even the same one is used to assess outputs, and as I mentioned earlier, this is what we usually call LLM-as-judge. We can leverage the model language understanding to evaluate many criteria. This method, as you can imagine, allows for richer and more subjective evaluations, then verifiable evaluations. When doing open-ended evaluations, the first step is to start by building the evaluation dataset. To build the evaluation dataset when real examples are available, a common starting point is to select examples at random.</p>
+<p>It has been revealed that although this is a good first starting point, it tends to result in an evaluation dataset that is over-represented with common and simpler use cases. To avoid this, we designed datasets to include a wide range of scenarios. This includes representative core cases, challenging edge cases, examples that stress test different components of the system, and regression tests for every significant bug that was solved so far. For newly introduced features where no prior data is available, the examples of the evaluation dataset can also be synthetically generated. Even when real data is available, synthetic examples can also be used to produce long tail or rare scenarios that haven't yet occurred in production. This is an example of an item of the evaluation dataset for Phoenix conversations. Over time, this dataset is continuously expanded and refined with examples that are obtained either through user feedback or manual audit.</p>
+<p>We have collected the examples and built the evaluation dataset. The next step is to define the evaluation criteria. For each use case, we define what success looks like with explicit well-scoped criteria. The rubric serves as a shared reference both for human annotators and automated evaluators, ensuring consistency and alignment. We try that each evaluator measures a single dimension of performance, and whenever possible, we try to use binary evaluations, so things like true or false, pass or fail, to simplify alignment and reduce ambiguity. This is an example of a rubric we use to make sure that Phoenix has the right conversational tone. We have collected the examples and have defined the evaluation criteria. What comes next? To make sure that our LLM-as-judge is evaluating the examples correctly, we perform a round of human annotation. Sometimes, this human annotation round can be performed by a single domain expert, such as a clinical expert or a product manager, or when possible, multiple annotators perform the annotation.</p>
+<p>The advantage of using multiple annotators is that we can measure inter-annotator agreement and can use this value as the ceiling for the performance of the LLM-as-judge evaluation, because if humans cannot agree with each other, then we cannot expect that model will have 100% hit rate. The final example, the evaluation criteria and the human annotations form what we call the evaluation dataset. Once we have the evaluation dataset, the next step is to build the LLM-as-judge evaluation prompt. Here is an example of the prompt we use for Phoenix conversations. Each evaluation rubric, like I mentioned earlier, should be focused on a single well-defined behavior. For example, did Phoenix follow up correctly on previous questions, or was the tone encouraging and professional? For each dimension, we define clear pass and fail conditions so that the model knows exactly what to check. For harder or subjective cases, the evaluation prompt can also include few-shot examples.</p>
+<p>According to recent reports, you can think of designing an LLM-as-judge evaluation prompt a bit like training a classifier, but instead of tuning weights, we end up tuning words. What we try to do is we divide evaluation dataset into three sets. The first set, the training set, is used for few-shot examples. The development set is used for prompt iteration. Finally, the test set is kept untouched and used at the end to validate the human alignment. A typical split is 10% to 20% for training, 40% to 45% for development, and 40% to 45% for test. In easier cases, where no few-shot examples are needed, both the training and development set can be merged. This is the process that we usually follow to refine the LLM-as-judge evaluation prompt. We start simple by drafting an initial prompt with clear definitions and structure. Then, we evaluate. We run the prompt on the development set, and compare the results to human labels.</p>
+<p>Then, we measure. We track through positive rate and through negative rate to measure alignment with the human labels. Then, we analyze mistakes, so situations where the human and the model disagree. As a result of this analysis, we then refine and repeat. We adjust definitions, adjust examples and wording so that alignment increases. Once prompts are finalized, we test the performance on the holdout test set, and this gives us an unbiased measure of accuracy. Once the evaluation suite is in place, we can use it to track performance over time. For every major change and while we are developing, we can run these evaluations using the examples of the evaluation dataset. Then, we can use the automated evaluators to assess the outputs and catch unexpected issues.</p>
+<p>Recent findings suggest that now we have the automated evaluations in place, what comes next? The next step is the human evaluation round. Before releasing a fresh version, and here a new version, I mean like a large version or a small fix, we run human evaluation to validate overall quality and consistency. The human evaluation can be performed either individually, where humans look at individual examples, or pairwise, where humans pick between two examples. The goal is to ensure overall consistency, and to make sure that unexpected complications that are not yet covered by the automated evaluations resurface. Sometimes a version might improve the automated evaluations, but fail human evaluation. In that case, we pause the release and perform another iteration round. This step acts like a final sanity check. After human evaluation, and in like major releases, we usually perform a red teaming round. The goal of this round is to stress test a model by intentionally trying to make it fail in terms of safety, reliability, alignment, or compliance by acting as adversarial people. Red teaming can either be performed by humans or in an automated fashion using another model. If all checks pass, we release the new and hopefully improved version to be evaluated in production.</p>
+<p>According to recent reports, now covering post-release evaluation. Once released to production, the new version stays under continuous evaluation. Continuous evaluation ensures that improvements hold up in real-world conditions, regressions are caught earlier, and user experience keeps improving with every iteration. We keep a tight feedback loop between development and production by enforcing guardrails, performing canary releases, conducting A/B tests, and finally monitoring by manual inspection, and using online or automated evaluations. Insights from production then feed back into the evaluation dataset and the evaluation rubrics, keeping them reliable and aligned with real-world conditions. The first step is to have guardrails. Guardrails can be applied into two stages of the model pipeline, either on top of user inputs or on top of model outputs. When used on top of user inputs, guardrails determine whether and how a user request should be processed, meaning blocked, transformed, or escalated to a human. When performed on top of model outputs, guardrails determine whether a model's response is safe to be presented to the user or whether it must be rewritten, redacted, or even refused.</p>
+<p>It has been revealed that guardrails can be implemented as verifiable evaluators, just like I mentioned before, so code-based checks, or as model-based evaluators. In this case, we can use what we call bring your own policy models, and an example of this type of model is gpt-oss-safeguard that allow us to evaluate custom defined rules instead of the common and predefined categories that most safety models already provide, such as violence, sexual content, self-harm. When a guardrail fails, the system can retire the model pipeline a few times, reject the output, return a static message, or escalate to a human. Once guardrails are in place and we are ready to release to production, the next step is to perform a canary release. When we perform a canary release, we release the new version just to a subset of the customers, like 10%. The goal of this release is to validate the behavior and the real production conditions, and also it helps us to reduce blast radius if something unexpected happens.</p>
+<p>According to recent reports, why is this important? Having canary releases is important because production environments are hard to replicate in staging, and this is especially critical for situations where we have user interaction and long-running conversations, and integration with external tools. Once we perform the canary release and nothing major or wrong happens, we can promote that to an A/B test. This is the ultimate test. It allows us to validate that the new version drives user behaviors and outcomes that we are aiming for. In practice, A/B testing models is not very different than A/B testing usual products. For each use case, we have well-defined success metrics, such as user feedback metrics, such as member satisfaction, or people metrics, or even acceptance metrics. However, as we all know, doing an A/B test is not always possible. First, you need to convince stakeholders to hold the release to the entire population. You might not have enough volume to perform the A/B test in a sensible time. Like, no one wants to wait two or three months for the results of an A/B test. You need to make sure that the results are statistically sound. Even if all that happens, most often, the results are not statistically significant.</p>
+<p>Then, we have enforced guardrails, performed canary release, and then the release was promoted to an A/B test. The new version is being compared with the old version. We need to continue to monitor production. We do this through, first, manual audit. We continue to manually inspect some production traces, so that we can detect new failure patterns, understand their root causes, and mitigate issues, and create evaluations that prevent them from resurfacing. To make this effective, we need extensive observability. For each request or a sample, we capture a complete trace. This includes original input and metadata, intermediate LLM calls, tool invocations, retrieved documents through RAG, and the final output shown to the user. We also record user feedback, such as thumbs up, thumbs down, and other feedback metrics, and we evaluate the results. This visibility allows us to reconstruct production events and resolve issues more efficiently. Finally, once observability is in place, we can run automated evaluations.</p>
+<p>The same evaluations that I discussed earlier, on pre-release evaluations, can be run on top of production traces, depending on the criticality of the problem and the money available to spend. You can run evaluations on all production traces or just a subset of them. Like I mentioned, we use the exact same evaluation suite that was used pre-release on production traces. Then, we can track pass rates, and if they drop below a predefined threshold, the system can flag a regression, and the team is then prone to investigate and take corrective action.</p>
+<p>This is the process we follow. We start in development by having automated evaluations, which include both verifiable and open-ended evaluations. We then perform human evaluation and red teaming rounds, and then the model or the system goes to be evaluated in production. When that happens, we continue to enforce guardrails, perform canary releases, also measuring differences through A/B testing, and finally, continue to monitoring using both manual audit and online evaluations.</p>
+<p>Participant 1: What triggers in your case to rerun the cycle? With changing the model, I would imagine triggers there, but changing a prompt, would you re-trigger the whole cycle? What's the trigger in your case to go through the whole re-evaluation cycle?</p>
+<p>Clara Matos: It depends a bit on the case. If it's just a small fix or a small prompt tweak, like you mentioned, probably we'll just run automated evaluations and skip all the other steps. We try that the full pipeline is usually applied to a large release, and not to small fixes between releases.</p>
+<p id="sec-mid-12917">Industry observers note that participant 2: Can you give us a recommendation on what platforms would you use for evaluations for all the steps, because you have a lot of steps. Do you recommend platforms that will manage most of these steps that you talked about?</p>
+<p>Recent findings suggest that clara Matos: I don't. I think that we shouldn't be fixed or overthink the platform. I think most of these can be implemented with custom code. I think that's a valid first step. Start simple, for example, for automated evaluations, having a notebook that samples the evaluation dataset and performs on-demand automated evaluations. We shouldn't overthink a platform or try to start with a platform. I think like usual, a notebook and some code can go a long way. Of course, once you do that and you know exactly what you want and what you want to track, probably you should start to look into a platform.</p>
+<p>Participant 3: When you talked about human evaluation, and you said this is done by experts. Do you have at least a tool to help with this, because experts are not going to go into your code?</p>
+<p>Participant 3: What did you do?</p>
+<p>Clara Matos: For human evaluation, you can use an open-source tool, which we also use, which is Argilla. Usually what we do, and I think I've shown here, this is a Streamlit app that we created ourselves as well. Like a simple Python-based UI tool, which is like this one.</p>
+<p>Recent findings suggest that participant 3: For production, you collect lots of tracings, and usually this can be huge. I know that tools like Databricks, for example, rolled out ways of, in your data platform, having the statistics for evaluations and everything. Are you using something similar? How are you storing your traces?</p>
+<p>Clara Matos: We use Langfuse for that, which is an open-source tool that is specific for large language model applications.</p>
+<p>According to recent reports, participant 4: I had a question about the online evaluations, running during production. Looking at the screenshot, the graph seemed a bit bumpy where there's actual changes to the production environment. How reliable is this system in production, or is it rather flaky?</p>
+<p>Clara Matos: This is like a toy example, just to make the point. It sometimes can vary a bit. Of course, you don't want to have a lot of false positives. If we know that the automated evaluations should be more or less stable, and if they drop, then usually it's worth to investigate and try to understand if something is not working as expected.</p>
+<p>Participant 5: If you think about the running costs for this stuff, like the percentage of your production infrastructure costs, how does that compare to what you're spending as part of this whole evaluation process? You're testing infrastructure and getting that reliability. What proportion should people be thinking that they're going to have to spend compared to what they're looking to spend in production?</p>
+<p>According to recent reports, clara Matos: I think it depends a bit on your use case. It depends a bit on your use case and the criticality and the stakes of your use case. For us, in some situations where the system is pretty much unsupervised and interacts with patients unsupervised, we usually try to have this automated evaluation on most of the production traces. We are ok with the spending, because we are working in a highly regulated and high-stakes environment. It depends on your use case and also on the volume, also on the maturity of the feature. For example, if it's a fresh feature, you might want to start with a heavier coverage and then reduce the coverage as you see that things are working as expected. It depends a bit on the use case and also the maturity of the feature.</p>
+<p>Industry observers note that participant 6: What tools were used to iterate on the development of the prompt, which is then given to the LLM-as-a-judge? Is it something like LangChain with something homegrown, or did you use something else?</p>
+<p>It has been revealed that clara Matos: No. We usually use Jinja files for prompts. The prompt and then a notebook where we evaluate the results and measure alignment with human labels. Then we do changes, we measure, we see if the alignment increases or decreases. We expect situations where disagreements occur. Yes, not a specific tool, just like a notebook and Jinja will get you started.</p>
+<p>Sources indicate that participant 3: You have lots of tracing and you're going to do automatic testing on that. This can use a lot of tokens. How do you decide what to test and where? Because you're not going to test every prompt or every tracing you have in your system because this would be too expensive. How do you decide what to test and where to expend your tokens?</p>
+<p>It has been revealed that clara Matos: It depends a bit on the use case, like the number of owners you have and the number of traces you produce and also the maturity of the feature. For example, if we are starting with a canary release where we are only giving access to this feature to like 10% of the users and the feature is fresh and fairly disruptive, you can have the automated evaluations running on all traces. It depends a bit on the use case. Like for example, we have a lot of human-in-the-loop use cases as well, and in those situations we might save a few tokens because we know that we have human-in-the-loop that sees the final model output before sharing with the user. It depends a bit on the use case and like your flow, if you have human-in-the-loop or not, maturity of the feature. It depends a bit on that.</p>
+<p>Participant 3: Do you have any system to detect, for example, if your system has bad behavior in a particular kind of prompt and you detect this in a set of traces instead of trying to find that error again in all the traces, just detect that you have a pain point that you have to solve and then detect these red zones where you have to act first to optimize, something like that?</p>
+<p>Industry observers note that clara Matos: At this moment, no, it's still fairly manual. We don't have a single prompt. Usually, we use a multi-agent system so we cannot really pinpoint the issue to a specific prompt right from the start. Usually what we do is we have these automated evaluations and then we usually try to manually check with the example where it failed. We don't have something automated as of now.</p>
+<p>Participant 7: For the online evaluation, how much is privacy a concern for you? Because you have a pretty sensitive application. Do you have to put some guardrails in place there as well?</p>
+<p>Participant 7: Exactly. Anonymization or stuff like that.</p>
+<p>Clara Matos: As a healthcare company, we need to abide by HIPAA, and also because we operate mostly in the United States, we need to abide by HIPAA. That means that we don't need to anonymize the data because only a restricted number of developers have access to it and only for purposes of improving care. We don't need to have those safeguards in place.</p>
+<p>Participant 3: Even for healthcare, if you have an expert reviewing the conversations, it can be very sensitive if people are sharing sensitive information. Do you have to do something when you're doing the human evaluation, like masking sensitive information, or for your regulation, the experts can see everything?</p>
+<p>Clara Matos: Yes, in there you have two options, because if you mask sensitive information, then evaluation becomes not as faithful and you have information that is missing and it's important for the human to perform the evaluation. In that situation, you can do two things. You can replace the data with synthetically generated examples. Examples that are similar to those that are found in production, but that are not exactly and do not represent real data. For human evaluation, most of the time we do that. We try to reconstruct synthetic examples using the real data, so inspired by the real data, but not the real user data.</p>
+<p>See more presentations with transcripts.</p>
+<p id="sec-end-12917">Equal Experts helps organizations harness AI, modernize technology, and build better software through expert engineering, collaboration, and innovative delivery practices. Learn more.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="china-releases-full-ai-law-draft-enables-retaliation-against-fore-10143.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">China releases full AI law draft, enables retaliation against foreign restrictions — proposed rules allow Beijing and State departments to tighten LLM guardrails, regulate offshore providers</a></li><li><a href="can-physics-fix-your-llms-hallucinations-12237.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">Can physics fix your LLM&#x27;s hallucinations?</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://www.infoq.com/presentations/llm-evaluations-healthcare-production/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="industry-news-notable-works-entering-the-public-domain-in-2027-13003.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #13003. Industry News: Notable works entering the public domain</a></div>
+        <div><a href="manitoba-woman-crosses-1-million-kilometre-milestone-in-20-year-o-11289.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #11289. Manitoba woman crosses 1 million kilometre milestone in &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-solar-yearbook-2026-brazils-utility-scale-pv-market-13879.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13879. Latest Update: Solar Yearbook 2026: Brazil’s utility-scale PV market slows, energy storage gains momentum
+        </a>
+        
+        <a href="russias-tentacles-in-europe-and-beyond-are-trying-to-make-us-into-13667.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13667. Russia’s tentacles in Europe and beyond are trying to make us into food for Putin’s imperialism
+        </a>
+        
+        <a href="social-media-snap-to-pay-up-to-500m-overhaul-snapchat-in-us-teen--13541.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13541. SOCIAL MEDIA: Snap to pay up to $500m, overhaul Snapchat in US teen safety harm settlement
+        </a>
+        
+        <a href="breaking-india-favours-platform-led-child-safety-over-blanket-soc-13483.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13483. Breaking: India favours platform-led child safety over blanket social media ban; proposes algorithm transparency, tighter safeguards
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-trump-calculated-it-was-time-to-launch-strikes-against-iran-a-13919.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13919. How Trump calculated it was time to launch strikes against Iran again</a></li><li style="margin-bottom:5px;"><a href="only-about-1-in-8-families-has-claimed-their-kids-free-spacex-sha-13698.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13698. Only About 1 in 8 Families Has Claimed Their Kids&#x27; Free SpaceX Shares. Here&#x27;s What 2 Shares Could Be Worth in 18 Years.</a></li><li style="margin-bottom:5px;"><a href="oil-prices-expected-to-surge-further-after-latest-strikes-on-iran-13579.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13579. Oil prices expected to surge further after latest strikes on Iran</a></li><li style="margin-bottom:5px;"><a href="harrowing-dispatch-audio-reveals-details-of-how-mom-2-young-daugh-13043.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13043. Harrowing dispatch audio reveals details of how mom, 2 young daughters were killed in Massachusetts home</a></li><li style="margin-bottom:5px;"><a href="tech-report-brighton-v-man-united-live-nervy-visitors-seek-respon-13005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13005. Tech Report: Brighton v Man United LIVE: Nervy visitors seek response after nightmare start in Premier League</a></li><li style="margin-bottom:5px;"><a href="industry-news-will-trent-season-4-recap-what-to-remember-before-a-13274.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13274. Industry News: &#x27;Will Trent&#x27; Season 4 Recap: What to Remember Before ABC&#x27;s Crime Procedural Returns for Season 5</a></li><li style="margin-bottom:5px;"><a href="subaru-wilderness-models-are-about-to-enter-uncharted-territory-t-13225.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13225. Subaru Wilderness Models Are About To Enter Uncharted Territory: This Is When It Happens</a></li><li style="margin-bottom:5px;"><a href="air-travel-chaos-spreads-in-middle-east-after-renewed-us-iran-hos-13584.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13584. Air travel chaos spreads in Middle East after renewed US-Iran hostilities</a></li><li style="margin-bottom:5px;"><a href="mcdonalds-japan-reveals-fukubukuro-lucky-bag-for-2027-with-mercha-13581.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13581. McDonald’s Japan reveals fukubukuro lucky bag for 2027, with merchandise you can’t get anywhere else</a></li><li style="margin-bottom:5px;"><a href="the-biggest-ethernet-challenge-in-most-homes-isnt-pulling-cables--13101.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13101. The biggest Ethernet challenge in most homes isn’t pulling cables, it’s admitting that you probably don’t need to</a></li><li style="margin-bottom:5px;"><a href="netflix-deserves-credit-for-saving-foxs-canceled-fantasy-obsessio-13290.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13290. Netflix Deserves Credit For Saving Fox&#x27;s Canceled Fantasy Obsession</a></li><li style="margin-bottom:5px;"><a href="disneys-forgotten-362m-follow-up-to-a-decades-old-classic-is-stil-13285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13285. Disney&#x27;s Forgotten $362M Follow-Up To A Decades-Old Classic Is Still One Of Its Best Legacy Sequels</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>

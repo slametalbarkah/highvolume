@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="content-language" content="en">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$</title>
+    <meta name="description" content="While looking through some computational tables on binary-reversal primes (in this repository), I ran into a covering-system question comparing the two mir">
+    <meta name="keywords" content="covering, systems, pairs">
+    <link rel="canonical" href="https://slametalbarkah.github.io/highvolume/artikel/covering-systems-for-the-pairs-2a1-2b-1-2a1-2a-b-1-13892.html">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:title" content="Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$">
+    <meta property="og:description" content="While looking through some computational tables on binary-reversal primes (in this repository), I ran into a covering-system question comparing the two mir">
+    <meta property="og:image" content="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff">
+    <meta property="og:url" content="https://slametalbarkah.github.io/highvolume/artikel/covering-systems-for-the-pairs-2a1-2b-1-2a1-2a-b-1-13892.html">
+    <meta property="og:type" content="article">
+    <meta property="og:updated_time" content="2027-01-02T20:31:10+07:00">
+    <meta name="pubdate" content="2027-01-02T18:36:44+07:00">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$", "image": ["https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff"], "datePublished": "2027-01-02T18:36:44+07:00", "dateModified": "2027-01-02T20:31:10+07:00", "inLanguage": "en", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://slametalbarkah.github.io/highvolume/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://slametalbarkah.github.io/highvolume/artikel/covering-systems-for-the-pairs-2a1-2b-1-2a1-2a-b-1-13892.html"}}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://slametalbarkah.github.io/highvolume/"}, {"@type": "ListItem", "position": 2, "name": "General", "item": "https://slametalbarkah.github.io/highvolume/category-general.html"}, {"@type": "ListItem", "position": 3, "name": "Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$", "item": "https://slametalbarkah.github.io/highvolume/artikel/covering-systems-for-the-pairs-2a1-2b-1-2a1-2a-b-1-13892.html"}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the main update regarding Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$?", "acceptedAnswer": {"@type": "Answer", "text": "While looking through some computational tables on binary-reversal primes (in this repository), I ran into a covering-system question comparing the two mirrored pairs\n$$\nN_+(a,b) = 2^a + 2^b + 1, \\qquad R_+(a,b) = 2^a + 2^{a-b} + 1,\n$$\nand\n$$\nN_-(a,b) = 2^{a+1} - 2^b - 1, \\qquad R_-(a,b) = 2^{a+1} -"}}, {"@type": "Question", "name": "What are the key details about Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$?", "acceptedAnswer": {"@type": "Answer", "text": "For a fixed sign ($\\pm$), ask whether there exist a finite set $S$ of odd primes and an exponent $a$ such that every integer $b$ has at least one $p \\in S$ dividing $N_\\pm(a,b)\\,R_\\pm(a,b)$ (with powers of $2$ read in $\\mathbb{F}_p^\\times$). Setting $M = \\operatorname{lcm}_{p \\in S} \\operatorname{or"}}]}</script>
+    <meta property="article:section" content="General">
+    <meta property="article:published_time" content="2027-01-02T18:36:44+07:00">
+    <meta property="article:modified_time" content="2027-01-02T20:31:10+07:00">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$">
+    <meta name="twitter:description" content="While looking through some computational tables on binary-reversal primes (in this repository), I ran into a covering-system question comparing the two mir">
+    <meta name="twitter:image" content="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff">
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <a href="../category-general.html" class="cat-badge">General</a>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$</h1>
+        <div class="meta-line">🌐 Source: <strong>Mathoverflow</strong> &bull; 📅 <time datetime="2027-01-02T18:36:44+07:00">02 Jan 2027, 18:36 (2 hours ago)</time> &bull; ⏱️ 4 min read (817 words, 📚 Deep Dive, 🔴 Dense)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px;">
+            <a href="https://api.whatsapp.com/send?text=Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$%20https://slametalbarkah.github.io/highvolume/artikel/covering-systems-for-the-pairs-2a1-2b-1-2a1-2a-b-1-13892.html" target="_blank" rel="noopener" style="background:#25d366; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>
+            <a href="https://twitter.com/intent/tweet?text=Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$&url=https://slametalbarkah.github.io/highvolume/artikel/covering-systems-for-the-pairs-2a1-2b-1-2a1-2a-b-1-13892.html" target="_blank" rel="noopener" style="background:#0f172a; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; text-decoration:none;">✖ Share on X</a>
+            <button class="ctrl-btn" onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerText='✅ Copied!'; setTimeout(() => this.innerText='🔗 Copy Link', 1800); })">🔗 Copy Link</button>
+        </div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>While looking through some computational tables on binary-reversal primes (in this repository), I ran into a covering-system question comparing the two mirrored pairs
+$$
+N_+(a,b) = 2^a + 2^b + 1, \qquad R_+(a,b) = 2^a + 2^{a-b} + 1,
+$$
+and
+$$
+N_-(a,b) = 2^{a+1} - 2^b - 1, \qquad R_-(a,b) = 2^{a+1} - 2^{a-b} - 1,
+$$
+for integers $a \ge 3$ and $1 \le b < a/2$.</li><li style='margin-bottom:6px;'>For a fixed sign ($\pm$), ask whether there exist a finite set $S$ of odd primes and an exponent $a$ such that every integer $b$ has at least one $p \in S$ dividing $N_\pm(a,b)\,R_\pm(a,b)$ (with powers of $2$ read in $\mathbb{F}_p^\times$).</li><li style='margin-bottom:6px;'>For $(N_+, R_+)$ this happens already at $M = 4$ with $S = \{3, 5\}$: if $a \equiv 0 \pmod 4$, then $3 \mid N_+$ for even $b$, $5 \mid N_+$ for $b \equiv 3 \pmod 4$, and $5 \mid R_+$ for $b \equiv 1 \pmod 4$ (since $a - b \equiv 3 \pmod 4$).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-13892"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-13892"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-13892"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img decoding="async" alt="Covering systems for the pairs $(2^{a+1} - 2^b - 1, 2^{a+1} - 2^{a-b} - 1)$" loading="lazy" src="https://mathoverflow.net/Content/Sites/mathoverflow/Img/apple-touch-icon@2.png?v=f1c9606b77ff" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-13892">While looking through some computational tables on binary-reversal primes (in this repository), I ran into a covering-system question comparing the two mirrored pairs
+$$
+N_+(a,b) = 2^a + 2^b + 1, \qquad R_+(a,b) = 2^a + 2^{a-b} + 1,
+$$
+and
+$$
+N_-(a,b) = 2^{a+1} - 2^b - 1, \qquad R_-(a,b) = 2^{a+1} - 2^{a-b} - 1,
+$$
+for integers $a \ge 3$ and $1 \le b &lt; a/2$.</p>
+<p>For a fixed sign ($\pm$), ask whether there exist a finite set $S$ of odd primes and an exponent $a$ such that every integer $b$ has at least one $p \in S$ dividing $N_\pm(a,b)\,R_\pm(a,b)$ (with powers of $2$ read in $\mathbb{F}_p^\times$). Setting $M = \operatorname{lcm}_{p \in S} \operatorname{ord}_p(2)$, every $p \in S$ divides $2^M - 1$, so this is equivalent to finding $M \ge 1$ and $a \in \mathbb{Z}/M\mathbb{Z}$ such that
+$$
+\gcd\!\left(N_\pm(a,b)\,R_\pm(a,b),\; 2^M - 1\right) &gt; 1 \qquad \text{for all } b \in \mathbb{Z}/M\mathbb{Z},
+$$
+with exponents reduced modulo $M$. (Any surviving residue $b_0 \pmod M$ produces infinitely many interior pairs $1 \le b &lt; a/2$ once $a \equiv a_0 \pmod M$ is large enough.).</p>
+<p>For $(N_+, R_+)$ this happens already at $M = 4$ with $S = \{3, 5\}$: if $a \equiv 0 \pmod 4$, then $3 \mid N_+$ for even $b$, $5 \mid N_+$ for $b \equiv 3 \pmod 4$, and $5 \mid R_+$ for $b \equiv 1 \pmod 4$ (since $a - b \equiv 3 \pmod 4$).</p>
+<p>For $(N_-, R_-)$ no such congruence class $a \pmod M$ seems to appear. Two observations suggest why this case behaves differently:.</p>
+<p id="sec-mid-13892">According to recent reports, first, at a single odd prime $p &gt; 3$ with $H = \langle 2 \rangle \le \mathbb{F}_p^\times$, $o = |H| = \operatorname{ord}_p(2)$, and $e = (p-1)/o$, let $L_p^\pm$ be the number of pairs $(a,b) \in (\mathbb{Z}/o\mathbb{Z})^2$ with $p \nmid N_\pm(a,b)\,R_\pm(a,b)$. Under the bijection $(a,b) \mapsto (c,b) = (a-b, b)$ and $u = 2^c, v = 2^b \in H$ (so $2^a = uv$), the divisibility sets $N_\pm \equiv 0 \pmod p$ are the graphs of
+$$
+\sigma(u) = \frac{-1}{u+1} \quad (\text{for } N_+), \qquad \tau(u) = \frac{1}{2u-1} \quad (\text{for } N_-),
+$$
+which satisfy $\tau(u) = \sigma(-2u)$. If $2 \mid o$ (density $17/24$ by Hasse), then $-2 \in H$, so $u \mapsto -2u$ permutes $H$ and $L_p^- - L_p^+$ is $0$ when $3 \mid o$ and $2$ otherwise. If $2 \nmid o$ and $e = 2$ (so $p \equiv 7 \pmod 8$), quadratic cyclotomy gives $L_p^- - L_p^+ \in \{1, 3\}$. Thus $L_p^- &lt; L_p^+$ can only happen when $2 \nmid o$ and $e \ge 6$ (since $2 \nmid o$ forces $(2/p) = +1$, ruling out $e = 4$; the first instance is $p = 31$, where $L_{31}^+ = 25$ and $L_{31}^- = 24$). On $M = 12$ ($2^{12}-1 = 3^2 \cdot 5 \cdot 7 \cdot 13$), one gets $L^+(12) = 30$ versus $L^-(12) = 60$. Also, unlike Sierpiński/Riesel coverings for $k \cdot 2^b \pm 1$ where $k \bmod p$ can be chosen independently across primes, here $p$ only covers classes of $b$ when $2^{a+1} - 1 \in H$, and its covered classes $r_p$ and $a - r_p \pmod o$ are tied together by $2^{r_p} \equiv 2^{a+1} - 1 \pmod p$.</p>
+<p>Second, checking the $\gcd(\cdot, 2^M - 1)$ condition directly (so all prime divisors of $2^M - 1$ are included automatically) gives no covered class $a \pmod M$ for $(N_-, R_-)$ for any $M \in \{12, 24, 36, 48, 60, 72, 96, 120, 144, 180\}$. In the tightest cases a single residue $b \pmod M$ survives, always satisfying $2b \equiv a \pmod M$: for example $(M, a, b) = (12, 2, 7)$, $(24, 14, 7)$, $(48, 14, 31)$, $(144, 14, 79)$, and $(288, 158, 223)$. Taking $a \equiv 2^r - 2 \pmod{2^r}$ (for $r \le 5$) lets the Fermat primes $3, 5, 17, 257, 65537$ cover all $b \not\equiv -1 \pmod{2^r}$, and primes with $3 \mid o_p$ cut this down to the single residue $b \equiv 79 \pmod{144}$ at $a \equiv 14 \pmod{144}$. Still, lifting $a \equiv 14 \pmod{144}$ to any residue class modulo $M = 144q$ and testing the $q$ lifts of $b \equiv 79 \pmod{144}$ against all prime factors of $2^M - 1$ leaves survivors for every $q \in \{2, 3, 4, 5, 6, 7, 8, 11, 13\}$ (at least $1, 3, 1, 3, 3, 4, 1, 7, 6$ surviving $b$-classes out of $q$, respectively).</p>
+<p>It has been revealed that does there exist any integer $M \ge 1$ and residue class $a \pmod M$ such that
+$$
+\gcd\!\left((2^{a+1} - 2^b - 1)(2^{a+1} - 2^{a-b} - 1),\; 2^M - 1\right) &gt; 1
+$$
+for all $b \in \mathbb{Z}/M\mathbb{Z}$? If so, is there an explicit example; if not, can one rule it out (e.g. via covering-system bounds or the coupling $2^{r_p} \equiv 2^{a+1}-1 \pmod p$)?</p>
+<p>Find the answer to your question by asking.</p>
+<p id="sec-end-13892">See similar questions with these tags.</p>
+<div style="margin:16px 0;padding:12px 16px;background:rgba(37,99,235,0.05);border-left:3px solid #2563eb;border-radius:6px;font-size:14px;"><strong>📌 Read also:</strong><ul style="margin:6px 0 0 0;padding-left:18px;"><li><a href="nsa-complications-updated-post-quantum-warning-covering-elliptic--11548.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">NSA Complications Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s</a></li><li><a href="1966-shelby-gt350-for-sale-with-24542-miles-shown-pairs-hi-po-289-10618.html" style="color:var(--primary,#2563eb);font-weight:600;text-decoration:none;">1966 Shelby GT350 For Sale With 24,542 Miles Shown Pairs Hi-Po 289 V8 With Factory Stripes</a></li></ul></div>
+<p style="margin-top: 25px;">
+<a href="https://mathoverflow.net/questions/521202/covering-systems-for-the-pairs-2a1-2b-1-2a1-2a-b-1" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <nav aria-label="Article navigation" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;padding:14px;background:var(--bg-color,#f8fafc);border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div><a href="americans-need-110000-a-year-to-buy-a-typical-home-heres-what-140-12930.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">&larr; Newer: #12930. Americans need $110,000 a year to buy a typical home. H</a></div>
+        <div><a href="london-heathrow-flights-to-middle-east-including-dubai-cancelled--12721.html" style="color:var(--primary,#2563eb);text-decoration:none;font-weight:600;">Older: #12721. London Heathrow flights to Middle East including Dubai  &rarr;</a></div>
+    </nav>
+    
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-he-uploaded-thousands-of-dvd-commentary-tracks-without-s-13300.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13300. Breaking: He Uploaded Thousands of DVD Commentary Tracks Without Studios Ever Filing a Copyright Takedown — Now, Spotify’s Automated Review Systems Are Forcing Him to Stop
+        </a>
+        
+        <a href="anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotag-13128.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #13128. Anthropic’s AI agents may be able to evade detection while sabotaging internal systems
+        </a>
+        
+        <a href="meet-maturing-design-systems-a-brand-new-smashing-book-12227.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12227. Meet Maturing Design Systems, A Brand-New Smashing Book
+        </a>
+        
+        <a href="industry-news-anthropics-ai-agents-may-be-able-to-evade-detection-12139.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12139. Industry News: Anthropic’s AI agents may be able to evade detection while sabotaging internal systems
+        </a>
+        
+    </div>
+    
+        
+    <div style="margin-top:22px;padding:14px 16px;border:1px solid var(--border,#e2e8f0);border-radius:8px;font-size:13px;">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--text-main,#1e293b);">⚡ Freshly Published Articles</div>
+        <ul style="margin:0;padding-left:18px;"><li style="margin-bottom:5px;"><a href="how-trump-calculated-it-was-time-to-launch-strikes-against-iran-a-13919.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13919. How Trump calculated it was time to launch strikes against Iran again</a></li><li style="margin-bottom:5px;"><a href="only-about-1-in-8-families-has-claimed-their-kids-free-spacex-sha-13698.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13698. Only About 1 in 8 Families Has Claimed Their Kids&#x27; Free SpaceX Shares. Here&#x27;s What 2 Shares Could Be Worth in 18 Years.</a></li><li style="margin-bottom:5px;"><a href="oil-prices-expected-to-surge-further-after-latest-strikes-on-iran-13579.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13579. Oil prices expected to surge further after latest strikes on Iran</a></li><li style="margin-bottom:5px;"><a href="harrowing-dispatch-audio-reveals-details-of-how-mom-2-young-daugh-13043.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13043. Harrowing dispatch audio reveals details of how mom, 2 young daughters were killed in Massachusetts home</a></li><li style="margin-bottom:5px;"><a href="tech-report-brighton-v-man-united-live-nervy-visitors-seek-respon-13005.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13005. Tech Report: Brighton v Man United LIVE: Nervy visitors seek response after nightmare start in Premier League</a></li><li style="margin-bottom:5px;"><a href="industry-news-will-trent-season-4-recap-what-to-remember-before-a-13274.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13274. Industry News: &#x27;Will Trent&#x27; Season 4 Recap: What to Remember Before ABC&#x27;s Crime Procedural Returns for Season 5</a></li><li style="margin-bottom:5px;"><a href="subaru-wilderness-models-are-about-to-enter-uncharted-territory-t-13225.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13225. Subaru Wilderness Models Are About To Enter Uncharted Territory: This Is When It Happens</a></li><li style="margin-bottom:5px;"><a href="air-travel-chaos-spreads-in-middle-east-after-renewed-us-iran-hos-13584.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13584. Air travel chaos spreads in Middle East after renewed US-Iran hostilities</a></li><li style="margin-bottom:5px;"><a href="mcdonalds-japan-reveals-fukubukuro-lucky-bag-for-2027-with-mercha-13581.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13581. McDonald’s Japan reveals fukubukuro lucky bag for 2027, with merchandise you can’t get anywhere else</a></li><li style="margin-bottom:5px;"><a href="the-biggest-ethernet-challenge-in-most-homes-isnt-pulling-cables--13101.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13101. The biggest Ethernet challenge in most homes isn’t pulling cables, it’s admitting that you probably don’t need to</a></li><li style="margin-bottom:5px;"><a href="netflix-deserves-credit-for-saving-foxs-canceled-fantasy-obsessio-13290.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13290. Netflix Deserves Credit For Saving Fox&#x27;s Canceled Fantasy Obsession</a></li><li style="margin-bottom:5px;"><a href="disneys-forgotten-362m-follow-up-to-a-decades-old-classic-is-stil-13285.html" style="color:var(--primary,#2563eb);text-decoration:none;">🆕 #13285. Disney&#x27;s Forgotten $362M Follow-Up To A Decades-Old Classic Is Still One Of Its Best Legacy Sequels</a></li></ul>
+    </div>
+    
+        <footer style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:13px; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between;">
+            <span>&copy; Global News Desk</span>
+            <span style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="../index.html" style="color:var(--primary); text-decoration:none;">Home</a>
+                <a href="../about.html" style="color:var(--primary); text-decoration:none;">About</a>
+                <a href="../editorial-policy.html" style="color:var(--primary); text-decoration:none;">Editorial Policy</a>
+                <a href="../sitemap.html" style="color:var(--primary); text-decoration:none;">Sitemap</a>
+                <a href="../feed.xml" style="color:var(--primary); text-decoration:none;">RSS</a>
+            </span>
+        </footer>
+    </div>
+    <script>
+        (function() {
+            const saved = localStorage.getItem('themeMode');
+            if (saved === 'dark' || saved === 'oled' || (!saved && new Date().getHours() >= 18)) {
+                document.body.classList.add('dark-mode');
+            }
+            const btn = document.querySelector('.top-nav .ctrl-btn');
+            if (btn) {
+                btn.onclick = function() {
+                    document.body.classList.toggle('dark-mode');
+                    localStorage.setItem('themeMode', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+                };
+            }
+        })();
+    </script>
+</body>
+</html>
